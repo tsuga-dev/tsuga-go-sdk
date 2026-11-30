@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-11-30
+
 ### Added
 
 - `MonitorConfigurationPromql` and `InputMonitorConfigurationPromql`: threshold monitors over a PromQL `Query`, whose `Conditions` read the query's result as `q1`. Tsuga sets `Timeframe` from the query's longest range on save, so the input variant has none.
