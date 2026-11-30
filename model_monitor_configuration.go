@@ -27,6 +27,7 @@ type MonitorConfiguration struct {
 	MonitorConfigurationLogErrorPattern         *MonitorConfigurationLogErrorPattern
 	MonitorConfigurationLogErrorPatternIncrease *MonitorConfigurationLogErrorPatternIncrease
 	MonitorConfigurationMetric                  *MonitorConfigurationMetric
+	MonitorConfigurationPromql                  *MonitorConfigurationPromql
 	MonitorConfigurationRum                     *MonitorConfigurationRum
 	MonitorConfigurationTrace                   *MonitorConfigurationTrace
 }
@@ -105,6 +106,13 @@ func MonitorConfigurationLogErrorPatternIncreaseAsMonitorConfiguration(v *Monito
 func MonitorConfigurationMetricAsMonitorConfiguration(v *MonitorConfigurationMetric) MonitorConfiguration {
 	return MonitorConfiguration{
 		MonitorConfigurationMetric: v,
+	}
+}
+
+// MonitorConfigurationPromqlAsMonitorConfiguration is a convenience function that returns MonitorConfigurationPromql wrapped in MonitorConfiguration
+func MonitorConfigurationPromqlAsMonitorConfiguration(v *MonitorConfigurationPromql) MonitorConfiguration {
+	return MonitorConfiguration{
+		MonitorConfigurationPromql: v,
 	}
 }
 
@@ -264,6 +272,18 @@ func (dst *MonitorConfiguration) UnmarshalJSON(data []byte) error {
 		}
 	}
 
+	// check if the discriminator value is 'promql'
+	if jsonDict["type"] == "promql" {
+		// try to unmarshal JSON data into MonitorConfigurationPromql
+		err = json.Unmarshal(data, &dst.MonitorConfigurationPromql)
+		if err == nil {
+			return nil // data stored in dst.MonitorConfigurationPromql, return on the first match
+		} else {
+			dst.MonitorConfigurationPromql = nil
+			return fmt.Errorf("failed to unmarshal MonitorConfiguration as MonitorConfigurationPromql: %s", err.Error())
+		}
+	}
+
 	// check if the discriminator value is 'rum'
 	if jsonDict["type"] == "rum" {
 		// try to unmarshal JSON data into MonitorConfigurationRum
@@ -337,6 +357,10 @@ func (src MonitorConfiguration) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.MonitorConfigurationMetric)
 	}
 
+	if src.MonitorConfigurationPromql != nil {
+		return json.Marshal(&src.MonitorConfigurationPromql)
+	}
+
 	if src.MonitorConfigurationRum != nil {
 		return json.Marshal(&src.MonitorConfigurationRum)
 	}
@@ -397,6 +421,10 @@ func (obj *MonitorConfiguration) GetActualInstance() interface{} {
 		return obj.MonitorConfigurationMetric
 	}
 
+	if obj.MonitorConfigurationPromql != nil {
+		return obj.MonitorConfigurationPromql
+	}
+
 	if obj.MonitorConfigurationRum != nil {
 		return obj.MonitorConfigurationRum
 	}
@@ -453,6 +481,10 @@ func (obj MonitorConfiguration) GetActualInstanceValue() interface{} {
 
 	if obj.MonitorConfigurationMetric != nil {
 		return *obj.MonitorConfigurationMetric
+	}
+
+	if obj.MonitorConfigurationPromql != nil {
+		return *obj.MonitorConfigurationPromql
 	}
 
 	if obj.MonitorConfigurationRum != nil {

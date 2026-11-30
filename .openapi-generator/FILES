@@ -487,6 +487,7 @@ docs/InputMonitorConfigurationLogErrorPatternIncreaseFilter.md
 docs/InputMonitorConfigurationMetric.md
 docs/InputMonitorConfigurationMetricConditionsInner.md
 docs/InputMonitorConfigurationMetricGroupByFieldsInner.md
+docs/InputMonitorConfigurationPromql.md
 docs/InputMonitorConfigurationRum.md
 docs/InputMonitorConfigurationTrace.md
 docs/InputNormalizer.md
@@ -669,6 +670,7 @@ docs/MonitorConfigurationLogErrorPatternIncreaseFilter.md
 docs/MonitorConfigurationMetric.md
 docs/MonitorConfigurationMetricConditionsInner.md
 docs/MonitorConfigurationMetricGroupByFieldsInner.md
+docs/MonitorConfigurationPromql.md
 docs/MonitorConfigurationRum.md
 docs/MonitorConfigurationTrace.md
 docs/MonitorFolder.md
@@ -1512,6 +1514,7 @@ model_input_monitor_configuration_log_error_pattern_increase_filter.go
 model_input_monitor_configuration_metric.go
 model_input_monitor_configuration_metric_conditions_inner.go
 model_input_monitor_configuration_metric_group_by_fields_inner.go
+model_input_monitor_configuration_promql.go
 model_input_monitor_configuration_rum.go
 model_input_monitor_configuration_trace.go
 model_input_normalizer.go
@@ -1687,6 +1690,7 @@ model_monitor_configuration_log_error_pattern_increase_filter.go
 model_monitor_configuration_metric.go
 model_monitor_configuration_metric_conditions_inner.go
 model_monitor_configuration_metric_group_by_fields_inner.go
+model_monitor_configuration_promql.go
 model_monitor_configuration_rum.go
 model_monitor_configuration_trace.go
 model_monitor_folder.go

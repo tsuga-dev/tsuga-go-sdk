@@ -26,6 +26,7 @@ type OngoingMonitorAlertMonitorConfiguration struct {
 	MonitorConfigurationLog                     *MonitorConfigurationLog
 	MonitorConfigurationLogErrorPatternIncrease *MonitorConfigurationLogErrorPatternIncrease
 	MonitorConfigurationMetric                  *MonitorConfigurationMetric
+	MonitorConfigurationPromql                  *MonitorConfigurationPromql
 	MonitorConfigurationRum                     *MonitorConfigurationRum
 	MonitorConfigurationTrace                   *MonitorConfigurationTrace
 }
@@ -97,6 +98,13 @@ func MonitorConfigurationLogErrorPatternIncreaseAsOngoingMonitorAlertMonitorConf
 func MonitorConfigurationMetricAsOngoingMonitorAlertMonitorConfiguration(v *MonitorConfigurationMetric) OngoingMonitorAlertMonitorConfiguration {
 	return OngoingMonitorAlertMonitorConfiguration{
 		MonitorConfigurationMetric: v,
+	}
+}
+
+// MonitorConfigurationPromqlAsOngoingMonitorAlertMonitorConfiguration is a convenience function that returns MonitorConfigurationPromql wrapped in OngoingMonitorAlertMonitorConfiguration
+func MonitorConfigurationPromqlAsOngoingMonitorAlertMonitorConfiguration(v *MonitorConfigurationPromql) OngoingMonitorAlertMonitorConfiguration {
+	return OngoingMonitorAlertMonitorConfiguration{
+		MonitorConfigurationPromql: v,
 	}
 }
 
@@ -244,6 +252,18 @@ func (dst *OngoingMonitorAlertMonitorConfiguration) UnmarshalJSON(data []byte) e
 		}
 	}
 
+	// check if the discriminator value is 'promql'
+	if jsonDict["type"] == "promql" {
+		// try to unmarshal JSON data into MonitorConfigurationPromql
+		err = json.Unmarshal(data, &dst.MonitorConfigurationPromql)
+		if err == nil {
+			return nil // data stored in dst.MonitorConfigurationPromql, return on the first match
+		} else {
+			dst.MonitorConfigurationPromql = nil
+			return fmt.Errorf("failed to unmarshal OngoingMonitorAlertMonitorConfiguration as MonitorConfigurationPromql: %s", err.Error())
+		}
+	}
+
 	// check if the discriminator value is 'rum'
 	if jsonDict["type"] == "rum" {
 		// try to unmarshal JSON data into MonitorConfigurationRum
@@ -313,6 +333,10 @@ func (src OngoingMonitorAlertMonitorConfiguration) MarshalJSON() ([]byte, error)
 		return json.Marshal(&src.MonitorConfigurationMetric)
 	}
 
+	if src.MonitorConfigurationPromql != nil {
+		return json.Marshal(&src.MonitorConfigurationPromql)
+	}
+
 	if src.MonitorConfigurationRum != nil {
 		return json.Marshal(&src.MonitorConfigurationRum)
 	}
@@ -369,6 +393,10 @@ func (obj *OngoingMonitorAlertMonitorConfiguration) GetActualInstance() interfac
 		return obj.MonitorConfigurationMetric
 	}
 
+	if obj.MonitorConfigurationPromql != nil {
+		return obj.MonitorConfigurationPromql
+	}
+
 	if obj.MonitorConfigurationRum != nil {
 		return obj.MonitorConfigurationRum
 	}
@@ -421,6 +449,10 @@ func (obj OngoingMonitorAlertMonitorConfiguration) GetActualInstanceValue() inte
 
 	if obj.MonitorConfigurationMetric != nil {
 		return *obj.MonitorConfigurationMetric
+	}
+
+	if obj.MonitorConfigurationPromql != nil {
+		return *obj.MonitorConfigurationPromql
 	}
 
 	if obj.MonitorConfigurationRum != nil {

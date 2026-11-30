@@ -27,6 +27,7 @@ type UpdateMonitorRequestConfiguration struct {
 	InputMonitorConfigurationLogErrorPattern         *InputMonitorConfigurationLogErrorPattern
 	InputMonitorConfigurationLogErrorPatternIncrease *InputMonitorConfigurationLogErrorPatternIncrease
 	InputMonitorConfigurationMetric                  *InputMonitorConfigurationMetric
+	InputMonitorConfigurationPromql                  *InputMonitorConfigurationPromql
 	InputMonitorConfigurationRum                     *InputMonitorConfigurationRum
 	InputMonitorConfigurationTrace                   *InputMonitorConfigurationTrace
 }
@@ -105,6 +106,13 @@ func InputMonitorConfigurationLogErrorPatternIncreaseAsUpdateMonitorRequestConfi
 func InputMonitorConfigurationMetricAsUpdateMonitorRequestConfiguration(v *InputMonitorConfigurationMetric) UpdateMonitorRequestConfiguration {
 	return UpdateMonitorRequestConfiguration{
 		InputMonitorConfigurationMetric: v,
+	}
+}
+
+// InputMonitorConfigurationPromqlAsUpdateMonitorRequestConfiguration is a convenience function that returns InputMonitorConfigurationPromql wrapped in UpdateMonitorRequestConfiguration
+func InputMonitorConfigurationPromqlAsUpdateMonitorRequestConfiguration(v *InputMonitorConfigurationPromql) UpdateMonitorRequestConfiguration {
+	return UpdateMonitorRequestConfiguration{
+		InputMonitorConfigurationPromql: v,
 	}
 }
 
@@ -264,6 +272,18 @@ func (dst *UpdateMonitorRequestConfiguration) UnmarshalJSON(data []byte) error {
 		}
 	}
 
+	// check if the discriminator value is 'promql'
+	if jsonDict["type"] == "promql" {
+		// try to unmarshal JSON data into InputMonitorConfigurationPromql
+		err = json.Unmarshal(data, &dst.InputMonitorConfigurationPromql)
+		if err == nil {
+			return nil // data stored in dst.InputMonitorConfigurationPromql, return on the first match
+		} else {
+			dst.InputMonitorConfigurationPromql = nil
+			return fmt.Errorf("failed to unmarshal UpdateMonitorRequestConfiguration as InputMonitorConfigurationPromql: %s", err.Error())
+		}
+	}
+
 	// check if the discriminator value is 'rum'
 	if jsonDict["type"] == "rum" {
 		// try to unmarshal JSON data into InputMonitorConfigurationRum
@@ -337,6 +357,10 @@ func (src UpdateMonitorRequestConfiguration) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.InputMonitorConfigurationMetric)
 	}
 
+	if src.InputMonitorConfigurationPromql != nil {
+		return json.Marshal(&src.InputMonitorConfigurationPromql)
+	}
+
 	if src.InputMonitorConfigurationRum != nil {
 		return json.Marshal(&src.InputMonitorConfigurationRum)
 	}
@@ -397,6 +421,10 @@ func (obj *UpdateMonitorRequestConfiguration) GetActualInstance() interface{} {
 		return obj.InputMonitorConfigurationMetric
 	}
 
+	if obj.InputMonitorConfigurationPromql != nil {
+		return obj.InputMonitorConfigurationPromql
+	}
+
 	if obj.InputMonitorConfigurationRum != nil {
 		return obj.InputMonitorConfigurationRum
 	}
@@ -453,6 +481,10 @@ func (obj UpdateMonitorRequestConfiguration) GetActualInstanceValue() interface{
 
 	if obj.InputMonitorConfigurationMetric != nil {
 		return *obj.InputMonitorConfigurationMetric
+	}
+
+	if obj.InputMonitorConfigurationPromql != nil {
+		return *obj.InputMonitorConfigurationPromql
 	}
 
 	if obj.InputMonitorConfigurationRum != nil {
