@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Formula** | **string** | Formula result analyzed for anomalous behavior, usually &#x60;q1&#x60; or a formula alias. | 
-**ConditionType** | **string** | Anomaly model type Tsuga uses to classify expected behavior: &#x60;rate&#x60; flags downward anomalies (e.g. count rates), &#x60;error&#x60; and &#x60;cpu&#x60; flag upward anomalies (e.g. error counts/rates, CPU usage), &#x60;general&#x60; flags both directions, and &#x60;to_be_set&#x60; is a placeholder Tsuga replaces by inferring the model type from the monitor query when the monitor is created or updated. | 
+**ConditionType** | **string** | Anomaly model type Tsuga uses to classify expected behavior, inferred from the monitor name, configuration and message each time the monitor is created or updated: &#x60;rate&#x60; flags downward anomalies (e.g. count rates), &#x60;error&#x60; and &#x60;cpu&#x60; flag upward anomalies (e.g. error counts/rates, CPU usage), and &#x60;general&#x60; flags both directions. | 
 
 ## Methods
 

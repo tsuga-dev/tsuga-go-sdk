@@ -45,7 +45,7 @@ type Service struct {
 	LastSeenAt *string `json:"lastSeenAt,omitempty"`
 	// First time Tsuga observed telemetry for this service. Absent until the hourly service catalog task records the service.
 	FirstSeenAt *string `json:"firstSeenAt,omitempty"`
-	// Requests per second observed for this service over the queried window, counting calls of its primary span kind. The primary span kind is the busiest of `SPAN_KIND_SERVER`, `SPAN_KIND_PRODUCER`, and `SPAN_KIND_CONSUMER` in the service’s busiest env, or `SPAN_KIND_INTERNAL` when the service has none of those; `SPAN_KIND_CLIENT` never counts. Every env of the service uses that same span kind. Omitted when the trace query failed, which is distinct from `0` (the service is quiet).
+	// Requests per second observed for this service over the queried window, counting calls of its primary span kind. The primary span kind is the busiest of `server`, `producer`, and `consumer` spans in the service’s busiest env, or `internal` when the service has none of those; `client` spans never count. Every env of the service uses that same span kind. Omitted when the trace query failed, which is distinct from `0` (the service is quiet).
 	TraceRequestRate *float32 `json:"traceRequestRate,omitempty"`
 	// Percentage of this service’s primary-span-kind calls (see `traceRequestRate`) over the queried window that ended with error status. Omitted when the trace query failed.
 	TraceErrorRate       *float32 `json:"traceErrorRate,omitempty"`

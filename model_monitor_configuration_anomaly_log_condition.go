@@ -21,7 +21,7 @@ var _ MappedNullable = &MonitorConfigurationAnomalyLogCondition{}
 type MonitorConfigurationAnomalyLogCondition struct {
 	// Formula result analyzed for anomalous behavior, usually `q1` or a formula alias.
 	Formula string `json:"formula"`
-	// Anomaly model type Tsuga uses to classify expected behavior: `rate` flags downward anomalies (e.g. count rates), `error` and `cpu` flag upward anomalies (e.g. error counts/rates, CPU usage), `general` flags both directions, and `to_be_set` is a placeholder Tsuga replaces by inferring the model type from the monitor query when the monitor is created or updated.
+	// Anomaly model type Tsuga uses to classify expected behavior, inferred from the monitor name, configuration and message each time the monitor is created or updated: `rate` flags downward anomalies (e.g. count rates), `error` and `cpu` flag upward anomalies (e.g. error counts/rates, CPU usage), and `general` flags both directions.
 	ConditionType        string `json:"conditionType"`
 	AdditionalProperties map[string]interface{}
 }

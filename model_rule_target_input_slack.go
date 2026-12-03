@@ -24,8 +24,8 @@ type RuleTargetInputSlack struct {
 	// Slack channel ID that receives the notification
 	Channel string `json:"channel"`
 	// Slack workspace ID that receives the notification
-	IntegrationId        string                              `json:"integrationId"`
-	RenotifyConfig       *RuleTargetInputSlackRenotifyConfig `json:"renotifyConfig,omitempty"`
+	IntegrationId        string               `json:"integrationId"`
+	RenotifyConfig       *InputRenotifyConfig `json:"renotifyConfig,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -124,9 +124,9 @@ func (o *RuleTargetInputSlack) SetIntegrationId(v string) {
 }
 
 // GetRenotifyConfig returns the RenotifyConfig field value if set, zero value otherwise.
-func (o *RuleTargetInputSlack) GetRenotifyConfig() RuleTargetInputSlackRenotifyConfig {
+func (o *RuleTargetInputSlack) GetRenotifyConfig() InputRenotifyConfig {
 	if o == nil || IsNil(o.RenotifyConfig) {
-		var ret RuleTargetInputSlackRenotifyConfig
+		var ret InputRenotifyConfig
 		return ret
 	}
 	return *o.RenotifyConfig
@@ -134,7 +134,7 @@ func (o *RuleTargetInputSlack) GetRenotifyConfig() RuleTargetInputSlackRenotifyC
 
 // GetRenotifyConfigOk returns a tuple with the RenotifyConfig field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RuleTargetInputSlack) GetRenotifyConfigOk() (*RuleTargetInputSlackRenotifyConfig, bool) {
+func (o *RuleTargetInputSlack) GetRenotifyConfigOk() (*InputRenotifyConfig, bool) {
 	if o == nil || IsNil(o.RenotifyConfig) {
 		return nil, false
 	}
@@ -150,8 +150,8 @@ func (o *RuleTargetInputSlack) HasRenotifyConfig() bool {
 	return false
 }
 
-// SetRenotifyConfig gets a reference to the given RuleTargetInputSlackRenotifyConfig and assigns it to the RenotifyConfig field.
-func (o *RuleTargetInputSlack) SetRenotifyConfig(v RuleTargetInputSlackRenotifyConfig) {
+// SetRenotifyConfig gets a reference to the given InputRenotifyConfig and assigns it to the RenotifyConfig field.
+func (o *RuleTargetInputSlack) SetRenotifyConfig(v InputRenotifyConfig) {
 	o.RenotifyConfig = &v
 }
 

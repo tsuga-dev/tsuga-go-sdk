@@ -39,6 +39,8 @@ type InputGraphVisualizationTimeline struct {
 	Precision   *GraphVisualizationQueryValueConnectionPrecision `json:"precision,omitempty"`
 	// Rules that assign each time bucket to a state. Among the sections whose condition the value matches, the one whose `value` is closest to it applies, so `> 5` overrides `> 0` above 5 regardless of order. `not_equal` sections apply only when nothing else matches, and ties go to the earlier section. Buckets that match no section are shown in a neutral color.
 	Sections []InputTimelineSection `json:"sections"`
+	// When true, shows each time bucket without a value in the state of the closest earlier bucket that has one, up to the end of the time range. Buckets before the first value stay empty. Defaults to `false`. While it is on, a source that stops reporting keeps showing its last state.
+	ShouldFillEmptyBuckets *bool `json:"shouldFillEmptyBuckets,omitempty"`
 	// Controls whether and how the widget displays legend or series details (e.g. table, legend-only, or no legend)
 	LegendMode           *string `json:"legendMode,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -419,6 +421,38 @@ func (o *InputGraphVisualizationTimeline) SetSections(v []InputTimelineSection) 
 	o.Sections = v
 }
 
+// GetShouldFillEmptyBuckets returns the ShouldFillEmptyBuckets field value if set, zero value otherwise.
+func (o *InputGraphVisualizationTimeline) GetShouldFillEmptyBuckets() bool {
+	if o == nil || IsNil(o.ShouldFillEmptyBuckets) {
+		var ret bool
+		return ret
+	}
+	return *o.ShouldFillEmptyBuckets
+}
+
+// GetShouldFillEmptyBucketsOk returns a tuple with the ShouldFillEmptyBuckets field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *InputGraphVisualizationTimeline) GetShouldFillEmptyBucketsOk() (*bool, bool) {
+	if o == nil || IsNil(o.ShouldFillEmptyBuckets) {
+		return nil, false
+	}
+	return o.ShouldFillEmptyBuckets, true
+}
+
+// HasShouldFillEmptyBuckets returns a boolean if a field has been set.
+func (o *InputGraphVisualizationTimeline) HasShouldFillEmptyBuckets() bool {
+	if o != nil && !IsNil(o.ShouldFillEmptyBuckets) {
+		return true
+	}
+
+	return false
+}
+
+// SetShouldFillEmptyBuckets gets a reference to the given bool and assigns it to the ShouldFillEmptyBuckets field.
+func (o *InputGraphVisualizationTimeline) SetShouldFillEmptyBuckets(v bool) {
+	o.ShouldFillEmptyBuckets = &v
+}
+
 // GetLegendMode returns the LegendMode field value if set, zero value otherwise.
 func (o *InputGraphVisualizationTimeline) GetLegendMode() string {
 	if o == nil || IsNil(o.LegendMode) {
@@ -489,6 +523,9 @@ func (o InputGraphVisualizationTimeline) ToMap() (map[string]interface{}, error)
 		toSerialize["precision"] = o.Precision
 	}
 	toSerialize["sections"] = o.Sections
+	if !IsNil(o.ShouldFillEmptyBuckets) {
+		toSerialize["shouldFillEmptyBuckets"] = o.ShouldFillEmptyBuckets
+	}
 	if !IsNil(o.LegendMode) {
 		toSerialize["legendMode"] = o.LegendMode
 	}
@@ -550,6 +587,7 @@ func (o *InputGraphVisualizationTimeline) UnmarshalJSON(data []byte) (err error)
 		delete(additionalProperties, "normalizer")
 		delete(additionalProperties, "precision")
 		delete(additionalProperties, "sections")
+		delete(additionalProperties, "shouldFillEmptyBuckets")
 		delete(additionalProperties, "legendMode")
 		o.AdditionalProperties = additionalProperties
 	}

@@ -22,12 +22,10 @@ type SearchSpansResponseDataSpansInner struct {
 	Context *SearchSpansResponseDataSpansInnerContext `json:"context,omitempty"`
 	// `span_id` of this span's parent within the same trace. Empty or absent for a root span.
 	ParentSpanId *string `json:"parent_span_id,omitempty"`
-	// Only on summarized traces: key into the response `resources` map holding the resource context (host, cloud, process, SDK) hoisted off this span. `context` keeps `service` and `env` inline.
-	ResourceId *string `json:"resource_id,omitempty"`
 	// OpenTelemetry resource attributes describing the process/host that emitted the span (e.g. `host.name`, `k8s.pod.name`), as a flat key-value map set by the instrumented service or its SDK.
 	ResourceAttributes map[string]interface{} `json:"resource_attributes"`
-	// OpenTelemetry span attributes describing this operation (e.g. HTTP method, DB statement), as a flat key-value map set by the instrumented code or auto-instrumentation.
-	SpanAttributes map[string]interface{} `json:"span_attributes"`
+	// OpenTelemetry span attributes describing this operation (e.g. HTTP method, DB statement), as a flat key-value map set by the instrumented code or auto-instrumentation. Absent on spans that keep their span attributes at the top level, next to the fields listed here.
+	SpanAttributes map[string]interface{} `json:"span_attributes,omitempty"`
 	// Span duration in milliseconds, derived from the nanosecond `start_time` and `end_time` values.
 	Duration float32 `json:"duration"`
 	// Span duration in nanoseconds, encoded as a string to preserve precision.
@@ -57,10 +55,9 @@ type _SearchSpansResponseDataSpansInner SearchSpansResponseDataSpansInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSearchSpansResponseDataSpansInner(resourceAttributes map[string]interface{}, spanAttributes map[string]interface{}, duration float32, durationNs string, startTime string, endTime string, spanId string, span SearchSpansResponseDataSpansInnerSpan, traceId string) *SearchSpansResponseDataSpansInner {
+func NewSearchSpansResponseDataSpansInner(resourceAttributes map[string]interface{}, duration float32, durationNs string, startTime string, endTime string, spanId string, span SearchSpansResponseDataSpansInnerSpan, traceId string) *SearchSpansResponseDataSpansInner {
 	this := SearchSpansResponseDataSpansInner{}
 	this.ResourceAttributes = resourceAttributes
-	this.SpanAttributes = spanAttributes
 	this.Duration = duration
 	this.DurationNs = durationNs
 	this.StartTime = startTime
@@ -143,38 +140,6 @@ func (o *SearchSpansResponseDataSpansInner) SetParentSpanId(v string) {
 	o.ParentSpanId = &v
 }
 
-// GetResourceId returns the ResourceId field value if set, zero value otherwise.
-func (o *SearchSpansResponseDataSpansInner) GetResourceId() string {
-	if o == nil || IsNil(o.ResourceId) {
-		var ret string
-		return ret
-	}
-	return *o.ResourceId
-}
-
-// GetResourceIdOk returns a tuple with the ResourceId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *SearchSpansResponseDataSpansInner) GetResourceIdOk() (*string, bool) {
-	if o == nil || IsNil(o.ResourceId) {
-		return nil, false
-	}
-	return o.ResourceId, true
-}
-
-// HasResourceId returns a boolean if a field has been set.
-func (o *SearchSpansResponseDataSpansInner) HasResourceId() bool {
-	if o != nil && !IsNil(o.ResourceId) {
-		return true
-	}
-
-	return false
-}
-
-// SetResourceId gets a reference to the given string and assigns it to the ResourceId field.
-func (o *SearchSpansResponseDataSpansInner) SetResourceId(v string) {
-	o.ResourceId = &v
-}
-
 // GetResourceAttributes returns the ResourceAttributes field value
 func (o *SearchSpansResponseDataSpansInner) GetResourceAttributes() map[string]interface{} {
 	if o == nil {
@@ -199,26 +164,34 @@ func (o *SearchSpansResponseDataSpansInner) SetResourceAttributes(v map[string]i
 	o.ResourceAttributes = v
 }
 
-// GetSpanAttributes returns the SpanAttributes field value
+// GetSpanAttributes returns the SpanAttributes field value if set, zero value otherwise.
 func (o *SearchSpansResponseDataSpansInner) GetSpanAttributes() map[string]interface{} {
-	if o == nil {
+	if o == nil || IsNil(o.SpanAttributes) {
 		var ret map[string]interface{}
 		return ret
 	}
-
 	return o.SpanAttributes
 }
 
-// GetSpanAttributesOk returns a tuple with the SpanAttributes field value
+// GetSpanAttributesOk returns a tuple with the SpanAttributes field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *SearchSpansResponseDataSpansInner) GetSpanAttributesOk() (map[string]interface{}, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.SpanAttributes) {
 		return map[string]interface{}{}, false
 	}
 	return o.SpanAttributes, true
 }
 
-// SetSpanAttributes sets field value
+// HasSpanAttributes returns a boolean if a field has been set.
+func (o *SearchSpansResponseDataSpansInner) HasSpanAttributes() bool {
+	if o != nil && !IsNil(o.SpanAttributes) {
+		return true
+	}
+
+	return false
+}
+
+// SetSpanAttributes gets a reference to the given map[string]interface{} and assigns it to the SpanAttributes field.
 func (o *SearchSpansResponseDataSpansInner) SetSpanAttributes(v map[string]interface{}) {
 	o.SpanAttributes = v
 }
@@ -535,11 +508,10 @@ func (o SearchSpansResponseDataSpansInner) ToMap() (map[string]interface{}, erro
 	if !IsNil(o.ParentSpanId) {
 		toSerialize["parent_span_id"] = o.ParentSpanId
 	}
-	if !IsNil(o.ResourceId) {
-		toSerialize["resource_id"] = o.ResourceId
-	}
 	toSerialize["resource_attributes"] = o.ResourceAttributes
-	toSerialize["span_attributes"] = o.SpanAttributes
+	if !IsNil(o.SpanAttributes) {
+		toSerialize["span_attributes"] = o.SpanAttributes
+	}
 	toSerialize["duration"] = o.Duration
 	toSerialize["duration_ns"] = o.DurationNs
 	toSerialize["start_time"] = o.StartTime
@@ -573,7 +545,6 @@ func (o *SearchSpansResponseDataSpansInner) UnmarshalJSON(data []byte) (err erro
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"resource_attributes",
-		"span_attributes",
 		"duration",
 		"duration_ns",
 		"start_time",
@@ -612,7 +583,6 @@ func (o *SearchSpansResponseDataSpansInner) UnmarshalJSON(data []byte) (err erro
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "context")
 		delete(additionalProperties, "parent_span_id")
-		delete(additionalProperties, "resource_id")
 		delete(additionalProperties, "resource_attributes")
 		delete(additionalProperties, "span_attributes")
 		delete(additionalProperties, "duration")

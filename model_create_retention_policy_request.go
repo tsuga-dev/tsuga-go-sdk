@@ -17,7 +17,7 @@ import (
 // checks if the CreateRetentionPolicyRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CreateRetentionPolicyRequest{}
 
-// CreateRetentionPolicyRequest Retention policy create or update request. Provide the telemetry signal, retention duration, enabled state, and optional environment or team scope.
+// CreateRetentionPolicyRequest Retention policy create or update request. Provide the telemetry signal, retention duration, enabled state, and optional environment or team scope. A team scope also requires an environment.
 type CreateRetentionPolicyRequest struct {
 	// Display name of the graph widget. Pass null to remove it.
 	Env NullableString `json:"env,omitempty"`

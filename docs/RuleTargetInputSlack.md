@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Type** | **string** | Slack target backed by a configured Slack integration. | 
 **Channel** | **string** | Slack channel ID that receives the notification | 
 **IntegrationId** | **string** | Slack workspace ID that receives the notification | 
-**RenotifyConfig** | Pointer to [**RuleTargetInputSlackRenotifyConfig**](RuleTargetInputSlackRenotifyConfig.md) |  | [optional] 
+**RenotifyConfig** | Pointer to [**InputRenotifyConfig**](InputRenotifyConfig.md) |  | [optional] 
 
 ## Methods
 
@@ -90,20 +90,20 @@ SetIntegrationId sets IntegrationId field to given value.
 
 ### GetRenotifyConfig
 
-`func (o *RuleTargetInputSlack) GetRenotifyConfig() RuleTargetInputSlackRenotifyConfig`
+`func (o *RuleTargetInputSlack) GetRenotifyConfig() InputRenotifyConfig`
 
 GetRenotifyConfig returns the RenotifyConfig field if non-nil, zero value otherwise.
 
 ### GetRenotifyConfigOk
 
-`func (o *RuleTargetInputSlack) GetRenotifyConfigOk() (*RuleTargetInputSlackRenotifyConfig, bool)`
+`func (o *RuleTargetInputSlack) GetRenotifyConfigOk() (*InputRenotifyConfig, bool)`
 
 GetRenotifyConfigOk returns a tuple with the RenotifyConfig field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRenotifyConfig
 
-`func (o *RuleTargetInputSlack) SetRenotifyConfig(v RuleTargetInputSlackRenotifyConfig)`
+`func (o *RuleTargetInputSlack) SetRenotifyConfig(v InputRenotifyConfig)`
 
 SetRenotifyConfig sets RenotifyConfig field to given value.
 

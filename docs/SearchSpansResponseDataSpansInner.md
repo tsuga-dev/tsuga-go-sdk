@@ -6,9 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Context** | Pointer to [**SearchSpansResponseDataSpansInnerContext**](SearchSpansResponseDataSpansInnerContext.md) |  | [optional] 
 **ParentSpanId** | Pointer to **string** | &#x60;span_id&#x60; of this span&#39;s parent within the same trace. Empty or absent for a root span. | [optional] 
-**ResourceId** | Pointer to **string** | Only on summarized traces: key into the response &#x60;resources&#x60; map holding the resource context (host, cloud, process, SDK) hoisted off this span. &#x60;context&#x60; keeps &#x60;service&#x60; and &#x60;env&#x60; inline. | [optional] 
 **ResourceAttributes** | **map[string]interface{}** | OpenTelemetry resource attributes describing the process/host that emitted the span (e.g. &#x60;host.name&#x60;, &#x60;k8s.pod.name&#x60;), as a flat key-value map set by the instrumented service or its SDK. | 
-**SpanAttributes** | **map[string]interface{}** | OpenTelemetry span attributes describing this operation (e.g. HTTP method, DB statement), as a flat key-value map set by the instrumented code or auto-instrumentation. | 
+**SpanAttributes** | Pointer to **map[string]interface{}** | OpenTelemetry span attributes describing this operation (e.g. HTTP method, DB statement), as a flat key-value map set by the instrumented code or auto-instrumentation. Absent on spans that keep their span attributes at the top level, next to the fields listed here. | [optional] 
 **Duration** | **float32** | Span duration in milliseconds, derived from the nanosecond &#x60;start_time&#x60; and &#x60;end_time&#x60; values. | 
 **DurationNs** | **string** | Span duration in nanoseconds, encoded as a string to preserve precision. | 
 **StartTime** | **string** | Span start time as a Unix epoch timestamp in nanoseconds, encoded as a string to preserve precision. | 
@@ -25,7 +24,7 @@ Name | Type | Description | Notes
 
 ### NewSearchSpansResponseDataSpansInner
 
-`func NewSearchSpansResponseDataSpansInner(resourceAttributes map[string]interface{}, spanAttributes map[string]interface{}, duration float32, durationNs string, startTime string, endTime string, spanId string, span SearchSpansResponseDataSpansInnerSpan, traceId string, ) *SearchSpansResponseDataSpansInner`
+`func NewSearchSpansResponseDataSpansInner(resourceAttributes map[string]interface{}, duration float32, durationNs string, startTime string, endTime string, spanId string, span SearchSpansResponseDataSpansInnerSpan, traceId string, ) *SearchSpansResponseDataSpansInner`
 
 NewSearchSpansResponseDataSpansInner instantiates a new SearchSpansResponseDataSpansInner object
 This constructor will assign default values to properties that have it defined,
@@ -90,31 +89,6 @@ SetParentSpanId sets ParentSpanId field to given value.
 
 HasParentSpanId returns a boolean if a field has been set.
 
-### GetResourceId
-
-`func (o *SearchSpansResponseDataSpansInner) GetResourceId() string`
-
-GetResourceId returns the ResourceId field if non-nil, zero value otherwise.
-
-### GetResourceIdOk
-
-`func (o *SearchSpansResponseDataSpansInner) GetResourceIdOk() (*string, bool)`
-
-GetResourceIdOk returns a tuple with the ResourceId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetResourceId
-
-`func (o *SearchSpansResponseDataSpansInner) SetResourceId(v string)`
-
-SetResourceId sets ResourceId field to given value.
-
-### HasResourceId
-
-`func (o *SearchSpansResponseDataSpansInner) HasResourceId() bool`
-
-HasResourceId returns a boolean if a field has been set.
-
 ### GetResourceAttributes
 
 `func (o *SearchSpansResponseDataSpansInner) GetResourceAttributes() map[string]interface{}`
@@ -154,6 +128,11 @@ and a boolean to check if the value has been set.
 
 SetSpanAttributes sets SpanAttributes field to given value.
 
+### HasSpanAttributes
+
+`func (o *SearchSpansResponseDataSpansInner) HasSpanAttributes() bool`
+
+HasSpanAttributes returns a boolean if a field has been set.
 
 ### GetDuration
 

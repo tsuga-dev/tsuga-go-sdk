@@ -79,7 +79,7 @@ type KubernetesExplorerAPI interface {
 	/*
 		ListKubernetesDaemonSets Method for ListKubernetesDaemonSets
 
-		Lists Kubernetes (k8s) DaemonSets with eligible-node readiness and resource usage.
+		Lists Kubernetes (k8s) DaemonSets with eligible-node readiness, resource usage and latest revision: find faulty rollouts.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@return KubernetesExplorerAPIListKubernetesDaemonSetsRequest
@@ -93,7 +93,7 @@ type KubernetesExplorerAPI interface {
 	/*
 		ListKubernetesDeployments Method for ListKubernetesDeployments
 
-		Lists Kubernetes (k8s) deployments with replica counts and resource usage. For rollout history, get the deployment details.
+		Lists Kubernetes (k8s) deployments with replica counts, resource usage and latest revision: find faulty rollouts. For rollout history, get the deployment details.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@return KubernetesExplorerAPIListKubernetesDeploymentsRequest
@@ -163,7 +163,7 @@ type KubernetesExplorerAPI interface {
 	/*
 		ListKubernetesStatefulSets Method for ListKubernetesStatefulSets
 
-		Lists Kubernetes (k8s) StatefulSets with replica counts and resource usage.
+		Lists Kubernetes (k8s) StatefulSets with replica counts, resource usage and latest revision: find faulty rollouts.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@return KubernetesExplorerAPIListKubernetesStatefulSetsRequest
@@ -874,6 +874,7 @@ type KubernetesExplorerAPIListKubernetesDaemonSetsRequest struct {
 	sortDirection *string
 	limit         *int32
 	offset        *int32
+	rolloutStatus *[]string
 }
 
 // Tsuga cluster ID to target. Tsuga assigns it when a cluster is connected to the organization. Optional for single-cluster organizations and required for organizations with multiple clusters to scope the request to one cluster.
@@ -912,6 +913,12 @@ func (r KubernetesExplorerAPIListKubernetesDaemonSetsRequest) Offset(offset int3
 	return r
 }
 
+// Restrict results to workloads whose latest revision has any of these rollout statuses: Faulty when the Kubernetes faulty deployment monitor reported it within the last 72 hours, Healthy otherwise. Workloads without an observed revision match neither.
+func (r KubernetesExplorerAPIListKubernetesDaemonSetsRequest) RolloutStatus(rolloutStatus []string) KubernetesExplorerAPIListKubernetesDaemonSetsRequest {
+	r.rolloutStatus = &rolloutStatus
+	return r
+}
+
 func (r KubernetesExplorerAPIListKubernetesDaemonSetsRequest) Execute() (*ListKubernetesDaemonSetsResponse, *http.Response, error) {
 	return r.ApiService.ListKubernetesDaemonSetsExecute(r)
 }
@@ -919,7 +926,7 @@ func (r KubernetesExplorerAPIListKubernetesDaemonSetsRequest) Execute() (*ListKu
 /*
 ListKubernetesDaemonSets Method for ListKubernetesDaemonSets
 
-Lists Kubernetes (k8s) DaemonSets with eligible-node readiness and resource usage.
+Lists Kubernetes (k8s) DaemonSets with eligible-node readiness, resource usage and latest revision: find faulty rollouts.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KubernetesExplorerAPIListKubernetesDaemonSetsRequest
@@ -974,6 +981,17 @@ func (a *KubernetesExplorerAPIService) ListKubernetesDaemonSetsExecute(r Kuberne
 	}
 	if r.offset != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
+	}
+	if r.rolloutStatus != nil {
+		t := *r.rolloutStatus
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "rolloutStatus", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "rolloutStatus", t, "form", "multi")
+		}
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -1059,6 +1077,7 @@ type KubernetesExplorerAPIListKubernetesDeploymentsRequest struct {
 	sortDirection *string
 	limit         *int32
 	offset        *int32
+	rolloutStatus *[]string
 }
 
 // Tsuga cluster ID to target. Tsuga assigns it when a cluster is connected to the organization. Optional for single-cluster organizations and required for organizations with multiple clusters to scope the request to one cluster.
@@ -1097,6 +1116,12 @@ func (r KubernetesExplorerAPIListKubernetesDeploymentsRequest) Offset(offset int
 	return r
 }
 
+// Restrict results to workloads whose latest revision has any of these rollout statuses: Faulty when the Kubernetes faulty deployment monitor reported it within the last 72 hours, Healthy otherwise. Workloads without an observed revision match neither.
+func (r KubernetesExplorerAPIListKubernetesDeploymentsRequest) RolloutStatus(rolloutStatus []string) KubernetesExplorerAPIListKubernetesDeploymentsRequest {
+	r.rolloutStatus = &rolloutStatus
+	return r
+}
+
 func (r KubernetesExplorerAPIListKubernetesDeploymentsRequest) Execute() (*ListKubernetesDeploymentsResponse, *http.Response, error) {
 	return r.ApiService.ListKubernetesDeploymentsExecute(r)
 }
@@ -1104,7 +1129,7 @@ func (r KubernetesExplorerAPIListKubernetesDeploymentsRequest) Execute() (*ListK
 /*
 ListKubernetesDeployments Method for ListKubernetesDeployments
 
-Lists Kubernetes (k8s) deployments with replica counts and resource usage. For rollout history, get the deployment details.
+Lists Kubernetes (k8s) deployments with replica counts, resource usage and latest revision: find faulty rollouts. For rollout history, get the deployment details.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KubernetesExplorerAPIListKubernetesDeploymentsRequest
@@ -1159,6 +1184,17 @@ func (a *KubernetesExplorerAPIService) ListKubernetesDeploymentsExecute(r Kubern
 	}
 	if r.offset != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
+	}
+	if r.rolloutStatus != nil {
+		t := *r.rolloutStatus
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "rolloutStatus", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "rolloutStatus", t, "form", "multi")
+		}
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -2036,6 +2072,7 @@ type KubernetesExplorerAPIListKubernetesStatefulSetsRequest struct {
 	sortDirection *string
 	limit         *int32
 	offset        *int32
+	rolloutStatus *[]string
 }
 
 // Tsuga cluster ID to target. Tsuga assigns it when a cluster is connected to the organization. Optional for single-cluster organizations and required for organizations with multiple clusters to scope the request to one cluster.
@@ -2074,6 +2111,12 @@ func (r KubernetesExplorerAPIListKubernetesStatefulSetsRequest) Offset(offset in
 	return r
 }
 
+// Restrict results to workloads whose latest revision has any of these rollout statuses: Faulty when the Kubernetes faulty deployment monitor reported it within the last 72 hours, Healthy otherwise. Workloads without an observed revision match neither.
+func (r KubernetesExplorerAPIListKubernetesStatefulSetsRequest) RolloutStatus(rolloutStatus []string) KubernetesExplorerAPIListKubernetesStatefulSetsRequest {
+	r.rolloutStatus = &rolloutStatus
+	return r
+}
+
 func (r KubernetesExplorerAPIListKubernetesStatefulSetsRequest) Execute() (*ListKubernetesStatefulSetsResponse, *http.Response, error) {
 	return r.ApiService.ListKubernetesStatefulSetsExecute(r)
 }
@@ -2081,7 +2124,7 @@ func (r KubernetesExplorerAPIListKubernetesStatefulSetsRequest) Execute() (*List
 /*
 ListKubernetesStatefulSets Method for ListKubernetesStatefulSets
 
-Lists Kubernetes (k8s) StatefulSets with replica counts and resource usage.
+Lists Kubernetes (k8s) StatefulSets with replica counts, resource usage and latest revision: find faulty rollouts.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KubernetesExplorerAPIListKubernetesStatefulSetsRequest
@@ -2136,6 +2179,17 @@ func (a *KubernetesExplorerAPIService) ListKubernetesStatefulSetsExecute(r Kuber
 	}
 	if r.offset != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
+	}
+	if r.rolloutStatus != nil {
+		t := *r.rolloutStatus
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "rolloutStatus", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "rolloutStatus", t, "form", "multi")
+		}
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

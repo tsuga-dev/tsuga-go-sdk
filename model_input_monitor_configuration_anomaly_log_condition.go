@@ -17,12 +17,10 @@ import (
 // checks if the InputMonitorConfigurationAnomalyLogCondition type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &InputMonitorConfigurationAnomalyLogCondition{}
 
-// InputMonitorConfigurationAnomalyLogCondition Anomaly detection condition evaluated by this monitor. The `formula` result is compared against behavior learned from historical query results, and the monitor alerts on deviations in the direction implied by `conditionType`.
+// InputMonitorConfigurationAnomalyLogCondition Anomaly detection condition evaluated by this monitor. The `formula` result is compared against behavior learned from historical query results. Tsuga infers which direction of deviation alerts from the monitor name, configuration and message each time the monitor is created or updated, and returns it as `conditionType`.
 type InputMonitorConfigurationAnomalyLogCondition struct {
 	// Formula result analyzed for anomalous behavior, usually `q1` or a formula alias.
-	Formula string `json:"formula"`
-	// Anomaly model type used to classify expected behavior: `rate` flags downward anomalies (e.g. count rates), `error` and `cpu` flag upward anomalies (e.g. error counts/rates, CPU usage), and `general` flags both directions. Use `to_be_set` to let Tsuga infer the model type from the monitor query during create or update.
-	ConditionType        string `json:"conditionType"`
+	Formula              string `json:"formula"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,10 +30,9 @@ type _InputMonitorConfigurationAnomalyLogCondition InputMonitorConfigurationAnom
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInputMonitorConfigurationAnomalyLogCondition(formula string, conditionType string) *InputMonitorConfigurationAnomalyLogCondition {
+func NewInputMonitorConfigurationAnomalyLogCondition(formula string) *InputMonitorConfigurationAnomalyLogCondition {
 	this := InputMonitorConfigurationAnomalyLogCondition{}
 	this.Formula = formula
-	this.ConditionType = conditionType
 	return &this
 }
 
@@ -71,30 +68,6 @@ func (o *InputMonitorConfigurationAnomalyLogCondition) SetFormula(v string) {
 	o.Formula = v
 }
 
-// GetConditionType returns the ConditionType field value
-func (o *InputMonitorConfigurationAnomalyLogCondition) GetConditionType() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ConditionType
-}
-
-// GetConditionTypeOk returns a tuple with the ConditionType field value
-// and a boolean to check if the value has been set.
-func (o *InputMonitorConfigurationAnomalyLogCondition) GetConditionTypeOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.ConditionType, true
-}
-
-// SetConditionType sets field value
-func (o *InputMonitorConfigurationAnomalyLogCondition) SetConditionType(v string) {
-	o.ConditionType = v
-}
-
 func (o InputMonitorConfigurationAnomalyLogCondition) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -106,7 +79,6 @@ func (o InputMonitorConfigurationAnomalyLogCondition) MarshalJSON() ([]byte, err
 func (o InputMonitorConfigurationAnomalyLogCondition) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["formula"] = o.Formula
-	toSerialize["conditionType"] = o.ConditionType
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -121,7 +93,6 @@ func (o *InputMonitorConfigurationAnomalyLogCondition) UnmarshalJSON(data []byte
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"formula",
-		"conditionType",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -152,7 +123,6 @@ func (o *InputMonitorConfigurationAnomalyLogCondition) UnmarshalJSON(data []byte
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "formula")
-		delete(additionalProperties, "conditionType")
 		o.AdditionalProperties = additionalProperties
 	}
 

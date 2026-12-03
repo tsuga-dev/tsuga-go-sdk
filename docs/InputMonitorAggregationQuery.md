@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Aggregate** | [**InputAggregate**](InputAggregate.md) |  | 
 **Functions** | Pointer to [**[]InputFunction**](InputFunction.md) | Post-processing functions applied to aggregation results. Defaults to an empty array when omitted. | [optional] 
-**Fill** | Pointer to [**MonitorAggregationQueryFill**](MonitorAggregationQueryFill.md) |  | [optional] 
+**Fill** | Pointer to [**InputMonitorAggregationQueryFill**](InputMonitorAggregationQueryFill.md) |  | [optional] 
 **TimeAggregate** | Pointer to **string** | Per-series rollup applied within each time bucket before the cross-series aggregate. Use it on metric queries when &#x60;aggregate.type&#x60; is &#x60;sum&#x60; and no &#x60;rate&#x60;, &#x60;increase&#x60;, or &#x60;last&#x60; function is present. When omitted, Tsuga derives the rollup from the metric type. | [optional] 
 **MetricKind** | Pointer to **string** | Variant of the metric in &#x60;aggregate.field&#x60; to query, for metric names reported under several kinds (for instance both cumulative and delta). When omitted, Tsuga picks one variant by type and temporality precedence. | [optional] 
 **Filter** | **string** | Tsuga query filter applied to this alerting or SLO aggregation query. Required by the API; use the query language for the selected data source. | 
@@ -77,20 +77,20 @@ HasFunctions returns a boolean if a field has been set.
 
 ### GetFill
 
-`func (o *InputMonitorAggregationQuery) GetFill() MonitorAggregationQueryFill`
+`func (o *InputMonitorAggregationQuery) GetFill() InputMonitorAggregationQueryFill`
 
 GetFill returns the Fill field if non-nil, zero value otherwise.
 
 ### GetFillOk
 
-`func (o *InputMonitorAggregationQuery) GetFillOk() (*MonitorAggregationQueryFill, bool)`
+`func (o *InputMonitorAggregationQuery) GetFillOk() (*InputMonitorAggregationQueryFill, bool)`
 
 GetFillOk returns a tuple with the Fill field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFill
 
-`func (o *InputMonitorAggregationQuery) SetFill(v MonitorAggregationQueryFill)`
+`func (o *InputMonitorAggregationQuery) SetFill(v InputMonitorAggregationQueryFill)`
 
 SetFill sets Fill field to given value.
 

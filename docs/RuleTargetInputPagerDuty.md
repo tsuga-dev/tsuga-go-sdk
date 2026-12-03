@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** | PagerDuty target backed by a configured PagerDuty integration. | 
 **IntegrationId** | **string** | Identifier of the PagerDuty integration to use | 
-**RenotifyConfig** | Pointer to [**RuleTargetInputSlackRenotifyConfig**](RuleTargetInputSlackRenotifyConfig.md) |  | [optional] 
+**RenotifyConfig** | Pointer to [**InputRenotifyConfig**](InputRenotifyConfig.md) |  | [optional] 
 
 ## Methods
 
@@ -69,20 +69,20 @@ SetIntegrationId sets IntegrationId field to given value.
 
 ### GetRenotifyConfig
 
-`func (o *RuleTargetInputPagerDuty) GetRenotifyConfig() RuleTargetInputSlackRenotifyConfig`
+`func (o *RuleTargetInputPagerDuty) GetRenotifyConfig() InputRenotifyConfig`
 
 GetRenotifyConfig returns the RenotifyConfig field if non-nil, zero value otherwise.
 
 ### GetRenotifyConfigOk
 
-`func (o *RuleTargetInputPagerDuty) GetRenotifyConfigOk() (*RuleTargetInputSlackRenotifyConfig, bool)`
+`func (o *RuleTargetInputPagerDuty) GetRenotifyConfigOk() (*InputRenotifyConfig, bool)`
 
 GetRenotifyConfigOk returns a tuple with the RenotifyConfig field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRenotifyConfig
 
-`func (o *RuleTargetInputPagerDuty) SetRenotifyConfig(v RuleTargetInputSlackRenotifyConfig)`
+`func (o *RuleTargetInputPagerDuty) SetRenotifyConfig(v InputRenotifyConfig)`
 
 SetRenotifyConfig sets RenotifyConfig field to given value.
 

@@ -37,6 +37,7 @@ Name | Type | Description | Notes
 **CustomLink** | Pointer to [**InputCustomLink**](InputCustomLink.md) |  | [optional] 
 **IsStacked** | Pointer to **bool** | Requests stacked rendering for a top-list widget. Tsuga renders stacked rows only for one count or sum query with exactly two grouped fields, no formula, non-negative values, and a single-cluster context; otherwise the widget renders as a normal top list. | [optional] 
 **Sections** | [**[]InputTimelineSection**](InputTimelineSection.md) | Rules that assign each time bucket to a state. Among the sections whose condition the value matches, the one whose &#x60;value&#x60; is closest to it applies, so &#x60;&gt; 5&#x60; overrides &#x60;&gt; 0&#x60; above 5 regardless of order. &#x60;not_equal&#x60; sections apply only when nothing else matches, and ties go to the earlier section. Buckets that match no section are shown in a neutral color. | 
+**ShouldFillEmptyBuckets** | Pointer to **bool** | When true, shows each time bucket without a value in the state of the closest earlier bucket that has one, up to the end of the time range. Buckets before the first value stay empty. Defaults to &#x60;false&#x60;. While it is on, a source that stops reporting keeps showing its last state. | [optional] 
 **Group** | Pointer to **string** | Attribute that switches the count to \&quot;Groups\&quot; mode: records are grouped by this attribute, the aggregation produces one value per group, and the chart buckets those per-group values. When omitted, individual records are bucketed. | [optional] 
 **BoundsScale** | Pointer to **string** | Spacing of the bucket boundaries across the distribution range. &#x60;linear&#x60; splits the range into equal-width buckets; &#x60;log&#x60; widens each bucket logarithmically, giving finer resolution near the lower bound. | [optional] 
 **Columns** | [**[]InputTableColumn**](InputTableColumn.md) | Each column defines an independent aggregation displayed as a table column | 
@@ -864,6 +865,31 @@ and a boolean to check if the value has been set.
 
 SetSections sets Sections field to given value.
 
+
+### GetShouldFillEmptyBuckets
+
+`func (o *UpdateDashboardGraphRequestVisualization) GetShouldFillEmptyBuckets() bool`
+
+GetShouldFillEmptyBuckets returns the ShouldFillEmptyBuckets field if non-nil, zero value otherwise.
+
+### GetShouldFillEmptyBucketsOk
+
+`func (o *UpdateDashboardGraphRequestVisualization) GetShouldFillEmptyBucketsOk() (*bool, bool)`
+
+GetShouldFillEmptyBucketsOk returns a tuple with the ShouldFillEmptyBuckets field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetShouldFillEmptyBuckets
+
+`func (o *UpdateDashboardGraphRequestVisualization) SetShouldFillEmptyBuckets(v bool)`
+
+SetShouldFillEmptyBuckets sets ShouldFillEmptyBuckets field to given value.
+
+### HasShouldFillEmptyBuckets
+
+`func (o *UpdateDashboardGraphRequestVisualization) HasShouldFillEmptyBuckets() bool`
+
+HasShouldFillEmptyBuckets returns a boolean if a field has been set.
 
 ### GetGroup
 

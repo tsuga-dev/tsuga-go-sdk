@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** | incident.io target backed by a configured incident.io integration. | 
 **IntegrationId** | **string** | Identifier of the incident.io integration to use | 
-**RenotifyConfig** | Pointer to [**RuleTargetInputSlackRenotifyConfig**](RuleTargetInputSlackRenotifyConfig.md) |  | [optional] 
+**RenotifyConfig** | Pointer to [**InputRenotifyConfig**](InputRenotifyConfig.md) |  | [optional] 
 
 ## Methods
 
@@ -69,20 +69,20 @@ SetIntegrationId sets IntegrationId field to given value.
 
 ### GetRenotifyConfig
 
-`func (o *RuleTargetInputIncidentIo) GetRenotifyConfig() RuleTargetInputSlackRenotifyConfig`
+`func (o *RuleTargetInputIncidentIo) GetRenotifyConfig() InputRenotifyConfig`
 
 GetRenotifyConfig returns the RenotifyConfig field if non-nil, zero value otherwise.
 
 ### GetRenotifyConfigOk
 
-`func (o *RuleTargetInputIncidentIo) GetRenotifyConfigOk() (*RuleTargetInputSlackRenotifyConfig, bool)`
+`func (o *RuleTargetInputIncidentIo) GetRenotifyConfigOk() (*InputRenotifyConfig, bool)`
 
 GetRenotifyConfigOk returns a tuple with the RenotifyConfig field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRenotifyConfig
 
-`func (o *RuleTargetInputIncidentIo) SetRenotifyConfig(v RuleTargetInputSlackRenotifyConfig)`
+`func (o *RuleTargetInputIncidentIo) SetRenotifyConfig(v InputRenotifyConfig)`
 
 SetRenotifyConfig sets RenotifyConfig field to given value.
 

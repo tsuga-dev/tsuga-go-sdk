@@ -81,7 +81,7 @@ type InventoryAPI interface {
 	/*
 		QueryInventoryResources Method for QueryInventoryResources
 
-		Lists or searches cloud resources (AWS, GCP or Azure, for example EC2 instances or S3 buckets) found by inventory scans of connected cloud accounts, by platform, account, region, resource type, tag or infrastructure-as-code coverage.
+		Lists or searches cloud resources (AWS, GCP or Azure, for example EC2 instances or S3 buckets) found by inventory scans of connected cloud accounts, by platform, account, region, resource type, tag or infrastructure-as-code coverage. A key with the All teams scope gets every resource. A key with a narrower scope gets resources of cloud accounts without an owner or owned by a team in its scope. See [Resource visibility](/documentation/categorize/cloud-resources#resource-visibility).
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@return InventoryAPIQueryInventoryResourcesRequest
@@ -645,7 +645,7 @@ func (r InventoryAPIQueryInventoryResourcesRequest) Execute() (*QueryInventoryRe
 /*
 QueryInventoryResources Method for QueryInventoryResources
 
-Lists or searches cloud resources (AWS, GCP or Azure, for example EC2 instances or S3 buckets) found by inventory scans of connected cloud accounts, by platform, account, region, resource type, tag or infrastructure-as-code coverage.
+Lists or searches cloud resources (AWS, GCP or Azure, for example EC2 instances or S3 buckets) found by inventory scans of connected cloud accounts, by platform, account, region, resource type, tag or infrastructure-as-code coverage. A key with the All teams scope gets every resource. A key with a narrower scope gets resources of cloud accounts without an owner or owned by a team in its scope. See [Resource visibility](/documentation/categorize/cloud-resources#resource-visibility).
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return InventoryAPIQueryInventoryResourcesRequest

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** | Webhook target backed by a configured webhook integration. | 
 **IntegrationId** | **string** | Identifier of the webhook integration to use | 
-**RenotifyConfig** | Pointer to [**RuleTargetInputSlackRenotifyConfig**](RuleTargetInputSlackRenotifyConfig.md) |  | [optional] 
+**RenotifyConfig** | Pointer to [**InputRenotifyConfig**](InputRenotifyConfig.md) |  | [optional] 
 
 ## Methods
 
@@ -69,20 +69,20 @@ SetIntegrationId sets IntegrationId field to given value.
 
 ### GetRenotifyConfig
 
-`func (o *RuleTargetInputWebhook) GetRenotifyConfig() RuleTargetInputSlackRenotifyConfig`
+`func (o *RuleTargetInputWebhook) GetRenotifyConfig() InputRenotifyConfig`
 
 GetRenotifyConfig returns the RenotifyConfig field if non-nil, zero value otherwise.
 
 ### GetRenotifyConfigOk
 
-`func (o *RuleTargetInputWebhook) GetRenotifyConfigOk() (*RuleTargetInputSlackRenotifyConfig, bool)`
+`func (o *RuleTargetInputWebhook) GetRenotifyConfigOk() (*InputRenotifyConfig, bool)`
 
 GetRenotifyConfigOk returns a tuple with the RenotifyConfig field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRenotifyConfig
 
-`func (o *RuleTargetInputWebhook) SetRenotifyConfig(v RuleTargetInputSlackRenotifyConfig)`
+`func (o *RuleTargetInputWebhook) SetRenotifyConfig(v InputRenotifyConfig)`
 
 SetRenotifyConfig sets RenotifyConfig field to given value.
 

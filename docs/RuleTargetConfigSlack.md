@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Channel** | **string** | Slack channel ID that receives the notification | 
 **IntegrationId** | **string** | Slack workspace ID that receives the notification | 
 **IntegrationName** | **string** | Human readable name of the Slack integration | 
-**RenotifyConfig** | Pointer to [**RuleTargetConfigSlackRenotifyConfig**](RuleTargetConfigSlackRenotifyConfig.md) |  | [optional] 
+**RenotifyConfig** | Pointer to [**RenotifyConfig**](RenotifyConfig.md) |  | [optional] 
 
 ## Methods
 
@@ -111,20 +111,20 @@ SetIntegrationName sets IntegrationName field to given value.
 
 ### GetRenotifyConfig
 
-`func (o *RuleTargetConfigSlack) GetRenotifyConfig() RuleTargetConfigSlackRenotifyConfig`
+`func (o *RuleTargetConfigSlack) GetRenotifyConfig() RenotifyConfig`
 
 GetRenotifyConfig returns the RenotifyConfig field if non-nil, zero value otherwise.
 
 ### GetRenotifyConfigOk
 
-`func (o *RuleTargetConfigSlack) GetRenotifyConfigOk() (*RuleTargetConfigSlackRenotifyConfig, bool)`
+`func (o *RuleTargetConfigSlack) GetRenotifyConfigOk() (*RenotifyConfig, bool)`
 
 GetRenotifyConfigOk returns a tuple with the RenotifyConfig field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRenotifyConfig
 
-`func (o *RuleTargetConfigSlack) SetRenotifyConfig(v RuleTargetConfigSlackRenotifyConfig)`
+`func (o *RuleTargetConfigSlack) SetRenotifyConfig(v RenotifyConfig)`
 
 SetRenotifyConfig sets RenotifyConfig field to given value.
 

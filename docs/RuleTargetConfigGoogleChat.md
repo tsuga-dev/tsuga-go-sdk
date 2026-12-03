@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Type** | **string** | Google Chat target backed by a configured Google Chat integration. | 
 **IntegrationId** | **string** | Identifier of the Google Chat integration to use | 
 **IntegrationName** | **string** | Human readable name of the Google Chat integration | 
-**RenotifyConfig** | Pointer to [**RuleTargetConfigSlackRenotifyConfig**](RuleTargetConfigSlackRenotifyConfig.md) |  | [optional] 
+**RenotifyConfig** | Pointer to [**RenotifyConfig**](RenotifyConfig.md) |  | [optional] 
 
 ## Methods
 
@@ -90,20 +90,20 @@ SetIntegrationName sets IntegrationName field to given value.
 
 ### GetRenotifyConfig
 
-`func (o *RuleTargetConfigGoogleChat) GetRenotifyConfig() RuleTargetConfigSlackRenotifyConfig`
+`func (o *RuleTargetConfigGoogleChat) GetRenotifyConfig() RenotifyConfig`
 
 GetRenotifyConfig returns the RenotifyConfig field if non-nil, zero value otherwise.
 
 ### GetRenotifyConfigOk
 
-`func (o *RuleTargetConfigGoogleChat) GetRenotifyConfigOk() (*RuleTargetConfigSlackRenotifyConfig, bool)`
+`func (o *RuleTargetConfigGoogleChat) GetRenotifyConfigOk() (*RenotifyConfig, bool)`
 
 GetRenotifyConfigOk returns a tuple with the RenotifyConfig field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRenotifyConfig
 
-`func (o *RuleTargetConfigGoogleChat) SetRenotifyConfig(v RuleTargetConfigSlackRenotifyConfig)`
+`func (o *RuleTargetConfigGoogleChat) SetRenotifyConfig(v RenotifyConfig)`
 
 SetRenotifyConfig sets RenotifyConfig field to given value.
 

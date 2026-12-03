@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Type** | **string** | Policy applies to telemetry data points during ingestion or evaluation. | 
 **AssetTypes** | **[]string** | Telemetry signals covered by the policy. An empty array means logs, metrics, and traces. | 
 **ShouldInsertWarning** | **bool** | When true, Tsuga annotates non-compliant telemetry with tag policy warnings instead of only measuring violations. | 
-**DropSample** | Pointer to **float32** | Percentage of non-compliant telemetry datapoints to drop. Valid values are 0 through 100. | [optional] 
+**DropSample** | Pointer to **int32** | Percentage of non-compliant telemetry datapoints to drop. | [optional] 
 
 ## Methods
 
@@ -90,20 +90,20 @@ SetShouldInsertWarning sets ShouldInsertWarning field to given value.
 
 ### GetDropSample
 
-`func (o *InputTelemetryTagPolicy) GetDropSample() float32`
+`func (o *InputTelemetryTagPolicy) GetDropSample() int32`
 
 GetDropSample returns the DropSample field if non-nil, zero value otherwise.
 
 ### GetDropSampleOk
 
-`func (o *InputTelemetryTagPolicy) GetDropSampleOk() (*float32, bool)`
+`func (o *InputTelemetryTagPolicy) GetDropSampleOk() (*int32, bool)`
 
 GetDropSampleOk returns a tuple with the DropSample field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDropSample
 
-`func (o *InputTelemetryTagPolicy) SetDropSample(v float32)`
+`func (o *InputTelemetryTagPolicy) SetDropSample(v int32)`
 
 SetDropSample sets DropSample field to given value.
 

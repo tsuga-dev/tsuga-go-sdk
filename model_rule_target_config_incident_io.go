@@ -24,8 +24,8 @@ type RuleTargetConfigIncidentIo struct {
 	// Identifier of the incident.io integration to use
 	IntegrationId string `json:"integrationId"`
 	// Human readable name of the incident.io integration
-	IntegrationName      string                               `json:"integrationName"`
-	RenotifyConfig       *RuleTargetConfigSlackRenotifyConfig `json:"renotifyConfig,omitempty"`
+	IntegrationName      string          `json:"integrationName"`
+	RenotifyConfig       *RenotifyConfig `json:"renotifyConfig,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -124,9 +124,9 @@ func (o *RuleTargetConfigIncidentIo) SetIntegrationName(v string) {
 }
 
 // GetRenotifyConfig returns the RenotifyConfig field value if set, zero value otherwise.
-func (o *RuleTargetConfigIncidentIo) GetRenotifyConfig() RuleTargetConfigSlackRenotifyConfig {
+func (o *RuleTargetConfigIncidentIo) GetRenotifyConfig() RenotifyConfig {
 	if o == nil || IsNil(o.RenotifyConfig) {
-		var ret RuleTargetConfigSlackRenotifyConfig
+		var ret RenotifyConfig
 		return ret
 	}
 	return *o.RenotifyConfig
@@ -134,7 +134,7 @@ func (o *RuleTargetConfigIncidentIo) GetRenotifyConfig() RuleTargetConfigSlackRe
 
 // GetRenotifyConfigOk returns a tuple with the RenotifyConfig field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RuleTargetConfigIncidentIo) GetRenotifyConfigOk() (*RuleTargetConfigSlackRenotifyConfig, bool) {
+func (o *RuleTargetConfigIncidentIo) GetRenotifyConfigOk() (*RenotifyConfig, bool) {
 	if o == nil || IsNil(o.RenotifyConfig) {
 		return nil, false
 	}
@@ -150,8 +150,8 @@ func (o *RuleTargetConfigIncidentIo) HasRenotifyConfig() bool {
 	return false
 }
 
-// SetRenotifyConfig gets a reference to the given RuleTargetConfigSlackRenotifyConfig and assigns it to the RenotifyConfig field.
-func (o *RuleTargetConfigIncidentIo) SetRenotifyConfig(v RuleTargetConfigSlackRenotifyConfig) {
+// SetRenotifyConfig gets a reference to the given RenotifyConfig and assigns it to the RenotifyConfig field.
+func (o *RuleTargetConfigIncidentIo) SetRenotifyConfig(v RenotifyConfig) {
 	o.RenotifyConfig = &v
 }
 

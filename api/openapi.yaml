@@ -8,7 +8,7 @@ info:
     \ and retrieve documentation or API-reference content. Public API requests authenticate\
     \ with Bearer tokens such as operation keys. See [API reference](/documentation/api)."
   title: Tsuga Public API
-  version: 20261120.14.0+a4a9034
+  version: 20261203.30.0+1b69fc6
 servers:
 - url: https://api.tsuga.com
 security:
@@ -113,7 +113,7 @@ tags:
   name: public-tokens
 - description: "Operations for telemetry quality report rows. Use these endpoints\
     \ to inspect rule outcomes and recommendations for teams or clusters. See [Quality\
-    \ reports](/documentation/account-and-settings/quality-reports)."
+    \ reports](/documentation/account-and-settings/quality-reports/index)."
   name: quality-reports
 - description: Folders for organizing monitors into a two-level hierarchy.
   name: monitor-folders
@@ -1042,6 +1042,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: End of the query window as a Unix timestamp in seconds
         example: 1704070800
@@ -1054,6 +1056,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: "Tsuga query selecting RUM events to return. Prefix every field\
           \ with the stream it belongs to (`measurements.`, `events.`, or `exceptions.`),\
@@ -4339,7 +4343,9 @@ paths:
       description: "Lists or searches cloud resources (AWS, GCP or Azure, for example\
         \ EC2 instances or S3 buckets) found by inventory scans of connected cloud\
         \ accounts, by platform, account, region, resource type, tag or infrastructure-as-code\
-        \ coverage."
+        \ coverage. A key with the All teams scope gets every resource. A key with\
+        \ a narrower scope gets resources of cloud accounts without an owner or owned\
+        \ by a team in its scope. See [Resource visibility](/documentation/categorize/cloud-resources#resource-visibility)."
       operationId: queryInventoryResources
       requestBody:
         content:
@@ -5229,8 +5235,9 @@ paths:
       - kubernetes-explorer
   /v1/kubernetes-explorer/deployments:
     get:
-      description: "Lists Kubernetes (k8s) deployments with replica counts and resource\
-        \ usage. For rollout history, get the deployment details."
+      description: "Lists Kubernetes (k8s) deployments with replica counts, resource\
+        \ usage and latest revision: find faulty rollouts. For rollout history, get\
+        \ the deployment details."
       operationId: listKubernetesDeployments
       parameters:
       - description: Tsuga cluster ID to target. Tsuga assigns it when a cluster is
@@ -5277,6 +5284,7 @@ paths:
           - availableReplicas
           - cpuUsageMilli
           - memoryUsageBytes
+          - latestRevisionAt
           type: string
         style: form
       - description: "Sort direction: ascending or descending."
@@ -5312,6 +5320,24 @@ paths:
         schema:
           minimum: 0
           type: integer
+        style: form
+      - description: "Restrict results to workloads whose latest revision has any\
+          \ of these rollout statuses: Faulty when the Kubernetes faulty deployment\
+          \ monitor reported it within the last 72 hours, Healthy otherwise. Workloads\
+          \ without an observed revision match neither."
+        explode: true
+        in: query
+        name: rolloutStatus
+        required: false
+        schema:
+          items:
+            enum:
+            - Faulty
+            - Healthy
+            type: string
+          maxItems: 2
+          type: array
+          default: null
         style: form
       responses:
         "200":
@@ -5360,8 +5386,8 @@ paths:
       - kubernetes-explorer
   /v1/kubernetes-explorer/statefulsets:
     get:
-      description: Lists Kubernetes (k8s) StatefulSets with replica counts and resource
-        usage.
+      description: "Lists Kubernetes (k8s) StatefulSets with replica counts, resource\
+        \ usage and latest revision: find faulty rollouts."
       operationId: listKubernetesStatefulSets
       parameters:
       - description: Tsuga cluster ID to target. Tsuga assigns it when a cluster is
@@ -5407,6 +5433,7 @@ paths:
           - pods
           - cpuUsageMilli
           - memoryUsageBytes
+          - latestRevisionAt
           type: string
         style: form
       - description: "Sort direction: ascending or descending."
@@ -5442,6 +5469,24 @@ paths:
         schema:
           minimum: 0
           type: integer
+        style: form
+      - description: "Restrict results to workloads whose latest revision has any\
+          \ of these rollout statuses: Faulty when the Kubernetes faulty deployment\
+          \ monitor reported it within the last 72 hours, Healthy otherwise. Workloads\
+          \ without an observed revision match neither."
+        explode: true
+        in: query
+        name: rolloutStatus
+        required: false
+        schema:
+          items:
+            enum:
+            - Faulty
+            - Healthy
+            type: string
+          maxItems: 2
+          type: array
+          default: null
         style: form
       responses:
         "200":
@@ -5490,8 +5535,8 @@ paths:
       - kubernetes-explorer
   /v1/kubernetes-explorer/daemonsets:
     get:
-      description: Lists Kubernetes (k8s) DaemonSets with eligible-node readiness
-        and resource usage.
+      description: "Lists Kubernetes (k8s) DaemonSets with eligible-node readiness,\
+        \ resource usage and latest revision: find faulty rollouts."
       operationId: listKubernetesDaemonSets
       parameters:
       - description: Tsuga cluster ID to target. Tsuga assigns it when a cluster is
@@ -5538,6 +5583,7 @@ paths:
           - readyNodes
           - cpuUsageMilli
           - memoryUsageBytes
+          - latestRevisionAt
           type: string
         style: form
       - description: "Sort direction: ascending or descending."
@@ -5573,6 +5619,24 @@ paths:
         schema:
           minimum: 0
           type: integer
+        style: form
+      - description: "Restrict results to workloads whose latest revision has any\
+          \ of these rollout statuses: Faulty when the Kubernetes faulty deployment\
+          \ monitor reported it within the last 72 hours, Healthy otherwise. Workloads\
+          \ without an observed revision match neither."
+        explode: true
+        in: query
+        name: rolloutStatus
+        required: false
+        schema:
+          items:
+            enum:
+            - Faulty
+            - Healthy
+            type: string
+          maxItems: 2
+          type: array
+          default: null
         style: form
       responses:
         "200":
@@ -6159,6 +6223,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: End of the query window as a Unix timestamp in seconds
         example: 1704070800
@@ -6171,6 +6237,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       responses:
         "200":
@@ -6236,6 +6304,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: End of the query window as a Unix timestamp in seconds
         example: 1704070800
@@ -6248,6 +6318,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: Tsuga query selecting logs to cluster into patterns.
         explode: true
@@ -6334,6 +6406,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: End of the query window as a Unix timestamp in seconds
         example: 1704070800
@@ -6346,6 +6420,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: Team name to restrict pattern detection to.
         explode: true
@@ -6458,6 +6534,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: End of the query window as a Unix timestamp in seconds
         example: 1704070800
@@ -6470,6 +6548,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: Telemetry cluster to target. Required when the organization has
           multiple clusters; omit only for single-cluster organizations.
@@ -6560,6 +6640,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: End of the query window as a Unix timestamp in seconds
         example: 1704070800
@@ -6572,6 +6654,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: Team name to analyze for pattern increases. Required; match it
           to the `context.team` value on the logs you want Tsuga to inspect.
@@ -6751,6 +6835,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: "Unix timestamp in seconds. Required, but does not scope the\
           \ result."
@@ -6764,6 +6850,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: Telemetry cluster to target. Required when the organization has
           multiple clusters; omit only for single-cluster organizations.
@@ -6879,6 +6967,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: "Unix timestamp in seconds. Required, but does not scope the\
           \ result."
@@ -6892,6 +6982,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: Telemetry cluster to target. Required when the organization has
           multiple clusters; omit only for single-cluster organizations.
@@ -9748,7 +9840,7 @@ paths:
           application/json:
             example:
               query: "sum by (\"context.service.name\") (sum_over_time({\"traces.span.metrics.calls\"\
-                , \"span.kind\"=\"SPAN_KIND_SERVER\"}[5m]))"
+                , \"span.kind\"=~\"server|SPAN_KIND_SERVER\"}[5m]))"
               timeRange:
                 from: 1782201500000
                 to: 1782203400000
@@ -10584,9 +10676,9 @@ paths:
       - retention-policies
     post:
       description: "Creates a retention policy row for a telemetry signal, optionally\
-        \ scoped to an environment or team. Only one policy may exist per combination\
-        \ of data source, environment, and team; creating a duplicate combination\
-        \ fails."
+        \ scoped to an environment or to a team within an environment. Only one policy\
+        \ may exist per combination of data source, environment, and team; creating\
+        \ a duplicate combination fails."
       operationId: createRetentionPolicy
       requestBody:
         content:
@@ -10601,7 +10693,7 @@ paths:
               $ref: "#/components/schemas/createRetentionPolicy_request"
         description: "Retention policy create or update request. Provide the telemetry\
           \ signal, retention duration, enabled state, and optional environment or\
-          \ team scope."
+          \ team scope. A team scope also requires an environment."
         required: true
       responses:
         "200":
@@ -10811,7 +10903,7 @@ paths:
               $ref: "#/components/schemas/updateRetentionPolicy_request"
         description: "Retention policy create or update request. Provide the telemetry\
           \ signal, retention duration, enabled state, and optional environment or\
-          \ team scope."
+          \ team scope. A team scope also requires an environment."
         required: true
       responses:
         "200":
@@ -11314,8 +11406,7 @@ paths:
               - "pod:%{DATA:pod_namespace}/%{DATA:pod_name}\\] \"%{DATA:request}\"\
                 \ HTTP/%{POSINT:status}"
               samples:
-              - "[conn-id:abc pod:tsuga-events/tsuga-events-searcher-0] \"/token\"\
-                \ HTTP/200"
+              - "[conn-id:abc pod:my-app/my-app-searcher-0] \"/token\" HTTP/200"
             schema:
               $ref: "#/components/schemas/parseGrok_request"
         description: Grok rules and sample log lines to preview extraction before
@@ -11852,6 +11943,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: End of the service graph query window as a Unix timestamp in
           seconds. Provide both `from` and `to` for a deterministic graph window;
@@ -11866,6 +11959,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: "Tsuga query used to filter spans considered for the graph. Defaults\
           \ to `*`, which applies no additional filter beyond the service identity."
@@ -13964,6 +14059,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: End of the query window as a Unix timestamp in seconds
         example: 1704070800
@@ -13976,6 +14073,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: Tsuga query selecting spans to return. Omit to search all spans
           in the range with `*`.
@@ -14062,11 +14161,12 @@ paths:
     get:
       description: "Returns one trace by trace ID as a compact set of spans: similar\
         \ spans are merged into summary spans with counts and duration statistics,\
-        \ so large traces fit. Summary spans carry `span_attributes.aggregation.is_summary`.\
-        \ The resource context of each span (host, cloud, process, SDK) is emitted\
-        \ once under `resources`; a span points at its entry with `resource_id` and\
-        \ keeps only `context.service` and `context.env` inline. For where the time\
-        \ went, use the trace latency summary. See [Traces](/documentation/explore/traces)."
+        \ so large traces fit. Summary spans carry `aggregation.is_summary` alongside\
+        \ their span attributes: under `span_attributes`, or at the top level on spans\
+        \ without it. The resource context of each span (host, cloud, process, SDK)\
+        \ is emitted once under `resources`; a span points at its entry with `resource_id`\
+        \ and keeps only `context.service` and `context.env` inline. For where the\
+        \ time went, use the trace latency summary. See [Traces](/documentation/explore/traces)."
       operationId: summarizeTrace
       parameters:
       - description: Start of the query window as a Unix timestamp in seconds
@@ -14080,6 +14180,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: End of the query window as a Unix timestamp in seconds
         example: 1704070800
@@ -14092,6 +14194,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: "Trace ID to summarize. Use the `trace_id` returned by span search,\
           \ the trace details page, or your tracing instrumentation. Required; the\
@@ -14255,6 +14359,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: End of the query window as a Unix timestamp in seconds
         example: 1704070800
@@ -14267,6 +14373,8 @@ paths:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         style: form
       - description: "Trace ID to summarize. Use the `trace_id` returned by span search,\
           \ the trace details page, or your tracing instrumentation. Required; the\
@@ -14708,6 +14816,8 @@ components:
           - CLUSTER_AGGREGATION_PROMQL
           - CLUSTER_AGGREGATION_STRUCTURE
           - CLUSTER_AGGREGATION_SYNTAX
+          - CLUSTER_AGGREGATION_TOO_COSTLY
+          - CLUSTER_AGGREGATION_UNKNOWN_METRIC
           - ABORT_ERROR
           - BAD_REQUEST
           - CUSTOM_ROLE_IN_USE
@@ -14716,7 +14826,6 @@ components:
           - DATA_DELETION_REQUEST_NOT_ACTIVE
           - DUPLICATE_KEY_VIOLATION
           - FOREIGN_KEY_VIOLATION
-          - FST_ERR_VALIDATION
           - GROK_RULE_VALIDATION_ERROR
           - INVALID_INPUT
           - FORBIDDEN
@@ -15315,6 +15424,7 @@ components:
             notification-silence: read
             custom-usage-tag: read
             retention-policy: read
+            cluster-sandbox: read
             sandbox-configuration: read
             tag-policy: read
             team: read
@@ -15379,6 +15489,7 @@ components:
           notification-silence: read
           custom-usage-tag: read
           retention-policy: read
+          cluster-sandbox: read
           sandbox-configuration: read
           tag-policy: read
           team: read
@@ -15487,6 +15598,7 @@ components:
             notification-silence: read
             custom-usage-tag: read
             retention-policy: read
+            cluster-sandbox: read
             sandbox-configuration: read
             tag-policy: read
             team: read
@@ -15537,6 +15649,7 @@ components:
             notification-silence: read
             custom-usage-tag: read
             retention-policy: read
+            cluster-sandbox: read
             sandbox-configuration: read
             tag-policy: read
             team: read
@@ -15609,6 +15722,7 @@ components:
             notification-silence: read
             custom-usage-tag: read
             retention-policy: read
+            cluster-sandbox: read
             sandbox-configuration: read
             tag-policy: read
             team: read
@@ -15698,6 +15812,7 @@ components:
             notification-silence: read
             custom-usage-tag: read
             retention-policy: read
+            cluster-sandbox: read
             sandbox-configuration: read
             tag-policy: read
             team: read
@@ -17045,9 +17160,15 @@ components:
             - queries
             legendMode: table
             thresholds:
-            - value: 0.8008281904610115
+            - type: line
+              value: 0.8008281904610115
+              min: 6.027456183070403
+              max: 1.4658129805029452
               level: alert
-            - value: 0.8008281904610115
+            - type: line
+              value: 0.8008281904610115
+              min: 6.027456183070403
+              max: 1.4658129805029452
               level: alert
             yAxisSettings:
               min:
@@ -17055,7 +17176,7 @@ components:
               max: null
               scale:
                 type: pow
-                exponent: 6.027456183070403
+                exponent: 5.962133916683182
               alwaysIncludeZero: true
             lineStyleOptions:
               key:
@@ -17074,10 +17195,10 @@ components:
               - services
               env: env
           layout:
-            x: 1.4658129805029452
-            "y": 5.962133916683182
-            w: 5.637376656633329
-            h: 2.3021358869347655
+            x: 5.637376656633329
+            "y": 2.3021358869347655
+            w: 7.061401241503109
+            h: 9.301444243932576
           tabId: tabId
           groupId: groupId
         - id: id
@@ -17093,9 +17214,15 @@ components:
             - queries
             legendMode: table
             thresholds:
-            - value: 0.8008281904610115
+            - type: line
+              value: 0.8008281904610115
+              min: 6.027456183070403
+              max: 1.4658129805029452
               level: alert
-            - value: 0.8008281904610115
+            - type: line
+              value: 0.8008281904610115
+              min: 6.027456183070403
+              max: 1.4658129805029452
               level: alert
             yAxisSettings:
               min:
@@ -17103,7 +17230,7 @@ components:
               max: null
               scale:
                 type: pow
-                exponent: 6.027456183070403
+                exponent: 5.962133916683182
               alwaysIncludeZero: true
             lineStyleOptions:
               key:
@@ -17122,10 +17249,10 @@ components:
               - services
               env: env
           layout:
-            x: 1.4658129805029452
-            "y": 5.962133916683182
-            w: 5.637376656633329
-            h: 2.3021358869347655
+            x: 5.637376656633329
+            "y": 2.3021358869347655
+            w: 7.061401241503109
+            h: 9.301444243932576
           tabId: tabId
           groupId: groupId
         filters:
@@ -17247,9 +17374,15 @@ components:
               - queries
               legendMode: table
               thresholds:
-              - value: 0.8008281904610115
+              - type: line
+                value: 0.8008281904610115
+                min: 6.027456183070403
+                max: 1.4658129805029452
                 level: alert
-              - value: 0.8008281904610115
+              - type: line
+                value: 0.8008281904610115
+                min: 6.027456183070403
+                max: 1.4658129805029452
                 level: alert
               yAxisSettings:
                 min:
@@ -17257,7 +17390,7 @@ components:
                 max: null
                 scale:
                   type: pow
-                  exponent: 6.027456183070403
+                  exponent: 5.962133916683182
                 alwaysIncludeZero: true
               lineStyleOptions:
                 key:
@@ -17276,10 +17409,10 @@ components:
                 - services
                 env: env
             layout:
-              x: 1.4658129805029452
-              "y": 5.962133916683182
-              w: 5.637376656633329
-              h: 2.3021358869347655
+              x: 5.637376656633329
+              "y": 2.3021358869347655
+              w: 7.061401241503109
+              h: 9.301444243932576
             tabId: tabId
             groupId: groupId
           - id: id
@@ -17295,9 +17428,15 @@ components:
               - queries
               legendMode: table
               thresholds:
-              - value: 0.8008281904610115
+              - type: line
+                value: 0.8008281904610115
+                min: 6.027456183070403
+                max: 1.4658129805029452
                 level: alert
-              - value: 0.8008281904610115
+              - type: line
+                value: 0.8008281904610115
+                min: 6.027456183070403
+                max: 1.4658129805029452
                 level: alert
               yAxisSettings:
                 min:
@@ -17305,7 +17444,7 @@ components:
                 max: null
                 scale:
                   type: pow
-                  exponent: 6.027456183070403
+                  exponent: 5.962133916683182
                 alwaysIncludeZero: true
               lineStyleOptions:
                 key:
@@ -17324,10 +17463,10 @@ components:
                 - services
                 env: env
             layout:
-              x: 1.4658129805029452
-              "y": 5.962133916683182
-              w: 5.637376656633329
-              h: 2.3021358869347655
+              x: 5.637376656633329
+              "y": 2.3021358869347655
+              w: 7.061401241503109
+              h: 9.301444243932576
             tabId: tabId
             groupId: groupId
           filters:
@@ -17381,9 +17520,15 @@ components:
               - queries
               legendMode: table
               thresholds:
-              - value: 0.8008281904610115
+              - type: line
+                value: 0.8008281904610115
+                min: 6.027456183070403
+                max: 1.4658129805029452
                 level: alert
-              - value: 0.8008281904610115
+              - type: line
+                value: 0.8008281904610115
+                min: 6.027456183070403
+                max: 1.4658129805029452
                 level: alert
               yAxisSettings:
                 min:
@@ -17391,7 +17536,7 @@ components:
                 max: null
                 scale:
                   type: pow
-                  exponent: 6.027456183070403
+                  exponent: 5.962133916683182
                 alwaysIncludeZero: true
               lineStyleOptions:
                 key:
@@ -17410,10 +17555,10 @@ components:
                 - services
                 env: env
             layout:
-              x: 1.4658129805029452
-              "y": 5.962133916683182
-              w: 5.637376656633329
-              h: 2.3021358869347655
+              x: 5.637376656633329
+              "y": 2.3021358869347655
+              w: 7.061401241503109
+              h: 9.301444243932576
             tabId: tabId
             groupId: groupId
           - id: id
@@ -17429,9 +17574,15 @@ components:
               - queries
               legendMode: table
               thresholds:
-              - value: 0.8008281904610115
+              - type: line
+                value: 0.8008281904610115
+                min: 6.027456183070403
+                max: 1.4658129805029452
                 level: alert
-              - value: 0.8008281904610115
+              - type: line
+                value: 0.8008281904610115
+                min: 6.027456183070403
+                max: 1.4658129805029452
                 level: alert
               yAxisSettings:
                 min:
@@ -17439,7 +17590,7 @@ components:
                 max: null
                 scale:
                   type: pow
-                  exponent: 6.027456183070403
+                  exponent: 5.962133916683182
                 alwaysIncludeZero: true
               lineStyleOptions:
                 key:
@@ -17458,10 +17609,10 @@ components:
                 - services
                 env: env
             layout:
-              x: 1.4658129805029452
-              "y": 5.962133916683182
-              w: 5.637376656633329
-              h: 2.3021358869347655
+              x: 5.637376656633329
+              "y": 2.3021358869347655
+              w: 7.061401241503109
+              h: 9.301444243932576
             tabId: tabId
             groupId: groupId
           filters:
@@ -17515,9 +17666,15 @@ components:
               - queries
               legendMode: table
               thresholds:
-              - value: 0.8008281904610115
+              - type: line
+                value: 0.8008281904610115
+                min: 6.027456183070403
+                max: 1.4658129805029452
                 level: alert
-              - value: 0.8008281904610115
+              - type: line
+                value: 0.8008281904610115
+                min: 6.027456183070403
+                max: 1.4658129805029452
                 level: alert
               yAxisSettings:
                 min:
@@ -17525,7 +17682,7 @@ components:
                 max: null
                 scale:
                   type: pow
-                  exponent: 6.027456183070403
+                  exponent: 5.962133916683182
                 alwaysIncludeZero: true
               lineStyleOptions:
                 key:
@@ -17544,10 +17701,10 @@ components:
                 - services
                 env: env
             layout:
-              x: 1.4658129805029452
-              "y": 5.962133916683182
-              w: 5.637376656633329
-              h: 2.3021358869347655
+              x: 5.637376656633329
+              "y": 2.3021358869347655
+              w: 7.061401241503109
+              h: 9.301444243932576
             tabId: tabId
             groupId: groupId
           - id: id
@@ -17563,9 +17720,15 @@ components:
               - queries
               legendMode: table
               thresholds:
-              - value: 0.8008281904610115
+              - type: line
+                value: 0.8008281904610115
+                min: 6.027456183070403
+                max: 1.4658129805029452
                 level: alert
-              - value: 0.8008281904610115
+              - type: line
+                value: 0.8008281904610115
+                min: 6.027456183070403
+                max: 1.4658129805029452
                 level: alert
               yAxisSettings:
                 min:
@@ -17573,7 +17736,7 @@ components:
                 max: null
                 scale:
                   type: pow
-                  exponent: 6.027456183070403
+                  exponent: 5.962133916683182
                 alwaysIncludeZero: true
               lineStyleOptions:
                 key:
@@ -17592,10 +17755,10 @@ components:
                 - services
                 env: env
             layout:
-              x: 1.4658129805029452
-              "y": 5.962133916683182
-              w: 5.637376656633329
-              h: 2.3021358869347655
+              x: 5.637376656633329
+              "y": 2.3021358869347655
+              w: 7.061401241503109
+              h: 9.301444243932576
             tabId: tabId
             groupId: groupId
           filters:
@@ -17645,9 +17808,15 @@ components:
             - queries
             legendMode: table
             thresholds:
-            - value: 0.8008281904610115
+            - type: line
+              value: 0.8008281904610115
+              min: 6.027456183070403
+              max: 1.4658129805029452
               level: alert
-            - value: 0.8008281904610115
+            - type: line
+              value: 0.8008281904610115
+              min: 6.027456183070403
+              max: 1.4658129805029452
               level: alert
             yAxisSettings:
               min:
@@ -17655,7 +17824,7 @@ components:
               max: null
               scale:
                 type: pow
-                exponent: 6.027456183070403
+                exponent: 5.962133916683182
               alwaysIncludeZero: true
             lineStyleOptions:
               key:
@@ -17674,10 +17843,10 @@ components:
               - services
               env: env
           layout:
-            x: 1.4658129805029452
-            "y": 5.962133916683182
-            w: 5.637376656633329
-            h: 2.3021358869347655
+            x: 5.637376656633329
+            "y": 2.3021358869347655
+            w: 7.061401241503109
+            h: 9.301444243932576
           tabId: tabId
           groupId: groupId
       properties:
@@ -18972,6 +19141,11 @@ components:
           desiredReplicas: 1
           cpuUsageMilli: 5.962133916683182
           memoryUsageBytes: 5.637376656633329
+          latestRevision: 2
+          latestRevisionAt: latestRevisionAt
+          faultyReasons:
+          - faultyReasons
+          - faultyReasons
         - deployment: deployment
           namespace: namespace
           cluster: cluster
@@ -18982,6 +19156,11 @@ components:
           desiredReplicas: 1
           cpuUsageMilli: 5.962133916683182
           memoryUsageBytes: 5.637376656633329
+          latestRevision: 2
+          latestRevisionAt: latestRevisionAt
+          faultyReasons:
+          - faultyReasons
+          - faultyReasons
         metadata:
           pagination:
             totalCount: 7
@@ -19012,6 +19191,11 @@ components:
           pods: 0
           cpuUsageMilli: 6.027456183070403
           memoryUsageBytes: 1.4658129805029452
+          latestRevision: latestRevision
+          latestRevisionAt: latestRevisionAt
+          faultyReasons:
+          - faultyReasons
+          - faultyReasons
         - statefulSet: statefulSet
           namespace: namespace
           cluster: cluster
@@ -19020,6 +19204,11 @@ components:
           pods: 0
           cpuUsageMilli: 6.027456183070403
           memoryUsageBytes: 1.4658129805029452
+          latestRevision: latestRevision
+          latestRevisionAt: latestRevisionAt
+          faultyReasons:
+          - faultyReasons
+          - faultyReasons
         metadata:
           pagination:
             totalCount: 7
@@ -19052,6 +19241,11 @@ components:
           desiredNodes: 1
           cpuUsageMilli: 5.962133916683182
           memoryUsageBytes: 5.637376656633329
+          latestRevision: 2
+          latestRevisionAt: latestRevisionAt
+          faultyReasons:
+          - faultyReasons
+          - faultyReasons
         - daemonSet: daemonSet
           namespace: namespace
           cluster: cluster
@@ -19062,6 +19256,11 @@ components:
           desiredNodes: 1
           cpuUsageMilli: 5.962133916683182
           memoryUsageBytes: 5.637376656633329
+          latestRevision: 2
+          latestRevisionAt: latestRevisionAt
+          faultyReasons:
+          - faultyReasons
+          - faultyReasons
         metadata:
           pagination:
             totalCount: 7
@@ -21843,7 +22042,7 @@ components:
       - requestId
     QualityReportRow:
       description: "Persisted evaluation of one telemetry-quality rule for a team\
-        \ or cluster-wide scope. See [Quality reports](/documentation/account-and-settings/quality-reports)."
+        \ or cluster-wide scope. See [Quality reports](/documentation/account-and-settings/quality-reports/index)."
       example:
         id: id
         reportId: reportId
@@ -21895,6 +22094,7 @@ components:
           - service-name-present
           - no-orphan-spans
           - metric-unit-consistency
+          - metric-units-ucum
           - host-name-present
           - inconsistent-attribute-naming
           - inconsistent-metric-naming
@@ -21920,12 +22120,14 @@ components:
           - no-long-alert-monitors
           - no-redundant-monitors
           - no-absent-log-fields
+          - no-absent-metric-fields
           - k8s-recommended-attributes
           - k8s-recommended-metrics
           - k8s-recommended-change-events
           - otel-collector-self-metrics
           - histograms-delta-temporality
           - service-telemetry-coverage
+          - service-slo-coverage
           - use-standard-attributes
           - no-unused-operation-api-keys
           - no-unused-ingestion-api-keys
@@ -21986,13 +22188,16 @@ components:
           type: string
         status:
           description: "Evaluation outcome for this rule row. Set by the rule evaluator\
-            \ when the report is generated. Returned on every row. Allowed values\
-            \ are passed, failed, and ignored; ignored means the rule was not applicable\
-            \ to the available data."
+            \ when the report is generated, or when a user re-runs the rule from the\
+            \ quality report page. Allowed values are passed, failed, ignored, and\
+            \ pending; ignored means the rule was not applicable to the available\
+            \ data, and pending means the rule passed a short on-demand evaluation\
+            \ and awaits confirmation by the next scheduled report."
           enum:
           - passed
           - failed
           - ignored
+          - pending
           type: string
         score:
           description: Normalized score for this rule row. Set by the rule evaluator
@@ -22037,11 +22242,11 @@ components:
           type: integer
         evaluatedAt:
           description: "ISO timestamp at which the rule evaluator produced this result:\
-            \ the report generation time, or, when evaluation failed then, the time\
-            \ of the last successful result for the same rule and scope, which the\
-            \ row carries instead. Omitted when the rule never evaluated successfully\
-            \ for this scope (`status` is then ignored) and on rows stored before\
-            \ this field existed."
+            \ the report generation time or the time a user re-ran the rule, or, when\
+            \ evaluation failed then, the time of the last successful result for the\
+            \ same rule and scope, which the row carries instead. Omitted when the\
+            \ rule never evaluated successfully for this scope (`status` is then ignored)\
+            \ and on rows stored before this field existed."
           type: string
         createdAt:
           description: ISO timestamp the row was generated at
@@ -22694,8 +22899,8 @@ components:
       - requestId
     RetentionPolicy:
       description: "Retention rule for logs, metrics, or traces. Policies can apply\
-        \ globally, to an environment, or to a team depending on which scope fields\
-        \ are present. See [Retention](/documentation/account-and-settings/retention)."
+        \ globally, to an environment, or to a team within an environment, depending\
+        \ on which scope fields are present. See [Retention](/documentation/account-and-settings/retention)."
       example:
         id: id
         env: env
@@ -23423,11 +23628,11 @@ components:
         traceRequestRate:
           description: "Requests per second observed for this service over the queried\
             \ window, counting calls of its primary span kind. The primary span kind\
-            \ is the busiest of `SPAN_KIND_SERVER`, `SPAN_KIND_PRODUCER`, and `SPAN_KIND_CONSUMER`\
-            \ in the service’s busiest env, or `SPAN_KIND_INTERNAL` when the service\
-            \ has none of those; `SPAN_KIND_CLIENT` never counts. Every env of the\
-            \ service uses that same span kind. Omitted when the trace query failed,\
-            \ which is distinct from `0` (the service is quiet)."
+            \ is the busiest of `server`, `producer`, and `consumer` spans in the\
+            \ service’s busiest env, or `internal` when the service has none of those;\
+            \ `client` spans never count. Every env of the service uses that same\
+            \ span kind. Omitted when the trace query failed, which is distinct from\
+            \ `0` (the service is quiet)."
           type: number
         traceErrorRate:
           description: Percentage of this service’s primary-span-kind calls (see `traceRequestRate`)
@@ -25622,7 +25827,6 @@ components:
                 name: name
                 version: version
             parent_span_id: parent_span_id
-            resource_id: resource_id
             resource_attributes:
               key: ""
             span_attributes:
@@ -25656,7 +25860,6 @@ components:
                 name: name
                 version: version
             parent_span_id: parent_span_id
-            resource_id: resource_id
             resource_attributes:
               key: ""
             span_attributes:
@@ -25707,7 +25910,6 @@ components:
                 name: name
                 version: version
             parent_span_id: parent_span_id
-            resource_id: resource_id
             resource_attributes:
               key: ""
             span_attributes:
@@ -25736,12 +25938,12 @@ components:
               name: name
             status_code: status_code
             trace_id: trace_id
+            resource_id: resource_id
           - context:
               service:
                 name: name
                 version: version
             parent_span_id: parent_span_id
-            resource_id: resource_id
             resource_attributes:
               key: ""
             span_attributes:
@@ -25770,6 +25972,7 @@ components:
               name: name
             status_code: status_code
             trace_id: trace_id
+            resource_id: resource_id
       properties:
         requestId:
           description: Identifier used to trace the lifecycle of this API request
@@ -26560,6 +26763,174 @@ components:
       - seconds
       - type
       title: InputTimeOffset
+    CustomRoleTeamScopeAll:
+      example:
+        type: all
+      properties:
+        type:
+          enum:
+          - all
+          type: string
+      required:
+      - type
+      title: CustomRoleAllTeams
+    CustomRoleTeamScopePublic:
+      properties:
+        type:
+          enum:
+          - public
+          type: string
+      required:
+      - type
+      title: CustomRolePublicTeams
+    CustomRoleTeamScopeSpecificTeams:
+      properties:
+        type:
+          enum:
+          - specific
+          type: string
+        teamIds:
+          description: Team IDs the scope applies to.
+          items:
+            type: string
+          type: array
+          default: null
+      required:
+      - teamIds
+      - type
+      title: CustomRoleSpecificTeams
+    CustomRoleTeamScopeAllTeamsExcept:
+      properties:
+        type:
+          enum:
+          - all-except
+          type: string
+        teamIds:
+          description: Team IDs the scope applies to.
+          items:
+            type: string
+          type: array
+          default: null
+      required:
+      - teamIds
+      - type
+      title: CustomRoleAllTeamsExcept
+    InputCustomRoleTeamScopeAll:
+      properties:
+        type:
+          enum:
+          - all
+          type: string
+      required:
+      - type
+    InputCustomRoleTeamScopePublic:
+      properties:
+        type:
+          enum:
+          - public
+          type: string
+      required:
+      - type
+    InputCustomRoleTeamScopeSpecificTeams:
+      properties:
+        type:
+          enum:
+          - specific
+          type: string
+        teamIds:
+          description: Team IDs the scope applies to.
+          items:
+            maxLength: 250
+            minLength: 1
+            type: string
+          maxItems: 50
+          minItems: 1
+          type: array
+          uniqueItems: true
+          default: null
+      required:
+      - teamIds
+      - type
+    InputCustomRoleTeamScopeAllTeamsExcept:
+      properties:
+        type:
+          enum:
+          - all-except
+          type: string
+        teamIds:
+          description: Team IDs the scope applies to.
+          items:
+            maxLength: 250
+            minLength: 1
+            type: string
+          maxItems: 50
+          minItems: 1
+          type: array
+          uniqueItems: true
+          default: null
+      required:
+      - teamIds
+      - type
+    InputUserRoleBuiltIn:
+      example:
+        type: admin
+      properties:
+        type:
+          description: "Built-in organization role: `admin`, `public_editor`, `public_viewer`,\
+            \ or `teams_only`."
+          enum:
+          - admin
+          - public_editor
+          - public_viewer
+          - teams_only
+          type: string
+      required:
+      - type
+    InputUserRoleCustom:
+      properties:
+        type:
+          description: Assigns the custom role `customRoleId`.
+          enum:
+          - custom
+          type: string
+        customRoleId:
+          description: Identifier of the custom role to assign. Use the `id` returned
+            by the custom role endpoints.
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - customRoleId
+      - type
+    UserRoleBuiltIn:
+      example:
+        type: admin
+      properties:
+        type:
+          description: "Built-in organization role: `admin`, `public_editor`, `public_viewer`,\
+            \ or `teams_only`."
+          enum:
+          - admin
+          - public_editor
+          - public_viewer
+          - teams_only
+          type: string
+      required:
+      - type
+    UserRoleCustom:
+      properties:
+        type:
+          description: The user holds a custom role.
+          enum:
+          - custom
+          type: string
+        customRoleId:
+          description: Identifier of the custom role. Use it with the custom role
+            endpoints to read what the role grants.
+          type: string
+      required:
+      - customRoleId
+      - type
     MonitorConfigurationMetric:
       example:
         type: metric
@@ -26939,12 +27310,14 @@ components:
           description: "PromQL query, evaluated at the end of each run's window like\
             \ a Prometheus instant query: a range selector such as `[5m]` reads the\
             \ 5 minutes ending there. The query must read at least one metric. Conditions\
-            \ read its result as `q1`. The query must aggregate (for example `sum\
-            \ by (service) (...)`): each series its top-level `by (...)` returns becomes\
-            \ a group with its own alert, so each `by` label must be one its series\
-            \ have, and a query without a top-level `by` must return a single series.\
-            \ Put thresholds in `conditions`, not in the query: a top-level comparison\
-            \ such as `> 1` drops the series that fail it, which then read as no data."
+            \ compare the query's result to their threshold: put any math, such as\
+            \ `* 100` for a percentage, in the query. The query must aggregate (for\
+            \ example `sum by (service) (...)`): each series its top-level `by (...)`\
+            \ returns becomes a group with its own alert, so each `by` label must\
+            \ be one its series have, and a query without a top-level `by` must return\
+            \ a single series. Put thresholds in `conditions`, not in the query: a\
+            \ top-level comparison such as `> 1` drops the series that fail it, which\
+            \ then read as no data."
           type: string
         timeframe:
           description: "Window, in minutes, of each evaluation, set from `query` on\
@@ -27398,13 +27771,14 @@ components:
           default: null
         aggregationAlertLogic:
           description: "How grouped results are combined into alert state. Use `no_aggregation`\
-            \ only when `groupByFields` is empty; use `all`, `any`, `each`, or `proportion`\
-            \ with non-empty `groupByFields`. `proportion` also requires `proportionAlertThreshold`.\
+            \ when no `groupByFields` entry names a field; use `all`, `any`, `each`,\
+            \ or `proportion` when one does. `proportion` also requires `proportionAlertThreshold`.\
             \ With `groupByFields`, send `each` so every group opens and resolves\
             \ its own alert, as the app does by default; `all`, `any`, and `proportion`\
-            \ raise one alert for the whole monitor. On create, omitted query-monitor\
-            \ values default to `no_aggregation`; on update, omitted values keep the\
-            \ existing aggregation logic."
+            \ raise one alert for the whole monitor. When omitted, query monitors\
+            \ get `each` if `groupByFields` names a field and `no_aggregation` otherwise;\
+            \ on update, an omitted value keeps the existing aggregation logic while\
+            \ it still fits `groupByFields`."
           enum:
           - no_aggregation
           - all
@@ -27491,13 +27865,14 @@ components:
           default: null
         aggregationAlertLogic:
           description: "How grouped results are combined into alert state. Use `no_aggregation`\
-            \ only when `groupByFields` is empty; use `all`, `any`, `each`, or `proportion`\
-            \ with non-empty `groupByFields`. `proportion` also requires `proportionAlertThreshold`.\
+            \ when no `groupByFields` entry names a field; use `all`, `any`, `each`,\
+            \ or `proportion` when one does. `proportion` also requires `proportionAlertThreshold`.\
             \ With `groupByFields`, send `each` so every group opens and resolves\
             \ its own alert, as the app does by default; `all`, `any`, and `proportion`\
-            \ raise one alert for the whole monitor. On create, omitted query-monitor\
-            \ values default to `no_aggregation`; on update, omitted values keep the\
-            \ existing aggregation logic."
+            \ raise one alert for the whole monitor. When omitted, query monitors\
+            \ get `each` if `groupByFields` names a field and `no_aggregation` otherwise;\
+            \ on update, an omitted value keeps the existing aggregation logic while\
+            \ it still fits `groupByFields`."
           enum:
           - no_aggregation
           - all
@@ -27584,13 +27959,14 @@ components:
           default: null
         aggregationAlertLogic:
           description: "How grouped results are combined into alert state. Use `no_aggregation`\
-            \ only when `groupByFields` is empty; use `all`, `any`, `each`, or `proportion`\
-            \ with non-empty `groupByFields`. `proportion` also requires `proportionAlertThreshold`.\
+            \ when no `groupByFields` entry names a field; use `all`, `any`, `each`,\
+            \ or `proportion` when one does. `proportion` also requires `proportionAlertThreshold`.\
             \ With `groupByFields`, send `each` so every group opens and resolves\
             \ its own alert, as the app does by default; `all`, `any`, and `proportion`\
-            \ raise one alert for the whole monitor. On create, omitted query-monitor\
-            \ values default to `no_aggregation`; on update, omitted values keep the\
-            \ existing aggregation logic."
+            \ raise one alert for the whole monitor. When omitted, query monitors\
+            \ get `each` if `groupByFields` names a field and `no_aggregation` otherwise;\
+            \ on update, an omitted value keeps the existing aggregation logic while\
+            \ it still fits `groupByFields`."
           enum:
           - no_aggregation
           - all
@@ -27681,13 +28057,14 @@ components:
           default: null
         aggregationAlertLogic:
           description: "How grouped results are combined into alert state. Use `no_aggregation`\
-            \ only when `groupByFields` is empty; use `all`, `any`, `each`, or `proportion`\
-            \ with non-empty `groupByFields`. `proportion` also requires `proportionAlertThreshold`.\
+            \ when no `groupByFields` entry names a field; use `all`, `any`, `each`,\
+            \ or `proportion` when one does. `proportion` also requires `proportionAlertThreshold`.\
             \ With `groupByFields`, send `each` so every group opens and resolves\
             \ its own alert, as the app does by default; `all`, `any`, and `proportion`\
-            \ raise one alert for the whole monitor. On create, omitted query-monitor\
-            \ values default to `no_aggregation`; on update, omitted values keep the\
-            \ existing aggregation logic."
+            \ raise one alert for the whole monitor. When omitted, query monitors\
+            \ get `each` if `groupByFields` names a field and `no_aggregation` otherwise;\
+            \ on update, an omitted value keeps the existing aggregation logic while\
+            \ it still fits `groupByFields`."
           enum:
           - no_aggregation
           - all
@@ -27743,12 +28120,14 @@ components:
           description: "PromQL query, evaluated at the end of each run's window like\
             \ a Prometheus instant query: a range selector such as `[5m]` reads the\
             \ 5 minutes ending there. The query must read at least one metric. Conditions\
-            \ read its result as `q1`. The query must aggregate (for example `sum\
-            \ by (service) (...)`): each series its top-level `by (...)` returns becomes\
-            \ a group with its own alert, so each `by` label must be one its series\
-            \ have, and a query without a top-level `by` must return a single series.\
-            \ Put thresholds in `conditions`, not in the query: a top-level comparison\
-            \ such as `> 1` drops the series that fail it, which then read as no data."
+            \ compare the query's result to their threshold: put any math, such as\
+            \ `* 100` for a percentage, in the query. The query must aggregate (for\
+            \ example `sum by (service) (...)`): each series its top-level `by (...)`\
+            \ returns becomes a group with its own alert, so each `by` label must\
+            \ be one its series have, and a query without a top-level `by` must return\
+            \ a single series. Put thresholds in `conditions`, not in the query: a\
+            \ top-level comparison such as `> 1` drops the series that fail it, which\
+            \ then read as no data."
           maxLength: 50000
           minLength: 1
           type: string
@@ -27770,11 +28149,10 @@ components:
           minimum: 1
           type: integer
         conditions:
-          description: Threshold conditions evaluated against query and formula results.
-            All listed conditions must match for a non-grouped threshold monitor to
-            alert.
+          description: "Threshold conditions, each comparing the PromQL query's result\
+            \ to its threshold. All listed conditions must match for a group to alert."
           items:
-            $ref: "#/components/schemas/InputMonitorConfigurationMetric_conditions_inner"
+            $ref: "#/components/schemas/InputMonitorConfigurationPromql_conditions_inner"
           maxItems: 5
           minItems: 1
           type: array
@@ -27828,13 +28206,14 @@ components:
           default: null
         aggregationAlertLogic:
           description: "How grouped results are combined into alert state. Use `no_aggregation`\
-            \ only when `groupByFields` is empty; use `all`, `any`, `each`, or `proportion`\
-            \ with non-empty `groupByFields`. `proportion` also requires `proportionAlertThreshold`.\
+            \ when no `groupByFields` entry names a field; use `all`, `any`, `each`,\
+            \ or `proportion` when one does. `proportion` also requires `proportionAlertThreshold`.\
             \ With `groupByFields`, send `each` so every group opens and resolves\
             \ its own alert, as the app does by default; `all`, `any`, and `proportion`\
-            \ raise one alert for the whole monitor. On create, omitted query-monitor\
-            \ values default to `no_aggregation`; on update, omitted values keep the\
-            \ existing aggregation logic."
+            \ raise one alert for the whole monitor. When omitted, query monitors\
+            \ get `each` if `groupByFields` names a field and `no_aggregation` otherwise;\
+            \ on update, an omitted value keeps the existing aggregation logic while\
+            \ it still fits `groupByFields`."
           enum:
           - no_aggregation
           - all
@@ -27896,13 +28275,14 @@ components:
           default: null
         aggregationAlertLogic:
           description: "How grouped results are combined into alert state. Use `no_aggregation`\
-            \ only when `groupByFields` is empty; use `all`, `any`, `each`, or `proportion`\
-            \ with non-empty `groupByFields`. `proportion` also requires `proportionAlertThreshold`.\
+            \ when no `groupByFields` entry names a field; use `all`, `any`, `each`,\
+            \ or `proportion` when one does. `proportion` also requires `proportionAlertThreshold`.\
             \ With `groupByFields`, send `each` so every group opens and resolves\
             \ its own alert, as the app does by default; `all`, `any`, and `proportion`\
-            \ raise one alert for the whole monitor. On create, omitted query-monitor\
-            \ values default to `no_aggregation`; on update, omitted values keep the\
-            \ existing aggregation logic."
+            \ raise one alert for the whole monitor. When omitted, query monitors\
+            \ get `each` if `groupByFields` names a field and `no_aggregation` otherwise;\
+            \ on update, an omitted value keeps the existing aggregation logic while\
+            \ it still fits `groupByFields`."
           enum:
           - no_aggregation
           - all
@@ -27966,13 +28346,14 @@ components:
           default: null
         aggregationAlertLogic:
           description: "How grouped results are combined into alert state. Use `no_aggregation`\
-            \ only when `groupByFields` is empty; use `all`, `any`, `each`, or `proportion`\
-            \ with non-empty `groupByFields`. `proportion` also requires `proportionAlertThreshold`.\
+            \ when no `groupByFields` entry names a field; use `all`, `any`, `each`,\
+            \ or `proportion` when one does. `proportion` also requires `proportionAlertThreshold`.\
             \ With `groupByFields`, send `each` so every group opens and resolves\
             \ its own alert, as the app does by default; `all`, `any`, and `proportion`\
-            \ raise one alert for the whole monitor. On create, omitted query-monitor\
-            \ values default to `no_aggregation`; on update, omitted values keep the\
-            \ existing aggregation logic."
+            \ raise one alert for the whole monitor. When omitted, query monitors\
+            \ get `each` if `groupByFields` names a field and `no_aggregation` otherwise;\
+            \ on update, an omitted value keeps the existing aggregation logic while\
+            \ it still fits `groupByFields`."
           enum:
           - no_aggregation
           - all
@@ -28040,13 +28421,14 @@ components:
           default: null
         aggregationAlertLogic:
           description: "How grouped results are combined into alert state. Use `no_aggregation`\
-            \ only when `groupByFields` is empty; use `all`, `any`, `each`, or `proportion`\
-            \ with non-empty `groupByFields`. `proportion` also requires `proportionAlertThreshold`.\
+            \ when no `groupByFields` entry names a field; use `all`, `any`, `each`,\
+            \ or `proportion` when one does. `proportion` also requires `proportionAlertThreshold`.\
             \ With `groupByFields`, send `each` so every group opens and resolves\
             \ its own alert, as the app does by default; `all`, `any`, and `proportion`\
-            \ raise one alert for the whole monitor. On create, omitted query-monitor\
-            \ values default to `no_aggregation`; on update, omitted values keep the\
-            \ existing aggregation logic."
+            \ raise one alert for the whole monitor. When omitted, query monitors\
+            \ get `each` if `groupByFields` names a field and `no_aggregation` otherwise;\
+            \ on update, an omitted value keeps the existing aggregation logic while\
+            \ it still fits `groupByFields`."
           enum:
           - no_aggregation
           - all
@@ -28213,174 +28595,6 @@ components:
       required:
       - aggregationAlertLogic
       - filter
-      - type
-    CustomRoleTeamScopeAll:
-      example:
-        type: all
-      properties:
-        type:
-          enum:
-          - all
-          type: string
-      required:
-      - type
-      title: CustomRoleAllTeams
-    CustomRoleTeamScopePublic:
-      properties:
-        type:
-          enum:
-          - public
-          type: string
-      required:
-      - type
-      title: CustomRolePublicTeams
-    CustomRoleTeamScopeSpecificTeams:
-      properties:
-        type:
-          enum:
-          - specific
-          type: string
-        teamIds:
-          description: Team IDs the scope applies to.
-          items:
-            type: string
-          type: array
-          default: null
-      required:
-      - teamIds
-      - type
-      title: CustomRoleSpecificTeams
-    CustomRoleTeamScopeAllTeamsExcept:
-      properties:
-        type:
-          enum:
-          - all-except
-          type: string
-        teamIds:
-          description: Team IDs the scope applies to.
-          items:
-            type: string
-          type: array
-          default: null
-      required:
-      - teamIds
-      - type
-      title: CustomRoleAllTeamsExcept
-    InputCustomRoleTeamScopeAll:
-      properties:
-        type:
-          enum:
-          - all
-          type: string
-      required:
-      - type
-    InputCustomRoleTeamScopePublic:
-      properties:
-        type:
-          enum:
-          - public
-          type: string
-      required:
-      - type
-    InputCustomRoleTeamScopeSpecificTeams:
-      properties:
-        type:
-          enum:
-          - specific
-          type: string
-        teamIds:
-          description: Team IDs the scope applies to.
-          items:
-            maxLength: 250
-            minLength: 1
-            type: string
-          maxItems: 50
-          minItems: 1
-          type: array
-          uniqueItems: true
-          default: null
-      required:
-      - teamIds
-      - type
-    InputCustomRoleTeamScopeAllTeamsExcept:
-      properties:
-        type:
-          enum:
-          - all-except
-          type: string
-        teamIds:
-          description: Team IDs the scope applies to.
-          items:
-            maxLength: 250
-            minLength: 1
-            type: string
-          maxItems: 50
-          minItems: 1
-          type: array
-          uniqueItems: true
-          default: null
-      required:
-      - teamIds
-      - type
-    InputUserRoleBuiltIn:
-      example:
-        type: admin
-      properties:
-        type:
-          description: "Built-in organization role: `admin`, `public_editor`, `public_viewer`,\
-            \ or `teams_only`."
-          enum:
-          - admin
-          - public_editor
-          - public_viewer
-          - teams_only
-          type: string
-      required:
-      - type
-    InputUserRoleCustom:
-      properties:
-        type:
-          description: Assigns the custom role `customRoleId`.
-          enum:
-          - custom
-          type: string
-        customRoleId:
-          description: Identifier of the custom role to assign. Use the `id` returned
-            by the custom role endpoints.
-          maxLength: 250
-          minLength: 1
-          type: string
-      required:
-      - customRoleId
-      - type
-    UserRoleBuiltIn:
-      example:
-        type: admin
-      properties:
-        type:
-          description: "Built-in organization role: `admin`, `public_editor`, `public_viewer`,\
-            \ or `teams_only`."
-          enum:
-          - admin
-          - public_editor
-          - public_viewer
-          - teams_only
-          type: string
-      required:
-      - type
-    UserRoleCustom:
-      properties:
-        type:
-          description: The user holds a custom role.
-          enum:
-          - custom
-          type: string
-        customRoleId:
-          description: Identifier of the custom role. Use it with the custom role
-            endpoints to read what the role grants.
-          type: string
-      required:
-      - customRoleId
       - type
     AwsConnectionSettings:
       properties:
@@ -28707,7 +28921,7 @@ components:
           description: Human readable name of the Slack integration
           type: string
         renotifyConfig:
-          $ref: "#/components/schemas/RuleTargetConfigSlack_renotifyConfig"
+          $ref: "#/components/schemas/RenotifyConfig"
       required:
       - channel
       - integrationId
@@ -28727,7 +28941,7 @@ components:
           description: Human readable name of the incident.io integration
           type: string
         renotifyConfig:
-          $ref: "#/components/schemas/RuleTargetConfigSlack_renotifyConfig"
+          $ref: "#/components/schemas/RenotifyConfig"
       required:
       - integrationId
       - integrationName
@@ -28747,7 +28961,7 @@ components:
           type: array
           default: null
         renotifyConfig:
-          $ref: "#/components/schemas/RuleTargetConfigSlack_renotifyConfig"
+          $ref: "#/components/schemas/RenotifyConfig"
       required:
       - addresses
       - type
@@ -28765,7 +28979,7 @@ components:
           description: Human readable name of the Grafana IRM integration
           type: string
         renotifyConfig:
-          $ref: "#/components/schemas/RuleTargetConfigSlack_renotifyConfig"
+          $ref: "#/components/schemas/RenotifyConfig"
       required:
       - integrationId
       - integrationName
@@ -28784,7 +28998,7 @@ components:
           description: Human readable name of the PagerDuty integration
           type: string
         renotifyConfig:
-          $ref: "#/components/schemas/RuleTargetConfigSlack_renotifyConfig"
+          $ref: "#/components/schemas/RenotifyConfig"
       required:
       - integrationId
       - integrationName
@@ -28804,7 +29018,7 @@ components:
           description: Human readable name of the Microsoft Teams integration
           type: string
         renotifyConfig:
-          $ref: "#/components/schemas/RuleTargetConfigSlack_renotifyConfig"
+          $ref: "#/components/schemas/RenotifyConfig"
       required:
       - integrationId
       - integrationName
@@ -28823,7 +29037,7 @@ components:
           description: Human readable name of the webhook integration
           type: string
         renotifyConfig:
-          $ref: "#/components/schemas/RuleTargetConfigSlack_renotifyConfig"
+          $ref: "#/components/schemas/RenotifyConfig"
       required:
       - integrationId
       - integrationName
@@ -28842,7 +29056,7 @@ components:
           description: Human readable name of the ServiceNow integration
           type: string
         renotifyConfig:
-          $ref: "#/components/schemas/RuleTargetConfigSlack_renotifyConfig"
+          $ref: "#/components/schemas/RenotifyConfig"
       required:
       - integrationId
       - integrationName
@@ -28861,7 +29075,7 @@ components:
           description: Human readable name of the Google Chat integration
           type: string
         renotifyConfig:
-          $ref: "#/components/schemas/RuleTargetConfigSlack_renotifyConfig"
+          $ref: "#/components/schemas/RenotifyConfig"
       required:
       - integrationId
       - integrationName
@@ -28880,7 +29094,7 @@ components:
           description: Human readable name of the Squadcast integration
           type: string
         renotifyConfig:
-          $ref: "#/components/schemas/RuleTargetConfigSlack_renotifyConfig"
+          $ref: "#/components/schemas/RenotifyConfig"
       required:
       - integrationId
       - integrationName
@@ -28940,7 +29154,7 @@ components:
           minLength: 1
           type: string
         renotifyConfig:
-          $ref: "#/components/schemas/RuleTargetInputSlack_renotifyConfig"
+          $ref: "#/components/schemas/InputRenotifyConfig"
       required:
       - channel
       - integrationId
@@ -28958,7 +29172,7 @@ components:
           minLength: 1
           type: string
         renotifyConfig:
-          $ref: "#/components/schemas/RuleTargetInputSlack_renotifyConfig"
+          $ref: "#/components/schemas/InputRenotifyConfig"
       required:
       - integrationId
       - type
@@ -28975,7 +29189,7 @@ components:
           minLength: 1
           type: string
         renotifyConfig:
-          $ref: "#/components/schemas/RuleTargetInputSlack_renotifyConfig"
+          $ref: "#/components/schemas/InputRenotifyConfig"
       required:
       - integrationId
       - type
@@ -29001,7 +29215,7 @@ components:
           type: array
           default: null
         renotifyConfig:
-          $ref: "#/components/schemas/RuleTargetInputSlack_renotifyConfig"
+          $ref: "#/components/schemas/InputRenotifyConfig"
       required:
       - addresses
       - type
@@ -29018,7 +29232,7 @@ components:
           minLength: 1
           type: string
         renotifyConfig:
-          $ref: "#/components/schemas/RuleTargetInputSlack_renotifyConfig"
+          $ref: "#/components/schemas/InputRenotifyConfig"
       required:
       - integrationId
       - type
@@ -29036,7 +29250,7 @@ components:
           minLength: 1
           type: string
         renotifyConfig:
-          $ref: "#/components/schemas/RuleTargetInputSlack_renotifyConfig"
+          $ref: "#/components/schemas/InputRenotifyConfig"
       required:
       - integrationId
       - type
@@ -29053,7 +29267,7 @@ components:
           minLength: 1
           type: string
         renotifyConfig:
-          $ref: "#/components/schemas/RuleTargetInputSlack_renotifyConfig"
+          $ref: "#/components/schemas/InputRenotifyConfig"
       required:
       - integrationId
       - type
@@ -29070,7 +29284,7 @@ components:
           minLength: 1
           type: string
         renotifyConfig:
-          $ref: "#/components/schemas/RuleTargetInputSlack_renotifyConfig"
+          $ref: "#/components/schemas/InputRenotifyConfig"
       required:
       - integrationId
       - type
@@ -29087,7 +29301,7 @@ components:
           minLength: 1
           type: string
         renotifyConfig:
-          $ref: "#/components/schemas/RuleTargetInputSlack_renotifyConfig"
+          $ref: "#/components/schemas/InputRenotifyConfig"
       required:
       - integrationId
       - type
@@ -29104,7 +29318,7 @@ components:
           minLength: 1
           type: string
         renotifyConfig:
-          $ref: "#/components/schemas/RuleTargetInputSlack_renotifyConfig"
+          $ref: "#/components/schemas/InputRenotifyConfig"
       required:
       - integrationId
       - type
@@ -30186,7 +30400,7 @@ components:
     AxisScalePower:
       example:
         type: pow
-        exponent: 6.027456183070403
+        exponent: 5.962133916683182
       properties:
         type:
           description: Power scale
@@ -30300,9 +30514,15 @@ components:
         - queries
         legendMode: table
         thresholds:
-        - value: 0.8008281904610115
+        - type: line
+          value: 0.8008281904610115
+          min: 6.027456183070403
+          max: 1.4658129805029452
           level: alert
-        - value: 0.8008281904610115
+        - type: line
+          value: 0.8008281904610115
+          min: 6.027456183070403
+          max: 1.4658129805029452
           level: alert
         yAxisSettings:
           min:
@@ -30310,7 +30530,7 @@ components:
           max: null
           scale:
             type: pow
-            exponent: 6.027456183070403
+            exponent: 5.962133916683182
           alwaysIncludeZero: true
         lineStyleOptions:
           key:
@@ -31133,6 +31353,13 @@ components:
             $ref: "#/components/schemas/TimelineSection"
           type: array
           default: null
+        shouldFillEmptyBuckets:
+          description: "When true, shows each time bucket without a value in the state\
+            \ of the closest earlier bucket that has one, up to the end of the time\
+            \ range. Buckets before the first value stay empty. Defaults to `false`.\
+            \ While it is on, a source that stops reporting keeps showing its last\
+            \ state."
+          type: boolean
         legendMode:
           description: "Controls whether and how the widget displays legend or series\
             \ details (e.g. table, legend-only, or no legend)"
@@ -32789,6 +33016,13 @@ components:
           maxItems: 10
           type: array
           default: null
+        shouldFillEmptyBuckets:
+          description: "When true, shows each time bucket without a value in the state\
+            \ of the closest earlier bucket that has one, up to the end of the time\
+            \ range. Buckets before the first value stay empty. Defaults to `false`.\
+            \ While it is on, a source that stops reporting keeps showing its last\
+            \ state."
+          type: boolean
         legendMode:
           description: "Controls whether and how the widget displays legend or series\
             \ details (e.g. table, legend-only, or no legend)"
@@ -34502,11 +34736,10 @@ components:
             \ policy warnings instead of only measuring violations."
           type: boolean
         dropSample:
-          description: Percentage of non-compliant telemetry datapoints to drop. Valid
-            values are 0 through 100.
+          description: Percentage of non-compliant telemetry datapoints to drop.
           maximum: 100
           minimum: 0
-          type: number
+          type: integer
       required:
       - assetTypes
       - shouldInsertWarning
@@ -35009,6 +35242,7 @@ components:
           notification-silence: read
           custom-usage-tag: read
           retention-policy: read
+          cluster-sandbox: read
           sandbox-configuration: read
           tag-policy: read
           team: read
@@ -35457,7 +35691,7 @@ components:
           description: Tag value to attach to the resource. Leading or trailing whitespace
             is rejected.
           maxLength: 256
-          pattern: ^\S(.*\S)?$
+          pattern: "^[^\\s\v\_  - \L\P  　﻿](.*[^\\s\v\_  - \L\P  　﻿])?$"
           type: string
       required:
       - key
@@ -35677,9 +35911,15 @@ components:
           - queries
           legendMode: table
           thresholds:
-          - value: 0.8008281904610115
+          - type: line
+            value: 0.8008281904610115
+            min: 6.027456183070403
+            max: 1.4658129805029452
             level: alert
-          - value: 0.8008281904610115
+          - type: line
+            value: 0.8008281904610115
+            min: 6.027456183070403
+            max: 1.4658129805029452
             level: alert
           yAxisSettings:
             min:
@@ -35687,7 +35927,7 @@ components:
             max: null
             scale:
               type: pow
-              exponent: 6.027456183070403
+              exponent: 5.962133916683182
             alwaysIncludeZero: true
           lineStyleOptions:
             key:
@@ -35706,10 +35946,10 @@ components:
             - services
             env: env
         layout:
-          x: 1.4658129805029452
-          "y": 5.962133916683182
-          w: 5.637376656633329
-          h: 2.3021358869347655
+          x: 5.637376656633329
+          "y": 2.3021358869347655
+          w: 7.061401241503109
+          h: 9.301444243932576
         tabId: tabId
         groupId: groupId
       properties:
@@ -35952,7 +36192,7 @@ components:
           type: array
           default: null
         fill:
-          $ref: "#/components/schemas/MonitorAggregationQuery_fill"
+          $ref: "#/components/schemas/InputMonitorAggregationQuery_fill"
         timeAggregate:
           description: "Per-series rollup applied within each time bucket before the\
             \ cross-series aggregate. Use it on metric queries when `aggregate.type`\
@@ -35990,6 +36230,69 @@ components:
       - aggregate
       - filter
       title: InputMonitorAggregationQuery
+    RenotifyConfig:
+      description: "Configuration for repeat monitor notifications on this target.\
+        \ If omitted, Tsuga sends only the original notification for each alert transition."
+      example:
+        mode: each
+        renotificationStates:
+        - alert
+        - alert
+        renotifyIntervalMinutes: 5
+      properties:
+        mode:
+          description: Renotification mode. `each` sends repeat notifications for
+            each matching monitor alert that remains in a configured state.
+          enum:
+          - each
+          type: string
+        renotificationStates:
+          description: Monitor alert states that trigger repeat notifications while
+            the target remains configured for renotification.
+          items:
+            enum:
+            - alert
+            - alert_no_data
+            type: string
+          type: array
+          default: null
+        renotifyIntervalMinutes:
+          description: Minimum number of minutes to wait after the previous notification.
+          type: integer
+      required:
+      - mode
+      - renotificationStates
+      - renotifyIntervalMinutes
+      title: RenotifyConfig
+    InputRenotifyConfig:
+      description: "Configuration for repeat monitor notifications on this target.\
+        \ If omitted, Tsuga sends only the original notification for each alert transition."
+      properties:
+        mode:
+          description: Renotification mode. `each` sends repeat notifications for
+            each matching monitor alert that remains in a configured state.
+          enum:
+          - each
+          type: string
+        renotificationStates:
+          description: Monitor alert states that trigger repeat notifications while
+            the target remains configured for renotification.
+          items:
+            enum:
+            - alert
+            - alert_no_data
+            type: string
+          type: array
+          default: null
+        renotifyIntervalMinutes:
+          description: Minimum number of minutes to wait after the previous notification.
+          minimum: 1
+          type: integer
+      required:
+      - mode
+      - renotificationStates
+      - renotifyIntervalMinutes
+      title: InputRenotifyConfig
     InputSilenceTimeRange:
       properties:
         startTime:
@@ -36020,15 +36323,64 @@ components:
       - endTime
       - startTime
       title: SilenceTimeRange
-    ThresholdMarker:
-      description: "Marker line drawn across the chart at a fixed value, colored by\
-        \ its level."
-      example:
-        value: 0.8008281904610115
-        level: alert
+    ThresholdLineMarker:
       properties:
+        type:
+          enum:
+          - line
+          type: string
+        value: {}
+        min: {}
+        max: {}
+        level: {}
+      required:
+      - value
+      title: ThresholdLineMarker
+    ThresholdRangeMarker:
+      anyOf: []
+      nullable: true
+      properties:
+        type:
+          enum:
+          - range
+          type: string
+        value: {}
+        min: {}
+        max: {}
+        level: {}
+      required:
+      - type
+      title: ThresholdRangeMarker
+    ThresholdMarker:
+      description: "Threshold marker drawn on the chart: a line at `value`, or a band\
+        \ between `min` and `max` that runs to the edge of the chart on a side without\
+        \ a bound."
+      example:
+        type: line
+        value: 0.8008281904610115
+        min: 6.027456183070403
+        max: 1.4658129805029452
+        level: alert
+      oneOf:
+      - $ref: "#/components/schemas/ThresholdLineMarker"
+      - $ref: "#/components/schemas/ThresholdRangeMarker"
+      properties:
+        type:
+          description: Kind of marker. Markers without a type are lines.
+          enum:
+          - line
+          - range
+          type: string
         value:
-          description: Y-axis value where the threshold marker is placed
+          description: "Line markers: y-axis value where the line is drawn"
+          type: number
+        min:
+          description: "Range markers: y-axis value where the range starts. Omitted,\
+            \ the range has no lower bound."
+          type: number
+        max:
+          description: "Range markers: y-axis value where the range ends. Omitted,\
+            \ the range has no upper bound."
           type: number
         level:
           description: Level applied to the threshold marker
@@ -36039,7 +36391,6 @@ components:
           type: string
       required:
       - level
-      - value
       title: ThresholdMarker
     Normalizer:
       description: Display-value formatter for widget values or list/table columns.
@@ -36381,12 +36732,58 @@ components:
       title: SloWidgetOrganizeBy
       errorMessage:
         discriminator: "value of tag \"type\" must be one of: slo, team, key"
-    InputThresholdMarker:
-      description: "Marker line drawn across the chart at a fixed value, colored by\
-        \ its level."
+    InputThresholdLineMarker:
       properties:
+        type:
+          enum:
+          - line
+          type: string
+        value: {}
+        min: {}
+        max: {}
+        level: {}
+      required:
+      - value
+      title: InputThresholdLineMarker
+    InputThresholdRangeMarker:
+      anyOf: []
+      nullable: true
+      properties:
+        type:
+          enum:
+          - range
+          type: string
+        value: {}
+        min: {}
+        max: {}
+        level: {}
+      required:
+      - type
+      title: InputThresholdRangeMarker
+    InputThresholdMarker:
+      description: "Threshold marker drawn on the chart: a line at `value`, or a band\
+        \ between `min` and `max` that runs to the edge of the chart on a side without\
+        \ a bound."
+      oneOf:
+      - $ref: "#/components/schemas/InputThresholdLineMarker"
+      - $ref: "#/components/schemas/InputThresholdRangeMarker"
+      properties:
+        type:
+          description: Kind of marker. Markers without a type are lines.
+          enum:
+          - line
+          - range
+          type: string
         value:
-          description: Y-axis value where the threshold marker is placed
+          description: "Line markers: y-axis value where the line is drawn"
+          type: number
+        min:
+          description: "Range markers: y-axis value where the range starts. Omitted,\
+            \ the range has no lower bound."
+          type: number
+        max:
+          description: "Range markers: y-axis value where the range ends. Omitted,\
+            \ the range has no upper bound."
           type: number
         level:
           description: Level applied to the threshold marker
@@ -36397,7 +36794,6 @@ components:
           type: string
       required:
       - level
-      - value
       title: InputThresholdMarker
     InputNormalizer:
       description: Display-value formatter for widget values or list/table columns.
@@ -37088,12 +37484,18 @@ components:
           maximum: 4927737600000
           minimum: 1456444800000
           type: integer
+          errorMessage:
+            minimum: must be a Unix timestamp in milliseconds
+            maximum: must be a Unix timestamp in milliseconds
         to:
           description: End of the query window as a Unix timestamp in milliseconds
           format: int64
           maximum: 4927737600000
           minimum: 1456444800000
           type: integer
+          errorMessage:
+            minimum: must be a Unix timestamp in milliseconds
+            maximum: must be a Unix timestamp in milliseconds
       required:
       - from
       - to
@@ -37108,12 +37510,16 @@ components:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         to:
           description: End of the query window as a Unix timestamp in seconds
           format: int64
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
       required:
       - from
       - to
@@ -37424,6 +37830,7 @@ components:
         notification-silence: read
         custom-usage-tag: read
         retention-policy: read
+        cluster-sandbox: read
         sandbox-configuration: read
         tag-policy: read
         team: read
@@ -37620,6 +38027,13 @@ components:
           type: string
         retention-policy:
           description: "Retention policies applied to logs, metrics, and traces."
+          enum:
+          - read
+          - write
+          type: string
+        cluster-sandbox:
+          description: "Cluster sandboxes created by the key's creator: opencode agents\
+            \ in the sandbox cluster."
           enum:
           - read
           - write
@@ -38351,12 +38765,16 @@ components:
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         to:
           description: End of the query window as a Unix timestamp in seconds
           format: int64
           maximum: 4927737600
           minimum: 1456444800
           type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
         reason:
           description: "Why the deletion is requested, for example the reference of\
             \ a GDPR request. Kept for audit."
@@ -41257,7 +41675,7 @@ components:
     createRetentionPolicy_request:
       description: "Retention policy create or update request. Provide the telemetry\
         \ signal, retention duration, enabled state, and optional environment or team\
-        \ scope."
+        \ scope. A team scope also requires an environment."
       properties:
         env:
           description: Display name of the graph widget. Pass null to remove it.
@@ -41296,7 +41714,7 @@ components:
     updateRetentionPolicy_request:
       description: "Retention policy create or update request. Provide the telemetry\
         \ signal, retention duration, enabled state, and optional environment or team\
-        \ scope."
+        \ scope. A team scope also requires an environment."
       properties:
         env:
           description: Environment tag value this policy applies to. Omit for a policy
@@ -41306,8 +41724,9 @@ components:
           nullable: true
           type: string
         teamId:
-          description: Team ID this policy applies to. Omit for a policy that is not
-            team-specific.
+          description: "Team ID this policy applies to. Omit for a policy that is\
+            \ not team-specific. When set, env is required: a team policy applies\
+            \ within one environment."
           maxLength: 250
           minLength: 0
           nullable: true
@@ -44387,6 +44806,13 @@ components:
         vpcId:
           type: string
         k8sClusterId:
+          description: Fully qualified resource ID of the Kubernetes cluster that
+            the machine is a node of.
+          type: string
+        privateDnsName:
+          description: "Private DNS name of the machine. On EKS, this is the default\
+            \ Kubernetes node name. EKS Auto Mode is an exception: there, the node\
+            \ name is the EC2 instance ID."
           type: string
       required:
       - instanceId
@@ -45422,8 +45848,8 @@ components:
       required:
       - node
     ListKubernetesDeploymentsResponse_data_inner:
-      description: A Kubernetes deployment with replica counts and aggregate resource
-        usage.
+      description: "A Kubernetes deployment with replica counts, aggregate resource\
+        \ usage, and its latest revision."
       example:
         deployment: deployment
         namespace: namespace
@@ -45435,6 +45861,11 @@ components:
         desiredReplicas: 1
         cpuUsageMilli: 5.962133916683182
         memoryUsageBytes: 5.637376656633329
+        latestRevision: 2
+        latestRevisionAt: latestRevisionAt
+        faultyReasons:
+        - faultyReasons
+        - faultyReasons
       properties:
         deployment:
           description: Kubernetes Deployment name from workload telemetry.
@@ -45475,11 +45906,28 @@ components:
           description: "Recent aggregate memory usage for observed Deployment pods,\
             \ in bytes. Present when memory usage telemetry is observed."
           type: number
+        latestRevision:
+          description: "Highest Deployment revision number among the ReplicaSets observed\
+            \ in the last 72 hours, from ReplicaSet annotations. Present when ReplicaSet\
+            \ object telemetry is observed."
+          type: integer
+        latestRevisionAt:
+          description: metadata.creationTimestamp of the ReplicaSet of the latest
+            revision. Present when ReplicaSet object telemetry is observed.
+          type: string
+        faultyReasons:
+          description: Container status reasons the Kubernetes faulty deployment monitor
+            reported for the latest revision within the last 72 hours. Present only
+            when the latest revision was flagged as faulty.
+          items:
+            type: string
+          type: array
+          default: null
       required:
       - deployment
     ListKubernetesStatefulSetsResponse_data_inner:
-      description: A Kubernetes StatefulSet with replica counts and aggregate resource
-        usage.
+      description: "A Kubernetes StatefulSet with replica counts, aggregate resource\
+        \ usage, and its latest revision."
       example:
         statefulSet: statefulSet
         namespace: namespace
@@ -45489,6 +45937,11 @@ components:
         pods: 0
         cpuUsageMilli: 6.027456183070403
         memoryUsageBytes: 1.4658129805029452
+        latestRevision: latestRevision
+        latestRevisionAt: latestRevisionAt
+        faultyReasons:
+        - faultyReasons
+        - faultyReasons
       properties:
         statefulSet:
           description: Kubernetes StatefulSet name from workload telemetry.
@@ -45521,11 +45974,31 @@ components:
           description: "Recent aggregate memory usage for observed StatefulSet pods,\
             \ in bytes. Present when memory usage telemetry is observed."
           type: number
+        latestRevision:
+          description: Most recently observed status.updateRevision in the StatefulSet
+            object telemetry of the last 72 hours. Present when StatefulSet object
+            telemetry is observed.
+          type: string
+        latestRevisionAt:
+          description: "When the latest revision went live: its earliest observation\
+            \ in the StatefulSet object telemetry of the last 72 hours, or the last\
+            \ observation of the revision it replaced when a rollback brought it back.\
+            \ Capped to 72 hours ago. Present when StatefulSet object telemetry is\
+            \ observed."
+          type: string
+        faultyReasons:
+          description: Container status reasons the Kubernetes faulty deployment monitor
+            reported for the latest revision within the last 72 hours. Present only
+            when the latest revision was flagged as faulty.
+          items:
+            type: string
+          type: array
+          default: null
       required:
       - statefulSet
     ListKubernetesDaemonSetsResponse_data_inner:
-      description: A Kubernetes DaemonSet with eligible-node readiness and aggregate
-        resource usage.
+      description: "A Kubernetes DaemonSet with eligible-node readiness, aggregate\
+        \ resource usage, and its latest revision."
       example:
         daemonSet: daemonSet
         namespace: namespace
@@ -45537,6 +46010,11 @@ components:
         desiredNodes: 1
         cpuUsageMilli: 5.962133916683182
         memoryUsageBytes: 5.637376656633329
+        latestRevision: 2
+        latestRevisionAt: latestRevisionAt
+        faultyReasons:
+        - faultyReasons
+        - faultyReasons
       properties:
         daemonSet:
           description: Kubernetes DaemonSet name from workload telemetry.
@@ -45577,6 +46055,24 @@ components:
           description: "Recent aggregate memory usage for observed DaemonSet pods,\
             \ in bytes. Present when memory usage telemetry is observed."
           type: number
+        latestRevision:
+          description: Most recently observed status.observedGeneration in the DaemonSet
+            object telemetry of the last 72 hours. Present when DaemonSet object telemetry
+            is observed.
+          type: integer
+        latestRevisionAt:
+          description: "Earliest observation of the latest revision in the DaemonSet\
+            \ object telemetry of the last 72 hours, so it is capped to 72 hours ago.\
+            \ Present when DaemonSet object telemetry is observed."
+          type: string
+        faultyReasons:
+          description: Container status reasons the Kubernetes faulty deployment monitor
+            reported for the latest revision within the last 72 hours. Present only
+            when the latest revision was flagged as faulty.
+          items:
+            type: string
+          type: array
+          default: null
       required:
       - daemonSet
     ListKubernetesEventsResponse_data_inner:
@@ -47390,17 +47886,19 @@ components:
         service:
           $ref: "#/components/schemas/SearchSpansResponse_data_spans_inner_context_service"
     SearchSpansResponse_data_spans_inner_error:
-      description: OpenTelemetry span status description. `message` is set only when
-        `status_code` is `error` and the instrumentation recorded a description.
+      additionalProperties: true
+      description: "Error details of the span. `message` is set only when `status_code`\
+        \ is `error` and the instrumentation recorded a status description. Other\
+        \ `error.*` span attributes set by the instrumentation, such as the OpenTelemetry\
+        \ `error.type`, appear next to it, so `error` can be present without `message`."
       example:
         message: message
       properties:
         message:
           description: "OpenTelemetry span status description set by the instrumentation,\
-            \ such as the exception message."
+            \ such as the exception message. Absent when the instrumentation recorded\
+            \ no description."
           type: string
-      required:
-      - message
     SearchSpansResponse_data_spans_inner_events_inner:
       description: "A single timestamped event recorded on the span, with its name\
         \ and attributes."
@@ -47429,8 +47927,10 @@ components:
       - event_name
       - event_timestamp_nanos
     SearchSpansResponse_data_spans_inner_span:
+      additionalProperties: true
       description: "Operation identity for the span, combining the recorded operation\
-        \ name and the OpenTelemetry span kind."
+        \ name and the OpenTelemetry span kind. Other `span.*` span attributes set\
+        \ by the instrumentation appear next to them."
       example:
         kind: kind
         name: name
@@ -47456,7 +47956,6 @@ components:
             name: name
             version: version
         parent_span_id: parent_span_id
-        resource_id: resource_id
         resource_attributes:
           key: ""
         span_attributes:
@@ -47492,11 +47991,6 @@ components:
           description: '`span_id` of this span''s parent within the same trace. Empty
             or absent for a root span.'
           type: string
-        resource_id:
-          description: "Only on summarized traces: key into the response `resources`\
-            \ map holding the resource context (host, cloud, process, SDK) hoisted\
-            \ off this span. `context` keeps `service` and `env` inline."
-          type: string
         resource_attributes:
           additionalProperties: true
           description: "OpenTelemetry resource attributes describing the process/host\
@@ -47508,7 +48002,8 @@ components:
           additionalProperties: true
           description: "OpenTelemetry span attributes describing this operation (e.g.\
             \ HTTP method, DB statement), as a flat key-value map set by the instrumented\
-            \ code or auto-instrumentation."
+            \ code or auto-instrumentation. Absent on spans that keep their span attributes\
+            \ at the top level, next to the fields listed here."
           properties: {}
           type: object
         duration:
@@ -47563,7 +48058,6 @@ components:
       - end_time
       - resource_attributes
       - span
-      - span_attributes
       - span_id
       - start_time
       - trace_id
@@ -47575,7 +48069,6 @@ components:
               name: name
               version: version
           parent_span_id: parent_span_id
-          resource_id: resource_id
           resource_attributes:
             key: ""
           span_attributes:
@@ -47609,7 +48102,6 @@ components:
               name: name
               version: version
           parent_span_id: parent_span_id
-          resource_id: resource_id
           resource_attributes:
             key: ""
           span_attributes:
@@ -47647,6 +48139,129 @@ components:
           default: null
       required:
       - spans
+    SummarizeTraceResponse_data_spans_inner:
+      additionalProperties: true
+      description: "Span of a summarized trace: an original span, or a synthetic summary\
+        \ span marked with `aggregation.is_summary`, with its resource context moved\
+        \ to the response `resources` map."
+      example:
+        context:
+          service:
+            name: name
+            version: version
+        parent_span_id: parent_span_id
+        resource_attributes:
+          key: ""
+        span_attributes:
+          key: ""
+        duration: 0.8008281904610115
+        duration_ns: duration_ns
+        start_time: start_time
+        end_time: end_time
+        error:
+          message: message
+        events:
+        - event_attributes:
+            key: ""
+          event_name: event_name
+          event_timestamp_nanos: event_timestamp_nanos
+        - event_attributes:
+            key: ""
+          event_name: event_name
+          event_timestamp_nanos: event_timestamp_nanos
+        links:
+        - key: ""
+        - key: ""
+        span_id: span_id
+        span:
+          kind: kind
+          name: name
+        status_code: status_code
+        trace_id: trace_id
+        resource_id: resource_id
+      properties:
+        context:
+          $ref: "#/components/schemas/SearchSpansResponse_data_spans_inner_context"
+        parent_span_id:
+          description: '`span_id` of this span''s parent within the same trace. Empty
+            or absent for a root span.'
+          type: string
+        resource_attributes:
+          additionalProperties: true
+          description: "OpenTelemetry resource attributes describing the process/host\
+            \ that emitted the span (e.g. `host.name`, `k8s.pod.name`), as a flat\
+            \ key-value map set by the instrumented service or its SDK."
+          properties: {}
+          type: object
+        span_attributes:
+          additionalProperties: true
+          description: "OpenTelemetry span attributes describing this operation (e.g.\
+            \ HTTP method, DB statement), as a flat key-value map set by the instrumented\
+            \ code or auto-instrumentation. Absent on spans that keep their span attributes\
+            \ at the top level, next to the fields listed here."
+          properties: {}
+          type: object
+        duration:
+          description: "Span duration in milliseconds, derived from the nanosecond\
+            \ `start_time` and `end_time` values."
+          type: number
+        duration_ns:
+          description: "Span duration in nanoseconds, encoded as a string to preserve\
+            \ precision."
+          type: string
+        start_time:
+          description: "Span start time as a Unix epoch timestamp in nanoseconds,\
+            \ encoded as a string to preserve precision."
+          type: string
+        end_time:
+          description: "Span end time as a Unix epoch timestamp in nanoseconds, encoded\
+            \ as a string to preserve precision."
+          type: string
+        error:
+          $ref: "#/components/schemas/SearchSpansResponse_data_spans_inner_error"
+        events:
+          description: Events recorded on the span.
+          items:
+            $ref: "#/components/schemas/SearchSpansResponse_data_spans_inner_events_inner"
+          type: array
+          default: null
+        links:
+          description: "OpenTelemetry span links to related spans, possibly in other\
+            \ traces."
+          items:
+            additionalProperties: true
+            properties: {}
+            type: object
+          type: array
+          default: null
+        span_id:
+          description: Unique span ID within the trace.
+          type: string
+        span:
+          $ref: "#/components/schemas/SearchSpansResponse_data_spans_inner_span"
+        status_code:
+          description: "OpenTelemetry span status set by the instrumented code: `unset`\
+            \ (default, no explicit status), `ok`, or `error`. Absent if the source\
+            \ span never set a status."
+          type: string
+        trace_id:
+          description: Trace ID shared by all spans in the trace.
+          type: string
+        resource_id:
+          description: "Key into the response `resources` map holding the resource\
+            \ context (host, cloud, process, SDK) hoisted off this span. `context`\
+            \ keeps `service` and `env` inline. A span attribute named `resource_id`\
+            \ is replaced by this key."
+          type: string
+      required:
+      - duration
+      - duration_ns
+      - end_time
+      - resource_attributes
+      - span
+      - span_id
+      - start_time
+      - trace_id
     SummarizeTraceResponse_data:
       example:
         resources:
@@ -47658,7 +48273,6 @@ components:
               name: name
               version: version
           parent_span_id: parent_span_id
-          resource_id: resource_id
           resource_attributes:
             key: ""
           span_attributes:
@@ -47687,12 +48301,12 @@ components:
             name: name
           status_code: status_code
           trace_id: trace_id
+          resource_id: resource_id
         - context:
             service:
               name: name
               version: version
           parent_span_id: parent_span_id
-          resource_id: resource_id
           resource_attributes:
             key: ""
           span_attributes:
@@ -47721,6 +48335,7 @@ components:
             name: name
           status_code: status_code
           trace_id: trace_id
+          resource_id: resource_id
       properties:
         resources:
           additionalProperties:
@@ -47733,9 +48348,10 @@ components:
         spans:
           description: "Summarized trace spans, sorted by start time unless `sortSpans`\
             \ is false. Aggregated groups are replaced by synthetic summary spans\
-            \ marked with `span_attributes.aggregation.is_summary`."
+            \ marked with `aggregation.is_summary`, under `span_attributes` or at\
+            \ the top level on spans without it."
           items:
-            $ref: "#/components/schemas/SearchSpansResponse_data_spans_inner"
+            $ref: "#/components/schemas/SummarizeTraceResponse_data_spans_inner"
           type: array
           default: null
       required:
@@ -48325,18 +48941,16 @@ components:
             \ or a formula alias."
           type: string
         conditionType:
-          description: "Anomaly model type Tsuga uses to classify expected behavior:\
-            \ `rate` flags downward anomalies (e.g. count rates), `error` and `cpu`\
-            \ flag upward anomalies (e.g. error counts/rates, CPU usage), `general`\
-            \ flags both directions, and `to_be_set` is a placeholder Tsuga replaces\
-            \ by inferring the model type from the monitor query when the monitor\
-            \ is created or updated."
+          description: "Anomaly model type Tsuga uses to classify expected behavior,\
+            \ inferred from the monitor name, configuration and message each time\
+            \ the monitor is created or updated: `rate` flags downward anomalies (e.g.\
+            \ count rates), `error` and `cpu` flag upward anomalies (e.g. error counts/rates,\
+            \ CPU usage), and `general` flags both directions."
           enum:
           - rate
           - error
           - cpu
           - general
-          - to_be_set
           type: string
       required:
       - conditionType
@@ -48504,10 +49118,31 @@ components:
       required:
       - fields
       - limit
+    InputMonitorConfigurationPromql_conditions_inner:
+      properties:
+        operator:
+          description: Comparison operator applied to the PromQL query's result.
+          enum:
+          - greater_than
+          - less_than
+          - equal
+          - not_equal
+          - greater_than_or_equal
+          - less_than_or_equal
+          type: string
+        threshold:
+          description: Numeric threshold value used by the comparison. May be negative
+            when the query's result can be below zero.
+          type: number
+      required:
+      - operator
+      - threshold
     InputMonitorConfigurationAnomalyLog_condition:
       description: "Anomaly detection condition evaluated by this monitor. The `formula`\
-        \ result is compared against behavior learned from historical query results,\
-        \ and the monitor alerts on deviations in the direction implied by `conditionType`."
+        \ result is compared against behavior learned from historical query results.\
+        \ Tsuga infers which direction of deviation alerts from the monitor name,\
+        \ configuration and message each time the monitor is created or updated, and\
+        \ returns it as `conditionType`."
       properties:
         formula:
           description: "Formula result analyzed for anomalous behavior, usually `q1`\
@@ -48520,21 +49155,7 @@ components:
             format: "Must be a simple mathematical formula, and all variables in it\
               \ should refer to queries (q1, q2, etc.). The formula you provided is\
               \ invalid: ${0}"
-        conditionType:
-          description: "Anomaly model type used to classify expected behavior: `rate`\
-            \ flags downward anomalies (e.g. count rates), `error` and `cpu` flag\
-            \ upward anomalies (e.g. error counts/rates, CPU usage), and `general`\
-            \ flags both directions. Use `to_be_set` to let Tsuga infer the model\
-            \ type from the monitor query during create or update."
-          enum:
-          - rate
-          - error
-          - cpu
-          - general
-          - to_be_set
-          type: string
       required:
-      - conditionType
       - formula
     InputMonitorConfigurationLogErrorPattern_filter:
       description: "Log selection used for new error pattern detection. All configured\
@@ -48670,67 +49291,6 @@ components:
           minItems: 1
           type: array
           default: null
-    RuleTargetConfigSlack_renotifyConfig:
-      description: "Configuration for repeat monitor notifications on this target.\
-        \ If omitted, Tsuga sends only the original notification for each alert transition."
-      example:
-        mode: each
-        renotificationStates:
-        - alert
-        - alert
-        renotifyIntervalMinutes: 5
-      properties:
-        mode:
-          description: Renotification mode. `each` sends repeat notifications for
-            each matching monitor alert that remains in a configured state.
-          enum:
-          - each
-          type: string
-        renotificationStates:
-          description: Monitor alert states that trigger repeat notifications while
-            the target remains configured for renotification.
-          items:
-            enum:
-            - alert
-            - alert_no_data
-            type: string
-          type: array
-          default: null
-        renotifyIntervalMinutes:
-          description: Minimum number of minutes to wait after the previous notification.
-          type: integer
-      required:
-      - mode
-      - renotificationStates
-      - renotifyIntervalMinutes
-    RuleTargetInputSlack_renotifyConfig:
-      description: "Configuration for repeat monitor notifications on this target.\
-        \ If omitted, Tsuga sends only the original notification for each alert transition."
-      properties:
-        mode:
-          description: Renotification mode. `each` sends repeat notifications for
-            each matching monitor alert that remains in a configured state.
-          enum:
-          - each
-          type: string
-        renotificationStates:
-          description: Monitor alert states that trigger repeat notifications while
-            the target remains configured for renotification.
-          items:
-            enum:
-            - alert
-            - alert_no_data
-            type: string
-          type: array
-          default: null
-        renotifyIntervalMinutes:
-          description: Minimum number of minutes to wait after the previous notification.
-          minimum: 1
-          type: integer
-      required:
-      - mode
-      - renotificationStates
-      - renotifyIntervalMinutes
     WebhookPayloadTemplateForm_value_value_anyOf_inner:
       anyOf:
       - type: string
@@ -49118,7 +49678,7 @@ components:
         max: null
         scale:
           type: pow
-          exponent: 6.027456183070403
+          exponent: 5.962133916683182
         alwaysIncludeZero: true
       properties:
         min:
@@ -49884,10 +50444,10 @@ components:
         \ the size must be at least 2×2 (width×height) grid units, except note widgets\
         \ which can go down to 1×1, and group widgets which span the full 12 columns."
       example:
-        x: 1.4658129805029452
-        "y": 5.962133916683182
-        w: 5.637376656633329
-        h: 2.3021358869347655
+        x: 5.637376656633329
+        "y": 2.3021358869347655
+        w: 7.061401241503109
+        h: 9.301444243932576
       properties:
         x:
           description: Column position of the widget on the 12-column dashboard grid.
@@ -49932,6 +50492,15 @@ components:
       example:
         mode:
           type: zero
+      properties:
+        mode:
+          $ref: "#/components/schemas/MonitorAggregationQuery_fill_mode"
+      required:
+      - mode
+    InputMonitorAggregationQuery_fill:
+      description: "Missing-point fill behavior for aggregation results. Optional;\
+        \ when omitted, threshold monitors fill missing points with zero and anomaly\
+        \ monitors keep them null."
       properties:
         mode:
           $ref: "#/components/schemas/MonitorAggregationQuery_fill_mode"

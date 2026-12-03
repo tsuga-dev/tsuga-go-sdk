@@ -19,14 +19,17 @@ var _ MappedNullable = &QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attri
 
 // QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes struct for QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes
 type QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes struct {
-	InstanceId           string   `json:"instanceId"`
-	Architecture         *string  `json:"architecture,omitempty"`
-	InstanceType         *string  `json:"instanceType,omitempty"`
-	OperatingSystem      *string  `json:"operatingSystem,omitempty"`
-	MemoryMib            *float32 `json:"memoryMib,omitempty"`
-	VCpus                *float32 `json:"vCpus,omitempty"`
-	VpcId                *string  `json:"vpcId,omitempty"`
-	K8sClusterId         *string  `json:"k8sClusterId,omitempty"`
+	InstanceId      string   `json:"instanceId"`
+	Architecture    *string  `json:"architecture,omitempty"`
+	InstanceType    *string  `json:"instanceType,omitempty"`
+	OperatingSystem *string  `json:"operatingSystem,omitempty"`
+	MemoryMib       *float32 `json:"memoryMib,omitempty"`
+	VCpus           *float32 `json:"vCpus,omitempty"`
+	VpcId           *string  `json:"vpcId,omitempty"`
+	// Fully qualified resource ID of the Kubernetes cluster that the machine is a node of.
+	K8sClusterId *string `json:"k8sClusterId,omitempty"`
+	// Private DNS name of the machine. On EKS, this is the default Kubernetes node name. EKS Auto Mode is an exception: there, the node name is the EC2 instance ID.
+	PrivateDnsName       *string `json:"privateDnsName,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -298,6 +301,38 @@ func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) SetK8sCl
 	o.K8sClusterId = &v
 }
 
+// GetPrivateDnsName returns the PrivateDnsName field value if set, zero value otherwise.
+func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) GetPrivateDnsName() string {
+	if o == nil || IsNil(o.PrivateDnsName) {
+		var ret string
+		return ret
+	}
+	return *o.PrivateDnsName
+}
+
+// GetPrivateDnsNameOk returns a tuple with the PrivateDnsName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) GetPrivateDnsNameOk() (*string, bool) {
+	if o == nil || IsNil(o.PrivateDnsName) {
+		return nil, false
+	}
+	return o.PrivateDnsName, true
+}
+
+// HasPrivateDnsName returns a boolean if a field has been set.
+func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) HasPrivateDnsName() bool {
+	if o != nil && !IsNil(o.PrivateDnsName) {
+		return true
+	}
+
+	return false
+}
+
+// SetPrivateDnsName gets a reference to the given string and assigns it to the PrivateDnsName field.
+func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) SetPrivateDnsName(v string) {
+	o.PrivateDnsName = &v
+}
+
 func (o QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -329,6 +364,9 @@ func (o QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) ToMap() (
 	}
 	if !IsNil(o.K8sClusterId) {
 		toSerialize["k8sClusterId"] = o.K8sClusterId
+	}
+	if !IsNil(o.PrivateDnsName) {
+		toSerialize["privateDnsName"] = o.PrivateDnsName
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -381,6 +419,7 @@ func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) Unmarsha
 		delete(additionalProperties, "vCpus")
 		delete(additionalProperties, "vpcId")
 		delete(additionalProperties, "k8sClusterId")
+		delete(additionalProperties, "privateDnsName")
 		o.AdditionalProperties = additionalProperties
 	}
 

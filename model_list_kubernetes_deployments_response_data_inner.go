@@ -17,7 +17,7 @@ import (
 // checks if the ListKubernetesDeploymentsResponseDataInner type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ListKubernetesDeploymentsResponseDataInner{}
 
-// ListKubernetesDeploymentsResponseDataInner A Kubernetes deployment with replica counts and aggregate resource usage.
+// ListKubernetesDeploymentsResponseDataInner A Kubernetes deployment with replica counts, aggregate resource usage, and its latest revision.
 type ListKubernetesDeploymentsResponseDataInner struct {
 	// Kubernetes Deployment name from workload telemetry.
 	Deployment string `json:"deployment"`
@@ -38,7 +38,13 @@ type ListKubernetesDeploymentsResponseDataInner struct {
 	// Recent aggregate CPU usage for observed Deployment pods, in millicores. Present when CPU usage telemetry is observed.
 	CpuUsageMilli *float32 `json:"cpuUsageMilli,omitempty"`
 	// Recent aggregate memory usage for observed Deployment pods, in bytes. Present when memory usage telemetry is observed.
-	MemoryUsageBytes     *float32 `json:"memoryUsageBytes,omitempty"`
+	MemoryUsageBytes *float32 `json:"memoryUsageBytes,omitempty"`
+	// Highest Deployment revision number among the ReplicaSets observed in the last 72 hours, from ReplicaSet annotations. Present when ReplicaSet object telemetry is observed.
+	LatestRevision *int32 `json:"latestRevision,omitempty"`
+	// metadata.creationTimestamp of the ReplicaSet of the latest revision. Present when ReplicaSet object telemetry is observed.
+	LatestRevisionAt *string `json:"latestRevisionAt,omitempty"`
+	// Container status reasons the Kubernetes faulty deployment monitor reported for the latest revision within the last 72 hours. Present only when the latest revision was flagged as faulty.
+	FaultyReasons        []string `json:"faultyReasons,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -374,6 +380,102 @@ func (o *ListKubernetesDeploymentsResponseDataInner) SetMemoryUsageBytes(v float
 	o.MemoryUsageBytes = &v
 }
 
+// GetLatestRevision returns the LatestRevision field value if set, zero value otherwise.
+func (o *ListKubernetesDeploymentsResponseDataInner) GetLatestRevision() int32 {
+	if o == nil || IsNil(o.LatestRevision) {
+		var ret int32
+		return ret
+	}
+	return *o.LatestRevision
+}
+
+// GetLatestRevisionOk returns a tuple with the LatestRevision field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListKubernetesDeploymentsResponseDataInner) GetLatestRevisionOk() (*int32, bool) {
+	if o == nil || IsNil(o.LatestRevision) {
+		return nil, false
+	}
+	return o.LatestRevision, true
+}
+
+// HasLatestRevision returns a boolean if a field has been set.
+func (o *ListKubernetesDeploymentsResponseDataInner) HasLatestRevision() bool {
+	if o != nil && !IsNil(o.LatestRevision) {
+		return true
+	}
+
+	return false
+}
+
+// SetLatestRevision gets a reference to the given int32 and assigns it to the LatestRevision field.
+func (o *ListKubernetesDeploymentsResponseDataInner) SetLatestRevision(v int32) {
+	o.LatestRevision = &v
+}
+
+// GetLatestRevisionAt returns the LatestRevisionAt field value if set, zero value otherwise.
+func (o *ListKubernetesDeploymentsResponseDataInner) GetLatestRevisionAt() string {
+	if o == nil || IsNil(o.LatestRevisionAt) {
+		var ret string
+		return ret
+	}
+	return *o.LatestRevisionAt
+}
+
+// GetLatestRevisionAtOk returns a tuple with the LatestRevisionAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListKubernetesDeploymentsResponseDataInner) GetLatestRevisionAtOk() (*string, bool) {
+	if o == nil || IsNil(o.LatestRevisionAt) {
+		return nil, false
+	}
+	return o.LatestRevisionAt, true
+}
+
+// HasLatestRevisionAt returns a boolean if a field has been set.
+func (o *ListKubernetesDeploymentsResponseDataInner) HasLatestRevisionAt() bool {
+	if o != nil && !IsNil(o.LatestRevisionAt) {
+		return true
+	}
+
+	return false
+}
+
+// SetLatestRevisionAt gets a reference to the given string and assigns it to the LatestRevisionAt field.
+func (o *ListKubernetesDeploymentsResponseDataInner) SetLatestRevisionAt(v string) {
+	o.LatestRevisionAt = &v
+}
+
+// GetFaultyReasons returns the FaultyReasons field value if set, zero value otherwise.
+func (o *ListKubernetesDeploymentsResponseDataInner) GetFaultyReasons() []string {
+	if o == nil || IsNil(o.FaultyReasons) {
+		var ret []string
+		return ret
+	}
+	return o.FaultyReasons
+}
+
+// GetFaultyReasonsOk returns a tuple with the FaultyReasons field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListKubernetesDeploymentsResponseDataInner) GetFaultyReasonsOk() ([]string, bool) {
+	if o == nil || IsNil(o.FaultyReasons) {
+		return nil, false
+	}
+	return o.FaultyReasons, true
+}
+
+// HasFaultyReasons returns a boolean if a field has been set.
+func (o *ListKubernetesDeploymentsResponseDataInner) HasFaultyReasons() bool {
+	if o != nil && !IsNil(o.FaultyReasons) {
+		return true
+	}
+
+	return false
+}
+
+// SetFaultyReasons gets a reference to the given []string and assigns it to the FaultyReasons field.
+func (o *ListKubernetesDeploymentsResponseDataInner) SetFaultyReasons(v []string) {
+	o.FaultyReasons = v
+}
+
 func (o ListKubernetesDeploymentsResponseDataInner) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -411,6 +513,15 @@ func (o ListKubernetesDeploymentsResponseDataInner) ToMap() (map[string]interfac
 	}
 	if !IsNil(o.MemoryUsageBytes) {
 		toSerialize["memoryUsageBytes"] = o.MemoryUsageBytes
+	}
+	if !IsNil(o.LatestRevision) {
+		toSerialize["latestRevision"] = o.LatestRevision
+	}
+	if !IsNil(o.LatestRevisionAt) {
+		toSerialize["latestRevisionAt"] = o.LatestRevisionAt
+	}
+	if !IsNil(o.FaultyReasons) {
+		toSerialize["faultyReasons"] = o.FaultyReasons
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -465,6 +576,9 @@ func (o *ListKubernetesDeploymentsResponseDataInner) UnmarshalJSON(data []byte) 
 		delete(additionalProperties, "desiredReplicas")
 		delete(additionalProperties, "cpuUsageMilli")
 		delete(additionalProperties, "memoryUsageBytes")
+		delete(additionalProperties, "latestRevision")
+		delete(additionalProperties, "latestRevisionAt")
+		delete(additionalProperties, "faultyReasons")
 		o.AdditionalProperties = additionalProperties
 	}
 

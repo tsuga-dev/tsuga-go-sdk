@@ -17,7 +17,7 @@ import (
 // checks if the SearchSpansResponseDataSpansInnerSpan type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SearchSpansResponseDataSpansInnerSpan{}
 
-// SearchSpansResponseDataSpansInnerSpan Operation identity for the span, combining the recorded operation name and the OpenTelemetry span kind.
+// SearchSpansResponseDataSpansInnerSpan Operation identity for the span, combining the recorded operation name and the OpenTelemetry span kind. Other `span.*` span attributes set by the instrumentation appear next to them.
 type SearchSpansResponseDataSpansInnerSpan struct {
 	// OpenTelemetry span kind describing the relationship to remote calls: `unspecified`, `internal`, `server`, `client`, `producer`, or `consumer`.
 	Kind string `json:"kind"`

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Type** | **string** | Slack target backed by a configured Slack integration. | 
 **Channel** | **string** | Slack channel ID that receives the notification | 
 **IntegrationId** | **string** | Identifier of the Jira integration to use | 
-**RenotifyConfig** | Pointer to [**RuleTargetInputSlackRenotifyConfig**](RuleTargetInputSlackRenotifyConfig.md) |  | [optional] 
+**RenotifyConfig** | Pointer to [**InputRenotifyConfig**](InputRenotifyConfig.md) |  | [optional] 
 **Addresses** | **[]string** | Email addresses that will receive the alert | 
 **ProjectKey** | **string** | Key of the Jira project that alert issues are filed into, like \&quot;OPS\&quot;. | 
 **IssueType** | **string** | Name of the Jira issue type created for alerts, like \&quot;Bug\&quot; or \&quot;Task\&quot;. | 
@@ -95,20 +95,20 @@ SetIntegrationId sets IntegrationId field to given value.
 
 ### GetRenotifyConfig
 
-`func (o *CreateNotificationRuleRequestTargetsInnerConfig) GetRenotifyConfig() RuleTargetInputSlackRenotifyConfig`
+`func (o *CreateNotificationRuleRequestTargetsInnerConfig) GetRenotifyConfig() InputRenotifyConfig`
 
 GetRenotifyConfig returns the RenotifyConfig field if non-nil, zero value otherwise.
 
 ### GetRenotifyConfigOk
 
-`func (o *CreateNotificationRuleRequestTargetsInnerConfig) GetRenotifyConfigOk() (*RuleTargetInputSlackRenotifyConfig, bool)`
+`func (o *CreateNotificationRuleRequestTargetsInnerConfig) GetRenotifyConfigOk() (*InputRenotifyConfig, bool)`
 
 GetRenotifyConfigOk returns a tuple with the RenotifyConfig field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRenotifyConfig
 
-`func (o *CreateNotificationRuleRequestTargetsInnerConfig) SetRenotifyConfig(v RuleTargetInputSlackRenotifyConfig)`
+`func (o *CreateNotificationRuleRequestTargetsInnerConfig) SetRenotifyConfig(v InputRenotifyConfig)`
 
 SetRenotifyConfig sets RenotifyConfig field to given value.
 

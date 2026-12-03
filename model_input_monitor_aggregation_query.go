@@ -21,8 +21,8 @@ var _ MappedNullable = &InputMonitorAggregationQuery{}
 type InputMonitorAggregationQuery struct {
 	Aggregate InputAggregate `json:"aggregate"`
 	// Post-processing functions applied to aggregation results. Defaults to an empty array when omitted.
-	Functions []InputFunction              `json:"functions,omitempty"`
-	Fill      *MonitorAggregationQueryFill `json:"fill,omitempty"`
+	Functions []InputFunction                   `json:"functions,omitempty"`
+	Fill      *InputMonitorAggregationQueryFill `json:"fill,omitempty"`
 	// Per-series rollup applied within each time bucket before the cross-series aggregate. Use it on metric queries when `aggregate.type` is `sum` and no `rate`, `increase`, or `last` function is present. When omitted, Tsuga derives the rollup from the metric type.
 	TimeAggregate *string `json:"timeAggregate,omitempty"`
 	// Variant of the metric in `aggregate.field` to query, for metric names reported under several kinds (for instance both cumulative and delta). When omitted, Tsuga picks one variant by type and temporality precedence.
@@ -110,9 +110,9 @@ func (o *InputMonitorAggregationQuery) SetFunctions(v []InputFunction) {
 }
 
 // GetFill returns the Fill field value if set, zero value otherwise.
-func (o *InputMonitorAggregationQuery) GetFill() MonitorAggregationQueryFill {
+func (o *InputMonitorAggregationQuery) GetFill() InputMonitorAggregationQueryFill {
 	if o == nil || IsNil(o.Fill) {
-		var ret MonitorAggregationQueryFill
+		var ret InputMonitorAggregationQueryFill
 		return ret
 	}
 	return *o.Fill
@@ -120,7 +120,7 @@ func (o *InputMonitorAggregationQuery) GetFill() MonitorAggregationQueryFill {
 
 // GetFillOk returns a tuple with the Fill field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *InputMonitorAggregationQuery) GetFillOk() (*MonitorAggregationQueryFill, bool) {
+func (o *InputMonitorAggregationQuery) GetFillOk() (*InputMonitorAggregationQueryFill, bool) {
 	if o == nil || IsNil(o.Fill) {
 		return nil, false
 	}
@@ -136,8 +136,8 @@ func (o *InputMonitorAggregationQuery) HasFill() bool {
 	return false
 }
 
-// SetFill gets a reference to the given MonitorAggregationQueryFill and assigns it to the Fill field.
-func (o *InputMonitorAggregationQuery) SetFill(v MonitorAggregationQueryFill) {
+// SetFill gets a reference to the given InputMonitorAggregationQueryFill and assigns it to the Fill field.
+func (o *InputMonitorAggregationQuery) SetFill(v InputMonitorAggregationQueryFill) {
 	o.Fill = &v
 }
 

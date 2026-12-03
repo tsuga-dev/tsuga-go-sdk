@@ -22,8 +22,8 @@ type RuleTargetInputMicrosoftTeams struct {
 	// Microsoft Teams target backed by a configured Microsoft Teams integration.
 	Type string `json:"type"`
 	// Identifier of the Microsoft Teams integration to use
-	IntegrationId        string                              `json:"integrationId"`
-	RenotifyConfig       *RuleTargetInputSlackRenotifyConfig `json:"renotifyConfig,omitempty"`
+	IntegrationId        string               `json:"integrationId"`
+	RenotifyConfig       *InputRenotifyConfig `json:"renotifyConfig,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -97,9 +97,9 @@ func (o *RuleTargetInputMicrosoftTeams) SetIntegrationId(v string) {
 }
 
 // GetRenotifyConfig returns the RenotifyConfig field value if set, zero value otherwise.
-func (o *RuleTargetInputMicrosoftTeams) GetRenotifyConfig() RuleTargetInputSlackRenotifyConfig {
+func (o *RuleTargetInputMicrosoftTeams) GetRenotifyConfig() InputRenotifyConfig {
 	if o == nil || IsNil(o.RenotifyConfig) {
-		var ret RuleTargetInputSlackRenotifyConfig
+		var ret InputRenotifyConfig
 		return ret
 	}
 	return *o.RenotifyConfig
@@ -107,7 +107,7 @@ func (o *RuleTargetInputMicrosoftTeams) GetRenotifyConfig() RuleTargetInputSlack
 
 // GetRenotifyConfigOk returns a tuple with the RenotifyConfig field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RuleTargetInputMicrosoftTeams) GetRenotifyConfigOk() (*RuleTargetInputSlackRenotifyConfig, bool) {
+func (o *RuleTargetInputMicrosoftTeams) GetRenotifyConfigOk() (*InputRenotifyConfig, bool) {
 	if o == nil || IsNil(o.RenotifyConfig) {
 		return nil, false
 	}
@@ -123,8 +123,8 @@ func (o *RuleTargetInputMicrosoftTeams) HasRenotifyConfig() bool {
 	return false
 }
 
-// SetRenotifyConfig gets a reference to the given RuleTargetInputSlackRenotifyConfig and assigns it to the RenotifyConfig field.
-func (o *RuleTargetInputMicrosoftTeams) SetRenotifyConfig(v RuleTargetInputSlackRenotifyConfig) {
+// SetRenotifyConfig gets a reference to the given InputRenotifyConfig and assigns it to the RenotifyConfig field.
+func (o *RuleTargetInputMicrosoftTeams) SetRenotifyConfig(v InputRenotifyConfig) {
 	o.RenotifyConfig = &v
 }
 

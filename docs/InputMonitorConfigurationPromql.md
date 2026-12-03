@@ -5,16 +5,16 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** | Threshold monitor over a PromQL query. | 
-**Query** | **string** | PromQL query, evaluated at the end of each run&#39;s window like a Prometheus instant query: a range selector such as &#x60;[5m]&#x60; reads the 5 minutes ending there. The query must read at least one metric. Conditions read its result as &#x60;q1&#x60;. The query must aggregate (for example &#x60;sum by (service) (...)&#x60;): each series its top-level &#x60;by (...)&#x60; returns becomes a group with its own alert, so each &#x60;by&#x60; label must be one its series have, and a query without a top-level &#x60;by&#x60; must return a single series. Put thresholds in &#x60;conditions&#x60;, not in the query: a top-level comparison such as &#x60;&gt; 1&#x60; drops the series that fail it, which then read as no data. | 
+**Query** | **string** | PromQL query, evaluated at the end of each run&#39;s window like a Prometheus instant query: a range selector such as &#x60;[5m]&#x60; reads the 5 minutes ending there. The query must read at least one metric. Conditions compare the query&#39;s result to their threshold: put any math, such as &#x60;* 100&#x60; for a percentage, in the query. The query must aggregate (for example &#x60;sum by (service) (...)&#x60;): each series its top-level &#x60;by (...)&#x60; returns becomes a group with its own alert, so each &#x60;by&#x60; label must be one its series have, and a query without a top-level &#x60;by&#x60; must return a single series. Put thresholds in &#x60;conditions&#x60;, not in the query: a top-level comparison such as &#x60;&gt; 1&#x60; drops the series that fail it, which then read as no data. | 
 **ConsecutiveWindows** | Pointer to **int32** | Number of consecutive windows, each as long as the query&#39;s longest range (&#x60;timeframe&#x60; on read), that must all meet the conditions before the monitor alerts, per group. 1 or omitted checks a single window, ending at evaluation time. Above 1, the windows sit on whole multiples of that range counted from the Unix epoch: the runs between two multiples all check the same windows. A window that does not meet the conditions breaks the run. A window where the query returns no value for a group breaks the run under &#x60;noDataBehavior&#x60; &#x60;alert&#x60; or &#x60;resolve&#x60;, takes the previous window&#39;s result under &#x60;keep_last_status&#x60;, and counts as 0 under &#x60;consider_zero&#x60;. When every window is empty (with &#x60;keep_last_status&#x60;, when the oldest is empty and none breaks the run), &#x60;noDataBehavior&#x60; applies as for a single window. Above 1, &#x60;consecutiveWindows&#x60; × that range must not exceed 4320 minutes (3 days). | [optional] 
-**Conditions** | [**[]InputMonitorConfigurationMetricConditionsInner**](InputMonitorConfigurationMetricConditionsInner.md) | Threshold conditions evaluated against query and formula results. All listed conditions must match for a non-grouped threshold monitor to alert. | 
+**Conditions** | [**[]InputMonitorConfigurationPromqlConditionsInner**](InputMonitorConfigurationPromqlConditionsInner.md) | Threshold conditions, each comparing the PromQL query&#39;s result to its threshold. All listed conditions must match for a group to alert. | 
 **NoDataBehavior** | **string** | How the monitor updates state when the query returns no value for a group, or no rows at all. &#x60;alert&#x60; enters no-data alert state, &#x60;resolve&#x60; resolves, &#x60;keep_last_status&#x60; preserves the previous state, and &#x60;consider_zero&#x60; evaluates missing values as zero. | 
 
 ## Methods
 
 ### NewInputMonitorConfigurationPromql
 
-`func NewInputMonitorConfigurationPromql(type_ string, query string, conditions []InputMonitorConfigurationMetricConditionsInner, noDataBehavior string, ) *InputMonitorConfigurationPromql`
+`func NewInputMonitorConfigurationPromql(type_ string, query string, conditions []InputMonitorConfigurationPromqlConditionsInner, noDataBehavior string, ) *InputMonitorConfigurationPromql`
 
 NewInputMonitorConfigurationPromql instantiates a new InputMonitorConfigurationPromql object
 This constructor will assign default values to properties that have it defined,
@@ -96,20 +96,20 @@ HasConsecutiveWindows returns a boolean if a field has been set.
 
 ### GetConditions
 
-`func (o *InputMonitorConfigurationPromql) GetConditions() []InputMonitorConfigurationMetricConditionsInner`
+`func (o *InputMonitorConfigurationPromql) GetConditions() []InputMonitorConfigurationPromqlConditionsInner`
 
 GetConditions returns the Conditions field if non-nil, zero value otherwise.
 
 ### GetConditionsOk
 
-`func (o *InputMonitorConfigurationPromql) GetConditionsOk() (*[]InputMonitorConfigurationMetricConditionsInner, bool)`
+`func (o *InputMonitorConfigurationPromql) GetConditionsOk() (*[]InputMonitorConfigurationPromqlConditionsInner, bool)`
 
 GetConditionsOk returns a tuple with the Conditions field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetConditions
 
-`func (o *InputMonitorConfigurationPromql) SetConditions(v []InputMonitorConfigurationMetricConditionsInner)`
+`func (o *InputMonitorConfigurationPromql) SetConditions(v []InputMonitorConfigurationPromqlConditionsInner)`
 
 SetConditions sets Conditions field to given value.
 

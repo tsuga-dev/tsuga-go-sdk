@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** | Email target that sends directly to the listed addresses and does not require an integration. | 
 **Addresses** | **[]string** | Email addresses that will receive the alert | 
-**RenotifyConfig** | Pointer to [**RuleTargetConfigSlackRenotifyConfig**](RuleTargetConfigSlackRenotifyConfig.md) |  | [optional] 
+**RenotifyConfig** | Pointer to [**RenotifyConfig**](RenotifyConfig.md) |  | [optional] 
 
 ## Methods
 
@@ -69,20 +69,20 @@ SetAddresses sets Addresses field to given value.
 
 ### GetRenotifyConfig
 
-`func (o *RuleTargetConfigEmail) GetRenotifyConfig() RuleTargetConfigSlackRenotifyConfig`
+`func (o *RuleTargetConfigEmail) GetRenotifyConfig() RenotifyConfig`
 
 GetRenotifyConfig returns the RenotifyConfig field if non-nil, zero value otherwise.
 
 ### GetRenotifyConfigOk
 
-`func (o *RuleTargetConfigEmail) GetRenotifyConfigOk() (*RuleTargetConfigSlackRenotifyConfig, bool)`
+`func (o *RuleTargetConfigEmail) GetRenotifyConfigOk() (*RenotifyConfig, bool)`
 
 GetRenotifyConfigOk returns a tuple with the RenotifyConfig field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRenotifyConfig
 
-`func (o *RuleTargetConfigEmail) SetRenotifyConfig(v RuleTargetConfigSlackRenotifyConfig)`
+`func (o *RuleTargetConfigEmail) SetRenotifyConfig(v RenotifyConfig)`
 
 SetRenotifyConfig sets RenotifyConfig field to given value.
 

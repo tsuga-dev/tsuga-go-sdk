@@ -17,11 +17,11 @@ import (
 // checks if the UpdateRetentionPolicyRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &UpdateRetentionPolicyRequest{}
 
-// UpdateRetentionPolicyRequest Retention policy create or update request. Provide the telemetry signal, retention duration, enabled state, and optional environment or team scope.
+// UpdateRetentionPolicyRequest Retention policy create or update request. Provide the telemetry signal, retention duration, enabled state, and optional environment or team scope. A team scope also requires an environment.
 type UpdateRetentionPolicyRequest struct {
 	// Environment tag value this policy applies to. Omit for a policy that is not environment-specific.
 	Env NullableString `json:"env,omitempty"`
-	// Team ID this policy applies to. Omit for a policy that is not team-specific.
+	// Team ID this policy applies to. Omit for a policy that is not team-specific. When set, env is required: a team policy applies within one environment.
 	TeamId NullableString `json:"teamId,omitempty"`
 	// Telemetry signal retained by this policy: logs, metrics, traces or rum.
 	DataSource string `json:"dataSource"`

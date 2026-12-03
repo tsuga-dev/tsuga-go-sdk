@@ -25,8 +25,8 @@ type InputTelemetryTagPolicy struct {
 	AssetTypes []string `json:"assetTypes"`
 	// When true, Tsuga annotates non-compliant telemetry with tag policy warnings instead of only measuring violations.
 	ShouldInsertWarning bool `json:"shouldInsertWarning"`
-	// Percentage of non-compliant telemetry datapoints to drop. Valid values are 0 through 100.
-	DropSample           *float32 `json:"dropSample,omitempty"`
+	// Percentage of non-compliant telemetry datapoints to drop.
+	DropSample           *int32 `json:"dropSample,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -125,9 +125,9 @@ func (o *InputTelemetryTagPolicy) SetShouldInsertWarning(v bool) {
 }
 
 // GetDropSample returns the DropSample field value if set, zero value otherwise.
-func (o *InputTelemetryTagPolicy) GetDropSample() float32 {
+func (o *InputTelemetryTagPolicy) GetDropSample() int32 {
 	if o == nil || IsNil(o.DropSample) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.DropSample
@@ -135,7 +135,7 @@ func (o *InputTelemetryTagPolicy) GetDropSample() float32 {
 
 // GetDropSampleOk returns a tuple with the DropSample field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *InputTelemetryTagPolicy) GetDropSampleOk() (*float32, bool) {
+func (o *InputTelemetryTagPolicy) GetDropSampleOk() (*int32, bool) {
 	if o == nil || IsNil(o.DropSample) {
 		return nil, false
 	}
@@ -151,8 +151,8 @@ func (o *InputTelemetryTagPolicy) HasDropSample() bool {
 	return false
 }
 
-// SetDropSample gets a reference to the given float32 and assigns it to the DropSample field.
-func (o *InputTelemetryTagPolicy) SetDropSample(v float32) {
+// SetDropSample gets a reference to the given int32 and assigns it to the DropSample field.
+func (o *InputTelemetryTagPolicy) SetDropSample(v int32) {
 	o.DropSample = &v
 }
 

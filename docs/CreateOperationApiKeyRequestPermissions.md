@@ -35,6 +35,7 @@ Name | Type | Description | Notes
 **NotificationSilence** | Pointer to **string** | Notification silences, which suppress matching notification delivery. | [optional] 
 **CustomUsageTag** | Pointer to **string** | Custom usage tags, the telemetry tag keys tracked as usage dimensions. | [optional] 
 **RetentionPolicy** | Pointer to **string** | Retention policies applied to logs, metrics, and traces. | [optional] 
+**ClusterSandbox** | Pointer to **string** | Cluster sandboxes created by the key&#39;s creator: opencode agents in the sandbox cluster. | [optional] 
 **SandboxConfiguration** | Pointer to **string** | Sandbox agent configurations of the key&#39;s teams, and the sandbox agent runs launched with them. | [optional] 
 **TagPolicy** | Pointer to **string** | Tag policies, which enforce tag requirements on Tsuga-managed assets and telemetry data. | [optional] 
 **Team** | Pointer to **string** | Teams, their settings and their memberships. | [optional] 
@@ -836,6 +837,31 @@ SetRetentionPolicy sets RetentionPolicy field to given value.
 `func (o *CreateOperationApiKeyRequestPermissions) HasRetentionPolicy() bool`
 
 HasRetentionPolicy returns a boolean if a field has been set.
+
+### GetClusterSandbox
+
+`func (o *CreateOperationApiKeyRequestPermissions) GetClusterSandbox() string`
+
+GetClusterSandbox returns the ClusterSandbox field if non-nil, zero value otherwise.
+
+### GetClusterSandboxOk
+
+`func (o *CreateOperationApiKeyRequestPermissions) GetClusterSandboxOk() (*string, bool)`
+
+GetClusterSandboxOk returns a tuple with the ClusterSandbox field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClusterSandbox
+
+`func (o *CreateOperationApiKeyRequestPermissions) SetClusterSandbox(v string)`
+
+SetClusterSandbox sets ClusterSandbox field to given value.
+
+### HasClusterSandbox
+
+`func (o *CreateOperationApiKeyRequestPermissions) HasClusterSandbox() bool`
+
+HasClusterSandbox returns a boolean if a field has been set.
 
 ### GetSandboxConfiguration
 

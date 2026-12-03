@@ -24,8 +24,8 @@ type RuleTargetConfigPagerDuty struct {
 	// Identifier of the PagerDuty integration to use
 	IntegrationId string `json:"integrationId"`
 	// Human readable name of the PagerDuty integration
-	IntegrationName      string                               `json:"integrationName"`
-	RenotifyConfig       *RuleTargetConfigSlackRenotifyConfig `json:"renotifyConfig,omitempty"`
+	IntegrationName      string          `json:"integrationName"`
+	RenotifyConfig       *RenotifyConfig `json:"renotifyConfig,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -124,9 +124,9 @@ func (o *RuleTargetConfigPagerDuty) SetIntegrationName(v string) {
 }
 
 // GetRenotifyConfig returns the RenotifyConfig field value if set, zero value otherwise.
-func (o *RuleTargetConfigPagerDuty) GetRenotifyConfig() RuleTargetConfigSlackRenotifyConfig {
+func (o *RuleTargetConfigPagerDuty) GetRenotifyConfig() RenotifyConfig {
 	if o == nil || IsNil(o.RenotifyConfig) {
-		var ret RuleTargetConfigSlackRenotifyConfig
+		var ret RenotifyConfig
 		return ret
 	}
 	return *o.RenotifyConfig
@@ -134,7 +134,7 @@ func (o *RuleTargetConfigPagerDuty) GetRenotifyConfig() RuleTargetConfigSlackRen
 
 // GetRenotifyConfigOk returns a tuple with the RenotifyConfig field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RuleTargetConfigPagerDuty) GetRenotifyConfigOk() (*RuleTargetConfigSlackRenotifyConfig, bool) {
+func (o *RuleTargetConfigPagerDuty) GetRenotifyConfigOk() (*RenotifyConfig, bool) {
 	if o == nil || IsNil(o.RenotifyConfig) {
 		return nil, false
 	}
@@ -150,8 +150,8 @@ func (o *RuleTargetConfigPagerDuty) HasRenotifyConfig() bool {
 	return false
 }
 
-// SetRenotifyConfig gets a reference to the given RuleTargetConfigSlackRenotifyConfig and assigns it to the RenotifyConfig field.
-func (o *RuleTargetConfigPagerDuty) SetRenotifyConfig(v RuleTargetConfigSlackRenotifyConfig) {
+// SetRenotifyConfig gets a reference to the given RenotifyConfig and assigns it to the RenotifyConfig field.
+func (o *RuleTargetConfigPagerDuty) SetRenotifyConfig(v RenotifyConfig) {
 	o.RenotifyConfig = &v
 }
 

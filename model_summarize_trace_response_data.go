@@ -21,8 +21,8 @@ var _ MappedNullable = &SummarizeTraceResponseData{}
 type SummarizeTraceResponseData struct {
 	// Distinct resource contexts of the trace, keyed by the `resource_id` each span carries. Emitted once per resource instead of on every span.
 	Resources map[string]map[string]interface{} `json:"resources"`
-	// Summarized trace spans, sorted by start time unless `sortSpans` is false. Aggregated groups are replaced by synthetic summary spans marked with `span_attributes.aggregation.is_summary`.
-	Spans                []SearchSpansResponseDataSpansInner `json:"spans"`
+	// Summarized trace spans, sorted by start time unless `sortSpans` is false. Aggregated groups are replaced by synthetic summary spans marked with `aggregation.is_summary`, under `span_attributes` or at the top level on spans without it.
+	Spans                []SummarizeTraceResponseDataSpansInner `json:"spans"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,7 +32,7 @@ type _SummarizeTraceResponseData SummarizeTraceResponseData
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSummarizeTraceResponseData(resources map[string]map[string]interface{}, spans []SearchSpansResponseDataSpansInner) *SummarizeTraceResponseData {
+func NewSummarizeTraceResponseData(resources map[string]map[string]interface{}, spans []SummarizeTraceResponseDataSpansInner) *SummarizeTraceResponseData {
 	this := SummarizeTraceResponseData{}
 	this.Resources = resources
 	this.Spans = spans
@@ -72,9 +72,9 @@ func (o *SummarizeTraceResponseData) SetResources(v map[string]map[string]interf
 }
 
 // GetSpans returns the Spans field value
-func (o *SummarizeTraceResponseData) GetSpans() []SearchSpansResponseDataSpansInner {
+func (o *SummarizeTraceResponseData) GetSpans() []SummarizeTraceResponseDataSpansInner {
 	if o == nil {
-		var ret []SearchSpansResponseDataSpansInner
+		var ret []SummarizeTraceResponseDataSpansInner
 		return ret
 	}
 
@@ -83,7 +83,7 @@ func (o *SummarizeTraceResponseData) GetSpans() []SearchSpansResponseDataSpansIn
 
 // GetSpansOk returns a tuple with the Spans field value
 // and a boolean to check if the value has been set.
-func (o *SummarizeTraceResponseData) GetSpansOk() ([]SearchSpansResponseDataSpansInner, bool) {
+func (o *SummarizeTraceResponseData) GetSpansOk() ([]SummarizeTraceResponseDataSpansInner, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -91,7 +91,7 @@ func (o *SummarizeTraceResponseData) GetSpansOk() ([]SearchSpansResponseDataSpan
 }
 
 // SetSpans sets field value
-func (o *SummarizeTraceResponseData) SetSpans(v []SearchSpansResponseDataSpansInner) {
+func (o *SummarizeTraceResponseData) SetSpans(v []SummarizeTraceResponseDataSpansInner) {
 	o.Spans = v
 }
 

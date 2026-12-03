@@ -17,7 +17,7 @@ import (
 // checks if the ListKubernetesStatefulSetsResponseDataInner type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ListKubernetesStatefulSetsResponseDataInner{}
 
-// ListKubernetesStatefulSetsResponseDataInner A Kubernetes StatefulSet with replica counts and aggregate resource usage.
+// ListKubernetesStatefulSetsResponseDataInner A Kubernetes StatefulSet with replica counts, aggregate resource usage, and its latest revision.
 type ListKubernetesStatefulSetsResponseDataInner struct {
 	// Kubernetes StatefulSet name from workload telemetry.
 	StatefulSet string `json:"statefulSet"`
@@ -34,7 +34,13 @@ type ListKubernetesStatefulSetsResponseDataInner struct {
 	// Recent aggregate CPU usage for observed StatefulSet pods, in millicores. Present when CPU usage telemetry is observed.
 	CpuUsageMilli *float32 `json:"cpuUsageMilli,omitempty"`
 	// Recent aggregate memory usage for observed StatefulSet pods, in bytes. Present when memory usage telemetry is observed.
-	MemoryUsageBytes     *float32 `json:"memoryUsageBytes,omitempty"`
+	MemoryUsageBytes *float32 `json:"memoryUsageBytes,omitempty"`
+	// Most recently observed status.updateRevision in the StatefulSet object telemetry of the last 72 hours. Present when StatefulSet object telemetry is observed.
+	LatestRevision *string `json:"latestRevision,omitempty"`
+	// When the latest revision went live: its earliest observation in the StatefulSet object telemetry of the last 72 hours, or the last observation of the revision it replaced when a rollback brought it back. Capped to 72 hours ago. Present when StatefulSet object telemetry is observed.
+	LatestRevisionAt *string `json:"latestRevisionAt,omitempty"`
+	// Container status reasons the Kubernetes faulty deployment monitor reported for the latest revision within the last 72 hours. Present only when the latest revision was flagged as faulty.
+	FaultyReasons        []string `json:"faultyReasons,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -306,6 +312,102 @@ func (o *ListKubernetesStatefulSetsResponseDataInner) SetMemoryUsageBytes(v floa
 	o.MemoryUsageBytes = &v
 }
 
+// GetLatestRevision returns the LatestRevision field value if set, zero value otherwise.
+func (o *ListKubernetesStatefulSetsResponseDataInner) GetLatestRevision() string {
+	if o == nil || IsNil(o.LatestRevision) {
+		var ret string
+		return ret
+	}
+	return *o.LatestRevision
+}
+
+// GetLatestRevisionOk returns a tuple with the LatestRevision field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListKubernetesStatefulSetsResponseDataInner) GetLatestRevisionOk() (*string, bool) {
+	if o == nil || IsNil(o.LatestRevision) {
+		return nil, false
+	}
+	return o.LatestRevision, true
+}
+
+// HasLatestRevision returns a boolean if a field has been set.
+func (o *ListKubernetesStatefulSetsResponseDataInner) HasLatestRevision() bool {
+	if o != nil && !IsNil(o.LatestRevision) {
+		return true
+	}
+
+	return false
+}
+
+// SetLatestRevision gets a reference to the given string and assigns it to the LatestRevision field.
+func (o *ListKubernetesStatefulSetsResponseDataInner) SetLatestRevision(v string) {
+	o.LatestRevision = &v
+}
+
+// GetLatestRevisionAt returns the LatestRevisionAt field value if set, zero value otherwise.
+func (o *ListKubernetesStatefulSetsResponseDataInner) GetLatestRevisionAt() string {
+	if o == nil || IsNil(o.LatestRevisionAt) {
+		var ret string
+		return ret
+	}
+	return *o.LatestRevisionAt
+}
+
+// GetLatestRevisionAtOk returns a tuple with the LatestRevisionAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListKubernetesStatefulSetsResponseDataInner) GetLatestRevisionAtOk() (*string, bool) {
+	if o == nil || IsNil(o.LatestRevisionAt) {
+		return nil, false
+	}
+	return o.LatestRevisionAt, true
+}
+
+// HasLatestRevisionAt returns a boolean if a field has been set.
+func (o *ListKubernetesStatefulSetsResponseDataInner) HasLatestRevisionAt() bool {
+	if o != nil && !IsNil(o.LatestRevisionAt) {
+		return true
+	}
+
+	return false
+}
+
+// SetLatestRevisionAt gets a reference to the given string and assigns it to the LatestRevisionAt field.
+func (o *ListKubernetesStatefulSetsResponseDataInner) SetLatestRevisionAt(v string) {
+	o.LatestRevisionAt = &v
+}
+
+// GetFaultyReasons returns the FaultyReasons field value if set, zero value otherwise.
+func (o *ListKubernetesStatefulSetsResponseDataInner) GetFaultyReasons() []string {
+	if o == nil || IsNil(o.FaultyReasons) {
+		var ret []string
+		return ret
+	}
+	return o.FaultyReasons
+}
+
+// GetFaultyReasonsOk returns a tuple with the FaultyReasons field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListKubernetesStatefulSetsResponseDataInner) GetFaultyReasonsOk() ([]string, bool) {
+	if o == nil || IsNil(o.FaultyReasons) {
+		return nil, false
+	}
+	return o.FaultyReasons, true
+}
+
+// HasFaultyReasons returns a boolean if a field has been set.
+func (o *ListKubernetesStatefulSetsResponseDataInner) HasFaultyReasons() bool {
+	if o != nil && !IsNil(o.FaultyReasons) {
+		return true
+	}
+
+	return false
+}
+
+// SetFaultyReasons gets a reference to the given []string and assigns it to the FaultyReasons field.
+func (o *ListKubernetesStatefulSetsResponseDataInner) SetFaultyReasons(v []string) {
+	o.FaultyReasons = v
+}
+
 func (o ListKubernetesStatefulSetsResponseDataInner) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -337,6 +439,15 @@ func (o ListKubernetesStatefulSetsResponseDataInner) ToMap() (map[string]interfa
 	}
 	if !IsNil(o.MemoryUsageBytes) {
 		toSerialize["memoryUsageBytes"] = o.MemoryUsageBytes
+	}
+	if !IsNil(o.LatestRevision) {
+		toSerialize["latestRevision"] = o.LatestRevision
+	}
+	if !IsNil(o.LatestRevisionAt) {
+		toSerialize["latestRevisionAt"] = o.LatestRevisionAt
+	}
+	if !IsNil(o.FaultyReasons) {
+		toSerialize["faultyReasons"] = o.FaultyReasons
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -389,6 +500,9 @@ func (o *ListKubernetesStatefulSetsResponseDataInner) UnmarshalJSON(data []byte)
 		delete(additionalProperties, "pods")
 		delete(additionalProperties, "cpuUsageMilli")
 		delete(additionalProperties, "memoryUsageBytes")
+		delete(additionalProperties, "latestRevision")
+		delete(additionalProperties, "latestRevisionAt")
+		delete(additionalProperties, "faultyReasons")
 		o.AdditionalProperties = additionalProperties
 	}
 

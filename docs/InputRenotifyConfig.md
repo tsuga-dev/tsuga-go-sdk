@@ -1,4 +1,4 @@
-# RuleTargetConfigSlackRenotifyConfig
+# InputRenotifyConfig
 
 ## Properties
 
@@ -10,79 +10,79 @@ Name | Type | Description | Notes
 
 ## Methods
 
-### NewRuleTargetConfigSlackRenotifyConfig
+### NewInputRenotifyConfig
 
-`func NewRuleTargetConfigSlackRenotifyConfig(mode string, renotificationStates []string, renotifyIntervalMinutes int32, ) *RuleTargetConfigSlackRenotifyConfig`
+`func NewInputRenotifyConfig(mode string, renotificationStates []string, renotifyIntervalMinutes int32, ) *InputRenotifyConfig`
 
-NewRuleTargetConfigSlackRenotifyConfig instantiates a new RuleTargetConfigSlackRenotifyConfig object
+NewInputRenotifyConfig instantiates a new InputRenotifyConfig object
 This constructor will assign default values to properties that have it defined,
 and makes sure properties required by API are set, but the set of arguments
 will change when the set of required properties is changed
 
-### NewRuleTargetConfigSlackRenotifyConfigWithDefaults
+### NewInputRenotifyConfigWithDefaults
 
-`func NewRuleTargetConfigSlackRenotifyConfigWithDefaults() *RuleTargetConfigSlackRenotifyConfig`
+`func NewInputRenotifyConfigWithDefaults() *InputRenotifyConfig`
 
-NewRuleTargetConfigSlackRenotifyConfigWithDefaults instantiates a new RuleTargetConfigSlackRenotifyConfig object
+NewInputRenotifyConfigWithDefaults instantiates a new InputRenotifyConfig object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
 ### GetMode
 
-`func (o *RuleTargetConfigSlackRenotifyConfig) GetMode() string`
+`func (o *InputRenotifyConfig) GetMode() string`
 
 GetMode returns the Mode field if non-nil, zero value otherwise.
 
 ### GetModeOk
 
-`func (o *RuleTargetConfigSlackRenotifyConfig) GetModeOk() (*string, bool)`
+`func (o *InputRenotifyConfig) GetModeOk() (*string, bool)`
 
 GetModeOk returns a tuple with the Mode field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMode
 
-`func (o *RuleTargetConfigSlackRenotifyConfig) SetMode(v string)`
+`func (o *InputRenotifyConfig) SetMode(v string)`
 
 SetMode sets Mode field to given value.
 
 
 ### GetRenotificationStates
 
-`func (o *RuleTargetConfigSlackRenotifyConfig) GetRenotificationStates() []string`
+`func (o *InputRenotifyConfig) GetRenotificationStates() []string`
 
 GetRenotificationStates returns the RenotificationStates field if non-nil, zero value otherwise.
 
 ### GetRenotificationStatesOk
 
-`func (o *RuleTargetConfigSlackRenotifyConfig) GetRenotificationStatesOk() (*[]string, bool)`
+`func (o *InputRenotifyConfig) GetRenotificationStatesOk() (*[]string, bool)`
 
 GetRenotificationStatesOk returns a tuple with the RenotificationStates field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRenotificationStates
 
-`func (o *RuleTargetConfigSlackRenotifyConfig) SetRenotificationStates(v []string)`
+`func (o *InputRenotifyConfig) SetRenotificationStates(v []string)`
 
 SetRenotificationStates sets RenotificationStates field to given value.
 
 
 ### GetRenotifyIntervalMinutes
 
-`func (o *RuleTargetConfigSlackRenotifyConfig) GetRenotifyIntervalMinutes() int32`
+`func (o *InputRenotifyConfig) GetRenotifyIntervalMinutes() int32`
 
 GetRenotifyIntervalMinutes returns the RenotifyIntervalMinutes field if non-nil, zero value otherwise.
 
 ### GetRenotifyIntervalMinutesOk
 
-`func (o *RuleTargetConfigSlackRenotifyConfig) GetRenotifyIntervalMinutesOk() (*int32, bool)`
+`func (o *InputRenotifyConfig) GetRenotifyIntervalMinutesOk() (*int32, bool)`
 
 GetRenotifyIntervalMinutesOk returns a tuple with the RenotifyIntervalMinutes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRenotifyIntervalMinutes
 
-`func (o *RuleTargetConfigSlackRenotifyConfig) SetRenotifyIntervalMinutes(v int32)`
+`func (o *InputRenotifyConfig) SetRenotifyIntervalMinutes(v int32)`
 
 SetRenotifyIntervalMinutes sets RenotifyIntervalMinutes field to given value.
 

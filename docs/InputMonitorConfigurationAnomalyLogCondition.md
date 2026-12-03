@@ -5,13 +5,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Formula** | **string** | Formula result analyzed for anomalous behavior, usually &#x60;q1&#x60; or a formula alias. | 
-**ConditionType** | **string** | Anomaly model type used to classify expected behavior: &#x60;rate&#x60; flags downward anomalies (e.g. count rates), &#x60;error&#x60; and &#x60;cpu&#x60; flag upward anomalies (e.g. error counts/rates, CPU usage), and &#x60;general&#x60; flags both directions. Use &#x60;to_be_set&#x60; to let Tsuga infer the model type from the monitor query during create or update. | 
 
 ## Methods
 
 ### NewInputMonitorConfigurationAnomalyLogCondition
 
-`func NewInputMonitorConfigurationAnomalyLogCondition(formula string, conditionType string, ) *InputMonitorConfigurationAnomalyLogCondition`
+`func NewInputMonitorConfigurationAnomalyLogCondition(formula string, ) *InputMonitorConfigurationAnomalyLogCondition`
 
 NewInputMonitorConfigurationAnomalyLogCondition instantiates a new InputMonitorConfigurationAnomalyLogCondition object
 This constructor will assign default values to properties that have it defined,
@@ -44,26 +43,6 @@ and a boolean to check if the value has been set.
 `func (o *InputMonitorConfigurationAnomalyLogCondition) SetFormula(v string)`
 
 SetFormula sets Formula field to given value.
-
-
-### GetConditionType
-
-`func (o *InputMonitorConfigurationAnomalyLogCondition) GetConditionType() string`
-
-GetConditionType returns the ConditionType field if non-nil, zero value otherwise.
-
-### GetConditionTypeOk
-
-`func (o *InputMonitorConfigurationAnomalyLogCondition) GetConditionTypeOk() (*string, bool)`
-
-GetConditionTypeOk returns a tuple with the ConditionType field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetConditionType
-
-`func (o *InputMonitorConfigurationAnomalyLogCondition) SetConditionType(v string)`
-
-SetConditionType sets ConditionType field to given value.
 
 
 

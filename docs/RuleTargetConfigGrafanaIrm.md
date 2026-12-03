@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Type** | **string** | Grafana IRM target backed by a configured Grafana IRM integration. | 
 **IntegrationId** | **string** | Identifier of the Grafana IRM integration to use | 
 **IntegrationName** | **string** | Human readable name of the Grafana IRM integration | 
-**RenotifyConfig** | Pointer to [**RuleTargetConfigSlackRenotifyConfig**](RuleTargetConfigSlackRenotifyConfig.md) |  | [optional] 
+**RenotifyConfig** | Pointer to [**RenotifyConfig**](RenotifyConfig.md) |  | [optional] 
 
 ## Methods
 
@@ -90,20 +90,20 @@ SetIntegrationName sets IntegrationName field to given value.
 
 ### GetRenotifyConfig
 
-`func (o *RuleTargetConfigGrafanaIrm) GetRenotifyConfig() RuleTargetConfigSlackRenotifyConfig`
+`func (o *RuleTargetConfigGrafanaIrm) GetRenotifyConfig() RenotifyConfig`
 
 GetRenotifyConfig returns the RenotifyConfig field if non-nil, zero value otherwise.
 
 ### GetRenotifyConfigOk
 
-`func (o *RuleTargetConfigGrafanaIrm) GetRenotifyConfigOk() (*RuleTargetConfigSlackRenotifyConfig, bool)`
+`func (o *RuleTargetConfigGrafanaIrm) GetRenotifyConfigOk() (*RenotifyConfig, bool)`
 
 GetRenotifyConfigOk returns a tuple with the RenotifyConfig field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRenotifyConfig
 
-`func (o *RuleTargetConfigGrafanaIrm) SetRenotifyConfig(v RuleTargetConfigSlackRenotifyConfig)`
+`func (o *RuleTargetConfigGrafanaIrm) SetRenotifyConfig(v RenotifyConfig)`
 
 SetRenotifyConfig sets RenotifyConfig field to given value.
 

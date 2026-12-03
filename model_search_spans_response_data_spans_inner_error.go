@@ -11,16 +11,15 @@ package tsuga
 
 import (
 	"encoding/json"
-	"fmt"
 )
 
 // checks if the SearchSpansResponseDataSpansInnerError type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SearchSpansResponseDataSpansInnerError{}
 
-// SearchSpansResponseDataSpansInnerError OpenTelemetry span status description. `message` is set only when `status_code` is `error` and the instrumentation recorded a description.
+// SearchSpansResponseDataSpansInnerError Error details of the span. `message` is set only when `status_code` is `error` and the instrumentation recorded a status description. Other `error.*` span attributes set by the instrumentation, such as the OpenTelemetry `error.type`, appear next to it, so `error` can be present without `message`.
 type SearchSpansResponseDataSpansInnerError struct {
-	// OpenTelemetry span status description set by the instrumentation, such as the exception message.
-	Message              string `json:"message"`
+	// OpenTelemetry span status description set by the instrumentation, such as the exception message. Absent when the instrumentation recorded no description.
+	Message              *string `json:"message,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -30,9 +29,8 @@ type _SearchSpansResponseDataSpansInnerError SearchSpansResponseDataSpansInnerEr
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSearchSpansResponseDataSpansInnerError(message string) *SearchSpansResponseDataSpansInnerError {
+func NewSearchSpansResponseDataSpansInnerError() *SearchSpansResponseDataSpansInnerError {
 	this := SearchSpansResponseDataSpansInnerError{}
-	this.Message = message
 	return &this
 }
 
@@ -44,28 +42,36 @@ func NewSearchSpansResponseDataSpansInnerErrorWithDefaults() *SearchSpansRespons
 	return &this
 }
 
-// GetMessage returns the Message field value
+// GetMessage returns the Message field value if set, zero value otherwise.
 func (o *SearchSpansResponseDataSpansInnerError) GetMessage() string {
-	if o == nil {
+	if o == nil || IsNil(o.Message) {
 		var ret string
 		return ret
 	}
-
-	return o.Message
+	return *o.Message
 }
 
-// GetMessageOk returns a tuple with the Message field value
+// GetMessageOk returns a tuple with the Message field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *SearchSpansResponseDataSpansInnerError) GetMessageOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Message) {
 		return nil, false
 	}
-	return &o.Message, true
+	return o.Message, true
 }
 
-// SetMessage sets field value
+// HasMessage returns a boolean if a field has been set.
+func (o *SearchSpansResponseDataSpansInnerError) HasMessage() bool {
+	if o != nil && !IsNil(o.Message) {
+		return true
+	}
+
+	return false
+}
+
+// SetMessage gets a reference to the given string and assigns it to the Message field.
 func (o *SearchSpansResponseDataSpansInnerError) SetMessage(v string) {
-	o.Message = v
+	o.Message = &v
 }
 
 func (o SearchSpansResponseDataSpansInnerError) MarshalJSON() ([]byte, error) {
@@ -78,7 +84,9 @@ func (o SearchSpansResponseDataSpansInnerError) MarshalJSON() ([]byte, error) {
 
 func (o SearchSpansResponseDataSpansInnerError) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["message"] = o.Message
+	if !IsNil(o.Message) {
+		toSerialize["message"] = o.Message
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -88,27 +96,6 @@ func (o SearchSpansResponseDataSpansInnerError) ToMap() (map[string]interface{},
 }
 
 func (o *SearchSpansResponseDataSpansInnerError) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"message",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err
-	}
-
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
 	varSearchSpansResponseDataSpansInnerError := _SearchSpansResponseDataSpansInnerError{}
 
 	err = json.Unmarshal(data, &varSearchSpansResponseDataSpansInnerError)

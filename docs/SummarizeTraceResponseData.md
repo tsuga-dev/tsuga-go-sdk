@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Resources** | **map[string]map[string]interface{}** | Distinct resource contexts of the trace, keyed by the &#x60;resource_id&#x60; each span carries. Emitted once per resource instead of on every span. | 
-**Spans** | [**[]SearchSpansResponseDataSpansInner**](SearchSpansResponseDataSpansInner.md) | Summarized trace spans, sorted by start time unless &#x60;sortSpans&#x60; is false. Aggregated groups are replaced by synthetic summary spans marked with &#x60;span_attributes.aggregation.is_summary&#x60;. | 
+**Spans** | [**[]SummarizeTraceResponseDataSpansInner**](SummarizeTraceResponseDataSpansInner.md) | Summarized trace spans, sorted by start time unless &#x60;sortSpans&#x60; is false. Aggregated groups are replaced by synthetic summary spans marked with &#x60;aggregation.is_summary&#x60;, under &#x60;span_attributes&#x60; or at the top level on spans without it. | 
 
 ## Methods
 
 ### NewSummarizeTraceResponseData
 
-`func NewSummarizeTraceResponseData(resources map[string]map[string]interface{}, spans []SearchSpansResponseDataSpansInner, ) *SummarizeTraceResponseData`
+`func NewSummarizeTraceResponseData(resources map[string]map[string]interface{}, spans []SummarizeTraceResponseDataSpansInner, ) *SummarizeTraceResponseData`
 
 NewSummarizeTraceResponseData instantiates a new SummarizeTraceResponseData object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetResources sets Resources field to given value.
 
 ### GetSpans
 
-`func (o *SummarizeTraceResponseData) GetSpans() []SearchSpansResponseDataSpansInner`
+`func (o *SummarizeTraceResponseData) GetSpans() []SummarizeTraceResponseDataSpansInner`
 
 GetSpans returns the Spans field if non-nil, zero value otherwise.
 
 ### GetSpansOk
 
-`func (o *SummarizeTraceResponseData) GetSpansOk() (*[]SearchSpansResponseDataSpansInner, bool)`
+`func (o *SummarizeTraceResponseData) GetSpansOk() (*[]SummarizeTraceResponseDataSpansInner, bool)`
 
 GetSpansOk returns a tuple with the Spans field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSpans
 
-`func (o *SummarizeTraceResponseData) SetSpans(v []SearchSpansResponseDataSpansInner)`
+`func (o *SummarizeTraceResponseData) SetSpans(v []SummarizeTraceResponseDataSpansInner)`
 
 SetSpans sets Spans field to given value.
 

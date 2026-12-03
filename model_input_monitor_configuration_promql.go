@@ -21,12 +21,12 @@ var _ MappedNullable = &InputMonitorConfigurationPromql{}
 type InputMonitorConfigurationPromql struct {
 	// Threshold monitor over a PromQL query.
 	Type string `json:"type"`
-	// PromQL query, evaluated at the end of each run's window like a Prometheus instant query: a range selector such as `[5m]` reads the 5 minutes ending there. The query must read at least one metric. Conditions read its result as `q1`. The query must aggregate (for example `sum by (service) (...)`): each series its top-level `by (...)` returns becomes a group with its own alert, so each `by` label must be one its series have, and a query without a top-level `by` must return a single series. Put thresholds in `conditions`, not in the query: a top-level comparison such as `> 1` drops the series that fail it, which then read as no data.
+	// PromQL query, evaluated at the end of each run's window like a Prometheus instant query: a range selector such as `[5m]` reads the 5 minutes ending there. The query must read at least one metric. Conditions compare the query's result to their threshold: put any math, such as `* 100` for a percentage, in the query. The query must aggregate (for example `sum by (service) (...)`): each series its top-level `by (...)` returns becomes a group with its own alert, so each `by` label must be one its series have, and a query without a top-level `by` must return a single series. Put thresholds in `conditions`, not in the query: a top-level comparison such as `> 1` drops the series that fail it, which then read as no data.
 	Query string `json:"query"`
 	// Number of consecutive windows, each as long as the query's longest range (`timeframe` on read), that must all meet the conditions before the monitor alerts, per group. 1 or omitted checks a single window, ending at evaluation time. Above 1, the windows sit on whole multiples of that range counted from the Unix epoch: the runs between two multiples all check the same windows. A window that does not meet the conditions breaks the run. A window where the query returns no value for a group breaks the run under `noDataBehavior` `alert` or `resolve`, takes the previous window's result under `keep_last_status`, and counts as 0 under `consider_zero`. When every window is empty (with `keep_last_status`, when the oldest is empty and none breaks the run), `noDataBehavior` applies as for a single window. Above 1, `consecutiveWindows` × that range must not exceed 4320 minutes (3 days).
 	ConsecutiveWindows *int32 `json:"consecutiveWindows,omitempty"`
-	// Threshold conditions evaluated against query and formula results. All listed conditions must match for a non-grouped threshold monitor to alert.
-	Conditions []InputMonitorConfigurationMetricConditionsInner `json:"conditions"`
+	// Threshold conditions, each comparing the PromQL query's result to its threshold. All listed conditions must match for a group to alert.
+	Conditions []InputMonitorConfigurationPromqlConditionsInner `json:"conditions"`
 	// How the monitor updates state when the query returns no value for a group, or no rows at all. `alert` enters no-data alert state, `resolve` resolves, `keep_last_status` preserves the previous state, and `consider_zero` evaluates missing values as zero.
 	NoDataBehavior       string `json:"noDataBehavior"`
 	AdditionalProperties map[string]interface{}
@@ -38,7 +38,7 @@ type _InputMonitorConfigurationPromql InputMonitorConfigurationPromql
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInputMonitorConfigurationPromql(type_ string, query string, conditions []InputMonitorConfigurationMetricConditionsInner, noDataBehavior string) *InputMonitorConfigurationPromql {
+func NewInputMonitorConfigurationPromql(type_ string, query string, conditions []InputMonitorConfigurationPromqlConditionsInner, noDataBehavior string) *InputMonitorConfigurationPromql {
 	this := InputMonitorConfigurationPromql{}
 	this.Type = type_
 	this.Query = query
@@ -136,9 +136,9 @@ func (o *InputMonitorConfigurationPromql) SetConsecutiveWindows(v int32) {
 }
 
 // GetConditions returns the Conditions field value
-func (o *InputMonitorConfigurationPromql) GetConditions() []InputMonitorConfigurationMetricConditionsInner {
+func (o *InputMonitorConfigurationPromql) GetConditions() []InputMonitorConfigurationPromqlConditionsInner {
 	if o == nil {
-		var ret []InputMonitorConfigurationMetricConditionsInner
+		var ret []InputMonitorConfigurationPromqlConditionsInner
 		return ret
 	}
 
@@ -147,7 +147,7 @@ func (o *InputMonitorConfigurationPromql) GetConditions() []InputMonitorConfigur
 
 // GetConditionsOk returns a tuple with the Conditions field value
 // and a boolean to check if the value has been set.
-func (o *InputMonitorConfigurationPromql) GetConditionsOk() ([]InputMonitorConfigurationMetricConditionsInner, bool) {
+func (o *InputMonitorConfigurationPromql) GetConditionsOk() ([]InputMonitorConfigurationPromqlConditionsInner, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -155,7 +155,7 @@ func (o *InputMonitorConfigurationPromql) GetConditionsOk() ([]InputMonitorConfi
 }
 
 // SetConditions sets field value
-func (o *InputMonitorConfigurationPromql) SetConditions(v []InputMonitorConfigurationMetricConditionsInner) {
+func (o *InputMonitorConfigurationPromql) SetConditions(v []InputMonitorConfigurationPromqlConditionsInner) {
 	o.Conditions = v
 }
 

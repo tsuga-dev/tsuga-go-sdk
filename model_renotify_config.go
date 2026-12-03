@@ -14,11 +14,11 @@ import (
 	"fmt"
 )
 
-// checks if the RuleTargetInputSlackRenotifyConfig type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &RuleTargetInputSlackRenotifyConfig{}
+// checks if the RenotifyConfig type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &RenotifyConfig{}
 
-// RuleTargetInputSlackRenotifyConfig Configuration for repeat monitor notifications on this target. If omitted, Tsuga sends only the original notification for each alert transition.
-type RuleTargetInputSlackRenotifyConfig struct {
+// RenotifyConfig Configuration for repeat monitor notifications on this target. If omitted, Tsuga sends only the original notification for each alert transition.
+type RenotifyConfig struct {
 	// Renotification mode. `each` sends repeat notifications for each matching monitor alert that remains in a configured state.
 	Mode string `json:"mode"`
 	// Monitor alert states that trigger repeat notifications while the target remains configured for renotification.
@@ -28,30 +28,30 @@ type RuleTargetInputSlackRenotifyConfig struct {
 	AdditionalProperties    map[string]interface{}
 }
 
-type _RuleTargetInputSlackRenotifyConfig RuleTargetInputSlackRenotifyConfig
+type _RenotifyConfig RenotifyConfig
 
-// NewRuleTargetInputSlackRenotifyConfig instantiates a new RuleTargetInputSlackRenotifyConfig object
+// NewRenotifyConfig instantiates a new RenotifyConfig object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRuleTargetInputSlackRenotifyConfig(mode string, renotificationStates []string, renotifyIntervalMinutes int32) *RuleTargetInputSlackRenotifyConfig {
-	this := RuleTargetInputSlackRenotifyConfig{}
+func NewRenotifyConfig(mode string, renotificationStates []string, renotifyIntervalMinutes int32) *RenotifyConfig {
+	this := RenotifyConfig{}
 	this.Mode = mode
 	this.RenotificationStates = renotificationStates
 	this.RenotifyIntervalMinutes = renotifyIntervalMinutes
 	return &this
 }
 
-// NewRuleTargetInputSlackRenotifyConfigWithDefaults instantiates a new RuleTargetInputSlackRenotifyConfig object
+// NewRenotifyConfigWithDefaults instantiates a new RenotifyConfig object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewRuleTargetInputSlackRenotifyConfigWithDefaults() *RuleTargetInputSlackRenotifyConfig {
-	this := RuleTargetInputSlackRenotifyConfig{}
+func NewRenotifyConfigWithDefaults() *RenotifyConfig {
+	this := RenotifyConfig{}
 	return &this
 }
 
 // GetMode returns the Mode field value
-func (o *RuleTargetInputSlackRenotifyConfig) GetMode() string {
+func (o *RenotifyConfig) GetMode() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -62,7 +62,7 @@ func (o *RuleTargetInputSlackRenotifyConfig) GetMode() string {
 
 // GetModeOk returns a tuple with the Mode field value
 // and a boolean to check if the value has been set.
-func (o *RuleTargetInputSlackRenotifyConfig) GetModeOk() (*string, bool) {
+func (o *RenotifyConfig) GetModeOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -70,12 +70,12 @@ func (o *RuleTargetInputSlackRenotifyConfig) GetModeOk() (*string, bool) {
 }
 
 // SetMode sets field value
-func (o *RuleTargetInputSlackRenotifyConfig) SetMode(v string) {
+func (o *RenotifyConfig) SetMode(v string) {
 	o.Mode = v
 }
 
 // GetRenotificationStates returns the RenotificationStates field value
-func (o *RuleTargetInputSlackRenotifyConfig) GetRenotificationStates() []string {
+func (o *RenotifyConfig) GetRenotificationStates() []string {
 	if o == nil {
 		var ret []string
 		return ret
@@ -86,7 +86,7 @@ func (o *RuleTargetInputSlackRenotifyConfig) GetRenotificationStates() []string 
 
 // GetRenotificationStatesOk returns a tuple with the RenotificationStates field value
 // and a boolean to check if the value has been set.
-func (o *RuleTargetInputSlackRenotifyConfig) GetRenotificationStatesOk() ([]string, bool) {
+func (o *RenotifyConfig) GetRenotificationStatesOk() ([]string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -94,12 +94,12 @@ func (o *RuleTargetInputSlackRenotifyConfig) GetRenotificationStatesOk() ([]stri
 }
 
 // SetRenotificationStates sets field value
-func (o *RuleTargetInputSlackRenotifyConfig) SetRenotificationStates(v []string) {
+func (o *RenotifyConfig) SetRenotificationStates(v []string) {
 	o.RenotificationStates = v
 }
 
 // GetRenotifyIntervalMinutes returns the RenotifyIntervalMinutes field value
-func (o *RuleTargetInputSlackRenotifyConfig) GetRenotifyIntervalMinutes() int32 {
+func (o *RenotifyConfig) GetRenotifyIntervalMinutes() int32 {
 	if o == nil {
 		var ret int32
 		return ret
@@ -110,7 +110,7 @@ func (o *RuleTargetInputSlackRenotifyConfig) GetRenotifyIntervalMinutes() int32 
 
 // GetRenotifyIntervalMinutesOk returns a tuple with the RenotifyIntervalMinutes field value
 // and a boolean to check if the value has been set.
-func (o *RuleTargetInputSlackRenotifyConfig) GetRenotifyIntervalMinutesOk() (*int32, bool) {
+func (o *RenotifyConfig) GetRenotifyIntervalMinutesOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -118,11 +118,11 @@ func (o *RuleTargetInputSlackRenotifyConfig) GetRenotifyIntervalMinutesOk() (*in
 }
 
 // SetRenotifyIntervalMinutes sets field value
-func (o *RuleTargetInputSlackRenotifyConfig) SetRenotifyIntervalMinutes(v int32) {
+func (o *RenotifyConfig) SetRenotifyIntervalMinutes(v int32) {
 	o.RenotifyIntervalMinutes = v
 }
 
-func (o RuleTargetInputSlackRenotifyConfig) MarshalJSON() ([]byte, error) {
+func (o RenotifyConfig) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -130,7 +130,7 @@ func (o RuleTargetInputSlackRenotifyConfig) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o RuleTargetInputSlackRenotifyConfig) ToMap() (map[string]interface{}, error) {
+func (o RenotifyConfig) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["mode"] = o.Mode
 	toSerialize["renotificationStates"] = o.RenotificationStates
@@ -143,7 +143,7 @@ func (o RuleTargetInputSlackRenotifyConfig) ToMap() (map[string]interface{}, err
 	return toSerialize, nil
 }
 
-func (o *RuleTargetInputSlackRenotifyConfig) UnmarshalJSON(data []byte) (err error) {
+func (o *RenotifyConfig) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -167,15 +167,15 @@ func (o *RuleTargetInputSlackRenotifyConfig) UnmarshalJSON(data []byte) (err err
 		}
 	}
 
-	varRuleTargetInputSlackRenotifyConfig := _RuleTargetInputSlackRenotifyConfig{}
+	varRenotifyConfig := _RenotifyConfig{}
 
-	err = json.Unmarshal(data, &varRuleTargetInputSlackRenotifyConfig)
+	err = json.Unmarshal(data, &varRenotifyConfig)
 
 	if err != nil {
 		return err
 	}
 
-	*o = RuleTargetInputSlackRenotifyConfig(varRuleTargetInputSlackRenotifyConfig)
+	*o = RenotifyConfig(varRenotifyConfig)
 
 	additionalProperties := make(map[string]interface{})
 
@@ -189,38 +189,38 @@ func (o *RuleTargetInputSlackRenotifyConfig) UnmarshalJSON(data []byte) (err err
 	return err
 }
 
-type NullableRuleTargetInputSlackRenotifyConfig struct {
-	value *RuleTargetInputSlackRenotifyConfig
+type NullableRenotifyConfig struct {
+	value *RenotifyConfig
 	isSet bool
 }
 
-func (v NullableRuleTargetInputSlackRenotifyConfig) Get() *RuleTargetInputSlackRenotifyConfig {
+func (v NullableRenotifyConfig) Get() *RenotifyConfig {
 	return v.value
 }
 
-func (v *NullableRuleTargetInputSlackRenotifyConfig) Set(val *RuleTargetInputSlackRenotifyConfig) {
+func (v *NullableRenotifyConfig) Set(val *RenotifyConfig) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableRuleTargetInputSlackRenotifyConfig) IsSet() bool {
+func (v NullableRenotifyConfig) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableRuleTargetInputSlackRenotifyConfig) Unset() {
+func (v *NullableRenotifyConfig) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableRuleTargetInputSlackRenotifyConfig(val *RuleTargetInputSlackRenotifyConfig) *NullableRuleTargetInputSlackRenotifyConfig {
-	return &NullableRuleTargetInputSlackRenotifyConfig{value: val, isSet: true}
+func NewNullableRenotifyConfig(val *RenotifyConfig) *NullableRenotifyConfig {
+	return &NullableRenotifyConfig{value: val, isSet: true}
 }
 
-func (v NullableRuleTargetInputSlackRenotifyConfig) MarshalJSON() ([]byte, error) {
+func (v NullableRenotifyConfig) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableRuleTargetInputSlackRenotifyConfig) UnmarshalJSON(src []byte) error {
+func (v *NullableRenotifyConfig) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

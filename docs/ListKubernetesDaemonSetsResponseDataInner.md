@@ -14,6 +14,9 @@ Name | Type | Description | Notes
 **DesiredNodes** | Pointer to **int32** | Number of eligible nodes where the DaemonSet should run a pod. Present when DaemonSet status telemetry is observed. | [optional] 
 **CpuUsageMilli** | Pointer to **float32** | Recent aggregate CPU usage for observed DaemonSet pods, in millicores. Present when CPU usage telemetry is observed. | [optional] 
 **MemoryUsageBytes** | Pointer to **float32** | Recent aggregate memory usage for observed DaemonSet pods, in bytes. Present when memory usage telemetry is observed. | [optional] 
+**LatestRevision** | Pointer to **int32** | Most recently observed status.observedGeneration in the DaemonSet object telemetry of the last 72 hours. Present when DaemonSet object telemetry is observed. | [optional] 
+**LatestRevisionAt** | Pointer to **string** | Earliest observation of the latest revision in the DaemonSet object telemetry of the last 72 hours, so it is capped to 72 hours ago. Present when DaemonSet object telemetry is observed. | [optional] 
+**FaultyReasons** | Pointer to **[]string** | Container status reasons the Kubernetes faulty deployment monitor reported for the latest revision within the last 72 hours. Present only when the latest revision was flagged as faulty. | [optional] 
 
 ## Methods
 
@@ -278,6 +281,81 @@ SetMemoryUsageBytes sets MemoryUsageBytes field to given value.
 `func (o *ListKubernetesDaemonSetsResponseDataInner) HasMemoryUsageBytes() bool`
 
 HasMemoryUsageBytes returns a boolean if a field has been set.
+
+### GetLatestRevision
+
+`func (o *ListKubernetesDaemonSetsResponseDataInner) GetLatestRevision() int32`
+
+GetLatestRevision returns the LatestRevision field if non-nil, zero value otherwise.
+
+### GetLatestRevisionOk
+
+`func (o *ListKubernetesDaemonSetsResponseDataInner) GetLatestRevisionOk() (*int32, bool)`
+
+GetLatestRevisionOk returns a tuple with the LatestRevision field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLatestRevision
+
+`func (o *ListKubernetesDaemonSetsResponseDataInner) SetLatestRevision(v int32)`
+
+SetLatestRevision sets LatestRevision field to given value.
+
+### HasLatestRevision
+
+`func (o *ListKubernetesDaemonSetsResponseDataInner) HasLatestRevision() bool`
+
+HasLatestRevision returns a boolean if a field has been set.
+
+### GetLatestRevisionAt
+
+`func (o *ListKubernetesDaemonSetsResponseDataInner) GetLatestRevisionAt() string`
+
+GetLatestRevisionAt returns the LatestRevisionAt field if non-nil, zero value otherwise.
+
+### GetLatestRevisionAtOk
+
+`func (o *ListKubernetesDaemonSetsResponseDataInner) GetLatestRevisionAtOk() (*string, bool)`
+
+GetLatestRevisionAtOk returns a tuple with the LatestRevisionAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLatestRevisionAt
+
+`func (o *ListKubernetesDaemonSetsResponseDataInner) SetLatestRevisionAt(v string)`
+
+SetLatestRevisionAt sets LatestRevisionAt field to given value.
+
+### HasLatestRevisionAt
+
+`func (o *ListKubernetesDaemonSetsResponseDataInner) HasLatestRevisionAt() bool`
+
+HasLatestRevisionAt returns a boolean if a field has been set.
+
+### GetFaultyReasons
+
+`func (o *ListKubernetesDaemonSetsResponseDataInner) GetFaultyReasons() []string`
+
+GetFaultyReasons returns the FaultyReasons field if non-nil, zero value otherwise.
+
+### GetFaultyReasonsOk
+
+`func (o *ListKubernetesDaemonSetsResponseDataInner) GetFaultyReasonsOk() (*[]string, bool)`
+
+GetFaultyReasonsOk returns a tuple with the FaultyReasons field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFaultyReasons
+
+`func (o *ListKubernetesDaemonSetsResponseDataInner) SetFaultyReasons(v []string)`
+
+SetFaultyReasons sets FaultyReasons field to given value.
+
+### HasFaultyReasons
+
+`func (o *ListKubernetesDaemonSetsResponseDataInner) HasFaultyReasons() bool`
+
+HasFaultyReasons returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

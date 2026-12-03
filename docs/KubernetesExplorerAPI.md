@@ -304,7 +304,7 @@ Name | Type | Description  | Notes
 
 ## ListKubernetesDaemonSets
 
-> ListKubernetesDaemonSetsResponse ListKubernetesDaemonSets(ctx).ClusterId(clusterId).Search(search).SortBy(sortBy).SortDirection(sortDirection).Limit(limit).Offset(offset).Execute()
+> ListKubernetesDaemonSetsResponse ListKubernetesDaemonSets(ctx).ClusterId(clusterId).Search(search).SortBy(sortBy).SortDirection(sortDirection).Limit(limit).Offset(offset).RolloutStatus(rolloutStatus).Execute()
 
 
 
@@ -329,10 +329,11 @@ func main() {
 	sortDirection := "sortDirection_example" // string | Sort direction: ascending or descending. (optional)
 	limit := int32(56) // int32 | Maximum number of items to return in this page. Omit to use the public API default of 100. (optional) (default to 100)
 	offset := int32(56) // int32 | Zero-based index of the first matching item to return. Increase it with `limit` to request later pages. If `limit` is provided without `offset`, the offset defaults to 0. (optional)
+	rolloutStatus := []string{"RolloutStatus_example"} // []string | Restrict results to workloads whose latest revision has any of these rollout statuses: Faulty when the Kubernetes faulty deployment monitor reported it within the last 72 hours, Healthy otherwise. Workloads without an observed revision match neither. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.KubernetesExplorerAPI.ListKubernetesDaemonSets(context.Background()).ClusterId(clusterId).Search(search).SortBy(sortBy).SortDirection(sortDirection).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.KubernetesExplorerAPI.ListKubernetesDaemonSets(context.Background()).ClusterId(clusterId).Search(search).SortBy(sortBy).SortDirection(sortDirection).Limit(limit).Offset(offset).RolloutStatus(rolloutStatus).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `KubernetesExplorerAPI.ListKubernetesDaemonSets``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -359,6 +360,7 @@ Name | Type | Description  | Notes
  **sortDirection** | **string** | Sort direction: ascending or descending. | 
  **limit** | **int32** | Maximum number of items to return in this page. Omit to use the public API default of 100. | [default to 100]
  **offset** | **int32** | Zero-based index of the first matching item to return. Increase it with &#x60;limit&#x60; to request later pages. If &#x60;limit&#x60; is provided without &#x60;offset&#x60;, the offset defaults to 0. | 
+ **rolloutStatus** | **[]string** | Restrict results to workloads whose latest revision has any of these rollout statuses: Faulty when the Kubernetes faulty deployment monitor reported it within the last 72 hours, Healthy otherwise. Workloads without an observed revision match neither. | 
 
 ### Return type
 
@@ -380,7 +382,7 @@ Name | Type | Description  | Notes
 
 ## ListKubernetesDeployments
 
-> ListKubernetesDeploymentsResponse ListKubernetesDeployments(ctx).ClusterId(clusterId).Search(search).SortBy(sortBy).SortDirection(sortDirection).Limit(limit).Offset(offset).Execute()
+> ListKubernetesDeploymentsResponse ListKubernetesDeployments(ctx).ClusterId(clusterId).Search(search).SortBy(sortBy).SortDirection(sortDirection).Limit(limit).Offset(offset).RolloutStatus(rolloutStatus).Execute()
 
 
 
@@ -405,10 +407,11 @@ func main() {
 	sortDirection := "sortDirection_example" // string | Sort direction: ascending or descending. (optional)
 	limit := int32(56) // int32 | Maximum number of items to return in this page. Omit to use the public API default of 100. (optional) (default to 100)
 	offset := int32(56) // int32 | Zero-based index of the first matching item to return. Increase it with `limit` to request later pages. If `limit` is provided without `offset`, the offset defaults to 0. (optional)
+	rolloutStatus := []string{"RolloutStatus_example"} // []string | Restrict results to workloads whose latest revision has any of these rollout statuses: Faulty when the Kubernetes faulty deployment monitor reported it within the last 72 hours, Healthy otherwise. Workloads without an observed revision match neither. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.KubernetesExplorerAPI.ListKubernetesDeployments(context.Background()).ClusterId(clusterId).Search(search).SortBy(sortBy).SortDirection(sortDirection).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.KubernetesExplorerAPI.ListKubernetesDeployments(context.Background()).ClusterId(clusterId).Search(search).SortBy(sortBy).SortDirection(sortDirection).Limit(limit).Offset(offset).RolloutStatus(rolloutStatus).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `KubernetesExplorerAPI.ListKubernetesDeployments``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -435,6 +438,7 @@ Name | Type | Description  | Notes
  **sortDirection** | **string** | Sort direction: ascending or descending. | 
  **limit** | **int32** | Maximum number of items to return in this page. Omit to use the public API default of 100. | [default to 100]
  **offset** | **int32** | Zero-based index of the first matching item to return. Increase it with &#x60;limit&#x60; to request later pages. If &#x60;limit&#x60; is provided without &#x60;offset&#x60;, the offset defaults to 0. | 
+ **rolloutStatus** | **[]string** | Restrict results to workloads whose latest revision has any of these rollout statuses: Faulty when the Kubernetes faulty deployment monitor reported it within the last 72 hours, Healthy otherwise. Workloads without an observed revision match neither. | 
 
 ### Return type
 
@@ -764,7 +768,7 @@ Name | Type | Description  | Notes
 
 ## ListKubernetesStatefulSets
 
-> ListKubernetesStatefulSetsResponse ListKubernetesStatefulSets(ctx).ClusterId(clusterId).Search(search).SortBy(sortBy).SortDirection(sortDirection).Limit(limit).Offset(offset).Execute()
+> ListKubernetesStatefulSetsResponse ListKubernetesStatefulSets(ctx).ClusterId(clusterId).Search(search).SortBy(sortBy).SortDirection(sortDirection).Limit(limit).Offset(offset).RolloutStatus(rolloutStatus).Execute()
 
 
 
@@ -789,10 +793,11 @@ func main() {
 	sortDirection := "sortDirection_example" // string | Sort direction: ascending or descending. (optional)
 	limit := int32(56) // int32 | Maximum number of items to return in this page. Omit to use the public API default of 100. (optional) (default to 100)
 	offset := int32(56) // int32 | Zero-based index of the first matching item to return. Increase it with `limit` to request later pages. If `limit` is provided without `offset`, the offset defaults to 0. (optional)
+	rolloutStatus := []string{"RolloutStatus_example"} // []string | Restrict results to workloads whose latest revision has any of these rollout statuses: Faulty when the Kubernetes faulty deployment monitor reported it within the last 72 hours, Healthy otherwise. Workloads without an observed revision match neither. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.KubernetesExplorerAPI.ListKubernetesStatefulSets(context.Background()).ClusterId(clusterId).Search(search).SortBy(sortBy).SortDirection(sortDirection).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.KubernetesExplorerAPI.ListKubernetesStatefulSets(context.Background()).ClusterId(clusterId).Search(search).SortBy(sortBy).SortDirection(sortDirection).Limit(limit).Offset(offset).RolloutStatus(rolloutStatus).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `KubernetesExplorerAPI.ListKubernetesStatefulSets``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -819,6 +824,7 @@ Name | Type | Description  | Notes
  **sortDirection** | **string** | Sort direction: ascending or descending. | 
  **limit** | **int32** | Maximum number of items to return in this page. Omit to use the public API default of 100. | [default to 100]
  **offset** | **int32** | Zero-based index of the first matching item to return. Increase it with &#x60;limit&#x60; to request later pages. If &#x60;limit&#x60; is provided without &#x60;offset&#x60;, the offset defaults to 0. | 
+ **rolloutStatus** | **[]string** | Restrict results to workloads whose latest revision has any of these rollout statuses: Faulty when the Kubernetes faulty deployment monitor reported it within the last 72 hours, Healthy otherwise. Workloads without an observed revision match neither. | 
 
 ### Return type
 

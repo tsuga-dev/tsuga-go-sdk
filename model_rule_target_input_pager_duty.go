@@ -22,8 +22,8 @@ type RuleTargetInputPagerDuty struct {
 	// PagerDuty target backed by a configured PagerDuty integration.
 	Type string `json:"type"`
 	// Identifier of the PagerDuty integration to use
-	IntegrationId        string                              `json:"integrationId"`
-	RenotifyConfig       *RuleTargetInputSlackRenotifyConfig `json:"renotifyConfig,omitempty"`
+	IntegrationId        string               `json:"integrationId"`
+	RenotifyConfig       *InputRenotifyConfig `json:"renotifyConfig,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -97,9 +97,9 @@ func (o *RuleTargetInputPagerDuty) SetIntegrationId(v string) {
 }
 
 // GetRenotifyConfig returns the RenotifyConfig field value if set, zero value otherwise.
-func (o *RuleTargetInputPagerDuty) GetRenotifyConfig() RuleTargetInputSlackRenotifyConfig {
+func (o *RuleTargetInputPagerDuty) GetRenotifyConfig() InputRenotifyConfig {
 	if o == nil || IsNil(o.RenotifyConfig) {
-		var ret RuleTargetInputSlackRenotifyConfig
+		var ret InputRenotifyConfig
 		return ret
 	}
 	return *o.RenotifyConfig
@@ -107,7 +107,7 @@ func (o *RuleTargetInputPagerDuty) GetRenotifyConfig() RuleTargetInputSlackRenot
 
 // GetRenotifyConfigOk returns a tuple with the RenotifyConfig field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RuleTargetInputPagerDuty) GetRenotifyConfigOk() (*RuleTargetInputSlackRenotifyConfig, bool) {
+func (o *RuleTargetInputPagerDuty) GetRenotifyConfigOk() (*InputRenotifyConfig, bool) {
 	if o == nil || IsNil(o.RenotifyConfig) {
 		return nil, false
 	}
@@ -123,8 +123,8 @@ func (o *RuleTargetInputPagerDuty) HasRenotifyConfig() bool {
 	return false
 }
 
-// SetRenotifyConfig gets a reference to the given RuleTargetInputSlackRenotifyConfig and assigns it to the RenotifyConfig field.
-func (o *RuleTargetInputPagerDuty) SetRenotifyConfig(v RuleTargetInputSlackRenotifyConfig) {
+// SetRenotifyConfig gets a reference to the given InputRenotifyConfig and assigns it to the RenotifyConfig field.
+func (o *RuleTargetInputPagerDuty) SetRenotifyConfig(v InputRenotifyConfig) {
 	o.RenotifyConfig = &v
 }
 

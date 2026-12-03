@@ -33,7 +33,7 @@ import (
 )
 
 func main() {
-	createRetentionPolicyRequest := *openapiclient.NewCreateRetentionPolicyRequest("DataSource_example", int32(123), false) // CreateRetentionPolicyRequest | Retention policy create or update request. Provide the telemetry signal, retention duration, enabled state, and optional environment or team scope.
+	createRetentionPolicyRequest := *openapiclient.NewCreateRetentionPolicyRequest("DataSource_example", int32(123), false) // CreateRetentionPolicyRequest | Retention policy create or update request. Provide the telemetry signal, retention duration, enabled state, and optional environment or team scope. A team scope also requires an environment.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -58,7 +58,7 @@ Other parameters are passed through a pointer to a apiCreateRetentionPolicyReque
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **createRetentionPolicyRequest** | [**CreateRetentionPolicyRequest**](CreateRetentionPolicyRequest.md) | Retention policy create or update request. Provide the telemetry signal, retention duration, enabled state, and optional environment or team scope. | 
+ **createRetentionPolicyRequest** | [**CreateRetentionPolicyRequest**](CreateRetentionPolicyRequest.md) | Retention policy create or update request. Provide the telemetry signal, retention duration, enabled state, and optional environment or team scope. A team scope also requires an environment. | 
 
 ### Return type
 
@@ -301,7 +301,7 @@ import (
 
 func main() {
 	id := "id_example" // string | Identifier of the retention policy to update. Use the `id` returned by retention policy list, get, or create responses.
-	updateRetentionPolicyRequest := *openapiclient.NewUpdateRetentionPolicyRequest("DataSource_example", int32(123), false) // UpdateRetentionPolicyRequest | Retention policy create or update request. Provide the telemetry signal, retention duration, enabled state, and optional environment or team scope.
+	updateRetentionPolicyRequest := *openapiclient.NewUpdateRetentionPolicyRequest("DataSource_example", int32(123), false) // UpdateRetentionPolicyRequest | Retention policy create or update request. Provide the telemetry signal, retention duration, enabled state, and optional environment or team scope. A team scope also requires an environment.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -331,7 +331,7 @@ Other parameters are passed through a pointer to a apiUpdateRetentionPolicyReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **updateRetentionPolicyRequest** | [**UpdateRetentionPolicyRequest**](UpdateRetentionPolicyRequest.md) | Retention policy create or update request. Provide the telemetry signal, retention duration, enabled state, and optional environment or team scope. | 
+ **updateRetentionPolicyRequest** | [**UpdateRetentionPolicyRequest**](UpdateRetentionPolicyRequest.md) | Retention policy create or update request. Provide the telemetry signal, retention duration, enabled state, and optional environment or team scope. A team scope also requires an environment. | 
 
 ### Return type
 

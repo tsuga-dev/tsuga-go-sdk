@@ -12,6 +12,9 @@ Name | Type | Description | Notes
 **Pods** | Pointer to **int32** | Number of observed pods associated with the StatefulSet. Present when pod telemetry and workload attributes are observed. | [optional] 
 **CpuUsageMilli** | Pointer to **float32** | Recent aggregate CPU usage for observed StatefulSet pods, in millicores. Present when CPU usage telemetry is observed. | [optional] 
 **MemoryUsageBytes** | Pointer to **float32** | Recent aggregate memory usage for observed StatefulSet pods, in bytes. Present when memory usage telemetry is observed. | [optional] 
+**LatestRevision** | Pointer to **string** | Most recently observed status.updateRevision in the StatefulSet object telemetry of the last 72 hours. Present when StatefulSet object telemetry is observed. | [optional] 
+**LatestRevisionAt** | Pointer to **string** | When the latest revision went live: its earliest observation in the StatefulSet object telemetry of the last 72 hours, or the last observation of the revision it replaced when a rollback brought it back. Capped to 72 hours ago. Present when StatefulSet object telemetry is observed. | [optional] 
+**FaultyReasons** | Pointer to **[]string** | Container status reasons the Kubernetes faulty deployment monitor reported for the latest revision within the last 72 hours. Present only when the latest revision was flagged as faulty. | [optional] 
 
 ## Methods
 
@@ -226,6 +229,81 @@ SetMemoryUsageBytes sets MemoryUsageBytes field to given value.
 `func (o *ListKubernetesStatefulSetsResponseDataInner) HasMemoryUsageBytes() bool`
 
 HasMemoryUsageBytes returns a boolean if a field has been set.
+
+### GetLatestRevision
+
+`func (o *ListKubernetesStatefulSetsResponseDataInner) GetLatestRevision() string`
+
+GetLatestRevision returns the LatestRevision field if non-nil, zero value otherwise.
+
+### GetLatestRevisionOk
+
+`func (o *ListKubernetesStatefulSetsResponseDataInner) GetLatestRevisionOk() (*string, bool)`
+
+GetLatestRevisionOk returns a tuple with the LatestRevision field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLatestRevision
+
+`func (o *ListKubernetesStatefulSetsResponseDataInner) SetLatestRevision(v string)`
+
+SetLatestRevision sets LatestRevision field to given value.
+
+### HasLatestRevision
+
+`func (o *ListKubernetesStatefulSetsResponseDataInner) HasLatestRevision() bool`
+
+HasLatestRevision returns a boolean if a field has been set.
+
+### GetLatestRevisionAt
+
+`func (o *ListKubernetesStatefulSetsResponseDataInner) GetLatestRevisionAt() string`
+
+GetLatestRevisionAt returns the LatestRevisionAt field if non-nil, zero value otherwise.
+
+### GetLatestRevisionAtOk
+
+`func (o *ListKubernetesStatefulSetsResponseDataInner) GetLatestRevisionAtOk() (*string, bool)`
+
+GetLatestRevisionAtOk returns a tuple with the LatestRevisionAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLatestRevisionAt
+
+`func (o *ListKubernetesStatefulSetsResponseDataInner) SetLatestRevisionAt(v string)`
+
+SetLatestRevisionAt sets LatestRevisionAt field to given value.
+
+### HasLatestRevisionAt
+
+`func (o *ListKubernetesStatefulSetsResponseDataInner) HasLatestRevisionAt() bool`
+
+HasLatestRevisionAt returns a boolean if a field has been set.
+
+### GetFaultyReasons
+
+`func (o *ListKubernetesStatefulSetsResponseDataInner) GetFaultyReasons() []string`
+
+GetFaultyReasons returns the FaultyReasons field if non-nil, zero value otherwise.
+
+### GetFaultyReasonsOk
+
+`func (o *ListKubernetesStatefulSetsResponseDataInner) GetFaultyReasonsOk() (*[]string, bool)`
+
+GetFaultyReasonsOk returns a tuple with the FaultyReasons field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFaultyReasons
+
+`func (o *ListKubernetesStatefulSetsResponseDataInner) SetFaultyReasons(v []string)`
+
+SetFaultyReasons sets FaultyReasons field to given value.
+
+### HasFaultyReasons
+
+`func (o *ListKubernetesStatefulSetsResponseDataInner) HasFaultyReasons() bool`
+
+HasFaultyReasons returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

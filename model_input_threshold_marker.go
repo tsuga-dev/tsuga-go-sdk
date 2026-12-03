@@ -14,149 +14,115 @@ import (
 	"fmt"
 )
 
-// checks if the InputThresholdMarker type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &InputThresholdMarker{}
-
-// InputThresholdMarker Marker line drawn across the chart at a fixed value, colored by its level.
+// InputThresholdMarker - Threshold marker drawn on the chart: a line at `value`, or a band between `min` and `max` that runs to the edge of the chart on a side without a bound.
 type InputThresholdMarker struct {
-	// Y-axis value where the threshold marker is placed
-	Value float32 `json:"value"`
-	// Level applied to the threshold marker
-	Level                string `json:"level"`
-	AdditionalProperties map[string]interface{}
+	InputThresholdLineMarker  *InputThresholdLineMarker
+	InputThresholdRangeMarker *InputThresholdRangeMarker
 }
 
-type _InputThresholdMarker InputThresholdMarker
-
-// NewInputThresholdMarker instantiates a new InputThresholdMarker object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewInputThresholdMarker(value float32, level string) *InputThresholdMarker {
-	this := InputThresholdMarker{}
-	this.Value = value
-	this.Level = level
-	return &this
-}
-
-// NewInputThresholdMarkerWithDefaults instantiates a new InputThresholdMarker object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewInputThresholdMarkerWithDefaults() *InputThresholdMarker {
-	this := InputThresholdMarker{}
-	return &this
-}
-
-// GetValue returns the Value field value
-func (o *InputThresholdMarker) GetValue() float32 {
-	if o == nil {
-		var ret float32
-		return ret
+// InputThresholdLineMarkerAsInputThresholdMarker is a convenience function that returns InputThresholdLineMarker wrapped in InputThresholdMarker
+func InputThresholdLineMarkerAsInputThresholdMarker(v *InputThresholdLineMarker) InputThresholdMarker {
+	return InputThresholdMarker{
+		InputThresholdLineMarker: v,
 	}
-
-	return o.Value
 }
 
-// GetValueOk returns a tuple with the Value field value
-// and a boolean to check if the value has been set.
-func (o *InputThresholdMarker) GetValueOk() (*float32, bool) {
-	if o == nil {
-		return nil, false
+// InputThresholdRangeMarkerAsInputThresholdMarker is a convenience function that returns InputThresholdRangeMarker wrapped in InputThresholdMarker
+func InputThresholdRangeMarkerAsInputThresholdMarker(v *InputThresholdRangeMarker) InputThresholdMarker {
+	return InputThresholdMarker{
+		InputThresholdRangeMarker: v,
 	}
-	return &o.Value, true
 }
 
-// SetValue sets field value
-func (o *InputThresholdMarker) SetValue(v float32) {
-	o.Value = v
-}
-
-// GetLevel returns the Level field value
-func (o *InputThresholdMarker) GetLevel() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Level
-}
-
-// GetLevelOk returns a tuple with the Level field value
-// and a boolean to check if the value has been set.
-func (o *InputThresholdMarker) GetLevelOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Level, true
-}
-
-// SetLevel sets field value
-func (o *InputThresholdMarker) SetLevel(v string) {
-	o.Level = v
-}
-
-func (o InputThresholdMarker) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
-	if err != nil {
-		return []byte{}, err
-	}
-	return json.Marshal(toSerialize)
-}
-
-func (o InputThresholdMarker) ToMap() (map[string]interface{}, error) {
-	toSerialize := map[string]interface{}{}
-	toSerialize["value"] = o.Value
-	toSerialize["level"] = o.Level
-
-	for key, value := range o.AdditionalProperties {
-		toSerialize[key] = value
-	}
-
-	return toSerialize, nil
-}
-
-func (o *InputThresholdMarker) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"value",
-		"level",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err
-	}
-
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
+// Unmarshal JSON data into one of the pointers in the struct
+func (dst *InputThresholdMarker) UnmarshalJSON(data []byte) error {
+	var err error
+	match := 0
+	// try to unmarshal data into InputThresholdLineMarker
+	err = json.Unmarshal(data, &dst.InputThresholdLineMarker)
+	if err == nil {
+		jsonInputThresholdLineMarker, _ := json.Marshal(dst.InputThresholdLineMarker)
+		if string(jsonInputThresholdLineMarker) == "{}" { // empty struct
+			dst.InputThresholdLineMarker = nil
+		} else {
+			match++
 		}
+	} else {
+		dst.InputThresholdLineMarker = nil
 	}
 
-	varInputThresholdMarker := _InputThresholdMarker{}
-
-	err = json.Unmarshal(data, &varInputThresholdMarker)
-
-	if err != nil {
-		return err
+	// try to unmarshal data into InputThresholdRangeMarker
+	err = json.Unmarshal(data, &dst.InputThresholdRangeMarker)
+	if err == nil {
+		jsonInputThresholdRangeMarker, _ := json.Marshal(dst.InputThresholdRangeMarker)
+		if string(jsonInputThresholdRangeMarker) == "{}" { // empty struct
+			dst.InputThresholdRangeMarker = nil
+		} else {
+			match++
+		}
+	} else {
+		dst.InputThresholdRangeMarker = nil
 	}
 
-	*o = InputThresholdMarker(varInputThresholdMarker)
+	if match > 1 { // more than 1 match
+		// reset to nil
+		dst.InputThresholdLineMarker = nil
+		dst.InputThresholdRangeMarker = nil
 
-	additionalProperties := make(map[string]interface{})
+		return fmt.Errorf("data matches more than one schema in oneOf(InputThresholdMarker)")
+	} else if match == 1 {
+		return nil // exactly one match
+	} else { // no match
+		if err != nil {
+			return fmt.Errorf("data failed to match schemas in oneOf(InputThresholdMarker): %v", err)
+		}
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "value")
-		delete(additionalProperties, "level")
-		o.AdditionalProperties = additionalProperties
+		return fmt.Errorf("data failed to match schemas in oneOf(InputThresholdMarker)")
+	}
+}
+
+// Marshal data from the first non-nil pointers in the struct to JSON
+func (src InputThresholdMarker) MarshalJSON() ([]byte, error) {
+	if src.InputThresholdLineMarker != nil {
+		return json.Marshal(&src.InputThresholdLineMarker)
 	}
 
-	return err
+	if src.InputThresholdRangeMarker != nil {
+		return json.Marshal(&src.InputThresholdRangeMarker)
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// Get the actual instance
+func (obj *InputThresholdMarker) GetActualInstance() interface{} {
+	if obj == nil {
+		return nil
+	}
+	if obj.InputThresholdLineMarker != nil {
+		return obj.InputThresholdLineMarker
+	}
+
+	if obj.InputThresholdRangeMarker != nil {
+		return obj.InputThresholdRangeMarker
+	}
+
+	// all schemas are nil
+	return nil
+}
+
+// Get the actual instance value
+func (obj InputThresholdMarker) GetActualInstanceValue() interface{} {
+	if obj.InputThresholdLineMarker != nil {
+		return *obj.InputThresholdLineMarker
+	}
+
+	if obj.InputThresholdRangeMarker != nil {
+		return *obj.InputThresholdRangeMarker
+	}
+
+	// all schemas are nil
+	return nil
 }
 
 type NullableInputThresholdMarker struct {

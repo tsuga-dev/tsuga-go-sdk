@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **Normalizer** | Pointer to [**Normalizer**](Normalizer.md) |  | [optional] 
 **Precision** | Pointer to [**GraphVisualizationQueryValueConnectionPrecision**](GraphVisualizationQueryValueConnectionPrecision.md) |  | [optional] 
 **Sections** | [**[]TimelineSection**](TimelineSection.md) | Rules that assign each time bucket to a state. Among the sections whose condition the value matches, the one whose &#x60;value&#x60; is closest to it applies, so &#x60;&gt; 5&#x60; overrides &#x60;&gt; 0&#x60; above 5 regardless of order. &#x60;not_equal&#x60; sections apply only when nothing else matches, and ties go to the earlier section. Buckets that match no section are shown in a neutral color. | 
+**ShouldFillEmptyBuckets** | Pointer to **bool** | When true, shows each time bucket without a value in the state of the closest earlier bucket that has one, up to the end of the time range. Buckets before the first value stay empty. Defaults to &#x60;false&#x60;. While it is on, a source that stops reporting keeps showing its last state. | [optional] 
 **LegendMode** | Pointer to **string** | Controls whether and how the widget displays legend or series details (e.g. table, legend-only, or no legend) | [optional] 
 
 ## Methods
@@ -316,6 +317,31 @@ and a boolean to check if the value has been set.
 
 SetSections sets Sections field to given value.
 
+
+### GetShouldFillEmptyBuckets
+
+`func (o *GraphVisualizationTimeline) GetShouldFillEmptyBuckets() bool`
+
+GetShouldFillEmptyBuckets returns the ShouldFillEmptyBuckets field if non-nil, zero value otherwise.
+
+### GetShouldFillEmptyBucketsOk
+
+`func (o *GraphVisualizationTimeline) GetShouldFillEmptyBucketsOk() (*bool, bool)`
+
+GetShouldFillEmptyBucketsOk returns a tuple with the ShouldFillEmptyBuckets field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetShouldFillEmptyBuckets
+
+`func (o *GraphVisualizationTimeline) SetShouldFillEmptyBuckets(v bool)`
+
+SetShouldFillEmptyBuckets sets ShouldFillEmptyBuckets field to given value.
+
+### HasShouldFillEmptyBuckets
+
+`func (o *GraphVisualizationTimeline) HasShouldFillEmptyBuckets() bool`
+
+HasShouldFillEmptyBuckets returns a boolean if a field has been set.
 
 ### GetLegendMode
 

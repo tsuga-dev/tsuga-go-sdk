@@ -469,6 +469,7 @@ docs/InputMetricsParseAttributeProcessorParams.md
 docs/InputMetricsProcessorCategory.md
 docs/InputMetricsProcessorFormatString.md
 docs/InputMonitorAggregationQuery.md
+docs/InputMonitorAggregationQueryFill.md
 docs/InputMonitorConfigurationAnomalyLog.md
 docs/InputMonitorConfigurationAnomalyLogCondition.md
 docs/InputMonitorConfigurationAnomalyMetric.md
@@ -488,6 +489,7 @@ docs/InputMonitorConfigurationMetric.md
 docs/InputMonitorConfigurationMetricConditionsInner.md
 docs/InputMonitorConfigurationMetricGroupByFieldsInner.md
 docs/InputMonitorConfigurationPromql.md
+docs/InputMonitorConfigurationPromqlConditionsInner.md
 docs/InputMonitorConfigurationRum.md
 docs/InputMonitorConfigurationTrace.md
 docs/InputNormalizer.md
@@ -533,6 +535,7 @@ docs/InputProcessorParseGrok.md
 docs/InputProcessorParseKeyValue.md
 docs/InputProcessorParseUrl.md
 docs/InputProcessorParseUserAgent.md
+docs/InputRenotifyConfig.md
 docs/InputRumProcessor.md
 docs/InputRumProcessorAnyOf.md
 docs/InputRumProcessorAnyOfParams.md
@@ -557,7 +560,9 @@ docs/InputTeamsFilterAllTeams.md
 docs/InputTeamsFilterSpecificTeams.md
 docs/InputTelemetryTagPolicy.md
 docs/InputThresholdAlert.md
+docs/InputThresholdLineMarker.md
 docs/InputThresholdMarker.md
+docs/InputThresholdRangeMarker.md
 docs/InputTimeRange.md
 docs/InputTimeSliceSloConfiguration.md
 docs/InputTimelineSection.md
@@ -897,6 +902,7 @@ docs/Queue.md
 docs/QueuesAPI.md
 docs/RemoveUserFromTeamRequest.md
 docs/RemoveUserFromTeamResponse.md
+docs/RenotifyConfig.md
 docs/ResponseMetadata.md
 docs/ResponseMetadataPagination.md
 docs/RetentionPoliciesAPI.md
@@ -913,7 +919,6 @@ docs/RuleTargetConfigMicrosoftTeams.md
 docs/RuleTargetConfigPagerDuty.md
 docs/RuleTargetConfigServiceNow.md
 docs/RuleTargetConfigSlack.md
-docs/RuleTargetConfigSlackRenotifyConfig.md
 docs/RuleTargetConfigSquadcast.md
 docs/RuleTargetConfigWebhook.md
 docs/RuleTargetInputEmail.md
@@ -925,7 +930,6 @@ docs/RuleTargetInputMicrosoftTeams.md
 docs/RuleTargetInputPagerDuty.md
 docs/RuleTargetInputServiceNow.md
 docs/RuleTargetInputSlack.md
-docs/RuleTargetInputSlackRenotifyConfig.md
 docs/RuleTargetInputSquadcast.md
 docs/RuleTargetInputWebhook.md
 docs/RuleTargetsInner.md
@@ -982,6 +986,7 @@ docs/SpanRoute.md
 docs/SpanRoutesAPI.md
 docs/SummarizeTraceResponse.md
 docs/SummarizeTraceResponseData.md
+docs/SummarizeTraceResponseDataSpansInner.md
 docs/TableColumn.md
 docs/TableDefaultSorting.md
 docs/Tag.md
@@ -1000,7 +1005,9 @@ docs/TeamsFilterAllTeams.md
 docs/TeamsFilterSpecificTeams.md
 docs/TelemetryTagPolicy.md
 docs/ThresholdAlert.md
+docs/ThresholdLineMarker.md
 docs/ThresholdMarker.md
+docs/ThresholdRangeMarker.md
 docs/TimeSliceSloConfiguration.md
 docs/TimeSliceSloConfigurationThreshold.md
 docs/TimelineSection.md
@@ -1496,6 +1503,7 @@ model_input_metrics_parse_attribute_processor_params.go
 model_input_metrics_processor_category.go
 model_input_metrics_processor_format_string.go
 model_input_monitor_aggregation_query.go
+model_input_monitor_aggregation_query_fill.go
 model_input_monitor_configuration_anomaly_log.go
 model_input_monitor_configuration_anomaly_log_condition.go
 model_input_monitor_configuration_anomaly_metric.go
@@ -1515,6 +1523,7 @@ model_input_monitor_configuration_metric.go
 model_input_monitor_configuration_metric_conditions_inner.go
 model_input_monitor_configuration_metric_group_by_fields_inner.go
 model_input_monitor_configuration_promql.go
+model_input_monitor_configuration_promql_conditions_inner.go
 model_input_monitor_configuration_rum.go
 model_input_monitor_configuration_trace.go
 model_input_normalizer.go
@@ -1560,6 +1569,7 @@ model_input_processor_parse_grok.go
 model_input_processor_parse_key_value.go
 model_input_processor_parse_url.go
 model_input_processor_parse_user_agent.go
+model_input_renotify_config.go
 model_input_rum_processor.go
 model_input_rum_processor_any_of.go
 model_input_rum_processor_any_of_params.go
@@ -1584,7 +1594,9 @@ model_input_teams_filter_all_teams.go
 model_input_teams_filter_specific_teams.go
 model_input_telemetry_tag_policy.go
 model_input_threshold_alert.go
+model_input_threshold_line_marker.go
 model_input_threshold_marker.go
+model_input_threshold_range_marker.go
 model_input_time_range.go
 model_input_time_slice_slo_configuration.go
 model_input_timeline_section.go
@@ -1906,6 +1918,7 @@ model_query_slos_response.go
 model_queue.go
 model_remove_user_from_team_request.go
 model_remove_user_from_team_response.go
+model_renotify_config.go
 model_response_metadata.go
 model_response_metadata_pagination.go
 model_retention_policy.go
@@ -1920,7 +1933,6 @@ model_rule_target_config_microsoft_teams.go
 model_rule_target_config_pager_duty.go
 model_rule_target_config_service_now.go
 model_rule_target_config_slack.go
-model_rule_target_config_slack_renotify_config.go
 model_rule_target_config_squadcast.go
 model_rule_target_config_webhook.go
 model_rule_target_input_email.go
@@ -1932,7 +1944,6 @@ model_rule_target_input_microsoft_teams.go
 model_rule_target_input_pager_duty.go
 model_rule_target_input_service_now.go
 model_rule_target_input_slack.go
-model_rule_target_input_slack_renotify_config.go
 model_rule_target_input_squadcast.go
 model_rule_target_input_webhook.go
 model_rule_targets_inner.go
@@ -1983,6 +1994,7 @@ model_slo_widget_organize_by_team.go
 model_span_route.go
 model_summarize_trace_response.go
 model_summarize_trace_response_data.go
+model_summarize_trace_response_data_spans_inner.go
 model_table_column.go
 model_table_default_sorting.go
 model_tag.go
@@ -1998,7 +2010,9 @@ model_teams_filter_all_teams.go
 model_teams_filter_specific_teams.go
 model_telemetry_tag_policy.go
 model_threshold_alert.go
+model_threshold_line_marker.go
 model_threshold_marker.go
+model_threshold_range_marker.go
 model_time_slice_slo_configuration.go
 model_time_slice_slo_configuration_threshold.go
 model_timeline_section.go

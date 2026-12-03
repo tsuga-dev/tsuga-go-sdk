@@ -23,7 +23,7 @@ type RetentionPoliciesAPI interface {
 	/*
 		CreateRetentionPolicy Method for CreateRetentionPolicy
 
-		Creates a retention policy row for a telemetry signal, optionally scoped to an environment or team. Only one policy may exist per combination of data source, environment, and team; creating a duplicate combination fails.
+		Creates a retention policy row for a telemetry signal, optionally scoped to an environment or to a team within an environment. Only one policy may exist per combination of data source, environment, and team; creating a duplicate combination fails.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@return RetentionPoliciesAPICreateRetentionPolicyRequest
@@ -103,7 +103,7 @@ type RetentionPoliciesAPICreateRetentionPolicyRequest struct {
 	createRetentionPolicyRequest *CreateRetentionPolicyRequest
 }
 
-// Retention policy create or update request. Provide the telemetry signal, retention duration, enabled state, and optional environment or team scope.
+// Retention policy create or update request. Provide the telemetry signal, retention duration, enabled state, and optional environment or team scope. A team scope also requires an environment.
 func (r RetentionPoliciesAPICreateRetentionPolicyRequest) CreateRetentionPolicyRequest(createRetentionPolicyRequest CreateRetentionPolicyRequest) RetentionPoliciesAPICreateRetentionPolicyRequest {
 	r.createRetentionPolicyRequest = &createRetentionPolicyRequest
 	return r
@@ -116,7 +116,7 @@ func (r RetentionPoliciesAPICreateRetentionPolicyRequest) Execute() (*CreateRete
 /*
 CreateRetentionPolicy Method for CreateRetentionPolicy
 
-Creates a retention policy row for a telemetry signal, optionally scoped to an environment or team. Only one policy may exist per combination of data source, environment, and team; creating a duplicate combination fails.
+Creates a retention policy row for a telemetry signal, optionally scoped to an environment or to a team within an environment. Only one policy may exist per combination of data source, environment, and team; creating a duplicate combination fails.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return RetentionPoliciesAPICreateRetentionPolicyRequest
@@ -620,7 +620,7 @@ type RetentionPoliciesAPIUpdateRetentionPolicyRequest struct {
 	updateRetentionPolicyRequest *UpdateRetentionPolicyRequest
 }
 
-// Retention policy create or update request. Provide the telemetry signal, retention duration, enabled state, and optional environment or team scope.
+// Retention policy create or update request. Provide the telemetry signal, retention duration, enabled state, and optional environment or team scope. A team scope also requires an environment.
 func (r RetentionPoliciesAPIUpdateRetentionPolicyRequest) UpdateRetentionPolicyRequest(updateRetentionPolicyRequest UpdateRetentionPolicyRequest) RetentionPoliciesAPIUpdateRetentionPolicyRequest {
 	r.updateRetentionPolicyRequest = &updateRetentionPolicyRequest
 	return r

@@ -22,8 +22,8 @@ type RuleTargetInputEmail struct {
 	// Email target that sends directly to the listed addresses and does not require an integration.
 	Type string `json:"type"`
 	// Email addresses that will receive the alert
-	Addresses            []string                            `json:"addresses"`
-	RenotifyConfig       *RuleTargetInputSlackRenotifyConfig `json:"renotifyConfig,omitempty"`
+	Addresses            []string             `json:"addresses"`
+	RenotifyConfig       *InputRenotifyConfig `json:"renotifyConfig,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -97,9 +97,9 @@ func (o *RuleTargetInputEmail) SetAddresses(v []string) {
 }
 
 // GetRenotifyConfig returns the RenotifyConfig field value if set, zero value otherwise.
-func (o *RuleTargetInputEmail) GetRenotifyConfig() RuleTargetInputSlackRenotifyConfig {
+func (o *RuleTargetInputEmail) GetRenotifyConfig() InputRenotifyConfig {
 	if o == nil || IsNil(o.RenotifyConfig) {
-		var ret RuleTargetInputSlackRenotifyConfig
+		var ret InputRenotifyConfig
 		return ret
 	}
 	return *o.RenotifyConfig
@@ -107,7 +107,7 @@ func (o *RuleTargetInputEmail) GetRenotifyConfig() RuleTargetInputSlackRenotifyC
 
 // GetRenotifyConfigOk returns a tuple with the RenotifyConfig field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RuleTargetInputEmail) GetRenotifyConfigOk() (*RuleTargetInputSlackRenotifyConfig, bool) {
+func (o *RuleTargetInputEmail) GetRenotifyConfigOk() (*InputRenotifyConfig, bool) {
 	if o == nil || IsNil(o.RenotifyConfig) {
 		return nil, false
 	}
@@ -123,8 +123,8 @@ func (o *RuleTargetInputEmail) HasRenotifyConfig() bool {
 	return false
 }
 
-// SetRenotifyConfig gets a reference to the given RuleTargetInputSlackRenotifyConfig and assigns it to the RenotifyConfig field.
-func (o *RuleTargetInputEmail) SetRenotifyConfig(v RuleTargetInputSlackRenotifyConfig) {
+// SetRenotifyConfig gets a reference to the given InputRenotifyConfig and assigns it to the RenotifyConfig field.
+func (o *RuleTargetInputEmail) SetRenotifyConfig(v InputRenotifyConfig) {
 	o.RenotifyConfig = &v
 }
 

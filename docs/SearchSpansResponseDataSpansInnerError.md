@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Message** | **string** | OpenTelemetry span status description set by the instrumentation, such as the exception message. | 
+**Message** | Pointer to **string** | OpenTelemetry span status description set by the instrumentation, such as the exception message. Absent when the instrumentation recorded no description. | [optional] 
 
 ## Methods
 
 ### NewSearchSpansResponseDataSpansInnerError
 
-`func NewSearchSpansResponseDataSpansInnerError(message string, ) *SearchSpansResponseDataSpansInnerError`
+`func NewSearchSpansResponseDataSpansInnerError() *SearchSpansResponseDataSpansInnerError`
 
 NewSearchSpansResponseDataSpansInnerError instantiates a new SearchSpansResponseDataSpansInnerError object
 This constructor will assign default values to properties that have it defined,
@@ -44,6 +44,11 @@ and a boolean to check if the value has been set.
 
 SetMessage sets Message field to given value.
 
+### HasMessage
+
+`func (o *SearchSpansResponseDataSpansInnerError) HasMessage() bool`
+
+HasMessage returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

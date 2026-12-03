@@ -11,7 +11,8 @@ Name | Type | Description | Notes
 **MemoryMib** | Pointer to **float32** |  | [optional] 
 **VCpus** | Pointer to **float32** |  | [optional] 
 **VpcId** | Pointer to **string** |  | [optional] 
-**K8sClusterId** | Pointer to **string** |  | [optional] 
+**K8sClusterId** | Pointer to **string** | Fully qualified resource ID of the Kubernetes cluster that the machine is a node of. | [optional] 
+**PrivateDnsName** | Pointer to **string** | Private DNS name of the machine. On EKS, this is the default Kubernetes node name. EKS Auto Mode is an exception: there, the node name is the EC2 instance ID. | [optional] 
 
 ## Methods
 
@@ -226,6 +227,31 @@ SetK8sClusterId sets K8sClusterId field to given value.
 `func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) HasK8sClusterId() bool`
 
 HasK8sClusterId returns a boolean if a field has been set.
+
+### GetPrivateDnsName
+
+`func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) GetPrivateDnsName() string`
+
+GetPrivateDnsName returns the PrivateDnsName field if non-nil, zero value otherwise.
+
+### GetPrivateDnsNameOk
+
+`func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) GetPrivateDnsNameOk() (*string, bool)`
+
+GetPrivateDnsNameOk returns a tuple with the PrivateDnsName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrivateDnsName
+
+`func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) SetPrivateDnsName(v string)`
+
+SetPrivateDnsName sets PrivateDnsName field to given value.
+
+### HasPrivateDnsName
+
+`func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) HasPrivateDnsName() bool`
+
+HasPrivateDnsName returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

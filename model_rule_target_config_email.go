@@ -22,8 +22,8 @@ type RuleTargetConfigEmail struct {
 	// Email target that sends directly to the listed addresses and does not require an integration.
 	Type string `json:"type"`
 	// Email addresses that will receive the alert
-	Addresses            []string                             `json:"addresses"`
-	RenotifyConfig       *RuleTargetConfigSlackRenotifyConfig `json:"renotifyConfig,omitempty"`
+	Addresses            []string        `json:"addresses"`
+	RenotifyConfig       *RenotifyConfig `json:"renotifyConfig,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -97,9 +97,9 @@ func (o *RuleTargetConfigEmail) SetAddresses(v []string) {
 }
 
 // GetRenotifyConfig returns the RenotifyConfig field value if set, zero value otherwise.
-func (o *RuleTargetConfigEmail) GetRenotifyConfig() RuleTargetConfigSlackRenotifyConfig {
+func (o *RuleTargetConfigEmail) GetRenotifyConfig() RenotifyConfig {
 	if o == nil || IsNil(o.RenotifyConfig) {
-		var ret RuleTargetConfigSlackRenotifyConfig
+		var ret RenotifyConfig
 		return ret
 	}
 	return *o.RenotifyConfig
@@ -107,7 +107,7 @@ func (o *RuleTargetConfigEmail) GetRenotifyConfig() RuleTargetConfigSlackRenotif
 
 // GetRenotifyConfigOk returns a tuple with the RenotifyConfig field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RuleTargetConfigEmail) GetRenotifyConfigOk() (*RuleTargetConfigSlackRenotifyConfig, bool) {
+func (o *RuleTargetConfigEmail) GetRenotifyConfigOk() (*RenotifyConfig, bool) {
 	if o == nil || IsNil(o.RenotifyConfig) {
 		return nil, false
 	}
@@ -123,8 +123,8 @@ func (o *RuleTargetConfigEmail) HasRenotifyConfig() bool {
 	return false
 }
 
-// SetRenotifyConfig gets a reference to the given RuleTargetConfigSlackRenotifyConfig and assigns it to the RenotifyConfig field.
-func (o *RuleTargetConfigEmail) SetRenotifyConfig(v RuleTargetConfigSlackRenotifyConfig) {
+// SetRenotifyConfig gets a reference to the given RenotifyConfig and assigns it to the RenotifyConfig field.
+func (o *RuleTargetConfigEmail) SetRenotifyConfig(v RenotifyConfig) {
 	o.RenotifyConfig = &v
 }
 
