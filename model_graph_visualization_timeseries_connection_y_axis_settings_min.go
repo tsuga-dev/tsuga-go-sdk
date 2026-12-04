@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // GraphVisualizationTimeseriesConnectionYAxisSettingsMin - Axis bound mode: automatic or fixed numeric value
@@ -49,6 +50,9 @@ func (dst *GraphVisualizationTimeseriesConnectionYAxisSettingsMin) UnmarshalJSON
 		// try to unmarshal JSON data into AxisBoundAuto
 		err = json.Unmarshal(data, &dst.AxisBoundAuto)
 		if err == nil {
+			err = validator.Validate(dst.AxisBoundAuto)
+		}
+		if err == nil {
 			return nil // data stored in dst.AxisBoundAuto, return on the first match
 		} else {
 			dst.AxisBoundAuto = nil
@@ -60,6 +64,9 @@ func (dst *GraphVisualizationTimeseriesConnectionYAxisSettingsMin) UnmarshalJSON
 	if jsonDict["type"] == "number" {
 		// try to unmarshal JSON data into AxisBoundNumber
 		err = json.Unmarshal(data, &dst.AxisBoundNumber)
+		if err == nil {
+			err = validator.Validate(dst.AxisBoundNumber)
+		}
 		if err == nil {
 			return nil // data stored in dst.AxisBoundNumber, return on the first match
 		} else {

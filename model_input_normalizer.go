@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // InputNormalizer - Display-value formatter for widget values or list/table columns.
@@ -105,6 +106,9 @@ func (dst *InputNormalizer) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into DataNormalizerCpu
 		err = json.Unmarshal(data, &dst.DataNormalizerCpu)
 		if err == nil {
+			err = validator.Validate(dst.DataNormalizerCpu)
+		}
+		if err == nil {
 			return nil // data stored in dst.DataNormalizerCpu, return on the first match
 		} else {
 			dst.DataNormalizerCpu = nil
@@ -116,6 +120,9 @@ func (dst *InputNormalizer) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "custom" {
 		// try to unmarshal JSON data into InputDataNormalizerCustom
 		err = json.Unmarshal(data, &dst.InputDataNormalizerCustom)
+		if err == nil {
+			err = validator.Validate(dst.InputDataNormalizerCustom)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputDataNormalizerCustom, return on the first match
 		} else {
@@ -129,6 +136,9 @@ func (dst *InputNormalizer) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into DataNormalizerData
 		err = json.Unmarshal(data, &dst.DataNormalizerData)
 		if err == nil {
+			err = validator.Validate(dst.DataNormalizerData)
+		}
+		if err == nil {
 			return nil // data stored in dst.DataNormalizerData, return on the first match
 		} else {
 			dst.DataNormalizerData = nil
@@ -140,6 +150,9 @@ func (dst *InputNormalizer) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "date" {
 		// try to unmarshal JSON data into DataNormalizerDate
 		err = json.Unmarshal(data, &dst.DataNormalizerDate)
+		if err == nil {
+			err = validator.Validate(dst.DataNormalizerDate)
+		}
 		if err == nil {
 			return nil // data stored in dst.DataNormalizerDate, return on the first match
 		} else {
@@ -153,6 +166,9 @@ func (dst *InputNormalizer) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into DataNormalizerDuration
 		err = json.Unmarshal(data, &dst.DataNormalizerDuration)
 		if err == nil {
+			err = validator.Validate(dst.DataNormalizerDuration)
+		}
+		if err == nil {
 			return nil // data stored in dst.DataNormalizerDuration, return on the first match
 		} else {
 			dst.DataNormalizerDuration = nil
@@ -164,6 +180,9 @@ func (dst *InputNormalizer) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "level" {
 		// try to unmarshal JSON data into DataNormalizerLevel
 		err = json.Unmarshal(data, &dst.DataNormalizerLevel)
+		if err == nil {
+			err = validator.Validate(dst.DataNormalizerLevel)
+		}
 		if err == nil {
 			return nil // data stored in dst.DataNormalizerLevel, return on the first match
 		} else {
@@ -177,6 +196,9 @@ func (dst *InputNormalizer) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into DataNormalizerNone
 		err = json.Unmarshal(data, &dst.DataNormalizerNone)
 		if err == nil {
+			err = validator.Validate(dst.DataNormalizerNone)
+		}
+		if err == nil {
 			return nil // data stored in dst.DataNormalizerNone, return on the first match
 		} else {
 			dst.DataNormalizerNone = nil
@@ -189,6 +211,9 @@ func (dst *InputNormalizer) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into DataNormalizerPercent
 		err = json.Unmarshal(data, &dst.DataNormalizerPercent)
 		if err == nil {
+			err = validator.Validate(dst.DataNormalizerPercent)
+		}
+		if err == nil {
 			return nil // data stored in dst.DataNormalizerPercent, return on the first match
 		} else {
 			dst.DataNormalizerPercent = nil
@@ -200,6 +225,9 @@ func (dst *InputNormalizer) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "percent-fraction" {
 		// try to unmarshal JSON data into DataNormalizerPercentFraction
 		err = json.Unmarshal(data, &dst.DataNormalizerPercentFraction)
+		if err == nil {
+			err = validator.Validate(dst.DataNormalizerPercentFraction)
+		}
 		if err == nil {
 			return nil // data stored in dst.DataNormalizerPercentFraction, return on the first match
 		} else {

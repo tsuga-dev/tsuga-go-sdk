@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // InputGraphVisualizationTimeseriesConnectionYAxisSettingsScale - Y-axis scale mode
@@ -49,6 +50,9 @@ func (dst *InputGraphVisualizationTimeseriesConnectionYAxisSettingsScale) Unmars
 		// try to unmarshal JSON data into InputAxisScaleBuiltIn
 		err = json.Unmarshal(data, &dst.InputAxisScaleBuiltIn)
 		if err == nil {
+			err = validator.Validate(dst.InputAxisScaleBuiltIn)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputAxisScaleBuiltIn, return on the first match
 		} else {
 			dst.InputAxisScaleBuiltIn = nil
@@ -60,6 +64,9 @@ func (dst *InputGraphVisualizationTimeseriesConnectionYAxisSettingsScale) Unmars
 	if jsonDict["type"] == "log" {
 		// try to unmarshal JSON data into InputAxisScaleBuiltIn
 		err = json.Unmarshal(data, &dst.InputAxisScaleBuiltIn)
+		if err == nil {
+			err = validator.Validate(dst.InputAxisScaleBuiltIn)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputAxisScaleBuiltIn, return on the first match
 		} else {
@@ -73,6 +80,9 @@ func (dst *InputGraphVisualizationTimeseriesConnectionYAxisSettingsScale) Unmars
 		// try to unmarshal JSON data into InputAxisScalePower
 		err = json.Unmarshal(data, &dst.InputAxisScalePower)
 		if err == nil {
+			err = validator.Validate(dst.InputAxisScalePower)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputAxisScalePower, return on the first match
 		} else {
 			dst.InputAxisScalePower = nil
@@ -84,6 +94,9 @@ func (dst *InputGraphVisualizationTimeseriesConnectionYAxisSettingsScale) Unmars
 	if jsonDict["type"] == "sqrt" {
 		// try to unmarshal JSON data into InputAxisScaleBuiltIn
 		err = json.Unmarshal(data, &dst.InputAxisScaleBuiltIn)
+		if err == nil {
+			err = validator.Validate(dst.InputAxisScaleBuiltIn)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputAxisScaleBuiltIn, return on the first match
 		} else {

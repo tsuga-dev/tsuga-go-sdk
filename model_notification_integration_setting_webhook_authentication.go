@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // NotificationIntegrationSettingWebhookAuthentication - struct for NotificationIntegrationSettingWebhookAuthentication
@@ -65,6 +66,9 @@ func (dst *NotificationIntegrationSettingWebhookAuthentication) UnmarshalJSON(da
 		// try to unmarshal JSON data into WebhookAuthenticationBasic
 		err = json.Unmarshal(data, &dst.WebhookAuthenticationBasic)
 		if err == nil {
+			err = validator.Validate(dst.WebhookAuthenticationBasic)
+		}
+		if err == nil {
 			return nil // data stored in dst.WebhookAuthenticationBasic, return on the first match
 		} else {
 			dst.WebhookAuthenticationBasic = nil
@@ -76,6 +80,9 @@ func (dst *NotificationIntegrationSettingWebhookAuthentication) UnmarshalJSON(da
 	if jsonDict["type"] == "bearer" {
 		// try to unmarshal JSON data into WebhookAuthenticationBearer
 		err = json.Unmarshal(data, &dst.WebhookAuthenticationBearer)
+		if err == nil {
+			err = validator.Validate(dst.WebhookAuthenticationBearer)
+		}
 		if err == nil {
 			return nil // data stored in dst.WebhookAuthenticationBearer, return on the first match
 		} else {
@@ -89,6 +96,9 @@ func (dst *NotificationIntegrationSettingWebhookAuthentication) UnmarshalJSON(da
 		// try to unmarshal JSON data into WebhookAuthenticationCustomHeader
 		err = json.Unmarshal(data, &dst.WebhookAuthenticationCustomHeader)
 		if err == nil {
+			err = validator.Validate(dst.WebhookAuthenticationCustomHeader)
+		}
+		if err == nil {
 			return nil // data stored in dst.WebhookAuthenticationCustomHeader, return on the first match
 		} else {
 			dst.WebhookAuthenticationCustomHeader = nil
@@ -100,6 +110,9 @@ func (dst *NotificationIntegrationSettingWebhookAuthentication) UnmarshalJSON(da
 	if jsonDict["type"] == "none" {
 		// try to unmarshal JSON data into WebhookAuthenticationNone
 		err = json.Unmarshal(data, &dst.WebhookAuthenticationNone)
+		if err == nil {
+			err = validator.Validate(dst.WebhookAuthenticationNone)
+		}
 		if err == nil {
 			return nil // data stored in dst.WebhookAuthenticationNone, return on the first match
 		} else {

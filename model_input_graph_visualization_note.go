@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 )
 
 // checks if the InputGraphVisualizationNote type satisfies the MappedNullable interface at compile time
@@ -33,6 +34,67 @@ type InputGraphVisualizationNote struct {
 }
 
 type _InputGraphVisualizationNote InputGraphVisualizationNote
+
+func (o *InputGraphVisualizationNote) validateStringEnumValues(data []byte) error {
+	var fields struct {
+		Type               json.RawMessage `json:"type"`
+		NoteColor          json.RawMessage `json:"noteColor,omitempty"`
+		NoteAlign          json.RawMessage `json:"noteAlign,omitempty"`
+		NoteJustifyContent json.RawMessage `json:"noteJustifyContent,omitempty"`
+	}
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if raw := fields.Type; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "type")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "note" {
+			return fmt.Errorf("invalid value %q for property %s", value, "type")
+		}
+	}
+	if raw := fields.NoteColor; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "noteColor")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "white" && value != "gray.100" && value != "amber.200" && value != "lime.200" && value != "emerald.200" && value != "cyan.200" && value != "blue.200" && value != "violet.200" && value != "fuchsia.200" && value != "pink.200" && value != "red.200" {
+			return fmt.Errorf("invalid value %q for property %s", value, "noteColor")
+		}
+	}
+	if raw := fields.NoteAlign; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "noteAlign")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "flex-start" && value != "center" && value != "flex-end" {
+			return fmt.Errorf("invalid value %q for property %s", value, "noteAlign")
+		}
+	}
+	if raw := fields.NoteJustifyContent; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "noteJustifyContent")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "flex-start" && value != "center" && value != "flex-end" {
+			return fmt.Errorf("invalid value %q for property %s", value, "noteJustifyContent")
+		}
+	}
+	return nil
+}
 
 // NewInputGraphVisualizationNote instantiates a new InputGraphVisualizationNote object
 // This constructor will assign default values to properties that have it defined,
@@ -236,6 +298,9 @@ func (o InputGraphVisualizationNote) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *InputGraphVisualizationNote) UnmarshalJSON(data []byte) (err error) {
+	if err := o.validateStringEnumValues(data); err != nil {
+		return err
+	}
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -251,8 +316,19 @@ func (o *InputGraphVisualizationNote) UnmarshalJSON(data []byte) (err error) {
 		return err
 	}
 
+	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
+		if value, exists := allProperties[requiredProperty]; exists {
+			return value, requiredProperty, true
+		}
+		for name, value := range allProperties {
+			if strings.EqualFold(name, requiredProperty) {
+				return value, name, true
+			}
+		}
+		return nil, "", false
+	}
 	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
+		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
 	}

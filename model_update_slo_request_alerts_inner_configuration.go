@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // UpdateSloRequestAlertsInnerConfiguration - Alert trigger configuration: burn-rate or threshold
@@ -49,6 +50,9 @@ func (dst *UpdateSloRequestAlertsInnerConfiguration) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into InputBurnRateAlert
 		err = json.Unmarshal(data, &dst.InputBurnRateAlert)
 		if err == nil {
+			err = validator.Validate(dst.InputBurnRateAlert)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputBurnRateAlert, return on the first match
 		} else {
 			dst.InputBurnRateAlert = nil
@@ -60,6 +64,9 @@ func (dst *UpdateSloRequestAlertsInnerConfiguration) UnmarshalJSON(data []byte) 
 	if jsonDict["type"] == "threshold" {
 		// try to unmarshal JSON data into InputThresholdAlert
 		err = json.Unmarshal(data, &dst.InputThresholdAlert)
+		if err == nil {
+			err = validator.Validate(dst.InputThresholdAlert)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputThresholdAlert, return on the first match
 		} else {

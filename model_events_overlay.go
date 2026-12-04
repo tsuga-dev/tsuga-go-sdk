@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // EventsOverlay - Events displayed on top of the chart, over its time axis, so they can be correlated with the plotted data. A widget carries at most one overlay, and each kind of overlay carries its own settings.
@@ -57,6 +58,9 @@ func (dst *EventsOverlay) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into WidgetLogsOverlay
 		err = json.Unmarshal(data, &dst.WidgetLogsOverlay)
 		if err == nil {
+			err = validator.Validate(dst.WidgetLogsOverlay)
+		}
+		if err == nil {
 			return nil // data stored in dst.WidgetLogsOverlay, return on the first match
 		} else {
 			dst.WidgetLogsOverlay = nil
@@ -69,6 +73,9 @@ func (dst *EventsOverlay) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into WidgetOngoingAlertsOverlay
 		err = json.Unmarshal(data, &dst.WidgetOngoingAlertsOverlay)
 		if err == nil {
+			err = validator.Validate(dst.WidgetOngoingAlertsOverlay)
+		}
+		if err == nil {
 			return nil // data stored in dst.WidgetOngoingAlertsOverlay, return on the first match
 		} else {
 			dst.WidgetOngoingAlertsOverlay = nil
@@ -80,6 +87,9 @@ func (dst *EventsOverlay) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "service-deployments" {
 		// try to unmarshal JSON data into WidgetServiceDeploymentsOverlay
 		err = json.Unmarshal(data, &dst.WidgetServiceDeploymentsOverlay)
+		if err == nil {
+			err = validator.Validate(dst.WidgetServiceDeploymentsOverlay)
+		}
 		if err == nil {
 			return nil // data stored in dst.WidgetServiceDeploymentsOverlay, return on the first match
 		} else {

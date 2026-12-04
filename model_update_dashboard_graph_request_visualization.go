@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // UpdateDashboardGraphRequestVisualization - Widget visualization configuration. The `type` discriminator selects the widget kind and its required fields.
@@ -281,6 +282,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into InputGraphVisualizationBar
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationBar)
 		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationBar)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationBar, return on the first match
 		} else {
 			dst.InputGraphVisualizationBar = nil
@@ -292,6 +296,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 	if jsonDict["type"] == "bar-connection" {
 		// try to unmarshal JSON data into InputGraphVisualizationBarConnection
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationBarConnection)
+		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationBarConnection)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationBarConnection, return on the first match
 		} else {
@@ -305,6 +312,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into InputGraphVisualizationBarPromql
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationBarPromql)
 		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationBarPromql)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationBarPromql, return on the first match
 		} else {
 			dst.InputGraphVisualizationBarPromql = nil
@@ -316,6 +326,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 	if jsonDict["type"] == "distribution" {
 		// try to unmarshal JSON data into InputGraphVisualizationDistribution
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationDistribution)
+		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationDistribution)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationDistribution, return on the first match
 		} else {
@@ -329,6 +342,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into InputGraphVisualizationDistributionPromql
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationDistributionPromql)
 		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationDistributionPromql)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationDistributionPromql, return on the first match
 		} else {
 			dst.InputGraphVisualizationDistributionPromql = nil
@@ -340,6 +356,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 	if jsonDict["type"] == "gauge" {
 		// try to unmarshal JSON data into InputGraphVisualizationGauge
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationGauge)
+		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationGauge)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationGauge, return on the first match
 		} else {
@@ -353,6 +372,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into InputGraphVisualizationGaugePromql
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationGaugePromql)
 		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationGaugePromql)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationGaugePromql, return on the first match
 		} else {
 			dst.InputGraphVisualizationGaugePromql = nil
@@ -364,6 +386,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 	if jsonDict["type"] == "group" {
 		// try to unmarshal JSON data into GraphVisualizationGroup
 		err = json.Unmarshal(data, &dst.GraphVisualizationGroup)
+		if err == nil {
+			err = validator.Validate(dst.GraphVisualizationGroup)
+		}
 		if err == nil {
 			return nil // data stored in dst.GraphVisualizationGroup, return on the first match
 		} else {
@@ -377,6 +402,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into InputGraphVisualizationHeatmap
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationHeatmap)
 		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationHeatmap)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationHeatmap, return on the first match
 		} else {
 			dst.InputGraphVisualizationHeatmap = nil
@@ -388,6 +416,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 	if jsonDict["type"] == "heatmap-promql" {
 		// try to unmarshal JSON data into InputGraphVisualizationHeatmapPromql
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationHeatmapPromql)
+		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationHeatmapPromql)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationHeatmapPromql, return on the first match
 		} else {
@@ -401,6 +432,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into InputGraphVisualizationList
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationList)
 		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationList)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationList, return on the first match
 		} else {
 			dst.InputGraphVisualizationList = nil
@@ -412,6 +446,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 	if jsonDict["type"] == "list-connection" {
 		// try to unmarshal JSON data into InputGraphVisualizationListConnection
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationListConnection)
+		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationListConnection)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationListConnection, return on the first match
 		} else {
@@ -425,6 +462,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into InputGraphVisualizationListLogPatterns
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationListLogPatterns)
 		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationListLogPatterns)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationListLogPatterns, return on the first match
 		} else {
 			dst.InputGraphVisualizationListLogPatterns = nil
@@ -436,6 +476,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 	if jsonDict["type"] == "list-rum" {
 		// try to unmarshal JSON data into InputGraphVisualizationListRum
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationListRum)
+		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationListRum)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationListRum, return on the first match
 		} else {
@@ -449,6 +492,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into InputGraphVisualizationListSpans
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationListSpans)
 		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationListSpans)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationListSpans, return on the first match
 		} else {
 			dst.InputGraphVisualizationListSpans = nil
@@ -460,6 +506,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 	if jsonDict["type"] == "note" {
 		// try to unmarshal JSON data into InputGraphVisualizationNote
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationNote)
+		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationNote)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationNote, return on the first match
 		} else {
@@ -473,6 +522,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into InputGraphVisualizationPie
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationPie)
 		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationPie)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationPie, return on the first match
 		} else {
 			dst.InputGraphVisualizationPie = nil
@@ -484,6 +536,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 	if jsonDict["type"] == "pie-connection" {
 		// try to unmarshal JSON data into InputGraphVisualizationPieConnection
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationPieConnection)
+		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationPieConnection)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationPieConnection, return on the first match
 		} else {
@@ -497,6 +552,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into InputGraphVisualizationPiePromql
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationPiePromql)
 		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationPiePromql)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationPiePromql, return on the first match
 		} else {
 			dst.InputGraphVisualizationPiePromql = nil
@@ -508,6 +566,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 	if jsonDict["type"] == "query-value" {
 		// try to unmarshal JSON data into InputGraphVisualizationQueryValue
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationQueryValue)
+		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationQueryValue)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationQueryValue, return on the first match
 		} else {
@@ -521,6 +582,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into InputGraphVisualizationQueryValueConnection
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationQueryValueConnection)
 		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationQueryValueConnection)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationQueryValueConnection, return on the first match
 		} else {
 			dst.InputGraphVisualizationQueryValueConnection = nil
@@ -532,6 +596,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 	if jsonDict["type"] == "query-value-promql" {
 		// try to unmarshal JSON data into InputGraphVisualizationQueryValuePromql
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationQueryValuePromql)
+		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationQueryValuePromql)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationQueryValuePromql, return on the first match
 		} else {
@@ -545,6 +612,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into InputGraphVisualizationSlo
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationSlo)
 		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationSlo)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationSlo, return on the first match
 		} else {
 			dst.InputGraphVisualizationSlo = nil
@@ -556,6 +626,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 	if jsonDict["type"] == "table" {
 		// try to unmarshal JSON data into InputGraphVisualizationTable
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationTable)
+		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationTable)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationTable, return on the first match
 		} else {
@@ -569,6 +642,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into InputGraphVisualizationTimeline
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationTimeline)
 		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationTimeline)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationTimeline, return on the first match
 		} else {
 			dst.InputGraphVisualizationTimeline = nil
@@ -580,6 +656,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 	if jsonDict["type"] == "timeseries" {
 		// try to unmarshal JSON data into InputGraphVisualizationTimeseries
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationTimeseries)
+		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationTimeseries)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationTimeseries, return on the first match
 		} else {
@@ -593,6 +672,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into InputGraphVisualizationTimeseriesConnection
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationTimeseriesConnection)
 		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationTimeseriesConnection)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationTimeseriesConnection, return on the first match
 		} else {
 			dst.InputGraphVisualizationTimeseriesConnection = nil
@@ -604,6 +686,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 	if jsonDict["type"] == "timeseries-promql" {
 		// try to unmarshal JSON data into InputGraphVisualizationTimeseriesPromql
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationTimeseriesPromql)
+		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationTimeseriesPromql)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationTimeseriesPromql, return on the first match
 		} else {
@@ -617,6 +702,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into InputGraphVisualizationTopList
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationTopList)
 		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationTopList)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationTopList, return on the first match
 		} else {
 			dst.InputGraphVisualizationTopList = nil
@@ -629,6 +717,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into InputGraphVisualizationTopListConnection
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationTopListConnection)
 		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationTopListConnection)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationTopListConnection, return on the first match
 		} else {
 			dst.InputGraphVisualizationTopListConnection = nil
@@ -640,6 +731,9 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 	if jsonDict["type"] == "top-list-promql" {
 		// try to unmarshal JSON data into InputGraphVisualizationTopListPromql
 		err = json.Unmarshal(data, &dst.InputGraphVisualizationTopListPromql)
+		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationTopListPromql)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputGraphVisualizationTopListPromql, return on the first match
 		} else {

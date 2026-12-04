@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // GetServiceGraphResponseDataNodesInner - struct for GetServiceGraphResponseDataNodesInner
@@ -57,6 +58,9 @@ func (dst *GetServiceGraphResponseDataNodesInner) UnmarshalJSON(data []byte) err
 		// try to unmarshal JSON data into InferredServiceGraphNode
 		err = json.Unmarshal(data, &dst.InferredServiceGraphNode)
 		if err == nil {
+			err = validator.Validate(dst.InferredServiceGraphNode)
+		}
+		if err == nil {
 			return nil // data stored in dst.InferredServiceGraphNode, return on the first match
 		} else {
 			dst.InferredServiceGraphNode = nil
@@ -69,6 +73,9 @@ func (dst *GetServiceGraphResponseDataNodesInner) UnmarshalJSON(data []byte) err
 		// try to unmarshal JSON data into InferredDbServiceGraphNode
 		err = json.Unmarshal(data, &dst.InferredDbServiceGraphNode)
 		if err == nil {
+			err = validator.Validate(dst.InferredDbServiceGraphNode)
+		}
+		if err == nil {
 			return nil // data stored in dst.InferredDbServiceGraphNode, return on the first match
 		} else {
 			dst.InferredDbServiceGraphNode = nil
@@ -80,6 +87,9 @@ func (dst *GetServiceGraphResponseDataNodesInner) UnmarshalJSON(data []byte) err
 	if jsonDict["nodeType"] == "observed" {
 		// try to unmarshal JSON data into ObservedServiceGraphNode
 		err = json.Unmarshal(data, &dst.ObservedServiceGraphNode)
+		if err == nil {
+			err = validator.Validate(dst.ObservedServiceGraphNode)
+		}
 		if err == nil {
 			return nil // data stored in dst.ObservedServiceGraphNode, return on the first match
 		} else {

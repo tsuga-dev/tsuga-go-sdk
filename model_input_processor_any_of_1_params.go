@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // InputProcessorAnyOf1Params - Parse processor configuration. The `subtype` discriminator selects which parser reads the source text attribute and which fields it extracts.
@@ -73,6 +74,9 @@ func (dst *InputProcessorAnyOf1Params) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into InputProcessorParseGeoIp
 		err = json.Unmarshal(data, &dst.InputProcessorParseGeoIp)
 		if err == nil {
+			err = validator.Validate(dst.InputProcessorParseGeoIp)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputProcessorParseGeoIp, return on the first match
 		} else {
 			dst.InputProcessorParseGeoIp = nil
@@ -84,6 +88,9 @@ func (dst *InputProcessorAnyOf1Params) UnmarshalJSON(data []byte) error {
 	if jsonDict["subtype"] == "grok" {
 		// try to unmarshal JSON data into InputProcessorParseGrok
 		err = json.Unmarshal(data, &dst.InputProcessorParseGrok)
+		if err == nil {
+			err = validator.Validate(dst.InputProcessorParseGrok)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputProcessorParseGrok, return on the first match
 		} else {
@@ -97,6 +104,9 @@ func (dst *InputProcessorAnyOf1Params) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into InputProcessorParseKeyValue
 		err = json.Unmarshal(data, &dst.InputProcessorParseKeyValue)
 		if err == nil {
+			err = validator.Validate(dst.InputProcessorParseKeyValue)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputProcessorParseKeyValue, return on the first match
 		} else {
 			dst.InputProcessorParseKeyValue = nil
@@ -109,6 +119,9 @@ func (dst *InputProcessorAnyOf1Params) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into InputProcessorParseUrl
 		err = json.Unmarshal(data, &dst.InputProcessorParseUrl)
 		if err == nil {
+			err = validator.Validate(dst.InputProcessorParseUrl)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputProcessorParseUrl, return on the first match
 		} else {
 			dst.InputProcessorParseUrl = nil
@@ -120,6 +133,9 @@ func (dst *InputProcessorAnyOf1Params) UnmarshalJSON(data []byte) error {
 	if jsonDict["subtype"] == "user-agent" {
 		// try to unmarshal JSON data into InputProcessorParseUserAgent
 		err = json.Unmarshal(data, &dst.InputProcessorParseUserAgent)
+		if err == nil {
+			err = validator.Validate(dst.InputProcessorParseUserAgent)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputProcessorParseUserAgent, return on the first match
 		} else {

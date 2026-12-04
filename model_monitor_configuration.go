@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // MonitorConfiguration - Monitor evaluation configuration. The `type` discriminator determines which telemetry source, condition shape, and evaluation rules Tsuga uses.
@@ -145,6 +146,9 @@ func (dst *MonitorConfiguration) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into MonitorConfigurationAnomalyLog
 		err = json.Unmarshal(data, &dst.MonitorConfigurationAnomalyLog)
 		if err == nil {
+			err = validator.Validate(dst.MonitorConfigurationAnomalyLog)
+		}
+		if err == nil {
 			return nil // data stored in dst.MonitorConfigurationAnomalyLog, return on the first match
 		} else {
 			dst.MonitorConfigurationAnomalyLog = nil
@@ -156,6 +160,9 @@ func (dst *MonitorConfiguration) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "anomaly-metric" {
 		// try to unmarshal JSON data into MonitorConfigurationAnomalyMetric
 		err = json.Unmarshal(data, &dst.MonitorConfigurationAnomalyMetric)
+		if err == nil {
+			err = validator.Validate(dst.MonitorConfigurationAnomalyMetric)
+		}
 		if err == nil {
 			return nil // data stored in dst.MonitorConfigurationAnomalyMetric, return on the first match
 		} else {
@@ -169,6 +176,9 @@ func (dst *MonitorConfiguration) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into MonitorConfigurationAnomalyRum
 		err = json.Unmarshal(data, &dst.MonitorConfigurationAnomalyRum)
 		if err == nil {
+			err = validator.Validate(dst.MonitorConfigurationAnomalyRum)
+		}
+		if err == nil {
 			return nil // data stored in dst.MonitorConfigurationAnomalyRum, return on the first match
 		} else {
 			dst.MonitorConfigurationAnomalyRum = nil
@@ -180,6 +190,9 @@ func (dst *MonitorConfiguration) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "anomaly-trace" {
 		// try to unmarshal JSON data into MonitorConfigurationAnomalyTrace
 		err = json.Unmarshal(data, &dst.MonitorConfigurationAnomalyTrace)
+		if err == nil {
+			err = validator.Validate(dst.MonitorConfigurationAnomalyTrace)
+		}
 		if err == nil {
 			return nil // data stored in dst.MonitorConfigurationAnomalyTrace, return on the first match
 		} else {
@@ -193,6 +206,9 @@ func (dst *MonitorConfiguration) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into MonitorConfigurationCertificateExpiry
 		err = json.Unmarshal(data, &dst.MonitorConfigurationCertificateExpiry)
 		if err == nil {
+			err = validator.Validate(dst.MonitorConfigurationCertificateExpiry)
+		}
+		if err == nil {
 			return nil // data stored in dst.MonitorConfigurationCertificateExpiry, return on the first match
 		} else {
 			dst.MonitorConfigurationCertificateExpiry = nil
@@ -204,6 +220,9 @@ func (dst *MonitorConfiguration) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "faulty-deployment" {
 		// try to unmarshal JSON data into MonitorConfigurationFaultyDeployment
 		err = json.Unmarshal(data, &dst.MonitorConfigurationFaultyDeployment)
+		if err == nil {
+			err = validator.Validate(dst.MonitorConfigurationFaultyDeployment)
+		}
 		if err == nil {
 			return nil // data stored in dst.MonitorConfigurationFaultyDeployment, return on the first match
 		} else {
@@ -217,6 +236,9 @@ func (dst *MonitorConfiguration) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into MonitorConfigurationK8sFaultyDeployment
 		err = json.Unmarshal(data, &dst.MonitorConfigurationK8sFaultyDeployment)
 		if err == nil {
+			err = validator.Validate(dst.MonitorConfigurationK8sFaultyDeployment)
+		}
+		if err == nil {
 			return nil // data stored in dst.MonitorConfigurationK8sFaultyDeployment, return on the first match
 		} else {
 			dst.MonitorConfigurationK8sFaultyDeployment = nil
@@ -228,6 +250,9 @@ func (dst *MonitorConfiguration) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "log" {
 		// try to unmarshal JSON data into MonitorConfigurationLog
 		err = json.Unmarshal(data, &dst.MonitorConfigurationLog)
+		if err == nil {
+			err = validator.Validate(dst.MonitorConfigurationLog)
+		}
 		if err == nil {
 			return nil // data stored in dst.MonitorConfigurationLog, return on the first match
 		} else {
@@ -241,6 +266,9 @@ func (dst *MonitorConfiguration) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into MonitorConfigurationLogErrorPattern
 		err = json.Unmarshal(data, &dst.MonitorConfigurationLogErrorPattern)
 		if err == nil {
+			err = validator.Validate(dst.MonitorConfigurationLogErrorPattern)
+		}
+		if err == nil {
 			return nil // data stored in dst.MonitorConfigurationLogErrorPattern, return on the first match
 		} else {
 			dst.MonitorConfigurationLogErrorPattern = nil
@@ -252,6 +280,9 @@ func (dst *MonitorConfiguration) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "log-error-pattern-increase" {
 		// try to unmarshal JSON data into MonitorConfigurationLogErrorPatternIncrease
 		err = json.Unmarshal(data, &dst.MonitorConfigurationLogErrorPatternIncrease)
+		if err == nil {
+			err = validator.Validate(dst.MonitorConfigurationLogErrorPatternIncrease)
+		}
 		if err == nil {
 			return nil // data stored in dst.MonitorConfigurationLogErrorPatternIncrease, return on the first match
 		} else {
@@ -265,6 +296,9 @@ func (dst *MonitorConfiguration) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into MonitorConfigurationMetric
 		err = json.Unmarshal(data, &dst.MonitorConfigurationMetric)
 		if err == nil {
+			err = validator.Validate(dst.MonitorConfigurationMetric)
+		}
+		if err == nil {
 			return nil // data stored in dst.MonitorConfigurationMetric, return on the first match
 		} else {
 			dst.MonitorConfigurationMetric = nil
@@ -276,6 +310,9 @@ func (dst *MonitorConfiguration) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "promql" {
 		// try to unmarshal JSON data into MonitorConfigurationPromql
 		err = json.Unmarshal(data, &dst.MonitorConfigurationPromql)
+		if err == nil {
+			err = validator.Validate(dst.MonitorConfigurationPromql)
+		}
 		if err == nil {
 			return nil // data stored in dst.MonitorConfigurationPromql, return on the first match
 		} else {
@@ -289,6 +326,9 @@ func (dst *MonitorConfiguration) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into MonitorConfigurationRum
 		err = json.Unmarshal(data, &dst.MonitorConfigurationRum)
 		if err == nil {
+			err = validator.Validate(dst.MonitorConfigurationRum)
+		}
+		if err == nil {
 			return nil // data stored in dst.MonitorConfigurationRum, return on the first match
 		} else {
 			dst.MonitorConfigurationRum = nil
@@ -300,6 +340,9 @@ func (dst *MonitorConfiguration) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "trace" {
 		// try to unmarshal JSON data into MonitorConfigurationTrace
 		err = json.Unmarshal(data, &dst.MonitorConfigurationTrace)
+		if err == nil {
+			err = validator.Validate(dst.MonitorConfigurationTrace)
+		}
 		if err == nil {
 			return nil // data stored in dst.MonitorConfigurationTrace, return on the first match
 		} else {

@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // InputFunction - Post-processing function applied to an aggregation query result after the aggregate is computed, selected by `type`.
@@ -121,6 +122,9 @@ func (dst *InputFunction) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into FunctionCumsum
 		err = json.Unmarshal(data, &dst.FunctionCumsum)
 		if err == nil {
+			err = validator.Validate(dst.FunctionCumsum)
+		}
+		if err == nil {
 			return nil // data stored in dst.FunctionCumsum, return on the first match
 		} else {
 			dst.FunctionCumsum = nil
@@ -132,6 +136,9 @@ func (dst *InputFunction) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "increase" {
 		// try to unmarshal JSON data into FunctionIncrease
 		err = json.Unmarshal(data, &dst.FunctionIncrease)
+		if err == nil {
+			err = validator.Validate(dst.FunctionIncrease)
+		}
 		if err == nil {
 			return nil // data stored in dst.FunctionIncrease, return on the first match
 		} else {
@@ -145,6 +152,9 @@ func (dst *InputFunction) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into FunctionLast
 		err = json.Unmarshal(data, &dst.FunctionLast)
 		if err == nil {
+			err = validator.Validate(dst.FunctionLast)
+		}
+		if err == nil {
 			return nil // data stored in dst.FunctionLast, return on the first match
 		} else {
 			dst.FunctionLast = nil
@@ -156,6 +166,9 @@ func (dst *InputFunction) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "log" {
 		// try to unmarshal JSON data into InputFunctionLog
 		err = json.Unmarshal(data, &dst.InputFunctionLog)
+		if err == nil {
+			err = validator.Validate(dst.InputFunctionLog)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputFunctionLog, return on the first match
 		} else {
@@ -169,6 +182,9 @@ func (dst *InputFunction) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into FunctionPerHour
 		err = json.Unmarshal(data, &dst.FunctionPerHour)
 		if err == nil {
+			err = validator.Validate(dst.FunctionPerHour)
+		}
+		if err == nil {
 			return nil // data stored in dst.FunctionPerHour, return on the first match
 		} else {
 			dst.FunctionPerHour = nil
@@ -180,6 +196,9 @@ func (dst *InputFunction) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "per-minute" {
 		// try to unmarshal JSON data into FunctionPerMinute
 		err = json.Unmarshal(data, &dst.FunctionPerMinute)
+		if err == nil {
+			err = validator.Validate(dst.FunctionPerMinute)
+		}
 		if err == nil {
 			return nil // data stored in dst.FunctionPerMinute, return on the first match
 		} else {
@@ -193,6 +212,9 @@ func (dst *InputFunction) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into FunctionPerSecond
 		err = json.Unmarshal(data, &dst.FunctionPerSecond)
 		if err == nil {
+			err = validator.Validate(dst.FunctionPerSecond)
+		}
+		if err == nil {
 			return nil // data stored in dst.FunctionPerSecond, return on the first match
 		} else {
 			dst.FunctionPerSecond = nil
@@ -204,6 +226,9 @@ func (dst *InputFunction) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "power" {
 		// try to unmarshal JSON data into FunctionPower
 		err = json.Unmarshal(data, &dst.FunctionPower)
+		if err == nil {
+			err = validator.Validate(dst.FunctionPower)
+		}
 		if err == nil {
 			return nil // data stored in dst.FunctionPower, return on the first match
 		} else {
@@ -217,6 +242,9 @@ func (dst *InputFunction) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into FunctionRate
 		err = json.Unmarshal(data, &dst.FunctionRate)
 		if err == nil {
+			err = validator.Validate(dst.FunctionRate)
+		}
+		if err == nil {
 			return nil // data stored in dst.FunctionRate, return on the first match
 		} else {
 			dst.FunctionRate = nil
@@ -229,6 +257,9 @@ func (dst *InputFunction) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into FunctionSqrt
 		err = json.Unmarshal(data, &dst.FunctionSqrt)
 		if err == nil {
+			err = validator.Validate(dst.FunctionSqrt)
+		}
+		if err == nil {
 			return nil // data stored in dst.FunctionSqrt, return on the first match
 		} else {
 			dst.FunctionSqrt = nil
@@ -240,6 +271,9 @@ func (dst *InputFunction) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "time-offset" {
 		// try to unmarshal JSON data into InputFunctionTimeOffset
 		err = json.Unmarshal(data, &dst.InputFunctionTimeOffset)
+		if err == nil {
+			err = validator.Validate(dst.InputFunctionTimeOffset)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputFunctionTimeOffset, return on the first match
 		} else {

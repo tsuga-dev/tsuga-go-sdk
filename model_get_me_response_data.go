@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // GetMeResponseData - Identity and access for the credential used on the request. Returned for any valid public API credential and discriminated by `type` because the API accepts both operation API keys and user OAuth access tokens.
@@ -49,6 +50,9 @@ func (dst *GetMeResponseData) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into OperationApiKeyIdentity
 		err = json.Unmarshal(data, &dst.OperationApiKeyIdentity)
 		if err == nil {
+			err = validator.Validate(dst.OperationApiKeyIdentity)
+		}
+		if err == nil {
 			return nil // data stored in dst.OperationApiKeyIdentity, return on the first match
 		} else {
 			dst.OperationApiKeyIdentity = nil
@@ -60,6 +64,9 @@ func (dst *GetMeResponseData) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "user" {
 		// try to unmarshal JSON data into UserIdentity
 		err = json.Unmarshal(data, &dst.UserIdentity)
+		if err == nil {
+			err = validator.Validate(dst.UserIdentity)
+		}
 		if err == nil {
 			return nil // data stored in dst.UserIdentity, return on the first match
 		} else {

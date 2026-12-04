@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // RuleTeamsFilter - Team visibility filter used when matching alert transitions. Tsuga validates create and update requests against the caller permissions.
@@ -57,6 +58,9 @@ func (dst *RuleTeamsFilter) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into TeamsFilterAllPublicTeams
 		err = json.Unmarshal(data, &dst.TeamsFilterAllPublicTeams)
 		if err == nil {
+			err = validator.Validate(dst.TeamsFilterAllPublicTeams)
+		}
+		if err == nil {
 			return nil // data stored in dst.TeamsFilterAllPublicTeams, return on the first match
 		} else {
 			dst.TeamsFilterAllPublicTeams = nil
@@ -69,6 +73,9 @@ func (dst *RuleTeamsFilter) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into TeamsFilterAllTeams
 		err = json.Unmarshal(data, &dst.TeamsFilterAllTeams)
 		if err == nil {
+			err = validator.Validate(dst.TeamsFilterAllTeams)
+		}
+		if err == nil {
 			return nil // data stored in dst.TeamsFilterAllTeams, return on the first match
 		} else {
 			dst.TeamsFilterAllTeams = nil
@@ -80,6 +87,9 @@ func (dst *RuleTeamsFilter) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "specific-teams" {
 		// try to unmarshal JSON data into TeamsFilterSpecificTeams
 		err = json.Unmarshal(data, &dst.TeamsFilterSpecificTeams)
+		if err == nil {
+			err = validator.Validate(dst.TeamsFilterSpecificTeams)
+		}
 		if err == nil {
 			return nil // data stored in dst.TeamsFilterSpecificTeams, return on the first match
 		} else {

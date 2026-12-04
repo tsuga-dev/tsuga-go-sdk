@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // CreateNotificationRuleRequestTargetsInnerConfig - Destination that should receive the notification. The `type` field discriminates the variant: `email` sends directly to the listed addresses and needs no integration; every other type routes through the integration identified by `integrationId`, which must already exist (create it first with the notification integration endpoints).
@@ -121,6 +122,9 @@ func (dst *CreateNotificationRuleRequestTargetsInnerConfig) UnmarshalJSON(data [
 		// try to unmarshal JSON data into RuleTargetInputEmail
 		err = json.Unmarshal(data, &dst.RuleTargetInputEmail)
 		if err == nil {
+			err = validator.Validate(dst.RuleTargetInputEmail)
+		}
+		if err == nil {
 			return nil // data stored in dst.RuleTargetInputEmail, return on the first match
 		} else {
 			dst.RuleTargetInputEmail = nil
@@ -132,6 +136,9 @@ func (dst *CreateNotificationRuleRequestTargetsInnerConfig) UnmarshalJSON(data [
 	if jsonDict["type"] == "google-chat" {
 		// try to unmarshal JSON data into RuleTargetInputGoogleChat
 		err = json.Unmarshal(data, &dst.RuleTargetInputGoogleChat)
+		if err == nil {
+			err = validator.Validate(dst.RuleTargetInputGoogleChat)
+		}
 		if err == nil {
 			return nil // data stored in dst.RuleTargetInputGoogleChat, return on the first match
 		} else {
@@ -145,6 +152,9 @@ func (dst *CreateNotificationRuleRequestTargetsInnerConfig) UnmarshalJSON(data [
 		// try to unmarshal JSON data into RuleTargetInputGrafanaIrm
 		err = json.Unmarshal(data, &dst.RuleTargetInputGrafanaIrm)
 		if err == nil {
+			err = validator.Validate(dst.RuleTargetInputGrafanaIrm)
+		}
+		if err == nil {
 			return nil // data stored in dst.RuleTargetInputGrafanaIrm, return on the first match
 		} else {
 			dst.RuleTargetInputGrafanaIrm = nil
@@ -156,6 +166,9 @@ func (dst *CreateNotificationRuleRequestTargetsInnerConfig) UnmarshalJSON(data [
 	if jsonDict["type"] == "incident-io" {
 		// try to unmarshal JSON data into RuleTargetInputIncidentIo
 		err = json.Unmarshal(data, &dst.RuleTargetInputIncidentIo)
+		if err == nil {
+			err = validator.Validate(dst.RuleTargetInputIncidentIo)
+		}
 		if err == nil {
 			return nil // data stored in dst.RuleTargetInputIncidentIo, return on the first match
 		} else {
@@ -169,6 +182,9 @@ func (dst *CreateNotificationRuleRequestTargetsInnerConfig) UnmarshalJSON(data [
 		// try to unmarshal JSON data into RuleTargetInputJira
 		err = json.Unmarshal(data, &dst.RuleTargetInputJira)
 		if err == nil {
+			err = validator.Validate(dst.RuleTargetInputJira)
+		}
+		if err == nil {
 			return nil // data stored in dst.RuleTargetInputJira, return on the first match
 		} else {
 			dst.RuleTargetInputJira = nil
@@ -180,6 +196,9 @@ func (dst *CreateNotificationRuleRequestTargetsInnerConfig) UnmarshalJSON(data [
 	if jsonDict["type"] == "microsoft-teams" {
 		// try to unmarshal JSON data into RuleTargetInputMicrosoftTeams
 		err = json.Unmarshal(data, &dst.RuleTargetInputMicrosoftTeams)
+		if err == nil {
+			err = validator.Validate(dst.RuleTargetInputMicrosoftTeams)
+		}
 		if err == nil {
 			return nil // data stored in dst.RuleTargetInputMicrosoftTeams, return on the first match
 		} else {
@@ -193,6 +212,9 @@ func (dst *CreateNotificationRuleRequestTargetsInnerConfig) UnmarshalJSON(data [
 		// try to unmarshal JSON data into RuleTargetInputPagerDuty
 		err = json.Unmarshal(data, &dst.RuleTargetInputPagerDuty)
 		if err == nil {
+			err = validator.Validate(dst.RuleTargetInputPagerDuty)
+		}
+		if err == nil {
 			return nil // data stored in dst.RuleTargetInputPagerDuty, return on the first match
 		} else {
 			dst.RuleTargetInputPagerDuty = nil
@@ -204,6 +226,9 @@ func (dst *CreateNotificationRuleRequestTargetsInnerConfig) UnmarshalJSON(data [
 	if jsonDict["type"] == "servicenow" {
 		// try to unmarshal JSON data into RuleTargetInputServiceNow
 		err = json.Unmarshal(data, &dst.RuleTargetInputServiceNow)
+		if err == nil {
+			err = validator.Validate(dst.RuleTargetInputServiceNow)
+		}
 		if err == nil {
 			return nil // data stored in dst.RuleTargetInputServiceNow, return on the first match
 		} else {
@@ -217,6 +242,9 @@ func (dst *CreateNotificationRuleRequestTargetsInnerConfig) UnmarshalJSON(data [
 		// try to unmarshal JSON data into RuleTargetInputSlack
 		err = json.Unmarshal(data, &dst.RuleTargetInputSlack)
 		if err == nil {
+			err = validator.Validate(dst.RuleTargetInputSlack)
+		}
+		if err == nil {
 			return nil // data stored in dst.RuleTargetInputSlack, return on the first match
 		} else {
 			dst.RuleTargetInputSlack = nil
@@ -229,6 +257,9 @@ func (dst *CreateNotificationRuleRequestTargetsInnerConfig) UnmarshalJSON(data [
 		// try to unmarshal JSON data into RuleTargetInputSquadcast
 		err = json.Unmarshal(data, &dst.RuleTargetInputSquadcast)
 		if err == nil {
+			err = validator.Validate(dst.RuleTargetInputSquadcast)
+		}
+		if err == nil {
 			return nil // data stored in dst.RuleTargetInputSquadcast, return on the first match
 		} else {
 			dst.RuleTargetInputSquadcast = nil
@@ -240,6 +271,9 @@ func (dst *CreateNotificationRuleRequestTargetsInnerConfig) UnmarshalJSON(data [
 	if jsonDict["type"] == "webhook" {
 		// try to unmarshal JSON data into RuleTargetInputWebhook
 		err = json.Unmarshal(data, &dst.RuleTargetInputWebhook)
+		if err == nil {
+			err = validator.Validate(dst.RuleTargetInputWebhook)
+		}
 		if err == nil {
 			return nil // data stored in dst.RuleTargetInputWebhook, return on the first match
 		} else {

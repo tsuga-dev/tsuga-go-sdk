@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // GrokRuleErrorDetailsRuleErrorsInnerError - Full structured detail of a grok rule that failed to compile, discriminated by `type`.
@@ -65,6 +66,9 @@ func (dst *GrokRuleErrorDetailsRuleErrorsInnerError) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into GrokInvalidFilter
 		err = json.Unmarshal(data, &dst.GrokInvalidFilter)
 		if err == nil {
+			err = validator.Validate(dst.GrokInvalidFilter)
+		}
+		if err == nil {
 			return nil // data stored in dst.GrokInvalidFilter, return on the first match
 		} else {
 			dst.GrokInvalidFilter = nil
@@ -76,6 +80,9 @@ func (dst *GrokRuleErrorDetailsRuleErrorsInnerError) UnmarshalJSON(data []byte) 
 	if jsonDict["type"] == "invalid-syntax" {
 		// try to unmarshal JSON data into GrokInvalidSyntax
 		err = json.Unmarshal(data, &dst.GrokInvalidSyntax)
+		if err == nil {
+			err = validator.Validate(dst.GrokInvalidSyntax)
+		}
 		if err == nil {
 			return nil // data stored in dst.GrokInvalidSyntax, return on the first match
 		} else {
@@ -89,6 +96,9 @@ func (dst *GrokRuleErrorDetailsRuleErrorsInnerError) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into GrokUnknownFilter
 		err = json.Unmarshal(data, &dst.GrokUnknownFilter)
 		if err == nil {
+			err = validator.Validate(dst.GrokUnknownFilter)
+		}
+		if err == nil {
 			return nil // data stored in dst.GrokUnknownFilter, return on the first match
 		} else {
 			dst.GrokUnknownFilter = nil
@@ -100,6 +110,9 @@ func (dst *GrokRuleErrorDetailsRuleErrorsInnerError) UnmarshalJSON(data []byte) 
 	if jsonDict["type"] == "unknown-pattern" {
 		// try to unmarshal JSON data into GrokUnknownPattern
 		err = json.Unmarshal(data, &dst.GrokUnknownPattern)
+		if err == nil {
+			err = validator.Validate(dst.GrokUnknownPattern)
+		}
 		if err == nil {
 			return nil // data stored in dst.GrokUnknownPattern, return on the first match
 		} else {

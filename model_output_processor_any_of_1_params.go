@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // OutputProcessorAnyOf1Params - Parse processor configuration. The `subtype` discriminator selects which parser reads the source text attribute and which fields it extracts.
@@ -73,6 +74,9 @@ func (dst *OutputProcessorAnyOf1Params) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ProcessorParseGeoIp
 		err = json.Unmarshal(data, &dst.ProcessorParseGeoIp)
 		if err == nil {
+			err = validator.Validate(dst.ProcessorParseGeoIp)
+		}
+		if err == nil {
 			return nil // data stored in dst.ProcessorParseGeoIp, return on the first match
 		} else {
 			dst.ProcessorParseGeoIp = nil
@@ -84,6 +88,9 @@ func (dst *OutputProcessorAnyOf1Params) UnmarshalJSON(data []byte) error {
 	if jsonDict["subtype"] == "grok" {
 		// try to unmarshal JSON data into ProcessorParseGrok
 		err = json.Unmarshal(data, &dst.ProcessorParseGrok)
+		if err == nil {
+			err = validator.Validate(dst.ProcessorParseGrok)
+		}
 		if err == nil {
 			return nil // data stored in dst.ProcessorParseGrok, return on the first match
 		} else {
@@ -97,6 +104,9 @@ func (dst *OutputProcessorAnyOf1Params) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ProcessorParseKeyValue
 		err = json.Unmarshal(data, &dst.ProcessorParseKeyValue)
 		if err == nil {
+			err = validator.Validate(dst.ProcessorParseKeyValue)
+		}
+		if err == nil {
 			return nil // data stored in dst.ProcessorParseKeyValue, return on the first match
 		} else {
 			dst.ProcessorParseKeyValue = nil
@@ -109,6 +119,9 @@ func (dst *OutputProcessorAnyOf1Params) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ProcessorParseUrl
 		err = json.Unmarshal(data, &dst.ProcessorParseUrl)
 		if err == nil {
+			err = validator.Validate(dst.ProcessorParseUrl)
+		}
+		if err == nil {
 			return nil // data stored in dst.ProcessorParseUrl, return on the first match
 		} else {
 			dst.ProcessorParseUrl = nil
@@ -120,6 +133,9 @@ func (dst *OutputProcessorAnyOf1Params) UnmarshalJSON(data []byte) error {
 	if jsonDict["subtype"] == "user-agent" {
 		// try to unmarshal JSON data into ProcessorParseUserAgent
 		err = json.Unmarshal(data, &dst.ProcessorParseUserAgent)
+		if err == nil {
+			err = validator.Validate(dst.ProcessorParseUserAgent)
+		}
 		if err == nil {
 			return nil // data stored in dst.ProcessorParseUserAgent, return on the first match
 		} else {

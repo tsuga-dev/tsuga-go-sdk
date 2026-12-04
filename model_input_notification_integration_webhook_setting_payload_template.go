@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // InputNotificationIntegrationWebhookSettingPayloadTemplate - struct for InputNotificationIntegrationWebhookSettingPayloadTemplate
@@ -49,6 +50,9 @@ func (dst *InputNotificationIntegrationWebhookSettingPayloadTemplate) UnmarshalJ
 		// try to unmarshal JSON data into InputWebhookPayloadTemplateForm
 		err = json.Unmarshal(data, &dst.InputWebhookPayloadTemplateForm)
 		if err == nil {
+			err = validator.Validate(dst.InputWebhookPayloadTemplateForm)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputWebhookPayloadTemplateForm, return on the first match
 		} else {
 			dst.InputWebhookPayloadTemplateForm = nil
@@ -60,6 +64,9 @@ func (dst *InputNotificationIntegrationWebhookSettingPayloadTemplate) UnmarshalJ
 	if jsonDict["type"] == "json" {
 		// try to unmarshal JSON data into InputWebhookPayloadTemplateJson
 		err = json.Unmarshal(data, &dst.InputWebhookPayloadTemplateJson)
+		if err == nil {
+			err = validator.Validate(dst.InputWebhookPayloadTemplateJson)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputWebhookPayloadTemplateJson, return on the first match
 		} else {

@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // InputAggregate - Aggregation operation for this query. Required for every query; `field` is required by all aggregate types except `count`, which needs it only when `dataSource` is `metrics`.
@@ -89,6 +90,9 @@ func (dst *InputAggregate) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into InputAggregateAverage
 		err = json.Unmarshal(data, &dst.InputAggregateAverage)
 		if err == nil {
+			err = validator.Validate(dst.InputAggregateAverage)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputAggregateAverage, return on the first match
 		} else {
 			dst.InputAggregateAverage = nil
@@ -100,6 +104,9 @@ func (dst *InputAggregate) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "count" {
 		// try to unmarshal JSON data into InputAggregateCount
 		err = json.Unmarshal(data, &dst.InputAggregateCount)
+		if err == nil {
+			err = validator.Validate(dst.InputAggregateCount)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputAggregateCount, return on the first match
 		} else {
@@ -113,6 +120,9 @@ func (dst *InputAggregate) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into InputAggregateMax
 		err = json.Unmarshal(data, &dst.InputAggregateMax)
 		if err == nil {
+			err = validator.Validate(dst.InputAggregateMax)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputAggregateMax, return on the first match
 		} else {
 			dst.InputAggregateMax = nil
@@ -124,6 +134,9 @@ func (dst *InputAggregate) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "min" {
 		// try to unmarshal JSON data into InputAggregateMin
 		err = json.Unmarshal(data, &dst.InputAggregateMin)
+		if err == nil {
+			err = validator.Validate(dst.InputAggregateMin)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputAggregateMin, return on the first match
 		} else {
@@ -137,6 +150,9 @@ func (dst *InputAggregate) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into InputAggregatePercentile
 		err = json.Unmarshal(data, &dst.InputAggregatePercentile)
 		if err == nil {
+			err = validator.Validate(dst.InputAggregatePercentile)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputAggregatePercentile, return on the first match
 		} else {
 			dst.InputAggregatePercentile = nil
@@ -149,6 +165,9 @@ func (dst *InputAggregate) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into InputAggregateSum
 		err = json.Unmarshal(data, &dst.InputAggregateSum)
 		if err == nil {
+			err = validator.Validate(dst.InputAggregateSum)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputAggregateSum, return on the first match
 		} else {
 			dst.InputAggregateSum = nil
@@ -160,6 +179,9 @@ func (dst *InputAggregate) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "unique-count" {
 		// try to unmarshal JSON data into InputAggregateUniqueCount
 		err = json.Unmarshal(data, &dst.InputAggregateUniqueCount)
+		if err == nil {
+			err = validator.Validate(dst.InputAggregateUniqueCount)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputAggregateUniqueCount, return on the first match
 		} else {

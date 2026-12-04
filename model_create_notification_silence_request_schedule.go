@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // CreateNotificationSilenceRequestSchedule - Schedule defining when the silence is active. The `type` field discriminates between a `one-time` window and a `recurring` weekly window. Once a one-time schedule's `endTime` passes, or a recurring window closes, the silence stops suppressing notifications but is not deleted; delete it explicitly if it is no longer needed.
@@ -49,6 +50,9 @@ func (dst *CreateNotificationSilenceRequestSchedule) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into InputSilenceScheduleOneTime
 		err = json.Unmarshal(data, &dst.InputSilenceScheduleOneTime)
 		if err == nil {
+			err = validator.Validate(dst.InputSilenceScheduleOneTime)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputSilenceScheduleOneTime, return on the first match
 		} else {
 			dst.InputSilenceScheduleOneTime = nil
@@ -60,6 +64,9 @@ func (dst *CreateNotificationSilenceRequestSchedule) UnmarshalJSON(data []byte) 
 	if jsonDict["type"] == "recurring" {
 		// try to unmarshal JSON data into InputSilenceScheduleRecurring
 		err = json.Unmarshal(data, &dst.InputSilenceScheduleRecurring)
+		if err == nil {
+			err = validator.Validate(dst.InputSilenceScheduleRecurring)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputSilenceScheduleRecurring, return on the first match
 		} else {

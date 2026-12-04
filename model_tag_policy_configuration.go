@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // TagPolicyConfiguration - Policy surface and enforcement behavior. Use `telemetry` for telemetry data or `tsuga_asset` for Tsuga-managed resources.
@@ -49,6 +50,9 @@ func (dst *TagPolicyConfiguration) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into TelemetryTagPolicy
 		err = json.Unmarshal(data, &dst.TelemetryTagPolicy)
 		if err == nil {
+			err = validator.Validate(dst.TelemetryTagPolicy)
+		}
+		if err == nil {
 			return nil // data stored in dst.TelemetryTagPolicy, return on the first match
 		} else {
 			dst.TelemetryTagPolicy = nil
@@ -60,6 +64,9 @@ func (dst *TagPolicyConfiguration) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "tsuga_asset" {
 		// try to unmarshal JSON data into TsugaAssetTagPolicy
 		err = json.Unmarshal(data, &dst.TsugaAssetTagPolicy)
+		if err == nil {
+			err = validator.Validate(dst.TsugaAssetTagPolicy)
+		}
 		if err == nil {
 			return nil // data stored in dst.TsugaAssetTagPolicy, return on the first match
 		} else {

@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // ClientErrorResponseDetails - Structured details for a client error. Set by Tsuga only for error types with machine-readable remediation data, and omitted for every other client error.
@@ -49,6 +50,9 @@ func (dst *ClientErrorResponseDetails) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into GrokRuleErrorDetails
 		err = json.Unmarshal(data, &dst.GrokRuleErrorDetails)
 		if err == nil {
+			err = validator.Validate(dst.GrokRuleErrorDetails)
+		}
+		if err == nil {
 			return nil // data stored in dst.GrokRuleErrorDetails, return on the first match
 		} else {
 			dst.GrokRuleErrorDetails = nil
@@ -60,6 +64,9 @@ func (dst *ClientErrorResponseDetails) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "tag_policy_violation" {
 		// try to unmarshal JSON data into TagPolicyViolationDetails
 		err = json.Unmarshal(data, &dst.TagPolicyViolationDetails)
+		if err == nil {
+			err = validator.Validate(dst.TagPolicyViolationDetails)
+		}
 		if err == nil {
 			return nil // data stored in dst.TagPolicyViolationDetails, return on the first match
 		} else {

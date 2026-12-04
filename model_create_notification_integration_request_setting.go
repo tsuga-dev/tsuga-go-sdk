@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // CreateNotificationIntegrationRequestSetting - struct for CreateNotificationIntegrationRequestSetting
@@ -105,6 +106,9 @@ func (dst *CreateNotificationIntegrationRequestSetting) UnmarshalJSON(data []byt
 		// try to unmarshal JSON data into InputNotificationIntegrationGoogleChatSetting
 		err = json.Unmarshal(data, &dst.InputNotificationIntegrationGoogleChatSetting)
 		if err == nil {
+			err = validator.Validate(dst.InputNotificationIntegrationGoogleChatSetting)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputNotificationIntegrationGoogleChatSetting, return on the first match
 		} else {
 			dst.InputNotificationIntegrationGoogleChatSetting = nil
@@ -116,6 +120,9 @@ func (dst *CreateNotificationIntegrationRequestSetting) UnmarshalJSON(data []byt
 	if jsonDict["type"] == "grafana-irm" {
 		// try to unmarshal JSON data into InputNotificationIntegrationGrafanaIrmSetting
 		err = json.Unmarshal(data, &dst.InputNotificationIntegrationGrafanaIrmSetting)
+		if err == nil {
+			err = validator.Validate(dst.InputNotificationIntegrationGrafanaIrmSetting)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputNotificationIntegrationGrafanaIrmSetting, return on the first match
 		} else {
@@ -129,6 +136,9 @@ func (dst *CreateNotificationIntegrationRequestSetting) UnmarshalJSON(data []byt
 		// try to unmarshal JSON data into InputNotificationIntegrationIncidentIoSetting
 		err = json.Unmarshal(data, &dst.InputNotificationIntegrationIncidentIoSetting)
 		if err == nil {
+			err = validator.Validate(dst.InputNotificationIntegrationIncidentIoSetting)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputNotificationIntegrationIncidentIoSetting, return on the first match
 		} else {
 			dst.InputNotificationIntegrationIncidentIoSetting = nil
@@ -140,6 +150,9 @@ func (dst *CreateNotificationIntegrationRequestSetting) UnmarshalJSON(data []byt
 	if jsonDict["type"] == "jira" {
 		// try to unmarshal JSON data into InputNotificationIntegrationJiraSetting
 		err = json.Unmarshal(data, &dst.InputNotificationIntegrationJiraSetting)
+		if err == nil {
+			err = validator.Validate(dst.InputNotificationIntegrationJiraSetting)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputNotificationIntegrationJiraSetting, return on the first match
 		} else {
@@ -153,6 +166,9 @@ func (dst *CreateNotificationIntegrationRequestSetting) UnmarshalJSON(data []byt
 		// try to unmarshal JSON data into InputNotificationIntegrationMicrosoftTeamsSetting
 		err = json.Unmarshal(data, &dst.InputNotificationIntegrationMicrosoftTeamsSetting)
 		if err == nil {
+			err = validator.Validate(dst.InputNotificationIntegrationMicrosoftTeamsSetting)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputNotificationIntegrationMicrosoftTeamsSetting, return on the first match
 		} else {
 			dst.InputNotificationIntegrationMicrosoftTeamsSetting = nil
@@ -164,6 +180,9 @@ func (dst *CreateNotificationIntegrationRequestSetting) UnmarshalJSON(data []byt
 	if jsonDict["type"] == "pagerduty" {
 		// try to unmarshal JSON data into InputNotificationIntegrationPagerdutySetting
 		err = json.Unmarshal(data, &dst.InputNotificationIntegrationPagerdutySetting)
+		if err == nil {
+			err = validator.Validate(dst.InputNotificationIntegrationPagerdutySetting)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputNotificationIntegrationPagerdutySetting, return on the first match
 		} else {
@@ -177,6 +196,9 @@ func (dst *CreateNotificationIntegrationRequestSetting) UnmarshalJSON(data []byt
 		// try to unmarshal JSON data into InputNotificationIntegrationServicenowSetting
 		err = json.Unmarshal(data, &dst.InputNotificationIntegrationServicenowSetting)
 		if err == nil {
+			err = validator.Validate(dst.InputNotificationIntegrationServicenowSetting)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputNotificationIntegrationServicenowSetting, return on the first match
 		} else {
 			dst.InputNotificationIntegrationServicenowSetting = nil
@@ -189,6 +211,9 @@ func (dst *CreateNotificationIntegrationRequestSetting) UnmarshalJSON(data []byt
 		// try to unmarshal JSON data into InputNotificationIntegrationSquadcastSetting
 		err = json.Unmarshal(data, &dst.InputNotificationIntegrationSquadcastSetting)
 		if err == nil {
+			err = validator.Validate(dst.InputNotificationIntegrationSquadcastSetting)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputNotificationIntegrationSquadcastSetting, return on the first match
 		} else {
 			dst.InputNotificationIntegrationSquadcastSetting = nil
@@ -200,6 +225,9 @@ func (dst *CreateNotificationIntegrationRequestSetting) UnmarshalJSON(data []byt
 	if jsonDict["type"] == "webhook" {
 		// try to unmarshal JSON data into InputNotificationIntegrationWebhookSetting
 		err = json.Unmarshal(data, &dst.InputNotificationIntegrationWebhookSetting)
+		if err == nil {
+			err = validator.Validate(dst.InputNotificationIntegrationWebhookSetting)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputNotificationIntegrationWebhookSetting, return on the first match
 		} else {

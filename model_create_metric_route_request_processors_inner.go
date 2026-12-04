@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // CreateMetricRouteRequestProcessorsInner - struct for CreateMetricRouteRequestProcessorsInner
@@ -57,6 +58,9 @@ func (dst *CreateMetricRouteRequestProcessorsInner) UnmarshalJSON(data []byte) e
 		// try to unmarshal JSON data into InputMetricsCreateProcessor
 		err = json.Unmarshal(data, &dst.InputMetricsCreateProcessor)
 		if err == nil {
+			err = validator.Validate(dst.InputMetricsCreateProcessor)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputMetricsCreateProcessor, return on the first match
 		} else {
 			dst.InputMetricsCreateProcessor = nil
@@ -69,6 +73,9 @@ func (dst *CreateMetricRouteRequestProcessorsInner) UnmarshalJSON(data []byte) e
 		// try to unmarshal JSON data into InputMetricsParseAttributeProcessor
 		err = json.Unmarshal(data, &dst.InputMetricsParseAttributeProcessor)
 		if err == nil {
+			err = validator.Validate(dst.InputMetricsParseAttributeProcessor)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputMetricsParseAttributeProcessor, return on the first match
 		} else {
 			dst.InputMetricsParseAttributeProcessor = nil
@@ -80,6 +87,9 @@ func (dst *CreateMetricRouteRequestProcessorsInner) UnmarshalJSON(data []byte) e
 	if jsonDict["type"] == "createMetricRoute_request_processors_inner_oneOf" {
 		// try to unmarshal JSON data into CreateMetricRouteRequestProcessorsInnerOneOf
 		err = json.Unmarshal(data, &dst.CreateMetricRouteRequestProcessorsInnerOneOf)
+		if err == nil {
+			err = validator.Validate(dst.CreateMetricRouteRequestProcessorsInnerOneOf)
+		}
 		if err == nil {
 			return nil // data stored in dst.CreateMetricRouteRequestProcessorsInnerOneOf, return on the first match
 		} else {

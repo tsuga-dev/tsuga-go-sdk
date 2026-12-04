@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // OutputProcessorAnyOf2Params - Create processor configuration. The `subtype` discriminator selects how the value written to `targetAttribute` is built and which fields are required.
@@ -57,6 +58,9 @@ func (dst *OutputProcessorAnyOf2Params) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ProcessorParamsCreatorCategory
 		err = json.Unmarshal(data, &dst.ProcessorParamsCreatorCategory)
 		if err == nil {
+			err = validator.Validate(dst.ProcessorParamsCreatorCategory)
+		}
+		if err == nil {
 			return nil // data stored in dst.ProcessorParamsCreatorCategory, return on the first match
 		} else {
 			dst.ProcessorParamsCreatorCategory = nil
@@ -69,6 +73,9 @@ func (dst *OutputProcessorAnyOf2Params) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ProcessorParamsCreatorFormatString
 		err = json.Unmarshal(data, &dst.ProcessorParamsCreatorFormatString)
 		if err == nil {
+			err = validator.Validate(dst.ProcessorParamsCreatorFormatString)
+		}
+		if err == nil {
 			return nil // data stored in dst.ProcessorParamsCreatorFormatString, return on the first match
 		} else {
 			dst.ProcessorParamsCreatorFormatString = nil
@@ -80,6 +87,9 @@ func (dst *OutputProcessorAnyOf2Params) UnmarshalJSON(data []byte) error {
 	if jsonDict["subtype"] == "math-formula" {
 		// try to unmarshal JSON data into ProcessorParamsCreatorMathFormula
 		err = json.Unmarshal(data, &dst.ProcessorParamsCreatorMathFormula)
+		if err == nil {
+			err = validator.Validate(dst.ProcessorParamsCreatorMathFormula)
+		}
 		if err == nil {
 			return nil // data stored in dst.ProcessorParamsCreatorMathFormula, return on the first match
 		} else {

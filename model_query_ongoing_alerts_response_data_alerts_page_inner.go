@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // QueryOngoingAlertsResponseDataAlertsPageInner - Alert that is currently open, discriminated on `type` by the kind of asset that raised it.
@@ -49,6 +50,9 @@ func (dst *QueryOngoingAlertsResponseDataAlertsPageInner) UnmarshalJSON(data []b
 		// try to unmarshal JSON data into OngoingMonitorAlert
 		err = json.Unmarshal(data, &dst.OngoingMonitorAlert)
 		if err == nil {
+			err = validator.Validate(dst.OngoingMonitorAlert)
+		}
+		if err == nil {
 			return nil // data stored in dst.OngoingMonitorAlert, return on the first match
 		} else {
 			dst.OngoingMonitorAlert = nil
@@ -60,6 +64,9 @@ func (dst *QueryOngoingAlertsResponseDataAlertsPageInner) UnmarshalJSON(data []b
 	if jsonDict["type"] == "slo" {
 		// try to unmarshal JSON data into OngoingSloAlert
 		err = json.Unmarshal(data, &dst.OngoingSloAlert)
+		if err == nil {
+			err = validator.Validate(dst.OngoingSloAlert)
+		}
 		if err == nil {
 			return nil // data stored in dst.OngoingSloAlert, return on the first match
 		} else {

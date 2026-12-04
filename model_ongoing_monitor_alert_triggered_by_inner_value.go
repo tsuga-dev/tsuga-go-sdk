@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // OngoingMonitorAlertTriggeredByInnerValue - struct for OngoingMonitorAlertTriggeredByInnerValue
@@ -57,6 +58,9 @@ func (dst *OngoingMonitorAlertTriggeredByInnerValue) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into GroupByNumber
 		err = json.Unmarshal(data, &dst.GroupByNumber)
 		if err == nil {
+			err = validator.Validate(dst.GroupByNumber)
+		}
+		if err == nil {
 			return nil // data stored in dst.GroupByNumber, return on the first match
 		} else {
 			dst.GroupByNumber = nil
@@ -69,6 +73,9 @@ func (dst *OngoingMonitorAlertTriggeredByInnerValue) UnmarshalJSON(data []byte) 
 		// try to unmarshal JSON data into GroupByString
 		err = json.Unmarshal(data, &dst.GroupByString)
 		if err == nil {
+			err = validator.Validate(dst.GroupByString)
+		}
+		if err == nil {
 			return nil // data stored in dst.GroupByString, return on the first match
 		} else {
 			dst.GroupByString = nil
@@ -80,6 +87,9 @@ func (dst *OngoingMonitorAlertTriggeredByInnerValue) UnmarshalJSON(data []byte) 
 	if jsonDict["type"] == "timestamp" {
 		// try to unmarshal JSON data into GroupByTimestamp
 		err = json.Unmarshal(data, &dst.GroupByTimestamp)
+		if err == nil {
+			err = validator.Validate(dst.GroupByTimestamp)
+		}
 		if err == nil {
 			return nil // data stored in dst.GroupByTimestamp, return on the first match
 		} else {

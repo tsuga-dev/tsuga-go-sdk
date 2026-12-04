@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // UserRole - Organization role for the user: a built-in role `type`, or `custom` with the `customRoleId` of the custom role.
@@ -49,6 +50,9 @@ func (dst *UserRole) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into UserRoleBuiltIn
 		err = json.Unmarshal(data, &dst.UserRoleBuiltIn)
 		if err == nil {
+			err = validator.Validate(dst.UserRoleBuiltIn)
+		}
+		if err == nil {
 			return nil // data stored in dst.UserRoleBuiltIn, return on the first match
 		} else {
 			dst.UserRoleBuiltIn = nil
@@ -60,6 +64,9 @@ func (dst *UserRole) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "custom" {
 		// try to unmarshal JSON data into UserRoleCustom
 		err = json.Unmarshal(data, &dst.UserRoleCustom)
+		if err == nil {
+			err = validator.Validate(dst.UserRoleCustom)
+		}
 		if err == nil {
 			return nil // data stored in dst.UserRoleCustom, return on the first match
 		} else {
@@ -73,6 +80,9 @@ func (dst *UserRole) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into UserRoleBuiltIn
 		err = json.Unmarshal(data, &dst.UserRoleBuiltIn)
 		if err == nil {
+			err = validator.Validate(dst.UserRoleBuiltIn)
+		}
+		if err == nil {
 			return nil // data stored in dst.UserRoleBuiltIn, return on the first match
 		} else {
 			dst.UserRoleBuiltIn = nil
@@ -85,6 +95,9 @@ func (dst *UserRole) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into UserRoleBuiltIn
 		err = json.Unmarshal(data, &dst.UserRoleBuiltIn)
 		if err == nil {
+			err = validator.Validate(dst.UserRoleBuiltIn)
+		}
+		if err == nil {
 			return nil // data stored in dst.UserRoleBuiltIn, return on the first match
 		} else {
 			dst.UserRoleBuiltIn = nil
@@ -96,6 +109,9 @@ func (dst *UserRole) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "teams_only" {
 		// try to unmarshal JSON data into UserRoleBuiltIn
 		err = json.Unmarshal(data, &dst.UserRoleBuiltIn)
+		if err == nil {
+			err = validator.Validate(dst.UserRoleBuiltIn)
+		}
 		if err == nil {
 			return nil // data stored in dst.UserRoleBuiltIn, return on the first match
 		} else {

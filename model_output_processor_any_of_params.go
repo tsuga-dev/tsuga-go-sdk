@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // OutputProcessorAnyOfParams - Map processor configuration. The `subtype` discriminator selects whether existing attributes are copied or moved to new names, or used to set the log level or timestamp.
@@ -57,6 +58,9 @@ func (dst *OutputProcessorAnyOfParams) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ProcessorParamsMapperMapAttributes
 		err = json.Unmarshal(data, &dst.ProcessorParamsMapperMapAttributes)
 		if err == nil {
+			err = validator.Validate(dst.ProcessorParamsMapperMapAttributes)
+		}
+		if err == nil {
 			return nil // data stored in dst.ProcessorParamsMapperMapAttributes, return on the first match
 		} else {
 			dst.ProcessorParamsMapperMapAttributes = nil
@@ -69,6 +73,9 @@ func (dst *OutputProcessorAnyOfParams) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ProcessorParamsMapperMapLevel
 		err = json.Unmarshal(data, &dst.ProcessorParamsMapperMapLevel)
 		if err == nil {
+			err = validator.Validate(dst.ProcessorParamsMapperMapLevel)
+		}
+		if err == nil {
 			return nil // data stored in dst.ProcessorParamsMapperMapLevel, return on the first match
 		} else {
 			dst.ProcessorParamsMapperMapLevel = nil
@@ -80,6 +87,9 @@ func (dst *OutputProcessorAnyOfParams) UnmarshalJSON(data []byte) error {
 	if jsonDict["subtype"] == "map-timestamp" {
 		// try to unmarshal JSON data into ProcessorParamsMapperMapTimestamp
 		err = json.Unmarshal(data, &dst.ProcessorParamsMapperMapTimestamp)
+		if err == nil {
+			err = validator.Validate(dst.ProcessorParamsMapperMapTimestamp)
+		}
 		if err == nil {
 			return nil // data stored in dst.ProcessorParamsMapperMapTimestamp, return on the first match
 		} else {

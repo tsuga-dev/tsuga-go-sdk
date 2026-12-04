@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // MetricRouteProcessorsInner - struct for MetricRouteProcessorsInner
@@ -57,6 +58,9 @@ func (dst *MetricRouteProcessorsInner) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into MetricsCreateProcessor
 		err = json.Unmarshal(data, &dst.MetricsCreateProcessor)
 		if err == nil {
+			err = validator.Validate(dst.MetricsCreateProcessor)
+		}
+		if err == nil {
 			return nil // data stored in dst.MetricsCreateProcessor, return on the first match
 		} else {
 			dst.MetricsCreateProcessor = nil
@@ -69,6 +73,9 @@ func (dst *MetricRouteProcessorsInner) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into MetricsParseAttributeProcessor
 		err = json.Unmarshal(data, &dst.MetricsParseAttributeProcessor)
 		if err == nil {
+			err = validator.Validate(dst.MetricsParseAttributeProcessor)
+		}
+		if err == nil {
 			return nil // data stored in dst.MetricsParseAttributeProcessor, return on the first match
 		} else {
 			dst.MetricsParseAttributeProcessor = nil
@@ -80,6 +87,9 @@ func (dst *MetricRouteProcessorsInner) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "OutputRumProcessor_anyOf" {
 		// try to unmarshal JSON data into OutputRumProcessorAnyOf
 		err = json.Unmarshal(data, &dst.OutputRumProcessorAnyOf)
+		if err == nil {
+			err = validator.Validate(dst.OutputRumProcessorAnyOf)
+		}
 		if err == nil {
 			return nil // data stored in dst.OutputRumProcessorAnyOf, return on the first match
 		} else {

@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // CreateCloudAccountRequestConnectionSettings - Credentials Tsuga uses to scan the account, in the provider-specific shape selected by `type`. Credentials are stored as provided and are not validated at creation time.
@@ -57,6 +58,9 @@ func (dst *CreateCloudAccountRequestConnectionSettings) UnmarshalJSON(data []byt
 		// try to unmarshal JSON data into AwsConnectionSettings
 		err = json.Unmarshal(data, &dst.AwsConnectionSettings)
 		if err == nil {
+			err = validator.Validate(dst.AwsConnectionSettings)
+		}
+		if err == nil {
 			return nil // data stored in dst.AwsConnectionSettings, return on the first match
 		} else {
 			dst.AwsConnectionSettings = nil
@@ -69,6 +73,9 @@ func (dst *CreateCloudAccountRequestConnectionSettings) UnmarshalJSON(data []byt
 		// try to unmarshal JSON data into AzureConnectionSettings
 		err = json.Unmarshal(data, &dst.AzureConnectionSettings)
 		if err == nil {
+			err = validator.Validate(dst.AzureConnectionSettings)
+		}
+		if err == nil {
 			return nil // data stored in dst.AzureConnectionSettings, return on the first match
 		} else {
 			dst.AzureConnectionSettings = nil
@@ -80,6 +87,9 @@ func (dst *CreateCloudAccountRequestConnectionSettings) UnmarshalJSON(data []byt
 	if jsonDict["type"] == "gcp" {
 		// try to unmarshal JSON data into GcpConnectionSettings
 		err = json.Unmarshal(data, &dst.GcpConnectionSettings)
+		if err == nil {
+			err = validator.Validate(dst.GcpConnectionSettings)
+		}
 		if err == nil {
 			return nil // data stored in dst.GcpConnectionSettings, return on the first match
 		} else {

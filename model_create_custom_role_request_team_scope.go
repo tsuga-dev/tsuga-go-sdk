@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // CreateCustomRoleRequestTeamScope - Teams the role grants its asset permissions on. `all` covers every team, `public` covers public teams only, `specific` covers the listed teams, and `all-except` covers every team but the listed ones.
@@ -65,6 +66,9 @@ func (dst *CreateCustomRoleRequestTeamScope) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into InputCustomRoleTeamScopeAll
 		err = json.Unmarshal(data, &dst.InputCustomRoleTeamScopeAll)
 		if err == nil {
+			err = validator.Validate(dst.InputCustomRoleTeamScopeAll)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputCustomRoleTeamScopeAll, return on the first match
 		} else {
 			dst.InputCustomRoleTeamScopeAll = nil
@@ -76,6 +80,9 @@ func (dst *CreateCustomRoleRequestTeamScope) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "all-except" {
 		// try to unmarshal JSON data into InputCustomRoleTeamScopeAllTeamsExcept
 		err = json.Unmarshal(data, &dst.InputCustomRoleTeamScopeAllTeamsExcept)
+		if err == nil {
+			err = validator.Validate(dst.InputCustomRoleTeamScopeAllTeamsExcept)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputCustomRoleTeamScopeAllTeamsExcept, return on the first match
 		} else {
@@ -89,6 +96,9 @@ func (dst *CreateCustomRoleRequestTeamScope) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into InputCustomRoleTeamScopePublic
 		err = json.Unmarshal(data, &dst.InputCustomRoleTeamScopePublic)
 		if err == nil {
+			err = validator.Validate(dst.InputCustomRoleTeamScopePublic)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputCustomRoleTeamScopePublic, return on the first match
 		} else {
 			dst.InputCustomRoleTeamScopePublic = nil
@@ -100,6 +110,9 @@ func (dst *CreateCustomRoleRequestTeamScope) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "specific" {
 		// try to unmarshal JSON data into InputCustomRoleTeamScopeSpecificTeams
 		err = json.Unmarshal(data, &dst.InputCustomRoleTeamScopeSpecificTeams)
+		if err == nil {
+			err = validator.Validate(dst.InputCustomRoleTeamScopeSpecificTeams)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputCustomRoleTeamScopeSpecificTeams, return on the first match
 		} else {

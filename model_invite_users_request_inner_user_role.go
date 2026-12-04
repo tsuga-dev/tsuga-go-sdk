@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // InviteUsersRequestInnerUserRole - Organization role to assign: a built-in role `type`, or `custom` with the `customRoleId` of a custom role.
@@ -49,6 +50,9 @@ func (dst *InviteUsersRequestInnerUserRole) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into InputUserRoleBuiltIn
 		err = json.Unmarshal(data, &dst.InputUserRoleBuiltIn)
 		if err == nil {
+			err = validator.Validate(dst.InputUserRoleBuiltIn)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputUserRoleBuiltIn, return on the first match
 		} else {
 			dst.InputUserRoleBuiltIn = nil
@@ -60,6 +64,9 @@ func (dst *InviteUsersRequestInnerUserRole) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "custom" {
 		// try to unmarshal JSON data into InputUserRoleCustom
 		err = json.Unmarshal(data, &dst.InputUserRoleCustom)
+		if err == nil {
+			err = validator.Validate(dst.InputUserRoleCustom)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputUserRoleCustom, return on the first match
 		} else {
@@ -73,6 +80,9 @@ func (dst *InviteUsersRequestInnerUserRole) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into InputUserRoleBuiltIn
 		err = json.Unmarshal(data, &dst.InputUserRoleBuiltIn)
 		if err == nil {
+			err = validator.Validate(dst.InputUserRoleBuiltIn)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputUserRoleBuiltIn, return on the first match
 		} else {
 			dst.InputUserRoleBuiltIn = nil
@@ -85,6 +95,9 @@ func (dst *InviteUsersRequestInnerUserRole) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into InputUserRoleBuiltIn
 		err = json.Unmarshal(data, &dst.InputUserRoleBuiltIn)
 		if err == nil {
+			err = validator.Validate(dst.InputUserRoleBuiltIn)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputUserRoleBuiltIn, return on the first match
 		} else {
 			dst.InputUserRoleBuiltIn = nil
@@ -96,6 +109,9 @@ func (dst *InviteUsersRequestInnerUserRole) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "teams_only" {
 		// try to unmarshal JSON data into InputUserRoleBuiltIn
 		err = json.Unmarshal(data, &dst.InputUserRoleBuiltIn)
+		if err == nil {
+			err = validator.Validate(dst.InputUserRoleBuiltIn)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputUserRoleBuiltIn, return on the first match
 		} else {

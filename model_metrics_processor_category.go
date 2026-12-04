@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 )
 
 // checks if the MetricsProcessorCategory type satisfies the MappedNullable interface at compile time
@@ -30,6 +31,28 @@ type MetricsProcessorCategory struct {
 }
 
 type _MetricsProcessorCategory MetricsProcessorCategory
+
+func (o *MetricsProcessorCategory) validateStringEnumValues(data []byte) error {
+	var fields struct {
+		Subtype json.RawMessage `json:"subtype"`
+	}
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if raw := fields.Subtype; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "subtype")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "category" {
+			return fmt.Errorf("invalid value %q for property %s", value, "subtype")
+		}
+	}
+	return nil
+}
 
 // NewMetricsProcessorCategory instantiates a new MetricsProcessorCategory object
 // This constructor will assign default values to properties that have it defined,
@@ -180,6 +203,9 @@ func (o MetricsProcessorCategory) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *MetricsProcessorCategory) UnmarshalJSON(data []byte) (err error) {
+	if err := o.validateStringEnumValues(data); err != nil {
+		return err
+	}
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -197,8 +223,19 @@ func (o *MetricsProcessorCategory) UnmarshalJSON(data []byte) (err error) {
 		return err
 	}
 
+	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
+		if value, exists := allProperties[requiredProperty]; exists {
+			return value, requiredProperty, true
+		}
+		for name, value := range allProperties {
+			if strings.EqualFold(name, requiredProperty) {
+				return value, name, true
+			}
+		}
+		return nil, "", false
+	}
 	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
+		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
 	}

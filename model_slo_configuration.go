@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // SloConfiguration - SLI configuration for this SLO. Use `event` for good/total event-ratio SLOs or `time` for thresholded time-slice SLOs.
@@ -49,6 +50,9 @@ func (dst *SloConfiguration) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EventSloConfiguration
 		err = json.Unmarshal(data, &dst.EventSloConfiguration)
 		if err == nil {
+			err = validator.Validate(dst.EventSloConfiguration)
+		}
+		if err == nil {
 			return nil // data stored in dst.EventSloConfiguration, return on the first match
 		} else {
 			dst.EventSloConfiguration = nil
@@ -60,6 +64,9 @@ func (dst *SloConfiguration) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "time" {
 		// try to unmarshal JSON data into TimeSliceSloConfiguration
 		err = json.Unmarshal(data, &dst.TimeSliceSloConfiguration)
+		if err == nil {
+			err = validator.Validate(dst.TimeSliceSloConfiguration)
+		}
 		if err == nil {
 			return nil // data stored in dst.TimeSliceSloConfiguration, return on the first match
 		} else {

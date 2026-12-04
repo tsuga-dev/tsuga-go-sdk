@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // InputNotificationIntegrationWebhookSettingAuthentication - struct for InputNotificationIntegrationWebhookSettingAuthentication
@@ -65,6 +66,9 @@ func (dst *InputNotificationIntegrationWebhookSettingAuthentication) UnmarshalJS
 		// try to unmarshal JSON data into InputWebhookAuthenticationBasic
 		err = json.Unmarshal(data, &dst.InputWebhookAuthenticationBasic)
 		if err == nil {
+			err = validator.Validate(dst.InputWebhookAuthenticationBasic)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputWebhookAuthenticationBasic, return on the first match
 		} else {
 			dst.InputWebhookAuthenticationBasic = nil
@@ -76,6 +80,9 @@ func (dst *InputNotificationIntegrationWebhookSettingAuthentication) UnmarshalJS
 	if jsonDict["type"] == "bearer" {
 		// try to unmarshal JSON data into InputWebhookAuthenticationBearer
 		err = json.Unmarshal(data, &dst.InputWebhookAuthenticationBearer)
+		if err == nil {
+			err = validator.Validate(dst.InputWebhookAuthenticationBearer)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputWebhookAuthenticationBearer, return on the first match
 		} else {
@@ -89,6 +96,9 @@ func (dst *InputNotificationIntegrationWebhookSettingAuthentication) UnmarshalJS
 		// try to unmarshal JSON data into InputWebhookAuthenticationCustomHeader
 		err = json.Unmarshal(data, &dst.InputWebhookAuthenticationCustomHeader)
 		if err == nil {
+			err = validator.Validate(dst.InputWebhookAuthenticationCustomHeader)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputWebhookAuthenticationCustomHeader, return on the first match
 		} else {
 			dst.InputWebhookAuthenticationCustomHeader = nil
@@ -100,6 +110,9 @@ func (dst *InputNotificationIntegrationWebhookSettingAuthentication) UnmarshalJS
 	if jsonDict["type"] == "none" {
 		// try to unmarshal JSON data into InputWebhookAuthenticationNone
 		err = json.Unmarshal(data, &dst.InputWebhookAuthenticationNone)
+		if err == nil {
+			err = validator.Validate(dst.InputWebhookAuthenticationNone)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputWebhookAuthenticationNone, return on the first match
 		} else {

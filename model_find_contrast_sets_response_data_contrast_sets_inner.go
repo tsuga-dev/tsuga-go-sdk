@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // FindContrastSetsResponseDataContrastSetsInner - struct for FindContrastSetsResponseDataContrastSetsInner
@@ -49,6 +50,9 @@ func (dst *FindContrastSetsResponseDataContrastSetsInner) UnmarshalJSON(data []b
 		// try to unmarshal JSON data into CategoricalContrastSet
 		err = json.Unmarshal(data, &dst.CategoricalContrastSet)
 		if err == nil {
+			err = validator.Validate(dst.CategoricalContrastSet)
+		}
+		if err == nil {
 			return nil // data stored in dst.CategoricalContrastSet, return on the first match
 		} else {
 			dst.CategoricalContrastSet = nil
@@ -60,6 +64,9 @@ func (dst *FindContrastSetsResponseDataContrastSetsInner) UnmarshalJSON(data []b
 	if jsonDict["type"] == "distribution" {
 		// try to unmarshal JSON data into DistributionContrastSet
 		err = json.Unmarshal(data, &dst.DistributionContrastSet)
+		if err == nil {
+			err = validator.Validate(dst.DistributionContrastSet)
+		}
 		if err == nil {
 			return nil // data stored in dst.DistributionContrastSet, return on the first match
 		} else {

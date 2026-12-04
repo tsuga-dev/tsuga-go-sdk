@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // CustomRoleTeamScope - Teams the role grants its asset permissions on. `all` covers every team, `public` covers public teams only, `specific` covers the listed teams, and `all-except` covers every team but the listed ones.
@@ -65,6 +66,9 @@ func (dst *CustomRoleTeamScope) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into CustomRoleTeamScopeAll
 		err = json.Unmarshal(data, &dst.CustomRoleTeamScopeAll)
 		if err == nil {
+			err = validator.Validate(dst.CustomRoleTeamScopeAll)
+		}
+		if err == nil {
 			return nil // data stored in dst.CustomRoleTeamScopeAll, return on the first match
 		} else {
 			dst.CustomRoleTeamScopeAll = nil
@@ -76,6 +80,9 @@ func (dst *CustomRoleTeamScope) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "all-except" {
 		// try to unmarshal JSON data into CustomRoleTeamScopeAllTeamsExcept
 		err = json.Unmarshal(data, &dst.CustomRoleTeamScopeAllTeamsExcept)
+		if err == nil {
+			err = validator.Validate(dst.CustomRoleTeamScopeAllTeamsExcept)
+		}
 		if err == nil {
 			return nil // data stored in dst.CustomRoleTeamScopeAllTeamsExcept, return on the first match
 		} else {
@@ -89,6 +96,9 @@ func (dst *CustomRoleTeamScope) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into CustomRoleTeamScopePublic
 		err = json.Unmarshal(data, &dst.CustomRoleTeamScopePublic)
 		if err == nil {
+			err = validator.Validate(dst.CustomRoleTeamScopePublic)
+		}
+		if err == nil {
 			return nil // data stored in dst.CustomRoleTeamScopePublic, return on the first match
 		} else {
 			dst.CustomRoleTeamScopePublic = nil
@@ -100,6 +110,9 @@ func (dst *CustomRoleTeamScope) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "specific" {
 		// try to unmarshal JSON data into CustomRoleTeamScopeSpecificTeams
 		err = json.Unmarshal(data, &dst.CustomRoleTeamScopeSpecificTeams)
+		if err == nil {
+			err = validator.Validate(dst.CustomRoleTeamScopeSpecificTeams)
+		}
 		if err == nil {
 			return nil // data stored in dst.CustomRoleTeamScopeSpecificTeams, return on the first match
 		} else {

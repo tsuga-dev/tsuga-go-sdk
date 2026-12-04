@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // InputSloWidgetOrganizeBy - Groups the results by SLO, by owning team, or by the value of a tag key or group-by field. Omit it to list results ungrouped. Only the `table` section is grouped, so include `table` in `display`.
@@ -57,6 +58,9 @@ func (dst *InputSloWidgetOrganizeBy) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into InputSloWidgetOrganizeByKey
 		err = json.Unmarshal(data, &dst.InputSloWidgetOrganizeByKey)
 		if err == nil {
+			err = validator.Validate(dst.InputSloWidgetOrganizeByKey)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputSloWidgetOrganizeByKey, return on the first match
 		} else {
 			dst.InputSloWidgetOrganizeByKey = nil
@@ -69,6 +73,9 @@ func (dst *InputSloWidgetOrganizeBy) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into SloWidgetOrganizeBySlo
 		err = json.Unmarshal(data, &dst.SloWidgetOrganizeBySlo)
 		if err == nil {
+			err = validator.Validate(dst.SloWidgetOrganizeBySlo)
+		}
+		if err == nil {
 			return nil // data stored in dst.SloWidgetOrganizeBySlo, return on the first match
 		} else {
 			dst.SloWidgetOrganizeBySlo = nil
@@ -80,6 +87,9 @@ func (dst *InputSloWidgetOrganizeBy) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "team" {
 		// try to unmarshal JSON data into SloWidgetOrganizeByTeam
 		err = json.Unmarshal(data, &dst.SloWidgetOrganizeByTeam)
+		if err == nil {
+			err = validator.Validate(dst.SloWidgetOrganizeByTeam)
+		}
 		if err == nil {
 			return nil // data stored in dst.SloWidgetOrganizeByTeam, return on the first match
 		} else {

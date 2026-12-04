@@ -12,6 +12,7 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // InputMetricsCreateProcessorParams - struct for InputMetricsCreateProcessorParams
@@ -49,6 +50,9 @@ func (dst *InputMetricsCreateProcessorParams) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into InputMetricsProcessorCategory
 		err = json.Unmarshal(data, &dst.InputMetricsProcessorCategory)
 		if err == nil {
+			err = validator.Validate(dst.InputMetricsProcessorCategory)
+		}
+		if err == nil {
 			return nil // data stored in dst.InputMetricsProcessorCategory, return on the first match
 		} else {
 			dst.InputMetricsProcessorCategory = nil
@@ -60,6 +64,9 @@ func (dst *InputMetricsCreateProcessorParams) UnmarshalJSON(data []byte) error {
 	if jsonDict["subtype"] == "format-string" {
 		// try to unmarshal JSON data into InputMetricsProcessorFormatString
 		err = json.Unmarshal(data, &dst.InputMetricsProcessorFormatString)
+		if err == nil {
+			err = validator.Validate(dst.InputMetricsProcessorFormatString)
+		}
 		if err == nil {
 			return nil // data stored in dst.InputMetricsProcessorFormatString, return on the first match
 		} else {
