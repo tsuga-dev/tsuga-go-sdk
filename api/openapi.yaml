@@ -8,7 +8,7 @@ info:
     \ and retrieve documentation or API-reference content. Public API requests authenticate\
     \ with Bearer tokens such as operation keys. See [API reference](/documentation/api)."
   title: Tsuga Public API
-  version: 20261207.63.0+ffb134b
+  version: 20261208.23.0+05d4d26
 servers:
 - url: https://api.tsuga.com
 security:
