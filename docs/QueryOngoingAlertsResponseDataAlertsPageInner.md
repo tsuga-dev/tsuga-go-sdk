@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** | Discriminator identifying an alert raised by a monitor. | 
+**AlertId** | Pointer to **string** | ID of the alert, the same from its start to its end. Omitted for an alert open since before alert IDs were recorded. | [optional] 
 **Monitor** | [**OngoingMonitorAlertMonitor**](OngoingMonitorAlertMonitor.md) |  | 
 **TransitionId** | **string** | ID of the state transition that opened this alert. It stays the same for as long as the alert remains open, so it identifies the alert across successive polls. | 
 **ClusterId** | Pointer to **string** | Cluster the alert was raised on. Omitted for alerts that are not scoped to a cluster. | [optional] 
@@ -52,6 +53,31 @@ and a boolean to check if the value has been set.
 
 SetType sets Type field to given value.
 
+
+### GetAlertId
+
+`func (o *QueryOngoingAlertsResponseDataAlertsPageInner) GetAlertId() string`
+
+GetAlertId returns the AlertId field if non-nil, zero value otherwise.
+
+### GetAlertIdOk
+
+`func (o *QueryOngoingAlertsResponseDataAlertsPageInner) GetAlertIdOk() (*string, bool)`
+
+GetAlertIdOk returns a tuple with the AlertId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAlertId
+
+`func (o *QueryOngoingAlertsResponseDataAlertsPageInner) SetAlertId(v string)`
+
+SetAlertId sets AlertId field to given value.
+
+### HasAlertId
+
+`func (o *QueryOngoingAlertsResponseDataAlertsPageInner) HasAlertId() bool`
+
+HasAlertId returns a boolean if a field has been set.
 
 ### GetMonitor
 

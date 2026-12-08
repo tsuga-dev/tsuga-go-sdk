@@ -8,7 +8,7 @@ info:
     \ and retrieve documentation or API-reference content. Public API requests authenticate\
     \ with Bearer tokens such as operation keys. See [API reference](/documentation/api)."
   title: Tsuga Public API
-  version: 20261207.4.0+515791a
+  version: 20261207.63.0+ffb134b
 servers:
 - url: https://api.tsuga.com
 security:
@@ -15006,6 +15006,7 @@ components:
         data:
           alertsPage:
           - type: monitor
+            alertId: alertId
             monitor:
               id: id
               name: name
@@ -15088,6 +15089,7 @@ components:
                 type: number
                 number: number
           - type: monitor
+            alertId: alertId
             monitor:
               id: id
               name: name
@@ -28702,199 +28704,99 @@ components:
       - subscriptionId
       - tenantId
       - type
-    WebhookAuthenticationBearer:
+    TeamsFilterSpecificTeams:
+      example:
+        type: specific-teams
+        teams:
+        - teams
+        - teams
       properties:
         type:
-          description: Authenticate with a bearer token in the `Authorization` header.
+          description: Match alert transitions associated with the listed teams. The
+            caller must be allowed to access every listed team.
           enum:
-          - bearer
+          - specific-teams
           type: string
-        tokenLastChars:
-          description: "Redacted bearer token: only its last 4 characters, masked\
-            \ as `****1234`."
-          type: string
+        teams:
+          description: Team IDs selected by this filter.
+          items:
+            type: string
+          type: array
+          default: null
       required:
-      - tokenLastChars
+      - teams
       - type
-    WebhookAuthenticationBasic:
+      title: SpecificTeams
+    TeamsFilterAllTeams:
       properties:
         type:
-          description: Authenticate with HTTP Basic credentials.
+          description: Match alert transitions for every team in the organization.
+            Public API callers need an API key with `all` scope to create or update
+            this filter.
           enum:
-          - basic
-          type: string
-        username:
-          description: Basic authentication username.
-          type: string
-        passwordLastChars:
-          description: "Redacted Basic authentication password: only its last 4 characters,\
-            \ masked as `****1234`."
-          type: string
-      required:
-      - passwordLastChars
-      - type
-      - username
-    WebhookAuthenticationCustomHeader:
-      properties:
-        type:
-          description: Authenticate with a custom HTTP header.
-          enum:
-          - custom-header
-          type: string
-        key:
-          description: Name of the HTTP header sent with each request.
-          type: string
-        valueLastChars:
-          description: "Redacted header value: only its last 4 characters, masked\
-            \ as `****1234`."
-          type: string
-      required:
-      - key
-      - type
-      - valueLastChars
-    WebhookAuthenticationNone:
-      properties:
-        type:
-          description: Send requests without authentication.
-          enum:
-          - none
+          - all-teams
           type: string
       required:
       - type
-    InputWebhookAuthenticationBearer:
+      title: AllTeams
+    TeamsFilterAllPublicTeams:
       properties:
         type:
-          description: Authenticate with a bearer token in the `Authorization` header.
+          description: Match alert transitions for all public teams. Public API callers
+            need an API key with `all` or `owning-team-and-public` scope to create
+            or update this filter.
           enum:
-          - bearer
-          type: string
-        token:
-          description: Bearer token sent in the `Authorization` header.
-          maxLength: 250
-          minLength: 1
-          type: string
-      required:
-      - token
-      - type
-    InputWebhookAuthenticationBasic:
-      properties:
-        type:
-          description: Authenticate with HTTP Basic credentials.
-          enum:
-          - basic
-          type: string
-        username:
-          description: Basic authentication username.
-          maxLength: 250
-          minLength: 1
-          type: string
-        password:
-          description: Basic authentication password.
-          maxLength: 250
-          minLength: 1
-          type: string
-      required:
-      - password
-      - type
-      - username
-    InputWebhookAuthenticationCustomHeader:
-      properties:
-        type:
-          description: Authenticate with a custom HTTP header.
-          enum:
-          - custom-header
-          type: string
-        key:
-          description: Name of the HTTP header sent with each request.
-          maxLength: 250
-          minLength: 1
-          type: string
-        value:
-          description: Value of the HTTP header.
-          maxLength: 250
-          minLength: 1
-          type: string
-      required:
-      - key
-      - type
-      - value
-    InputWebhookAuthenticationNone:
-      properties:
-        type:
-          description: Send requests without authentication.
-          enum:
-          - none
+          - all-public-teams
           type: string
       required:
       - type
-    InputWebhookAuthenticationUpdateBearer:
+      title: AllPublicTeams
+    InputTeamsFilterSpecificTeams:
       properties:
         type:
-          description: Authenticate with a bearer token in the `Authorization` header.
+          description: Match alert transitions associated with the listed teams. The
+            caller must be allowed to access every listed team.
           enum:
-          - bearer
+          - specific-teams
           type: string
-        token:
-          description: Bearer token sent in the `Authorization` header. Omit to keep
-            the stored value; required when switching from another authentication
-            type.
-          maxLength: 250
-          minLength: 1
+        teams:
+          description: Team IDs selected by this filter.
+          items:
+            maxLength: 250
+            minLength: 0
+            type: string
+          maxItems: 100
+          minItems: 1
+          type: array
+          default: null
+      required:
+      - teams
+      - type
+      title: InputSpecificTeams
+    InputTeamsFilterAllTeams:
+      properties:
+        type:
+          description: Match alert transitions for every team in the organization.
+            Public API callers need an API key with `all` scope to create or update
+            this filter.
+          enum:
+          - all-teams
           type: string
       required:
       - type
-    InputWebhookAuthenticationUpdateBasic:
+      title: InputAllTeams
+    InputTeamsFilterAllPublicTeams:
       properties:
         type:
-          description: Authenticate with HTTP Basic credentials.
+          description: Match alert transitions for all public teams. Public API callers
+            need an API key with `all` or `owning-team-and-public` scope to create
+            or update this filter.
           enum:
-          - basic
-          type: string
-        username:
-          description: Basic authentication username. Omit to keep the stored value;
-            required when switching from another authentication type.
-          maxLength: 250
-          minLength: 1
-          type: string
-        password:
-          description: Basic authentication password. Omit to keep the stored value;
-            required when switching from another authentication type.
-          maxLength: 250
-          minLength: 1
+          - all-public-teams
           type: string
       required:
       - type
-    InputWebhookAuthenticationUpdateCustomHeader:
-      properties:
-        type:
-          description: Authenticate with a custom HTTP header.
-          enum:
-          - custom-header
-          type: string
-        key:
-          description: Name of the HTTP header sent with each request. Omit to keep
-            the stored value; required when switching from another authentication
-            type.
-          maxLength: 250
-          minLength: 1
-          type: string
-        value:
-          description: Value of the HTTP header. Omit to keep the stored value; required
-            when switching from another authentication type.
-          maxLength: 250
-          minLength: 1
-          type: string
-      required:
-      - type
-    InputWebhookAuthenticationUpdateNone:
-      properties:
-        type:
-          description: Send requests without authentication.
-          enum:
-          - none
-          type: string
-      required:
-      - type
+      title: InputAllPublicTeams
     RuleTargetConfigSlack:
       example:
         type: slack
@@ -29366,603 +29268,6 @@ components:
       - integrationId
       - issueType
       - projectKey
-      - type
-    TeamsFilterSpecificTeams:
-      example:
-        type: specific-teams
-        teams:
-        - teams
-        - teams
-      properties:
-        type:
-          description: Match alert transitions associated with the listed teams. The
-            caller must be allowed to access every listed team.
-          enum:
-          - specific-teams
-          type: string
-        teams:
-          description: Team IDs selected by this filter.
-          items:
-            type: string
-          type: array
-          default: null
-      required:
-      - teams
-      - type
-      title: SpecificTeams
-    TeamsFilterAllTeams:
-      properties:
-        type:
-          description: Match alert transitions for every team in the organization.
-            Public API callers need an API key with `all` scope to create or update
-            this filter.
-          enum:
-          - all-teams
-          type: string
-      required:
-      - type
-      title: AllTeams
-    TeamsFilterAllPublicTeams:
-      properties:
-        type:
-          description: Match alert transitions for all public teams. Public API callers
-            need an API key with `all` or `owning-team-and-public` scope to create
-            or update this filter.
-          enum:
-          - all-public-teams
-          type: string
-      required:
-      - type
-      title: AllPublicTeams
-    InputTeamsFilterSpecificTeams:
-      properties:
-        type:
-          description: Match alert transitions associated with the listed teams. The
-            caller must be allowed to access every listed team.
-          enum:
-          - specific-teams
-          type: string
-        teams:
-          description: Team IDs selected by this filter.
-          items:
-            maxLength: 250
-            minLength: 0
-            type: string
-          maxItems: 100
-          minItems: 1
-          type: array
-          default: null
-      required:
-      - teams
-      - type
-      title: InputSpecificTeams
-    InputTeamsFilterAllTeams:
-      properties:
-        type:
-          description: Match alert transitions for every team in the organization.
-            Public API callers need an API key with `all` scope to create or update
-            this filter.
-          enum:
-          - all-teams
-          type: string
-      required:
-      - type
-      title: InputAllTeams
-    InputTeamsFilterAllPublicTeams:
-      properties:
-        type:
-          description: Match alert transitions for all public teams. Public API callers
-            need an API key with `all` or `owning-team-and-public` scope to create
-            or update this filter.
-          enum:
-          - all-public-teams
-          type: string
-      required:
-      - type
-      title: InputAllPublicTeams
-    WebhookPayloadTemplateJson:
-      properties:
-        type:
-          enum:
-          - json
-          type: string
-        value:
-          additionalProperties:
-            nullable: true
-          type: object
-      required:
-      - type
-      - value
-    WebhookPayloadTemplateForm:
-      properties:
-        type:
-          enum:
-          - form
-          type: string
-        value:
-          additionalProperties:
-            $ref: "#/components/schemas/WebhookPayloadTemplateForm_value_value"
-          type: object
-      required:
-      - type
-      - value
-    NotificationIntegrationSettingIncidentIo:
-      example:
-        type: incident-io
-        alertSourceConfigId: alertSourceConfigId
-        tokenLastChars: tokenLastChars
-      properties:
-        type:
-          enum:
-          - incident-io
-          type: string
-        alertSourceConfigId:
-          type: string
-        tokenLastChars:
-          type: string
-      required:
-      - alertSourceConfigId
-      - tokenLastChars
-      - type
-    NotificationIntegrationSettingGrafanaIrm:
-      properties:
-        type:
-          enum:
-          - grafana-irm
-          type: string
-        urlLastChars:
-          type: string
-      required:
-      - type
-      - urlLastChars
-    NotificationIntegrationSettingPagerduty:
-      properties:
-        type:
-          enum:
-          - pagerduty
-          type: string
-        integrationKeyLastChars:
-          type: string
-      required:
-      - integrationKeyLastChars
-      - type
-    NotificationIntegrationSettingMicrosoftTeams:
-      properties:
-        type:
-          enum:
-          - microsoft-teams
-          type: string
-        webhookUrlLastChars:
-          type: string
-      required:
-      - type
-      - webhookUrlLastChars
-    NotificationIntegrationSettingWebhook:
-      properties:
-        type:
-          enum:
-          - webhook
-          type: string
-        urlLastChars:
-          type: string
-        method:
-          enum:
-          - POST
-          - PUT
-          type: string
-        authentication:
-          $ref: "#/components/schemas/NotificationIntegrationSettingWebhook_authentication"
-        customHeaders:
-          additionalProperties:
-            type: string
-          type: object
-        payloadTemplate:
-          $ref: "#/components/schemas/NotificationIntegrationSettingWebhook_payloadTemplate"
-        eventNameMapping:
-          $ref: "#/components/schemas/NotificationIntegrationSettingWebhook_eventNameMapping"
-      required:
-      - authentication
-      - method
-      - payloadTemplate
-      - type
-      - urlLastChars
-    NotificationIntegrationSettingServicenow:
-      properties:
-        type:
-          enum:
-          - servicenow
-          type: string
-        instanceName:
-          type: string
-        username:
-          type: string
-        passwordLastChars:
-          type: string
-      required:
-      - instanceName
-      - passwordLastChars
-      - type
-      - username
-    NotificationIntegrationSettingGoogleChat:
-      properties:
-        type:
-          enum:
-          - google-chat
-          type: string
-        webhookUrlLastChars:
-          type: string
-      required:
-      - type
-      - webhookUrlLastChars
-    NotificationIntegrationSettingSquadcast:
-      properties:
-        type:
-          enum:
-          - squadcast
-          type: string
-        webhookUrlLastChars:
-          type: string
-      required:
-      - type
-      - webhookUrlLastChars
-    NotificationIntegrationSettingJira:
-      properties:
-        type:
-          enum:
-          - jira
-          type: string
-        siteUrl:
-          type: string
-        email:
-          type: string
-        apiTokenLastChars:
-          type: string
-      required:
-      - apiTokenLastChars
-      - email
-      - siteUrl
-      - type
-    InputWebhookPayloadTemplateJson:
-      properties:
-        type:
-          enum:
-          - json
-          type: string
-        value:
-          additionalProperties:
-            nullable: true
-          type: object
-      required:
-      - type
-      - value
-    InputWebhookPayloadTemplateForm:
-      properties:
-        type:
-          enum:
-          - form
-          type: string
-        value:
-          additionalProperties:
-            $ref: "#/components/schemas/WebhookPayloadTemplateForm_value_value"
-          type: object
-      required:
-      - type
-      - value
-    InputNotificationIntegrationIncidentIoSetting:
-      properties:
-        type:
-          enum:
-          - incident-io
-          type: string
-        alertSourceConfigId:
-          maxLength: 250
-          minLength: 0
-          type: string
-        token:
-          maxLength: 250
-          minLength: 0
-          type: string
-      required:
-      - alertSourceConfigId
-      - token
-      - type
-    InputNotificationIntegrationGrafanaIrmSetting:
-      properties:
-        type:
-          enum:
-          - grafana-irm
-          type: string
-        url:
-          format: uri
-          pattern: "^https://[^/?#@]*([/?#]|$)"
-          type: string
-          errorMessage:
-            pattern: Must be an HTTPS URL without credentials (user:password@).
-      required:
-      - type
-      - url
-    InputNotificationIntegrationPagerdutySetting:
-      properties:
-        type:
-          enum:
-          - pagerduty
-          type: string
-        integrationKey:
-          maxLength: 250
-          minLength: 0
-          type: string
-      required:
-      - integrationKey
-      - type
-    InputNotificationIntegrationMicrosoftTeamsSetting:
-      properties:
-        type:
-          enum:
-          - microsoft-teams
-          type: string
-        webhookUrl:
-          format: uri
-          pattern: "^https://[^/?#@]*([/?#]|$)"
-          type: string
-          errorMessage:
-            pattern: Must be an HTTPS URL without credentials (user:password@).
-      required:
-      - type
-      - webhookUrl
-    InputNotificationIntegrationWebhookSetting:
-      properties:
-        type:
-          enum:
-          - webhook
-          type: string
-        url:
-          format: uri
-          pattern: "^https://[^/?#@]*([/?#]|$)"
-          type: string
-          errorMessage:
-            pattern: Must be an HTTPS URL without credentials (user:password@).
-        method:
-          enum:
-          - POST
-          - PUT
-          type: string
-        authentication:
-          $ref: "#/components/schemas/InputNotificationIntegrationWebhookSetting_authentication"
-        customHeaders:
-          additionalProperties:
-            maxLength: 250
-            minLength: 0
-            type: string
-          type: object
-        payloadTemplate:
-          $ref: "#/components/schemas/InputNotificationIntegrationWebhookSetting_payloadTemplate"
-        eventNameMapping:
-          $ref: "#/components/schemas/InputNotificationIntegrationWebhookSetting_eventNameMapping"
-      required:
-      - authentication
-      - customHeaders
-      - method
-      - payloadTemplate
-      - type
-      - url
-    InputNotificationIntegrationServicenowSetting:
-      properties:
-        type:
-          enum:
-          - servicenow
-          type: string
-        instanceName:
-          description: "Instance name of the ServiceNow instance. This corresponds\
-            \ to the subdomain part of the instance URL, like \"my-instance\" in \"\
-            my-instance.service-now.com\""
-          maxLength: 250
-          minLength: 1
-          type: string
-        username:
-          maxLength: 250
-          minLength: 1
-          type: string
-        password:
-          maxLength: 250
-          minLength: 1
-          type: string
-      required:
-      - instanceName
-      - password
-      - type
-      - username
-    InputNotificationIntegrationGoogleChatSetting:
-      properties:
-        type:
-          enum:
-          - google-chat
-          type: string
-        webhookUrl:
-          format: uri
-          pattern: "^https://[^/?#@]*([/?#]|$)"
-          type: string
-          errorMessage:
-            pattern: Must be an HTTPS URL without credentials (user:password@).
-      required:
-      - type
-      - webhookUrl
-    InputNotificationIntegrationSquadcastSetting:
-      properties:
-        type:
-          enum:
-          - squadcast
-          type: string
-        webhookUrl:
-          format: uri
-          pattern: "^https://[^/?#@]*([/?#]|$)"
-          type: string
-          errorMessage:
-            pattern: Must be an HTTPS URL without credentials (user:password@).
-      required:
-      - type
-      - webhookUrl
-    InputNotificationIntegrationJiraSetting:
-      properties:
-        type:
-          enum:
-          - jira
-          type: string
-        siteUrl:
-          description: "Base URL of the Jira Cloud site, like \"https://your-company.atlassian.net\"\
-            . Tsuga files issues against this site."
-          format: uri
-          pattern: "^https://[^/?#@]*([/?#]|$)"
-          type: string
-          errorMessage:
-            pattern: Must be an HTTPS URL without credentials (user:password@).
-        email:
-          description: Atlassian account email used together with the API token for
-            Basic authentication.
-          format: lowercase-email
-          maxLength: 254
-          minLength: 1
-          type: string
-          errorMessage:
-            format: Must be a valid lowercase email address.
-        apiToken:
-          description: "Atlassian API token minted for the account, used as the Basic\
-            \ auth password."
-          maxLength: 250
-          minLength: 1
-          type: string
-      required:
-      - apiToken
-      - email
-      - siteUrl
-      - type
-    InputWebhookPayloadTemplateUpdateJson:
-      properties:
-        type:
-          enum:
-          - json
-          type: string
-        value:
-          additionalProperties:
-            nullable: true
-          type: object
-      required:
-      - type
-      - value
-    InputWebhookPayloadTemplateUpdateForm:
-      properties:
-        type:
-          enum:
-          - form
-          type: string
-        value:
-          additionalProperties:
-            $ref: "#/components/schemas/WebhookPayloadTemplateForm_value_value"
-          type: object
-      required:
-      - type
-      - value
-    InputNotificationIntegrationWebhookSettingUpdate:
-      properties:
-        type:
-          enum:
-          - webhook
-          type: string
-        url:
-          format: uri
-          pattern: "^https://[^/?#@]*([/?#]|$)"
-          type: string
-          errorMessage:
-            pattern: Must be an HTTPS URL without credentials (user:password@).
-        method:
-          enum:
-          - POST
-          - PUT
-          type: string
-        authentication:
-          $ref: "#/components/schemas/InputNotificationIntegrationWebhookSettingUpdate_authentication"
-        customHeaders:
-          additionalProperties:
-            maxLength: 250
-            minLength: 0
-            type: string
-          type: object
-        payloadTemplate:
-          $ref: "#/components/schemas/InputNotificationIntegrationWebhookSettingUpdate_payloadTemplate"
-        eventNameMapping:
-          $ref: "#/components/schemas/InputNotificationIntegrationWebhookSettingUpdate_eventNameMapping"
-      required:
-      - type
-    InputNotificationIntegrationServicenowSettingUpdate:
-      properties:
-        type:
-          enum:
-          - servicenow
-          type: string
-        instanceName:
-          maxLength: 250
-          minLength: 1
-          type: string
-        username:
-          maxLength: 250
-          minLength: 1
-          type: string
-        password:
-          maxLength: 250
-          minLength: 1
-          type: string
-      required:
-      - type
-    InputNotificationIntegrationGoogleChatSettingUpdate:
-      properties:
-        type:
-          enum:
-          - google-chat
-          type: string
-        webhookUrl:
-          format: uri
-          pattern: "^https://[^/?#@]*([/?#]|$)"
-          type: string
-          errorMessage:
-            pattern: Must be an HTTPS URL without credentials (user:password@).
-      required:
-      - type
-      - webhookUrl
-    InputNotificationIntegrationSquadcastSettingUpdate:
-      properties:
-        type:
-          enum:
-          - squadcast
-          type: string
-        webhookUrl:
-          format: uri
-          pattern: "^https://[^/?#@]*([/?#]|$)"
-          type: string
-          errorMessage:
-            pattern: Must be an HTTPS URL without credentials (user:password@).
-      required:
-      - type
-      - webhookUrl
-    InputNotificationIntegrationJiraSettingUpdate:
-      properties:
-        type:
-          enum:
-          - jira
-          type: string
-        siteUrl:
-          format: uri
-          pattern: "^https://[^/?#@]*([/?#]|$)"
-          type: string
-          errorMessage:
-            pattern: Must be an HTTPS URL without credentials (user:password@).
-        email:
-          maxLength: 250
-          minLength: 1
-          type: string
-        apiToken:
-          maxLength: 250
-          minLength: 1
-          type: string
-      required:
       - type
     TelemetryTagPolicy:
       example:
@@ -35364,6 +34669,703 @@ components:
       - orgId
       - role
       - type
+    WebhookAuthenticationBearer:
+      properties:
+        type:
+          description: Authenticate with a bearer token in the `Authorization` header.
+          enum:
+          - bearer
+          type: string
+        tokenLastChars:
+          description: "Redacted bearer token: only its last 4 characters, masked\
+            \ as `****1234`."
+          type: string
+      required:
+      - tokenLastChars
+      - type
+    WebhookAuthenticationBasic:
+      properties:
+        type:
+          description: Authenticate with HTTP Basic credentials.
+          enum:
+          - basic
+          type: string
+        username:
+          description: Basic authentication username.
+          type: string
+        passwordLastChars:
+          description: "Redacted Basic authentication password: only its last 4 characters,\
+            \ masked as `****1234`."
+          type: string
+      required:
+      - passwordLastChars
+      - type
+      - username
+    WebhookAuthenticationCustomHeader:
+      properties:
+        type:
+          description: Authenticate with a custom HTTP header.
+          enum:
+          - custom-header
+          type: string
+        key:
+          description: Name of the HTTP header sent with each request.
+          type: string
+        valueLastChars:
+          description: "Redacted header value: only its last 4 characters, masked\
+            \ as `****1234`."
+          type: string
+      required:
+      - key
+      - type
+      - valueLastChars
+    WebhookAuthenticationNone:
+      properties:
+        type:
+          description: Send requests without authentication.
+          enum:
+          - none
+          type: string
+      required:
+      - type
+    InputWebhookAuthenticationBearer:
+      properties:
+        type:
+          description: Authenticate with a bearer token in the `Authorization` header.
+          enum:
+          - bearer
+          type: string
+        token:
+          description: Bearer token sent in the `Authorization` header.
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - token
+      - type
+    InputWebhookAuthenticationBasic:
+      properties:
+        type:
+          description: Authenticate with HTTP Basic credentials.
+          enum:
+          - basic
+          type: string
+        username:
+          description: Basic authentication username.
+          maxLength: 250
+          minLength: 1
+          type: string
+        password:
+          description: Basic authentication password.
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - password
+      - type
+      - username
+    InputWebhookAuthenticationCustomHeader:
+      properties:
+        type:
+          description: Authenticate with a custom HTTP header.
+          enum:
+          - custom-header
+          type: string
+        key:
+          description: Name of the HTTP header sent with each request.
+          maxLength: 250
+          minLength: 1
+          type: string
+        value:
+          description: Value of the HTTP header.
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - key
+      - type
+      - value
+    InputWebhookAuthenticationNone:
+      properties:
+        type:
+          description: Send requests without authentication.
+          enum:
+          - none
+          type: string
+      required:
+      - type
+    InputWebhookAuthenticationUpdateBearer:
+      properties:
+        type:
+          description: Authenticate with a bearer token in the `Authorization` header.
+          enum:
+          - bearer
+          type: string
+        token:
+          description: Bearer token sent in the `Authorization` header. Omit to keep
+            the stored value; required when switching from another authentication
+            type.
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - type
+    InputWebhookAuthenticationUpdateBasic:
+      properties:
+        type:
+          description: Authenticate with HTTP Basic credentials.
+          enum:
+          - basic
+          type: string
+        username:
+          description: Basic authentication username. Omit to keep the stored value;
+            required when switching from another authentication type.
+          maxLength: 250
+          minLength: 1
+          type: string
+        password:
+          description: Basic authentication password. Omit to keep the stored value;
+            required when switching from another authentication type.
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - type
+    InputWebhookAuthenticationUpdateCustomHeader:
+      properties:
+        type:
+          description: Authenticate with a custom HTTP header.
+          enum:
+          - custom-header
+          type: string
+        key:
+          description: Name of the HTTP header sent with each request. Omit to keep
+            the stored value; required when switching from another authentication
+            type.
+          maxLength: 250
+          minLength: 1
+          type: string
+        value:
+          description: Value of the HTTP header. Omit to keep the stored value; required
+            when switching from another authentication type.
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - type
+    InputWebhookAuthenticationUpdateNone:
+      properties:
+        type:
+          description: Send requests without authentication.
+          enum:
+          - none
+          type: string
+      required:
+      - type
+    WebhookPayloadTemplateJson:
+      properties:
+        type:
+          enum:
+          - json
+          type: string
+        value:
+          additionalProperties:
+            nullable: true
+          type: object
+      required:
+      - type
+      - value
+    WebhookPayloadTemplateForm:
+      properties:
+        type:
+          enum:
+          - form
+          type: string
+        value:
+          additionalProperties:
+            $ref: "#/components/schemas/WebhookPayloadTemplateForm_value_value"
+          type: object
+      required:
+      - type
+      - value
+    NotificationIntegrationSettingIncidentIo:
+      example:
+        type: incident-io
+        alertSourceConfigId: alertSourceConfigId
+        tokenLastChars: tokenLastChars
+      properties:
+        type:
+          enum:
+          - incident-io
+          type: string
+        alertSourceConfigId:
+          type: string
+        tokenLastChars:
+          type: string
+      required:
+      - alertSourceConfigId
+      - tokenLastChars
+      - type
+    NotificationIntegrationSettingGrafanaIrm:
+      properties:
+        type:
+          enum:
+          - grafana-irm
+          type: string
+        urlLastChars:
+          type: string
+      required:
+      - type
+      - urlLastChars
+    NotificationIntegrationSettingPagerduty:
+      properties:
+        type:
+          enum:
+          - pagerduty
+          type: string
+        integrationKeyLastChars:
+          type: string
+      required:
+      - integrationKeyLastChars
+      - type
+    NotificationIntegrationSettingMicrosoftTeams:
+      properties:
+        type:
+          enum:
+          - microsoft-teams
+          type: string
+        webhookUrlLastChars:
+          type: string
+      required:
+      - type
+      - webhookUrlLastChars
+    NotificationIntegrationSettingWebhook:
+      properties:
+        type:
+          enum:
+          - webhook
+          type: string
+        urlLastChars:
+          type: string
+        method:
+          enum:
+          - POST
+          - PUT
+          type: string
+        authentication:
+          $ref: "#/components/schemas/NotificationIntegrationSettingWebhook_authentication"
+        customHeaders:
+          additionalProperties:
+            type: string
+          type: object
+        payloadTemplate:
+          $ref: "#/components/schemas/NotificationIntegrationSettingWebhook_payloadTemplate"
+        eventNameMapping:
+          $ref: "#/components/schemas/NotificationIntegrationSettingWebhook_eventNameMapping"
+      required:
+      - authentication
+      - method
+      - payloadTemplate
+      - type
+      - urlLastChars
+    NotificationIntegrationSettingServicenow:
+      properties:
+        type:
+          enum:
+          - servicenow
+          type: string
+        instanceName:
+          type: string
+        username:
+          type: string
+        passwordLastChars:
+          type: string
+      required:
+      - instanceName
+      - passwordLastChars
+      - type
+      - username
+    NotificationIntegrationSettingGoogleChat:
+      properties:
+        type:
+          enum:
+          - google-chat
+          type: string
+        webhookUrlLastChars:
+          type: string
+      required:
+      - type
+      - webhookUrlLastChars
+    NotificationIntegrationSettingSquadcast:
+      properties:
+        type:
+          enum:
+          - squadcast
+          type: string
+        webhookUrlLastChars:
+          type: string
+      required:
+      - type
+      - webhookUrlLastChars
+    NotificationIntegrationSettingJira:
+      properties:
+        type:
+          enum:
+          - jira
+          type: string
+        siteUrl:
+          type: string
+        email:
+          type: string
+        apiTokenLastChars:
+          type: string
+      required:
+      - apiTokenLastChars
+      - email
+      - siteUrl
+      - type
+    InputWebhookPayloadTemplateJson:
+      properties:
+        type:
+          enum:
+          - json
+          type: string
+        value:
+          additionalProperties:
+            nullable: true
+          type: object
+      required:
+      - type
+      - value
+    InputWebhookPayloadTemplateForm:
+      properties:
+        type:
+          enum:
+          - form
+          type: string
+        value:
+          additionalProperties:
+            $ref: "#/components/schemas/WebhookPayloadTemplateForm_value_value"
+          type: object
+      required:
+      - type
+      - value
+    InputNotificationIntegrationIncidentIoSetting:
+      properties:
+        type:
+          enum:
+          - incident-io
+          type: string
+        alertSourceConfigId:
+          maxLength: 250
+          minLength: 0
+          type: string
+        token:
+          maxLength: 250
+          minLength: 0
+          type: string
+      required:
+      - alertSourceConfigId
+      - token
+      - type
+    InputNotificationIntegrationGrafanaIrmSetting:
+      properties:
+        type:
+          enum:
+          - grafana-irm
+          type: string
+        url:
+          format: uri
+          pattern: "^https://[^/?#@]*([/?#]|$)"
+          type: string
+          errorMessage:
+            pattern: Must be an HTTPS URL without credentials (user:password@).
+      required:
+      - type
+      - url
+    InputNotificationIntegrationPagerdutySetting:
+      properties:
+        type:
+          enum:
+          - pagerduty
+          type: string
+        integrationKey:
+          maxLength: 250
+          minLength: 0
+          type: string
+      required:
+      - integrationKey
+      - type
+    InputNotificationIntegrationMicrosoftTeamsSetting:
+      properties:
+        type:
+          enum:
+          - microsoft-teams
+          type: string
+        webhookUrl:
+          format: uri
+          pattern: "^https://[^/?#@]*([/?#]|$)"
+          type: string
+          errorMessage:
+            pattern: Must be an HTTPS URL without credentials (user:password@).
+      required:
+      - type
+      - webhookUrl
+    InputNotificationIntegrationWebhookSetting:
+      properties:
+        type:
+          enum:
+          - webhook
+          type: string
+        url:
+          format: uri
+          pattern: "^https://[^/?#@]*([/?#]|$)"
+          type: string
+          errorMessage:
+            pattern: Must be an HTTPS URL without credentials (user:password@).
+        method:
+          enum:
+          - POST
+          - PUT
+          type: string
+        authentication:
+          $ref: "#/components/schemas/InputNotificationIntegrationWebhookSetting_authentication"
+        customHeaders:
+          additionalProperties:
+            maxLength: 250
+            minLength: 0
+            type: string
+          type: object
+        payloadTemplate:
+          $ref: "#/components/schemas/InputNotificationIntegrationWebhookSetting_payloadTemplate"
+        eventNameMapping:
+          $ref: "#/components/schemas/InputNotificationIntegrationWebhookSetting_eventNameMapping"
+      required:
+      - authentication
+      - customHeaders
+      - method
+      - payloadTemplate
+      - type
+      - url
+    InputNotificationIntegrationServicenowSetting:
+      properties:
+        type:
+          enum:
+          - servicenow
+          type: string
+        instanceName:
+          description: "Instance name of the ServiceNow instance. This corresponds\
+            \ to the subdomain part of the instance URL, like \"my-instance\" in \"\
+            my-instance.service-now.com\""
+          maxLength: 250
+          minLength: 1
+          type: string
+        username:
+          maxLength: 250
+          minLength: 1
+          type: string
+        password:
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - instanceName
+      - password
+      - type
+      - username
+    InputNotificationIntegrationGoogleChatSetting:
+      properties:
+        type:
+          enum:
+          - google-chat
+          type: string
+        webhookUrl:
+          format: uri
+          pattern: "^https://[^/?#@]*([/?#]|$)"
+          type: string
+          errorMessage:
+            pattern: Must be an HTTPS URL without credentials (user:password@).
+      required:
+      - type
+      - webhookUrl
+    InputNotificationIntegrationSquadcastSetting:
+      properties:
+        type:
+          enum:
+          - squadcast
+          type: string
+        webhookUrl:
+          format: uri
+          pattern: "^https://[^/?#@]*([/?#]|$)"
+          type: string
+          errorMessage:
+            pattern: Must be an HTTPS URL without credentials (user:password@).
+      required:
+      - type
+      - webhookUrl
+    InputNotificationIntegrationJiraSetting:
+      properties:
+        type:
+          enum:
+          - jira
+          type: string
+        siteUrl:
+          description: "Base URL of the Jira Cloud site, like \"https://your-company.atlassian.net\"\
+            . Tsuga files issues against this site."
+          format: uri
+          pattern: "^https://[^/?#@]*([/?#]|$)"
+          type: string
+          errorMessage:
+            pattern: Must be an HTTPS URL without credentials (user:password@).
+        email:
+          description: Atlassian account email used together with the API token for
+            Basic authentication.
+          format: lowercase-email
+          maxLength: 254
+          minLength: 1
+          type: string
+          errorMessage:
+            format: Must be a valid lowercase email address.
+        apiToken:
+          description: "Atlassian API token minted for the account, used as the Basic\
+            \ auth password."
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - apiToken
+      - email
+      - siteUrl
+      - type
+    InputWebhookPayloadTemplateUpdateJson:
+      properties:
+        type:
+          enum:
+          - json
+          type: string
+        value:
+          additionalProperties:
+            nullable: true
+          type: object
+      required:
+      - type
+      - value
+    InputWebhookPayloadTemplateUpdateForm:
+      properties:
+        type:
+          enum:
+          - form
+          type: string
+        value:
+          additionalProperties:
+            $ref: "#/components/schemas/WebhookPayloadTemplateForm_value_value"
+          type: object
+      required:
+      - type
+      - value
+    InputNotificationIntegrationWebhookSettingUpdate:
+      properties:
+        type:
+          enum:
+          - webhook
+          type: string
+        url:
+          format: uri
+          pattern: "^https://[^/?#@]*([/?#]|$)"
+          type: string
+          errorMessage:
+            pattern: Must be an HTTPS URL without credentials (user:password@).
+        method:
+          enum:
+          - POST
+          - PUT
+          type: string
+        authentication:
+          $ref: "#/components/schemas/InputNotificationIntegrationWebhookSettingUpdate_authentication"
+        customHeaders:
+          additionalProperties:
+            maxLength: 250
+            minLength: 0
+            type: string
+          type: object
+        payloadTemplate:
+          $ref: "#/components/schemas/InputNotificationIntegrationWebhookSettingUpdate_payloadTemplate"
+        eventNameMapping:
+          $ref: "#/components/schemas/InputNotificationIntegrationWebhookSettingUpdate_eventNameMapping"
+      required:
+      - type
+    InputNotificationIntegrationServicenowSettingUpdate:
+      properties:
+        type:
+          enum:
+          - servicenow
+          type: string
+        instanceName:
+          maxLength: 250
+          minLength: 1
+          type: string
+        username:
+          maxLength: 250
+          minLength: 1
+          type: string
+        password:
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - type
+    InputNotificationIntegrationGoogleChatSettingUpdate:
+      properties:
+        type:
+          enum:
+          - google-chat
+          type: string
+        webhookUrl:
+          format: uri
+          pattern: "^https://[^/?#@]*([/?#]|$)"
+          type: string
+          errorMessage:
+            pattern: Must be an HTTPS URL without credentials (user:password@).
+      required:
+      - type
+      - webhookUrl
+    InputNotificationIntegrationSquadcastSettingUpdate:
+      properties:
+        type:
+          enum:
+          - squadcast
+          type: string
+        webhookUrl:
+          format: uri
+          pattern: "^https://[^/?#@]*([/?#]|$)"
+          type: string
+          errorMessage:
+            pattern: Must be an HTTPS URL without credentials (user:password@).
+      required:
+      - type
+      - webhookUrl
+    InputNotificationIntegrationJiraSettingUpdate:
+      properties:
+        type:
+          enum:
+          - jira
+          type: string
+        siteUrl:
+          format: uri
+          pattern: "^https://[^/?#@]*([/?#]|$)"
+          type: string
+          errorMessage:
+            pattern: Must be an HTTPS URL without credentials (user:password@).
+        email:
+          maxLength: 250
+          minLength: 1
+          type: string
+        apiToken:
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - type
     ObservedServiceGraphNode:
       description: Service graph node matched to a service catalog entry by name and
         env. `id`/`namespace` are null when multiple namespaces share the observed
@@ -35502,6 +35504,7 @@ components:
         \ the same aggregation to investigate."
       example:
         type: monitor
+        alertId: alertId
         monitor:
           id: id
           name: name
@@ -35588,6 +35591,10 @@ components:
           description: Discriminator identifying an alert raised by a monitor.
           enum:
           - monitor
+          type: string
+        alertId:
+          description: "ID of the alert, the same from its start to its end. Omitted\
+            \ for an alert open since before alert IDs were recorded."
           type: string
         monitor:
           $ref: "#/components/schemas/OngoingMonitorAlert_monitor"
@@ -43997,6 +44004,7 @@ components:
       example:
         alertsPage:
         - type: monitor
+          alertId: alertId
           monitor:
             id: id
             name: name
@@ -44079,6 +44087,7 @@ components:
               type: number
               number: number
         - type: monitor
+          alertId: alertId
           monitor:
             id: id
             name: name
@@ -49293,147 +49302,6 @@ components:
           minItems: 1
           type: array
           default: null
-    WebhookPayloadTemplateForm_value_value_anyOf_inner:
-      anyOf:
-      - type: string
-      - type: number
-      - type: boolean
-    WebhookPayloadTemplateForm_value_value:
-      anyOf:
-      - type: string
-      - type: number
-      - type: boolean
-      - items:
-          $ref: "#/components/schemas/WebhookPayloadTemplateForm_value_value_anyOf_inner"
-        type: array
-        default: null
-      nullable: true
-    NotificationIntegrationSettingWebhook_authentication:
-      discriminator:
-        mapping:
-          bearer: "#/components/schemas/WebhookAuthenticationBearer"
-          basic: "#/components/schemas/WebhookAuthenticationBasic"
-          custom-header: "#/components/schemas/WebhookAuthenticationCustomHeader"
-          none: "#/components/schemas/WebhookAuthenticationNone"
-        propertyName: type
-      oneOf:
-      - $ref: "#/components/schemas/WebhookAuthenticationBearer"
-      - $ref: "#/components/schemas/WebhookAuthenticationBasic"
-      - $ref: "#/components/schemas/WebhookAuthenticationCustomHeader"
-      - $ref: "#/components/schemas/WebhookAuthenticationNone"
-      required:
-      - type
-      errorMessage:
-        discriminator: "value of tag \"type\" must be one of: bearer, basic, custom-header,\
-          \ none"
-    NotificationIntegrationSettingWebhook_payloadTemplate:
-      discriminator:
-        mapping:
-          json: "#/components/schemas/WebhookPayloadTemplateJson"
-          form: "#/components/schemas/WebhookPayloadTemplateForm"
-        propertyName: type
-      oneOf:
-      - $ref: "#/components/schemas/WebhookPayloadTemplateJson"
-      - $ref: "#/components/schemas/WebhookPayloadTemplateForm"
-      required:
-      - type
-      errorMessage:
-        discriminator: "value of tag \"type\" must be one of: json, form"
-    NotificationIntegrationSettingWebhook_eventNameMapping:
-      properties:
-        ok:
-          type: string
-        alert:
-          type: string
-      required:
-      - alert
-      - ok
-    InputNotificationIntegrationWebhookSetting_authentication:
-      discriminator:
-        mapping:
-          bearer: "#/components/schemas/InputWebhookAuthenticationBearer"
-          basic: "#/components/schemas/InputWebhookAuthenticationBasic"
-          custom-header: "#/components/schemas/InputWebhookAuthenticationCustomHeader"
-          none: "#/components/schemas/InputWebhookAuthenticationNone"
-        propertyName: type
-      oneOf:
-      - $ref: "#/components/schemas/InputWebhookAuthenticationBearer"
-      - $ref: "#/components/schemas/InputWebhookAuthenticationBasic"
-      - $ref: "#/components/schemas/InputWebhookAuthenticationCustomHeader"
-      - $ref: "#/components/schemas/InputWebhookAuthenticationNone"
-      required:
-      - type
-      errorMessage:
-        discriminator: "value of tag \"type\" must be one of: bearer, basic, custom-header,\
-          \ none"
-    InputNotificationIntegrationWebhookSetting_payloadTemplate:
-      discriminator:
-        mapping:
-          json: "#/components/schemas/InputWebhookPayloadTemplateJson"
-          form: "#/components/schemas/InputWebhookPayloadTemplateForm"
-        propertyName: type
-      oneOf:
-      - $ref: "#/components/schemas/InputWebhookPayloadTemplateJson"
-      - $ref: "#/components/schemas/InputWebhookPayloadTemplateForm"
-      required:
-      - type
-      errorMessage:
-        discriminator: "value of tag \"type\" must be one of: json, form"
-    InputNotificationIntegrationWebhookSetting_eventNameMapping:
-      properties:
-        ok:
-          maxLength: 250
-          minLength: 1
-          type: string
-        alert:
-          maxLength: 250
-          minLength: 1
-          type: string
-      required:
-      - alert
-      - ok
-    InputNotificationIntegrationWebhookSettingUpdate_authentication:
-      discriminator:
-        mapping:
-          bearer: "#/components/schemas/InputWebhookAuthenticationUpdateBearer"
-          basic: "#/components/schemas/InputWebhookAuthenticationUpdateBasic"
-          custom-header: "#/components/schemas/InputWebhookAuthenticationUpdateCustomHeader"
-          none: "#/components/schemas/InputWebhookAuthenticationUpdateNone"
-        propertyName: type
-      oneOf:
-      - $ref: "#/components/schemas/InputWebhookAuthenticationUpdateBearer"
-      - $ref: "#/components/schemas/InputWebhookAuthenticationUpdateBasic"
-      - $ref: "#/components/schemas/InputWebhookAuthenticationUpdateCustomHeader"
-      - $ref: "#/components/schemas/InputWebhookAuthenticationUpdateNone"
-      required:
-      - type
-      errorMessage:
-        discriminator: "value of tag \"type\" must be one of: bearer, basic, custom-header,\
-          \ none"
-    InputNotificationIntegrationWebhookSettingUpdate_payloadTemplate:
-      discriminator:
-        mapping:
-          json: "#/components/schemas/InputWebhookPayloadTemplateUpdateJson"
-          form: "#/components/schemas/InputWebhookPayloadTemplateUpdateForm"
-        propertyName: type
-      oneOf:
-      - $ref: "#/components/schemas/InputWebhookPayloadTemplateUpdateJson"
-      - $ref: "#/components/schemas/InputWebhookPayloadTemplateUpdateForm"
-      required:
-      - type
-      errorMessage:
-        discriminator: "value of tag \"type\" must be one of: json, form"
-    InputNotificationIntegrationWebhookSettingUpdate_eventNameMapping:
-      nullable: true
-      properties:
-        ok:
-          maxLength: 250
-          minLength: 1
-          type: string
-        alert:
-          maxLength: 250
-          minLength: 1
-          type: string
     InputSilenceScheduleRecurring_weeklySchedule:
       description: "Recurring silence windows keyed by day of week, evaluated in the\
         \ schedule `timeZone` or in UTC when it is omitted. At least one day must\
@@ -50139,6 +50007,147 @@ components:
       required:
       - operator
       - value
+    WebhookPayloadTemplateForm_value_value_anyOf_inner:
+      anyOf:
+      - type: string
+      - type: number
+      - type: boolean
+    WebhookPayloadTemplateForm_value_value:
+      anyOf:
+      - type: string
+      - type: number
+      - type: boolean
+      - items:
+          $ref: "#/components/schemas/WebhookPayloadTemplateForm_value_value_anyOf_inner"
+        type: array
+        default: null
+      nullable: true
+    NotificationIntegrationSettingWebhook_authentication:
+      discriminator:
+        mapping:
+          bearer: "#/components/schemas/WebhookAuthenticationBearer"
+          basic: "#/components/schemas/WebhookAuthenticationBasic"
+          custom-header: "#/components/schemas/WebhookAuthenticationCustomHeader"
+          none: "#/components/schemas/WebhookAuthenticationNone"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/WebhookAuthenticationBearer"
+      - $ref: "#/components/schemas/WebhookAuthenticationBasic"
+      - $ref: "#/components/schemas/WebhookAuthenticationCustomHeader"
+      - $ref: "#/components/schemas/WebhookAuthenticationNone"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: bearer, basic, custom-header,\
+          \ none"
+    NotificationIntegrationSettingWebhook_payloadTemplate:
+      discriminator:
+        mapping:
+          json: "#/components/schemas/WebhookPayloadTemplateJson"
+          form: "#/components/schemas/WebhookPayloadTemplateForm"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/WebhookPayloadTemplateJson"
+      - $ref: "#/components/schemas/WebhookPayloadTemplateForm"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: json, form"
+    NotificationIntegrationSettingWebhook_eventNameMapping:
+      properties:
+        ok:
+          type: string
+        alert:
+          type: string
+      required:
+      - alert
+      - ok
+    InputNotificationIntegrationWebhookSetting_authentication:
+      discriminator:
+        mapping:
+          bearer: "#/components/schemas/InputWebhookAuthenticationBearer"
+          basic: "#/components/schemas/InputWebhookAuthenticationBasic"
+          custom-header: "#/components/schemas/InputWebhookAuthenticationCustomHeader"
+          none: "#/components/schemas/InputWebhookAuthenticationNone"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/InputWebhookAuthenticationBearer"
+      - $ref: "#/components/schemas/InputWebhookAuthenticationBasic"
+      - $ref: "#/components/schemas/InputWebhookAuthenticationCustomHeader"
+      - $ref: "#/components/schemas/InputWebhookAuthenticationNone"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: bearer, basic, custom-header,\
+          \ none"
+    InputNotificationIntegrationWebhookSetting_payloadTemplate:
+      discriminator:
+        mapping:
+          json: "#/components/schemas/InputWebhookPayloadTemplateJson"
+          form: "#/components/schemas/InputWebhookPayloadTemplateForm"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/InputWebhookPayloadTemplateJson"
+      - $ref: "#/components/schemas/InputWebhookPayloadTemplateForm"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: json, form"
+    InputNotificationIntegrationWebhookSetting_eventNameMapping:
+      properties:
+        ok:
+          maxLength: 250
+          minLength: 1
+          type: string
+        alert:
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - alert
+      - ok
+    InputNotificationIntegrationWebhookSettingUpdate_authentication:
+      discriminator:
+        mapping:
+          bearer: "#/components/schemas/InputWebhookAuthenticationUpdateBearer"
+          basic: "#/components/schemas/InputWebhookAuthenticationUpdateBasic"
+          custom-header: "#/components/schemas/InputWebhookAuthenticationUpdateCustomHeader"
+          none: "#/components/schemas/InputWebhookAuthenticationUpdateNone"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/InputWebhookAuthenticationUpdateBearer"
+      - $ref: "#/components/schemas/InputWebhookAuthenticationUpdateBasic"
+      - $ref: "#/components/schemas/InputWebhookAuthenticationUpdateCustomHeader"
+      - $ref: "#/components/schemas/InputWebhookAuthenticationUpdateNone"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: bearer, basic, custom-header,\
+          \ none"
+    InputNotificationIntegrationWebhookSettingUpdate_payloadTemplate:
+      discriminator:
+        mapping:
+          json: "#/components/schemas/InputWebhookPayloadTemplateUpdateJson"
+          form: "#/components/schemas/InputWebhookPayloadTemplateUpdateForm"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/InputWebhookPayloadTemplateUpdateJson"
+      - $ref: "#/components/schemas/InputWebhookPayloadTemplateUpdateForm"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: json, form"
+    InputNotificationIntegrationWebhookSettingUpdate_eventNameMapping:
+      nullable: true
+      properties:
+        ok:
+          maxLength: 250
+          minLength: 1
+          type: string
+        alert:
+          maxLength: 250
+          minLength: 1
+          type: string
     OngoingMonitorAlert_monitor_configuration:
       discriminator:
         mapping:

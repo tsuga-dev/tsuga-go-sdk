@@ -21,7 +21,9 @@ var _ MappedNullable = &OngoingMonitorAlert{}
 // OngoingMonitorAlert Monitor alert that is currently open. The embedded monitor carries the queries, formula and group-by that produced it, so a caller can replay the same aggregation to investigate.
 type OngoingMonitorAlert struct {
 	// Discriminator identifying an alert raised by a monitor.
-	Type    string                     `json:"type"`
+	Type string `json:"type"`
+	// ID of the alert, the same from its start to its end. Omitted for an alert open since before alert IDs were recorded.
+	AlertId *string                    `json:"alertId,omitempty"`
 	Monitor OngoingMonitorAlertMonitor `json:"monitor"`
 	// ID of the state transition that opened this alert. It stays the same for as long as the alert remains open, so it identifies the alert across successive polls.
 	TransitionId string `json:"transitionId"`
@@ -118,6 +120,38 @@ func (o *OngoingMonitorAlert) GetTypeOk() (*string, bool) {
 // SetType sets field value
 func (o *OngoingMonitorAlert) SetType(v string) {
 	o.Type = v
+}
+
+// GetAlertId returns the AlertId field value if set, zero value otherwise.
+func (o *OngoingMonitorAlert) GetAlertId() string {
+	if o == nil || IsNil(o.AlertId) {
+		var ret string
+		return ret
+	}
+	return *o.AlertId
+}
+
+// GetAlertIdOk returns a tuple with the AlertId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OngoingMonitorAlert) GetAlertIdOk() (*string, bool) {
+	if o == nil || IsNil(o.AlertId) {
+		return nil, false
+	}
+	return o.AlertId, true
+}
+
+// HasAlertId returns a boolean if a field has been set.
+func (o *OngoingMonitorAlert) HasAlertId() bool {
+	if o != nil && !IsNil(o.AlertId) {
+		return true
+	}
+
+	return false
+}
+
+// SetAlertId gets a reference to the given string and assigns it to the AlertId field.
+func (o *OngoingMonitorAlert) SetAlertId(v string) {
+	o.AlertId = &v
 }
 
 // GetMonitor returns the Monitor field value
@@ -283,6 +317,9 @@ func (o OngoingMonitorAlert) MarshalJSON() ([]byte, error) {
 func (o OngoingMonitorAlert) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["type"] = o.Type
+	if !IsNil(o.AlertId) {
+		toSerialize["alertId"] = o.AlertId
+	}
 	toSerialize["monitor"] = o.Monitor
 	toSerialize["transitionId"] = o.TransitionId
 	if !IsNil(o.ClusterId) {
@@ -354,6 +391,7 @@ func (o *OngoingMonitorAlert) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "type")
+		delete(additionalProperties, "alertId")
 		delete(additionalProperties, "monitor")
 		delete(additionalProperties, "transitionId")
 		delete(additionalProperties, "clusterId")
