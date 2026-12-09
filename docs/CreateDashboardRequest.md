@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Owner** | **string** | ID of the team that owns the dashboard. Required and used for dashboard access control. | 
 **Graphs** | [**[]InputGraph**](InputGraph.md) | Ordered widgets that compose the dashboard | 
 **Filters** | Pointer to [**[]UpdateDashboardRequestFiltersInner**](UpdateDashboardRequestFiltersInner.md) | Dashboard-wide filters applied to every widget on the dashboard. | [optional] 
+**Tabs** | Pointer to [**[]UpdateDashboardRequestTabsInner**](UpdateDashboardRequestTabsInner.md) | Ordered tabs splitting the dashboard widgets into separate pages. When omitted or empty, the dashboard shows all its widgets on a single page. Omit on update to keep the current tabs, or pass an empty array to remove them. | [optional] 
 **Tags** | Pointer to [**[]InputTag**](InputTag.md) | Key/value tags to apply to the resource. Tag policies may require specific keys or values. | [optional] 
 **TimePreset** | Pointer to **string** | Relative time preset used when opening the dashboard. Optional; create defaults to &#x60;past-30-minutes&#x60; when omitted, and update omission preserves the current value. | [optional] 
 **ClusterIds** | Pointer to **[]string** | IDs of the clusters to query, without duplicates. Mutually exclusive with &#x60;clusterId&#x60;. Omit both to use the default cluster. | [optional] 
@@ -116,6 +117,31 @@ SetFilters sets Filters field to given value.
 `func (o *CreateDashboardRequest) HasFilters() bool`
 
 HasFilters returns a boolean if a field has been set.
+
+### GetTabs
+
+`func (o *CreateDashboardRequest) GetTabs() []UpdateDashboardRequestTabsInner`
+
+GetTabs returns the Tabs field if non-nil, zero value otherwise.
+
+### GetTabsOk
+
+`func (o *CreateDashboardRequest) GetTabsOk() (*[]UpdateDashboardRequestTabsInner, bool)`
+
+GetTabsOk returns a tuple with the Tabs field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTabs
+
+`func (o *CreateDashboardRequest) SetTabs(v []UpdateDashboardRequestTabsInner)`
+
+SetTabs sets Tabs field to given value.
+
+### HasTabs
+
+`func (o *CreateDashboardRequest) HasTabs() bool`
+
+HasTabs returns a boolean if a field has been set.
 
 ### GetTags
 

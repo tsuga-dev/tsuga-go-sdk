@@ -8,7 +8,7 @@ info:
     \ and retrieve documentation or API-reference content. Public API requests authenticate\
     \ with Bearer tokens such as operation keys. See [API reference](/documentation/api)."
   title: Tsuga Public API
-  version: 20261208.23.0+05d4d26
+  version: 20261208.56.0+4bb6d0b
 servers:
 - url: https://api.tsuga.com
 security:
@@ -2695,11 +2695,11 @@ paths:
       - dashboards
     put:
       description: "Updates a dashboard by ID, such as its widgets (graphs, charts),\
-        \ filters or folder. Top-level fields are patched and omitted ones keep their\
-        \ values, but a sent array replaces the stored one whole: a `graphs` array\
-        \ missing a widget deletes that widget. Read the dashboard first and send\
-        \ back every widget you keep, or change one widget with the dashboard graph\
-        \ update."
+        \ tabs, filters or folder. Top-level fields are patched and omitted ones keep\
+        \ their values, but a sent array replaces the stored one whole: a `graphs`\
+        \ array missing a widget deletes that widget, and a `tabs` array adds, renames,\
+        \ reorders or deletes tabs. Read the dashboard first and send back every widget\
+        \ you keep, or change one widget with the dashboard graph update."
       operationId: updateDashboard
       parameters:
       - description: "Identifier of the saved dashboard to update. Use the `id` returned\
@@ -2740,10 +2740,14 @@ paths:
                   "y": 0
                   w: 6
                   h: 4
+                tabId: tab-latency
               filters:
               - key: env
                 values:
                 - production
+              tabs:
+              - id: tab-latency
+                name: Latency
               tags:
               - key: team
                 value: platform
@@ -2827,10 +2831,14 @@ paths:
                   "y": 0
                   w: 6
                   h: 4
+                tabId: tab-latency
               filters:
               - key: env
                 values:
                 - production
+              tabs:
+              - id: tab-latency
+                name: Latency
               tags:
               - key: team
                 value: platform
@@ -2841,8 +2849,8 @@ paths:
             schema:
               $ref: "#/components/schemas/createDashboard_request"
         description: "Dashboard create or update request. Provide the dashboard identity,\
-          \ owner team, widgets, filters, tags, and optional time preset and default\
-          \ clusters."
+          \ owner team, widgets, filters, tabs, tags, and optional time preset and\
+          \ default clusters."
         required: true
       responses:
         "200":
@@ -14819,6 +14827,7 @@ components:
           - CLUSTER_AGGREGATION_TOO_COSTLY
           - CLUSTER_AGGREGATION_UNKNOWN_METRIC
           - ABORT_ERROR
+          - ALERT_IN_ANOTHER_INVESTIGATION
           - BAD_REQUEST
           - CUSTOM_ROLE_IN_USE
           - CUSTOM_ROLE_NAME_CONFLICT
@@ -15000,6 +15009,19 @@ components:
           $ref: "#/components/schemas/ResponseMetadata_pagination"
       required:
       - pagination
+    DeleteResponse:
+      description: Confirmation that the targeted resource was deleted.
+      example:
+        success: true
+      properties:
+        success:
+          description: Always `true` when the delete request completed and the resource
+            was removed.
+          enum:
+          - true
+          type: boolean
+      required:
+      - success
     QueryOngoingAlertsResponse:
       example:
         requestId: requestId
@@ -15186,19 +15208,6 @@ components:
       required:
       - data
       - requestId
-    DeleteResponse:
-      description: Confirmation that the targeted resource was deleted.
-      example:
-        success: true
-      properties:
-        success:
-          description: Always `true` when the delete request completed and the resource
-            was removed.
-          enum:
-          - true
-          type: boolean
-      required:
-      - success
     CreateIngestionApiKeyResponse:
       example:
         requestId: requestId
@@ -15395,6 +15404,7 @@ components:
           owner: owner
           scope: all
           permissions:
+            investigations: read
             dashboard: read
             dashboard-folder: read
             monitor-folder: read
@@ -15460,6 +15470,7 @@ components:
           value: value
         scope: all
         permissions:
+          investigations: read
           dashboard: read
           dashboard-folder: read
           monitor-folder: read
@@ -15569,6 +15580,7 @@ components:
             value: value
           scope: all
           permissions:
+            investigations: read
             dashboard: read
             dashboard-folder: read
             monitor-folder: read
@@ -15620,6 +15632,7 @@ components:
             value: value
           scope: all
           permissions:
+            investigations: read
             dashboard: read
             dashboard-folder: read
             monitor-folder: read
@@ -15693,6 +15706,7 @@ components:
             value: value
           scope: all
           permissions:
+            investigations: read
             dashboard: read
             dashboard-folder: read
             monitor-folder: read
@@ -15783,6 +15797,7 @@ components:
             value: value
           scope: all
           permissions:
+            investigations: read
             dashboard: read
             dashboard-folder: read
             monitor-folder: read
@@ -16225,6 +16240,7 @@ components:
           dashboard-share: read
           dashboard: read
           ingestion-api-key: read
+          investigation: read
           log-route: read
           metric-route: read
           rum-route: read
@@ -16331,6 +16347,7 @@ components:
             dashboard-share: read
             dashboard: read
             ingestion-api-key: read
+            investigation: read
             log-route: read
             metric-route: read
             rum-route: read
@@ -16393,6 +16410,7 @@ components:
             dashboard-share: read
             dashboard: read
             ingestion-api-key: read
+            investigation: read
             log-route: read
             metric-route: read
             rum-route: read
@@ -16471,6 +16489,7 @@ components:
             dashboard-share: read
             dashboard: read
             ingestion-api-key: read
+            investigation: read
             log-route: read
             metric-route: read
             rum-route: read
@@ -16546,6 +16565,7 @@ components:
             dashboard-share: read
             dashboard: read
             ingestion-api-key: read
+            investigation: read
             log-route: read
             metric-route: read
             rum-route: read
@@ -16621,6 +16641,7 @@ components:
             dashboard-share: read
             dashboard: read
             ingestion-api-key: read
+            investigation: read
             log-route: read
             metric-route: read
             rum-route: read
@@ -17268,6 +17289,11 @@ components:
           - values
           - values
           exclude: true
+        tabs:
+        - id: id
+          name: name
+        - id: id
+          name: name
         tags:
         - key: key
           value: value
@@ -17301,6 +17327,14 @@ components:
           description: Dashboard-wide filters applied to every widget on the dashboard.
           items:
             $ref: "#/components/schemas/DashboardSummary_filters_inner"
+          type: array
+          default: null
+        tabs:
+          description: "Ordered tabs splitting the dashboard widgets into separate\
+            \ pages. When omitted or empty, the dashboard shows all its widgets on\
+            \ a single page."
+          items:
+            $ref: "#/components/schemas/Dashboard_tabs_inner"
           type: array
           default: null
         tags:
@@ -17482,6 +17516,11 @@ components:
             - values
             - values
             exclude: true
+          tabs:
+          - id: id
+            name: name
+          - id: id
+            name: name
           tags:
           - key: key
             value: value
@@ -17628,6 +17667,11 @@ components:
             - values
             - values
             exclude: true
+          tabs:
+          - id: id
+            name: name
+          - id: id
+            name: name
           tags:
           - key: key
             value: value
@@ -17774,6 +17818,11 @@ components:
             - values
             - values
             exclude: true
+          tabs:
+          - id: id
+            name: name
+          - id: id
+            name: name
           tags:
           - key: key
             value: value
@@ -28704,802 +28753,6 @@ components:
       - subscriptionId
       - tenantId
       - type
-    TeamsFilterSpecificTeams:
-      example:
-        type: specific-teams
-        teams:
-        - teams
-        - teams
-      properties:
-        type:
-          description: Match alert transitions associated with the listed teams. The
-            caller must be allowed to access every listed team.
-          enum:
-          - specific-teams
-          type: string
-        teams:
-          description: Team IDs selected by this filter.
-          items:
-            type: string
-          type: array
-          default: null
-      required:
-      - teams
-      - type
-      title: SpecificTeams
-    TeamsFilterAllTeams:
-      properties:
-        type:
-          description: Match alert transitions for every team in the organization.
-            Public API callers need an API key with `all` scope to create or update
-            this filter.
-          enum:
-          - all-teams
-          type: string
-      required:
-      - type
-      title: AllTeams
-    TeamsFilterAllPublicTeams:
-      properties:
-        type:
-          description: Match alert transitions for all public teams. Public API callers
-            need an API key with `all` or `owning-team-and-public` scope to create
-            or update this filter.
-          enum:
-          - all-public-teams
-          type: string
-      required:
-      - type
-      title: AllPublicTeams
-    InputTeamsFilterSpecificTeams:
-      properties:
-        type:
-          description: Match alert transitions associated with the listed teams. The
-            caller must be allowed to access every listed team.
-          enum:
-          - specific-teams
-          type: string
-        teams:
-          description: Team IDs selected by this filter.
-          items:
-            maxLength: 250
-            minLength: 0
-            type: string
-          maxItems: 100
-          minItems: 1
-          type: array
-          default: null
-      required:
-      - teams
-      - type
-      title: InputSpecificTeams
-    InputTeamsFilterAllTeams:
-      properties:
-        type:
-          description: Match alert transitions for every team in the organization.
-            Public API callers need an API key with `all` scope to create or update
-            this filter.
-          enum:
-          - all-teams
-          type: string
-      required:
-      - type
-      title: InputAllTeams
-    InputTeamsFilterAllPublicTeams:
-      properties:
-        type:
-          description: Match alert transitions for all public teams. Public API callers
-            need an API key with `all` or `owning-team-and-public` scope to create
-            or update this filter.
-          enum:
-          - all-public-teams
-          type: string
-      required:
-      - type
-      title: InputAllPublicTeams
-    RuleTargetConfigSlack:
-      example:
-        type: slack
-        channel: channel
-        integrationId: integrationId
-        integrationName: integrationName
-        renotifyConfig:
-          mode: each
-          renotificationStates:
-          - alert
-          - alert
-          renotifyIntervalMinutes: 5
-      properties:
-        type:
-          description: Slack target backed by a configured Slack integration.
-          enum:
-          - slack
-          type: string
-        channel:
-          description: Slack channel ID that receives the notification
-          type: string
-        integrationId:
-          description: Slack workspace ID that receives the notification
-          type: string
-        integrationName:
-          description: Human readable name of the Slack integration
-          type: string
-        renotifyConfig:
-          $ref: "#/components/schemas/RenotifyConfig"
-      required:
-      - channel
-      - integrationId
-      - integrationName
-      - type
-    RuleTargetConfigIncidentIo:
-      properties:
-        type:
-          description: incident.io target backed by a configured incident.io integration.
-          enum:
-          - incident-io
-          type: string
-        integrationId:
-          description: Identifier of the incident.io integration to use
-          type: string
-        integrationName:
-          description: Human readable name of the incident.io integration
-          type: string
-        renotifyConfig:
-          $ref: "#/components/schemas/RenotifyConfig"
-      required:
-      - integrationId
-      - integrationName
-      - type
-    RuleTargetConfigEmail:
-      properties:
-        type:
-          description: Email target that sends directly to the listed addresses and
-            does not require an integration.
-          enum:
-          - email
-          type: string
-        addresses:
-          description: Email addresses that will receive the alert
-          items:
-            type: string
-          type: array
-          default: null
-        renotifyConfig:
-          $ref: "#/components/schemas/RenotifyConfig"
-      required:
-      - addresses
-      - type
-    RuleTargetConfigGrafanaIrm:
-      properties:
-        type:
-          description: Grafana IRM target backed by a configured Grafana IRM integration.
-          enum:
-          - grafana-irm
-          type: string
-        integrationId:
-          description: Identifier of the Grafana IRM integration to use
-          type: string
-        integrationName:
-          description: Human readable name of the Grafana IRM integration
-          type: string
-        renotifyConfig:
-          $ref: "#/components/schemas/RenotifyConfig"
-      required:
-      - integrationId
-      - integrationName
-      - type
-    RuleTargetConfigPagerDuty:
-      properties:
-        type:
-          description: PagerDuty target backed by a configured PagerDuty integration.
-          enum:
-          - pagerduty
-          type: string
-        integrationId:
-          description: Identifier of the PagerDuty integration to use
-          type: string
-        integrationName:
-          description: Human readable name of the PagerDuty integration
-          type: string
-        renotifyConfig:
-          $ref: "#/components/schemas/RenotifyConfig"
-      required:
-      - integrationId
-      - integrationName
-      - type
-    RuleTargetConfigMicrosoftTeams:
-      properties:
-        type:
-          description: Microsoft Teams target backed by a configured Microsoft Teams
-            integration.
-          enum:
-          - microsoft-teams
-          type: string
-        integrationId:
-          description: Identifier of the Microsoft Teams integration to use
-          type: string
-        integrationName:
-          description: Human readable name of the Microsoft Teams integration
-          type: string
-        renotifyConfig:
-          $ref: "#/components/schemas/RenotifyConfig"
-      required:
-      - integrationId
-      - integrationName
-      - type
-    RuleTargetConfigWebhook:
-      properties:
-        type:
-          description: Webhook target backed by a configured webhook integration.
-          enum:
-          - webhook
-          type: string
-        integrationId:
-          description: Identifier of the webhook integration to use
-          type: string
-        integrationName:
-          description: Human readable name of the webhook integration
-          type: string
-        renotifyConfig:
-          $ref: "#/components/schemas/RenotifyConfig"
-      required:
-      - integrationId
-      - integrationName
-      - type
-    RuleTargetConfigServiceNow:
-      properties:
-        type:
-          description: ServiceNow target backed by a configured ServiceNow integration.
-          enum:
-          - servicenow
-          type: string
-        integrationId:
-          description: Identifier of the ServiceNow integration to use
-          type: string
-        integrationName:
-          description: Human readable name of the ServiceNow integration
-          type: string
-        renotifyConfig:
-          $ref: "#/components/schemas/RenotifyConfig"
-      required:
-      - integrationId
-      - integrationName
-      - type
-    RuleTargetConfigGoogleChat:
-      properties:
-        type:
-          description: Google Chat target backed by a configured Google Chat integration.
-          enum:
-          - google-chat
-          type: string
-        integrationId:
-          description: Identifier of the Google Chat integration to use
-          type: string
-        integrationName:
-          description: Human readable name of the Google Chat integration
-          type: string
-        renotifyConfig:
-          $ref: "#/components/schemas/RenotifyConfig"
-      required:
-      - integrationId
-      - integrationName
-      - type
-    RuleTargetConfigSquadcast:
-      properties:
-        type:
-          description: Squadcast target backed by a configured Squadcast integration.
-          enum:
-          - squadcast
-          type: string
-        integrationId:
-          description: Identifier of the Squadcast integration to use
-          type: string
-        integrationName:
-          description: Human readable name of the Squadcast integration
-          type: string
-        renotifyConfig:
-          $ref: "#/components/schemas/RenotifyConfig"
-      required:
-      - integrationId
-      - integrationName
-      - type
-    RuleTargetConfigJira:
-      properties:
-        type:
-          description: Jira target backed by a configured Jira integration. Jira targets
-            file one issue per notification and do not support renotification.
-          enum:
-          - jira
-          type: string
-        integrationId:
-          description: Identifier of the Jira integration to use
-          type: string
-        integrationName:
-          description: Human readable name of the Jira integration
-          type: string
-        projectKey:
-          description: "Key of the Jira project that alert issues are filed into,\
-            \ like \"OPS\"."
-          type: string
-        issueType:
-          description: "Name of the Jira issue type created for alerts, like \"Bug\"\
-            \ or \"Task\"."
-          type: string
-        openStatus:
-          description: Jira status the alert ticket is moved to right after it is
-            filed for a firing alert. A later transition between two firing states
-            leaves the ticket status alone.
-          type: string
-        closedStatus:
-          description: Jira status the alert ticket is moved to when the alert resolves.
-            Only takes effect when the rule delivers recovery transitions.
-          type: string
-      required:
-      - integrationId
-      - integrationName
-      - issueType
-      - projectKey
-      - type
-    RuleTargetInputSlack:
-      properties:
-        type:
-          description: Slack target backed by a configured Slack integration.
-          enum:
-          - slack
-          type: string
-        channel:
-          description: Slack channel ID that receives the notification
-          maxLength: 250
-          minLength: 1
-          type: string
-        integrationId:
-          description: Slack workspace ID that receives the notification
-          maxLength: 250
-          minLength: 1
-          type: string
-        renotifyConfig:
-          $ref: "#/components/schemas/InputRenotifyConfig"
-      required:
-      - channel
-      - integrationId
-      - type
-    RuleTargetInputIncidentIo:
-      properties:
-        type:
-          description: incident.io target backed by a configured incident.io integration.
-          enum:
-          - incident-io
-          type: string
-        integrationId:
-          description: Identifier of the incident.io integration to use
-          maxLength: 250
-          minLength: 1
-          type: string
-        renotifyConfig:
-          $ref: "#/components/schemas/InputRenotifyConfig"
-      required:
-      - integrationId
-      - type
-    RuleTargetInputPagerDuty:
-      properties:
-        type:
-          description: PagerDuty target backed by a configured PagerDuty integration.
-          enum:
-          - pagerduty
-          type: string
-        integrationId:
-          description: Identifier of the PagerDuty integration to use
-          maxLength: 250
-          minLength: 1
-          type: string
-        renotifyConfig:
-          $ref: "#/components/schemas/InputRenotifyConfig"
-      required:
-      - integrationId
-      - type
-    RuleTargetInputEmail:
-      properties:
-        type:
-          description: Email target that sends directly to the listed addresses and
-            does not require an integration.
-          enum:
-          - email
-          type: string
-        addresses:
-          description: Email addresses that will receive the alert
-          items:
-            format: lowercase-email
-            maxLength: 254
-            minLength: 0
-            type: string
-            errorMessage:
-              format: Must be a valid lowercase email address.
-          maxItems: 20
-          minItems: 1
-          type: array
-          default: null
-        renotifyConfig:
-          $ref: "#/components/schemas/InputRenotifyConfig"
-      required:
-      - addresses
-      - type
-    RuleTargetInputGrafanaIrm:
-      properties:
-        type:
-          description: Grafana IRM target backed by a configured Grafana IRM integration.
-          enum:
-          - grafana-irm
-          type: string
-        integrationId:
-          description: Identifier of the Grafana IRM integration to use
-          maxLength: 250
-          minLength: 1
-          type: string
-        renotifyConfig:
-          $ref: "#/components/schemas/InputRenotifyConfig"
-      required:
-      - integrationId
-      - type
-    RuleTargetInputMicrosoftTeams:
-      properties:
-        type:
-          description: Microsoft Teams target backed by a configured Microsoft Teams
-            integration.
-          enum:
-          - microsoft-teams
-          type: string
-        integrationId:
-          description: Identifier of the Microsoft Teams integration to use
-          maxLength: 250
-          minLength: 1
-          type: string
-        renotifyConfig:
-          $ref: "#/components/schemas/InputRenotifyConfig"
-      required:
-      - integrationId
-      - type
-    RuleTargetInputWebhook:
-      properties:
-        type:
-          description: Webhook target backed by a configured webhook integration.
-          enum:
-          - webhook
-          type: string
-        integrationId:
-          description: Identifier of the webhook integration to use
-          maxLength: 250
-          minLength: 1
-          type: string
-        renotifyConfig:
-          $ref: "#/components/schemas/InputRenotifyConfig"
-      required:
-      - integrationId
-      - type
-    RuleTargetInputServiceNow:
-      properties:
-        type:
-          description: ServiceNow target backed by a configured ServiceNow integration.
-          enum:
-          - servicenow
-          type: string
-        integrationId:
-          description: Identifier of the ServiceNow integration to use
-          maxLength: 250
-          minLength: 1
-          type: string
-        renotifyConfig:
-          $ref: "#/components/schemas/InputRenotifyConfig"
-      required:
-      - integrationId
-      - type
-    RuleTargetInputGoogleChat:
-      properties:
-        type:
-          description: Google Chat target backed by a configured Google Chat integration.
-          enum:
-          - google-chat
-          type: string
-        integrationId:
-          description: Identifier of the Google Chat integration to use
-          maxLength: 250
-          minLength: 1
-          type: string
-        renotifyConfig:
-          $ref: "#/components/schemas/InputRenotifyConfig"
-      required:
-      - integrationId
-      - type
-    RuleTargetInputSquadcast:
-      properties:
-        type:
-          description: Squadcast target backed by a configured Squadcast integration.
-          enum:
-          - squadcast
-          type: string
-        integrationId:
-          description: Identifier of the Squadcast integration to use
-          maxLength: 250
-          minLength: 1
-          type: string
-        renotifyConfig:
-          $ref: "#/components/schemas/InputRenotifyConfig"
-      required:
-      - integrationId
-      - type
-    RuleTargetInputJira:
-      properties:
-        type:
-          description: Jira target backed by a configured Jira integration. Jira targets
-            file one issue per notification and do not support renotification.
-          enum:
-          - jira
-          type: string
-        integrationId:
-          description: Identifier of the Jira integration to use
-          maxLength: 250
-          minLength: 1
-          type: string
-        projectKey:
-          description: "Key of the Jira project that alert issues are filed into,\
-            \ like \"OPS\"."
-          maxLength: 250
-          minLength: 1
-          type: string
-        issueType:
-          description: "Name of the Jira issue type created for alerts, like \"Bug\"\
-            \ or \"Task\"."
-          maxLength: 250
-          minLength: 1
-          type: string
-        openStatus:
-          description: Jira status the alert ticket is moved to right after it is
-            filed for a firing alert. A later transition between two firing states
-            leaves the ticket status alone.
-          maxLength: 250
-          minLength: 1
-          type: string
-        closedStatus:
-          description: Jira status the alert ticket is moved to when the alert resolves.
-            Only takes effect when the rule delivers recovery transitions.
-          maxLength: 250
-          minLength: 1
-          type: string
-      required:
-      - integrationId
-      - issueType
-      - projectKey
-      - type
-    TelemetryTagPolicy:
-      example:
-        type: telemetry
-        assetTypes:
-        - logs
-        - logs
-        shouldInsertWarning: true
-        dropSample: 0.8008281904610115
-      properties:
-        type:
-          description: Policy applies to telemetry data points during ingestion or
-            evaluation.
-          enum:
-          - telemetry
-          type: string
-        assetTypes:
-          description: "Telemetry signals covered by the policy. An empty array means\
-            \ logs, metrics, and traces."
-          items:
-            description: Telemetry signal covered by a data tag policy.
-            enum:
-            - logs
-            - metrics
-            - traces
-            type: string
-          type: array
-          default: null
-        shouldInsertWarning:
-          description: "When true, Tsuga annotates non-compliant telemetry with tag\
-            \ policy warnings instead of only measuring violations."
-          type: boolean
-        dropSample:
-          description: Percentage of non-compliant telemetry datapoints to drop. Omitted
-            means no sampling drop is configured.
-          type: number
-      required:
-      - assetTypes
-      - shouldInsertWarning
-      - type
-      title: TelemetryTagPolicy
-    TsugaAssetTagPolicy:
-      properties:
-        type:
-          description: "Policy applies to Tsuga-managed resources such as dashboards,\
-            \ routes, and keys."
-          enum:
-          - tsuga_asset
-          type: string
-        assetTypes:
-          description: Tsuga-managed asset types covered by the policy. An empty array
-            means all supported asset types.
-          items:
-            description: Tsuga-managed asset type.
-            enum:
-            - ingestion-api-key
-            - operation-api-key
-            - rum-public-token
-            - dashboard
-            - log-route
-            - metric-route
-            - monitor
-            - notification-rule
-            - notification-silence
-            - rum-route
-            - slo
-            - span-route
-            type: string
-          type: array
-          default: null
-      required:
-      - assetTypes
-      - type
-      title: TsugaAssetTagPolicy
-    InputTelemetryTagPolicy:
-      properties:
-        type:
-          description: Policy applies to telemetry data points during ingestion or
-            evaluation.
-          enum:
-          - telemetry
-          type: string
-        assetTypes:
-          description: "Telemetry signals covered by the policy. An empty array means\
-            \ logs, metrics, and traces."
-          items:
-            description: Telemetry signal covered by a data tag policy.
-            enum:
-            - logs
-            - metrics
-            - traces
-            type: string
-          type: array
-          default: null
-        shouldInsertWarning:
-          description: "When true, Tsuga annotates non-compliant telemetry with tag\
-            \ policy warnings instead of only measuring violations."
-          type: boolean
-        dropSample:
-          description: Percentage of non-compliant telemetry datapoints to drop.
-          maximum: 100
-          minimum: 0
-          type: integer
-      required:
-      - assetTypes
-      - shouldInsertWarning
-      - type
-      title: InputTelemetryTagPolicy
-    InputTsugaAssetTagPolicy:
-      properties:
-        type:
-          description: "Policy applies to Tsuga-managed resources such as dashboards,\
-            \ routes, and keys."
-          enum:
-          - tsuga_asset
-          type: string
-        assetTypes:
-          description: Tsuga-managed asset types covered by the policy. An empty array
-            means all supported asset types.
-          items:
-            description: Tsuga-managed asset type.
-            enum:
-            - ingestion-api-key
-            - operation-api-key
-            - rum-public-token
-            - dashboard
-            - log-route
-            - metric-route
-            - monitor
-            - notification-rule
-            - notification-silence
-            - rum-route
-            - slo
-            - span-route
-            type: string
-          type: array
-          default: null
-      required:
-      - assetTypes
-      - type
-      title: InputTsugaAssetTagPolicy
-    InputSilenceScheduleOneTime:
-      description: One-time silence schedule with specific start and end times
-      properties:
-        type:
-          description: Silence active once between the configured start and end times.
-          enum:
-          - one-time
-          type: string
-        startTime:
-          description: "Local start date and time for the one-time silence, interpreted\
-            \ in `timeZone` when provided."
-          format: simple-date-time
-          type: string
-        endTime:
-          description: Local end date and time for the one-time silence. It must be
-            after `startTime` and in the future.
-          format: simple-date-time
-          type: string
-        timeZone:
-          description: IANA timezone identifier (e.g. "America/New_York"). Defaults
-            to UTC if omitted.
-          format: iana-timezone
-          type: string
-      required:
-      - endTime
-      - startTime
-      - type
-    InputSilenceScheduleRecurring:
-      description: Recurring weekly silence schedule
-      properties:
-        type:
-          description: Silence active on a recurring weekly schedule.
-          enum:
-          - recurring
-          type: string
-        weeklySchedule:
-          $ref: "#/components/schemas/InputSilenceScheduleRecurring_weeklySchedule"
-        timeZone:
-          description: IANA timezone identifier (e.g. "America/New_York"). Defaults
-            to UTC if omitted.
-          format: iana-timezone
-          type: string
-      required:
-      - type
-      - weeklySchedule
-    OutputSilenceScheduleOneTime:
-      description: One-time silence schedule with specific start and end times
-      example:
-        type: one-time
-        startTime: startTime
-        endTime: endTime
-        timeZone: timeZone
-      properties:
-        type:
-          description: Silence active once between the configured start and end times.
-          enum:
-          - one-time
-          type: string
-        startTime:
-          description: "Local start date and time for the one-time silence, interpreted\
-            \ in `timeZone` when provided."
-          type: string
-        endTime:
-          description: Local end date and time for the one-time silence. It must be
-            after `startTime` and in the future when created or updated.
-          type: string
-        timeZone:
-          description: IANA timezone identifier (e.g. "America/New_York"). Defaults
-            to UTC if omitted.
-          type: string
-      required:
-      - endTime
-      - startTime
-      - type
-    OutputSilenceScheduleRecurring:
-      description: Recurring weekly silence schedule
-      properties:
-        type:
-          description: Silence active on a recurring weekly schedule.
-          enum:
-          - recurring
-          type: string
-        weeklySchedule:
-          $ref: "#/components/schemas/OutputSilenceScheduleRecurring_weeklySchedule"
-        timeZone:
-          description: IANA timezone identifier (e.g. "America/New_York"). Defaults
-            to UTC if omitted.
-          type: string
-      required:
-      - type
-      - weeklySchedule
     DataNormalizerDuration:
       example:
         type: duration
@@ -33330,6 +32583,802 @@ components:
       - display
       - type
       title: InputSlo
+    TeamsFilterSpecificTeams:
+      example:
+        type: specific-teams
+        teams:
+        - teams
+        - teams
+      properties:
+        type:
+          description: Match alert transitions associated with the listed teams. The
+            caller must be allowed to access every listed team.
+          enum:
+          - specific-teams
+          type: string
+        teams:
+          description: Team IDs selected by this filter.
+          items:
+            type: string
+          type: array
+          default: null
+      required:
+      - teams
+      - type
+      title: SpecificTeams
+    TeamsFilterAllTeams:
+      properties:
+        type:
+          description: Match alert transitions for every team in the organization.
+            Public API callers need an API key with `all` scope to create or update
+            this filter.
+          enum:
+          - all-teams
+          type: string
+      required:
+      - type
+      title: AllTeams
+    TeamsFilterAllPublicTeams:
+      properties:
+        type:
+          description: Match alert transitions for all public teams. Public API callers
+            need an API key with `all` or `owning-team-and-public` scope to create
+            or update this filter.
+          enum:
+          - all-public-teams
+          type: string
+      required:
+      - type
+      title: AllPublicTeams
+    InputTeamsFilterSpecificTeams:
+      properties:
+        type:
+          description: Match alert transitions associated with the listed teams. The
+            caller must be allowed to access every listed team.
+          enum:
+          - specific-teams
+          type: string
+        teams:
+          description: Team IDs selected by this filter.
+          items:
+            maxLength: 250
+            minLength: 0
+            type: string
+          maxItems: 100
+          minItems: 1
+          type: array
+          default: null
+      required:
+      - teams
+      - type
+      title: InputSpecificTeams
+    InputTeamsFilterAllTeams:
+      properties:
+        type:
+          description: Match alert transitions for every team in the organization.
+            Public API callers need an API key with `all` scope to create or update
+            this filter.
+          enum:
+          - all-teams
+          type: string
+      required:
+      - type
+      title: InputAllTeams
+    InputTeamsFilterAllPublicTeams:
+      properties:
+        type:
+          description: Match alert transitions for all public teams. Public API callers
+            need an API key with `all` or `owning-team-and-public` scope to create
+            or update this filter.
+          enum:
+          - all-public-teams
+          type: string
+      required:
+      - type
+      title: InputAllPublicTeams
+    RuleTargetConfigSlack:
+      example:
+        type: slack
+        channel: channel
+        integrationId: integrationId
+        integrationName: integrationName
+        renotifyConfig:
+          mode: each
+          renotificationStates:
+          - alert
+          - alert
+          renotifyIntervalMinutes: 5
+      properties:
+        type:
+          description: Slack target backed by a configured Slack integration.
+          enum:
+          - slack
+          type: string
+        channel:
+          description: Slack channel ID that receives the notification
+          type: string
+        integrationId:
+          description: Slack workspace ID that receives the notification
+          type: string
+        integrationName:
+          description: Human readable name of the Slack integration
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/RenotifyConfig"
+      required:
+      - channel
+      - integrationId
+      - integrationName
+      - type
+    RuleTargetConfigIncidentIo:
+      properties:
+        type:
+          description: incident.io target backed by a configured incident.io integration.
+          enum:
+          - incident-io
+          type: string
+        integrationId:
+          description: Identifier of the incident.io integration to use
+          type: string
+        integrationName:
+          description: Human readable name of the incident.io integration
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/RenotifyConfig"
+      required:
+      - integrationId
+      - integrationName
+      - type
+    RuleTargetConfigEmail:
+      properties:
+        type:
+          description: Email target that sends directly to the listed addresses and
+            does not require an integration.
+          enum:
+          - email
+          type: string
+        addresses:
+          description: Email addresses that will receive the alert
+          items:
+            type: string
+          type: array
+          default: null
+        renotifyConfig:
+          $ref: "#/components/schemas/RenotifyConfig"
+      required:
+      - addresses
+      - type
+    RuleTargetConfigGrafanaIrm:
+      properties:
+        type:
+          description: Grafana IRM target backed by a configured Grafana IRM integration.
+          enum:
+          - grafana-irm
+          type: string
+        integrationId:
+          description: Identifier of the Grafana IRM integration to use
+          type: string
+        integrationName:
+          description: Human readable name of the Grafana IRM integration
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/RenotifyConfig"
+      required:
+      - integrationId
+      - integrationName
+      - type
+    RuleTargetConfigPagerDuty:
+      properties:
+        type:
+          description: PagerDuty target backed by a configured PagerDuty integration.
+          enum:
+          - pagerduty
+          type: string
+        integrationId:
+          description: Identifier of the PagerDuty integration to use
+          type: string
+        integrationName:
+          description: Human readable name of the PagerDuty integration
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/RenotifyConfig"
+      required:
+      - integrationId
+      - integrationName
+      - type
+    RuleTargetConfigMicrosoftTeams:
+      properties:
+        type:
+          description: Microsoft Teams target backed by a configured Microsoft Teams
+            integration.
+          enum:
+          - microsoft-teams
+          type: string
+        integrationId:
+          description: Identifier of the Microsoft Teams integration to use
+          type: string
+        integrationName:
+          description: Human readable name of the Microsoft Teams integration
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/RenotifyConfig"
+      required:
+      - integrationId
+      - integrationName
+      - type
+    RuleTargetConfigWebhook:
+      properties:
+        type:
+          description: Webhook target backed by a configured webhook integration.
+          enum:
+          - webhook
+          type: string
+        integrationId:
+          description: Identifier of the webhook integration to use
+          type: string
+        integrationName:
+          description: Human readable name of the webhook integration
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/RenotifyConfig"
+      required:
+      - integrationId
+      - integrationName
+      - type
+    RuleTargetConfigServiceNow:
+      properties:
+        type:
+          description: ServiceNow target backed by a configured ServiceNow integration.
+          enum:
+          - servicenow
+          type: string
+        integrationId:
+          description: Identifier of the ServiceNow integration to use
+          type: string
+        integrationName:
+          description: Human readable name of the ServiceNow integration
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/RenotifyConfig"
+      required:
+      - integrationId
+      - integrationName
+      - type
+    RuleTargetConfigGoogleChat:
+      properties:
+        type:
+          description: Google Chat target backed by a configured Google Chat integration.
+          enum:
+          - google-chat
+          type: string
+        integrationId:
+          description: Identifier of the Google Chat integration to use
+          type: string
+        integrationName:
+          description: Human readable name of the Google Chat integration
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/RenotifyConfig"
+      required:
+      - integrationId
+      - integrationName
+      - type
+    RuleTargetConfigSquadcast:
+      properties:
+        type:
+          description: Squadcast target backed by a configured Squadcast integration.
+          enum:
+          - squadcast
+          type: string
+        integrationId:
+          description: Identifier of the Squadcast integration to use
+          type: string
+        integrationName:
+          description: Human readable name of the Squadcast integration
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/RenotifyConfig"
+      required:
+      - integrationId
+      - integrationName
+      - type
+    RuleTargetConfigJira:
+      properties:
+        type:
+          description: Jira target backed by a configured Jira integration. Jira targets
+            file one issue per notification and do not support renotification.
+          enum:
+          - jira
+          type: string
+        integrationId:
+          description: Identifier of the Jira integration to use
+          type: string
+        integrationName:
+          description: Human readable name of the Jira integration
+          type: string
+        projectKey:
+          description: "Key of the Jira project that alert issues are filed into,\
+            \ like \"OPS\"."
+          type: string
+        issueType:
+          description: "Name of the Jira issue type created for alerts, like \"Bug\"\
+            \ or \"Task\"."
+          type: string
+        openStatus:
+          description: Jira status the alert ticket is moved to right after it is
+            filed for a firing alert. A later transition between two firing states
+            leaves the ticket status alone.
+          type: string
+        closedStatus:
+          description: Jira status the alert ticket is moved to when the alert resolves.
+            Only takes effect when the rule delivers recovery transitions.
+          type: string
+      required:
+      - integrationId
+      - integrationName
+      - issueType
+      - projectKey
+      - type
+    RuleTargetInputSlack:
+      properties:
+        type:
+          description: Slack target backed by a configured Slack integration.
+          enum:
+          - slack
+          type: string
+        channel:
+          description: Slack channel ID that receives the notification
+          maxLength: 250
+          minLength: 1
+          type: string
+        integrationId:
+          description: Slack workspace ID that receives the notification
+          maxLength: 250
+          minLength: 1
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/InputRenotifyConfig"
+      required:
+      - channel
+      - integrationId
+      - type
+    RuleTargetInputIncidentIo:
+      properties:
+        type:
+          description: incident.io target backed by a configured incident.io integration.
+          enum:
+          - incident-io
+          type: string
+        integrationId:
+          description: Identifier of the incident.io integration to use
+          maxLength: 250
+          minLength: 1
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/InputRenotifyConfig"
+      required:
+      - integrationId
+      - type
+    RuleTargetInputPagerDuty:
+      properties:
+        type:
+          description: PagerDuty target backed by a configured PagerDuty integration.
+          enum:
+          - pagerduty
+          type: string
+        integrationId:
+          description: Identifier of the PagerDuty integration to use
+          maxLength: 250
+          minLength: 1
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/InputRenotifyConfig"
+      required:
+      - integrationId
+      - type
+    RuleTargetInputEmail:
+      properties:
+        type:
+          description: Email target that sends directly to the listed addresses and
+            does not require an integration.
+          enum:
+          - email
+          type: string
+        addresses:
+          description: Email addresses that will receive the alert
+          items:
+            format: lowercase-email
+            maxLength: 254
+            minLength: 0
+            type: string
+            errorMessage:
+              format: Must be a valid lowercase email address.
+          maxItems: 20
+          minItems: 1
+          type: array
+          default: null
+        renotifyConfig:
+          $ref: "#/components/schemas/InputRenotifyConfig"
+      required:
+      - addresses
+      - type
+    RuleTargetInputGrafanaIrm:
+      properties:
+        type:
+          description: Grafana IRM target backed by a configured Grafana IRM integration.
+          enum:
+          - grafana-irm
+          type: string
+        integrationId:
+          description: Identifier of the Grafana IRM integration to use
+          maxLength: 250
+          minLength: 1
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/InputRenotifyConfig"
+      required:
+      - integrationId
+      - type
+    RuleTargetInputMicrosoftTeams:
+      properties:
+        type:
+          description: Microsoft Teams target backed by a configured Microsoft Teams
+            integration.
+          enum:
+          - microsoft-teams
+          type: string
+        integrationId:
+          description: Identifier of the Microsoft Teams integration to use
+          maxLength: 250
+          minLength: 1
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/InputRenotifyConfig"
+      required:
+      - integrationId
+      - type
+    RuleTargetInputWebhook:
+      properties:
+        type:
+          description: Webhook target backed by a configured webhook integration.
+          enum:
+          - webhook
+          type: string
+        integrationId:
+          description: Identifier of the webhook integration to use
+          maxLength: 250
+          minLength: 1
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/InputRenotifyConfig"
+      required:
+      - integrationId
+      - type
+    RuleTargetInputServiceNow:
+      properties:
+        type:
+          description: ServiceNow target backed by a configured ServiceNow integration.
+          enum:
+          - servicenow
+          type: string
+        integrationId:
+          description: Identifier of the ServiceNow integration to use
+          maxLength: 250
+          minLength: 1
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/InputRenotifyConfig"
+      required:
+      - integrationId
+      - type
+    RuleTargetInputGoogleChat:
+      properties:
+        type:
+          description: Google Chat target backed by a configured Google Chat integration.
+          enum:
+          - google-chat
+          type: string
+        integrationId:
+          description: Identifier of the Google Chat integration to use
+          maxLength: 250
+          minLength: 1
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/InputRenotifyConfig"
+      required:
+      - integrationId
+      - type
+    RuleTargetInputSquadcast:
+      properties:
+        type:
+          description: Squadcast target backed by a configured Squadcast integration.
+          enum:
+          - squadcast
+          type: string
+        integrationId:
+          description: Identifier of the Squadcast integration to use
+          maxLength: 250
+          minLength: 1
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/InputRenotifyConfig"
+      required:
+      - integrationId
+      - type
+    RuleTargetInputJira:
+      properties:
+        type:
+          description: Jira target backed by a configured Jira integration. Jira targets
+            file one issue per notification and do not support renotification.
+          enum:
+          - jira
+          type: string
+        integrationId:
+          description: Identifier of the Jira integration to use
+          maxLength: 250
+          minLength: 1
+          type: string
+        projectKey:
+          description: "Key of the Jira project that alert issues are filed into,\
+            \ like \"OPS\"."
+          maxLength: 250
+          minLength: 1
+          type: string
+        issueType:
+          description: "Name of the Jira issue type created for alerts, like \"Bug\"\
+            \ or \"Task\"."
+          maxLength: 250
+          minLength: 1
+          type: string
+        openStatus:
+          description: Jira status the alert ticket is moved to right after it is
+            filed for a firing alert. A later transition between two firing states
+            leaves the ticket status alone.
+          maxLength: 250
+          minLength: 1
+          type: string
+        closedStatus:
+          description: Jira status the alert ticket is moved to when the alert resolves.
+            Only takes effect when the rule delivers recovery transitions.
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - integrationId
+      - issueType
+      - projectKey
+      - type
+    TelemetryTagPolicy:
+      example:
+        type: telemetry
+        assetTypes:
+        - logs
+        - logs
+        shouldInsertWarning: true
+        dropSample: 0.8008281904610115
+      properties:
+        type:
+          description: Policy applies to telemetry data points during ingestion or
+            evaluation.
+          enum:
+          - telemetry
+          type: string
+        assetTypes:
+          description: "Telemetry signals covered by the policy. An empty array means\
+            \ logs, metrics, and traces."
+          items:
+            description: Telemetry signal covered by a data tag policy.
+            enum:
+            - logs
+            - metrics
+            - traces
+            type: string
+          type: array
+          default: null
+        shouldInsertWarning:
+          description: "When true, Tsuga annotates non-compliant telemetry with tag\
+            \ policy warnings instead of only measuring violations."
+          type: boolean
+        dropSample:
+          description: Percentage of non-compliant telemetry datapoints to drop. Omitted
+            means no sampling drop is configured.
+          type: number
+      required:
+      - assetTypes
+      - shouldInsertWarning
+      - type
+      title: TelemetryTagPolicy
+    TsugaAssetTagPolicy:
+      properties:
+        type:
+          description: "Policy applies to Tsuga-managed resources such as dashboards,\
+            \ routes, and keys."
+          enum:
+          - tsuga_asset
+          type: string
+        assetTypes:
+          description: Tsuga-managed asset types covered by the policy. An empty array
+            means all supported asset types.
+          items:
+            description: Tsuga-managed asset type.
+            enum:
+            - ingestion-api-key
+            - operation-api-key
+            - rum-public-token
+            - dashboard
+            - log-route
+            - metric-route
+            - monitor
+            - notification-rule
+            - notification-silence
+            - rum-route
+            - slo
+            - span-route
+            type: string
+          type: array
+          default: null
+      required:
+      - assetTypes
+      - type
+      title: TsugaAssetTagPolicy
+    InputTelemetryTagPolicy:
+      properties:
+        type:
+          description: Policy applies to telemetry data points during ingestion or
+            evaluation.
+          enum:
+          - telemetry
+          type: string
+        assetTypes:
+          description: "Telemetry signals covered by the policy. An empty array means\
+            \ logs, metrics, and traces."
+          items:
+            description: Telemetry signal covered by a data tag policy.
+            enum:
+            - logs
+            - metrics
+            - traces
+            type: string
+          type: array
+          default: null
+        shouldInsertWarning:
+          description: "When true, Tsuga annotates non-compliant telemetry with tag\
+            \ policy warnings instead of only measuring violations."
+          type: boolean
+        dropSample:
+          description: Percentage of non-compliant telemetry datapoints to drop.
+          maximum: 100
+          minimum: 0
+          type: integer
+      required:
+      - assetTypes
+      - shouldInsertWarning
+      - type
+      title: InputTelemetryTagPolicy
+    InputTsugaAssetTagPolicy:
+      properties:
+        type:
+          description: "Policy applies to Tsuga-managed resources such as dashboards,\
+            \ routes, and keys."
+          enum:
+          - tsuga_asset
+          type: string
+        assetTypes:
+          description: Tsuga-managed asset types covered by the policy. An empty array
+            means all supported asset types.
+          items:
+            description: Tsuga-managed asset type.
+            enum:
+            - ingestion-api-key
+            - operation-api-key
+            - rum-public-token
+            - dashboard
+            - log-route
+            - metric-route
+            - monitor
+            - notification-rule
+            - notification-silence
+            - rum-route
+            - slo
+            - span-route
+            type: string
+          type: array
+          default: null
+      required:
+      - assetTypes
+      - type
+      title: InputTsugaAssetTagPolicy
+    InputSilenceScheduleOneTime:
+      description: One-time silence schedule with specific start and end times
+      properties:
+        type:
+          description: Silence active once between the configured start and end times.
+          enum:
+          - one-time
+          type: string
+        startTime:
+          description: "Local start date and time for the one-time silence, interpreted\
+            \ in `timeZone` when provided."
+          format: simple-date-time
+          type: string
+        endTime:
+          description: Local end date and time for the one-time silence. It must be
+            after `startTime` and in the future.
+          format: simple-date-time
+          type: string
+        timeZone:
+          description: IANA timezone identifier (e.g. "America/New_York"). Defaults
+            to UTC if omitted.
+          format: iana-timezone
+          type: string
+      required:
+      - endTime
+      - startTime
+      - type
+    InputSilenceScheduleRecurring:
+      description: Recurring weekly silence schedule
+      properties:
+        type:
+          description: Silence active on a recurring weekly schedule.
+          enum:
+          - recurring
+          type: string
+        weeklySchedule:
+          $ref: "#/components/schemas/InputSilenceScheduleRecurring_weeklySchedule"
+        timeZone:
+          description: IANA timezone identifier (e.g. "America/New_York"). Defaults
+            to UTC if omitted.
+          format: iana-timezone
+          type: string
+      required:
+      - type
+      - weeklySchedule
+    OutputSilenceScheduleOneTime:
+      description: One-time silence schedule with specific start and end times
+      example:
+        type: one-time
+        startTime: startTime
+        endTime: endTime
+        timeZone: timeZone
+      properties:
+        type:
+          description: Silence active once between the configured start and end times.
+          enum:
+          - one-time
+          type: string
+        startTime:
+          description: "Local start date and time for the one-time silence, interpreted\
+            \ in `timeZone` when provided."
+          type: string
+        endTime:
+          description: Local end date and time for the one-time silence. It must be
+            after `startTime` and in the future when created or updated.
+          type: string
+        timeZone:
+          description: IANA timezone identifier (e.g. "America/New_York"). Defaults
+            to UTC if omitted.
+          type: string
+      required:
+      - endTime
+      - startTime
+      - type
+    OutputSilenceScheduleRecurring:
+      description: Recurring weekly silence schedule
+      properties:
+        type:
+          description: Silence active on a recurring weekly schedule.
+          enum:
+          - recurring
+          type: string
+        weeklySchedule:
+          $ref: "#/components/schemas/OutputSilenceScheduleRecurring_weeklySchedule"
+        timeZone:
+          description: IANA timezone identifier (e.g. "America/New_York"). Defaults
+            to UTC if omitted.
+          type: string
+      required:
+      - type
+      - weeklySchedule
     ProcessorParamsCreatorFormatString:
       properties:
         targetAttribute:
@@ -34518,6 +34567,7 @@ components:
         owner: owner
         scope: all
         permissions:
+          investigations: read
           dashboard: read
           dashboard-folder: read
           monitor-folder: read
@@ -36239,99 +36289,6 @@ components:
       - aggregate
       - filter
       title: InputMonitorAggregationQuery
-    RenotifyConfig:
-      description: "Configuration for repeat monitor notifications on this target.\
-        \ If omitted, Tsuga sends only the original notification for each alert transition."
-      example:
-        mode: each
-        renotificationStates:
-        - alert
-        - alert
-        renotifyIntervalMinutes: 5
-      properties:
-        mode:
-          description: Renotification mode. `each` sends repeat notifications for
-            each matching monitor alert that remains in a configured state.
-          enum:
-          - each
-          type: string
-        renotificationStates:
-          description: Monitor alert states that trigger repeat notifications while
-            the target remains configured for renotification.
-          items:
-            enum:
-            - alert
-            - alert_no_data
-            type: string
-          type: array
-          default: null
-        renotifyIntervalMinutes:
-          description: Minimum number of minutes to wait after the previous notification.
-          type: integer
-      required:
-      - mode
-      - renotificationStates
-      - renotifyIntervalMinutes
-      title: RenotifyConfig
-    InputRenotifyConfig:
-      description: "Configuration for repeat monitor notifications on this target.\
-        \ If omitted, Tsuga sends only the original notification for each alert transition."
-      properties:
-        mode:
-          description: Renotification mode. `each` sends repeat notifications for
-            each matching monitor alert that remains in a configured state.
-          enum:
-          - each
-          type: string
-        renotificationStates:
-          description: Monitor alert states that trigger repeat notifications while
-            the target remains configured for renotification.
-          items:
-            enum:
-            - alert
-            - alert_no_data
-            type: string
-          type: array
-          default: null
-        renotifyIntervalMinutes:
-          description: Minimum number of minutes to wait after the previous notification.
-          minimum: 1
-          type: integer
-      required:
-      - mode
-      - renotificationStates
-      - renotifyIntervalMinutes
-      title: InputRenotifyConfig
-    InputSilenceTimeRange:
-      properties:
-        startTime:
-          description: "Local start time for this recurring silence window on this\
-            \ day, using the schedule time zone."
-          format: simple-time
-          type: string
-        endTime:
-          description: "Local end time for this recurring silence window on this day.\
-            \ It must be after `startTime`, and ranges on the same day cannot overlap."
-          format: simple-time
-          type: string
-      required:
-      - endTime
-      - startTime
-      title: InputSilenceTimeRange
-    SilenceTimeRange:
-      properties:
-        startTime:
-          description: "Local start time for this recurring silence window on this\
-            \ day, using the schedule time zone."
-          type: string
-        endTime:
-          description: "Local end time for this recurring silence window on this day.\
-            \ It must be after `startTime`, and ranges on the same day cannot overlap."
-          type: string
-      required:
-      - endTime
-      - startTime
-      title: SilenceTimeRange
     ThresholdLineMarker:
       properties:
         type:
@@ -37183,6 +37140,99 @@ components:
       title: InputSloWidgetOrganizeBy
       errorMessage:
         discriminator: "value of tag \"type\" must be one of: slo, team, key"
+    RenotifyConfig:
+      description: "Configuration for repeat monitor notifications on this target.\
+        \ If omitted, Tsuga sends only the original notification for each alert transition."
+      example:
+        mode: each
+        renotificationStates:
+        - alert
+        - alert
+        renotifyIntervalMinutes: 5
+      properties:
+        mode:
+          description: Renotification mode. `each` sends repeat notifications for
+            each matching monitor alert that remains in a configured state.
+          enum:
+          - each
+          type: string
+        renotificationStates:
+          description: Monitor alert states that trigger repeat notifications while
+            the target remains configured for renotification.
+          items:
+            enum:
+            - alert
+            - alert_no_data
+            type: string
+          type: array
+          default: null
+        renotifyIntervalMinutes:
+          description: Minimum number of minutes to wait after the previous notification.
+          type: integer
+      required:
+      - mode
+      - renotificationStates
+      - renotifyIntervalMinutes
+      title: RenotifyConfig
+    InputRenotifyConfig:
+      description: "Configuration for repeat monitor notifications on this target.\
+        \ If omitted, Tsuga sends only the original notification for each alert transition."
+      properties:
+        mode:
+          description: Renotification mode. `each` sends repeat notifications for
+            each matching monitor alert that remains in a configured state.
+          enum:
+          - each
+          type: string
+        renotificationStates:
+          description: Monitor alert states that trigger repeat notifications while
+            the target remains configured for renotification.
+          items:
+            enum:
+            - alert
+            - alert_no_data
+            type: string
+          type: array
+          default: null
+        renotifyIntervalMinutes:
+          description: Minimum number of minutes to wait after the previous notification.
+          minimum: 1
+          type: integer
+      required:
+      - mode
+      - renotificationStates
+      - renotifyIntervalMinutes
+      title: InputRenotifyConfig
+    InputSilenceTimeRange:
+      properties:
+        startTime:
+          description: "Local start time for this recurring silence window on this\
+            \ day, using the schedule time zone."
+          format: simple-time
+          type: string
+        endTime:
+          description: "Local end time for this recurring silence window on this day.\
+            \ It must be after `startTime`, and ranges on the same day cannot overlap."
+          format: simple-time
+          type: string
+      required:
+      - endTime
+      - startTime
+      title: InputSilenceTimeRange
+    SilenceTimeRange:
+      properties:
+        startTime:
+          description: "Local start time for this recurring silence window on this\
+            \ day, using the schedule time zone."
+          type: string
+        endTime:
+          description: "Local end time for this recurring silence window on this day.\
+            \ It must be after `startTime`, and ranges on the same day cannot overlap."
+          type: string
+      required:
+      - endTime
+      - startTime
+      title: SilenceTimeRange
     SloQueryFormula:
       description: "Aggregation queries combined by a formula to produce the SLO signal.\
         \ Tsuga evaluates this query formula during SLO evaluation and returns it\
@@ -37808,6 +37858,7 @@ components:
         \ `write` also grants read access. A resource type absent from the map is\
         \ not accessible to the key at all."
       example:
+        investigations: read
         dashboard: read
         dashboard-folder: read
         monitor-folder: read
@@ -37848,6 +37899,13 @@ components:
         user: read
         user-invitation: read
       properties:
+        investigations:
+          description: "Investigations, the records collecting the timeline and findings\
+            \ of an incident analysis."
+          enum:
+          - read
+          - write
+          type: string
         dashboard:
           description: Dashboards and the graphs they contain.
           enum:
@@ -38377,6 +38435,7 @@ components:
         dashboard-share: read
         dashboard: read
         ingestion-api-key: read
+        investigation: read
         log-route: read
         metric-route: read
         rum-route: read
@@ -38537,6 +38596,12 @@ components:
           - write
           type: string
         ingestion-api-key:
+          description: Access granted on this resource type. `write` implies `read`.
+          enum:
+          - read
+          - write
+          type: string
+        investigation:
           description: Access granted on this resource type. `write` implies `read`.
           enum:
           - read
@@ -38966,6 +39031,21 @@ components:
       required:
       - key
       - values
+    updateDashboard_request_tabs_inner:
+      properties:
+        id:
+          description: Unique identifier of the tab inside the dashboard.
+          maxLength: 250
+          minLength: 1
+          type: string
+        name:
+          description: Display name of the tab.
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - id
+      - name
     updateDashboard_request:
       properties:
         name:
@@ -38990,6 +39070,16 @@ components:
           items:
             $ref: "#/components/schemas/updateDashboard_request_filters_inner"
           maxItems: 10
+          type: array
+          default: null
+        tabs:
+          description: "Ordered tabs splitting the dashboard widgets into separate\
+            \ pages. When omitted or empty, the dashboard shows all its widgets on\
+            \ a single page. Omit on update to keep the current tabs, or pass an empty\
+            \ array to remove them."
+          items:
+            $ref: "#/components/schemas/updateDashboard_request_tabs_inner"
+          maxItems: 20
           type: array
           default: null
         tags:
@@ -39058,7 +39148,7 @@ components:
           type: string
     createDashboard_request:
       description: "Dashboard create or update request. Provide the dashboard identity,\
-        \ owner team, widgets, filters, tags, and optional time preset and default\
+        \ owner team, widgets, filters, tabs, tags, and optional time preset and default\
         \ clusters."
       properties:
         name:
@@ -39083,6 +39173,16 @@ components:
           items:
             $ref: "#/components/schemas/updateDashboard_request_filters_inner"
           maxItems: 10
+          type: array
+          default: null
+        tabs:
+          description: "Ordered tabs splitting the dashboard widgets into separate\
+            \ pages. When omitted or empty, the dashboard shows all its widgets on\
+            \ a single page. Omit on update to keep the current tabs, or pass an empty\
+            \ array to remove them."
+          items:
+            $ref: "#/components/schemas/updateDashboard_request_tabs_inner"
+          maxItems: 20
           type: array
           default: null
         tags:
@@ -44341,6 +44441,20 @@ components:
       required:
       - key
       - values
+    Dashboard_tabs_inner:
+      example:
+        id: id
+        name: name
+      properties:
+        id:
+          description: Unique identifier of the tab inside the dashboard.
+          type: string
+        name:
+          description: Display name of the tab.
+          type: string
+      required:
+      - id
+      - name
     GetInterestingFieldsResponse_data_logs_inner_usage:
       description: "Distinct-artifact counts by usage kind, explaining why the field\
         \ ranked where it did; a dashboard referencing the field the same way in many\
@@ -49302,122 +49416,6 @@ components:
           minItems: 1
           type: array
           default: null
-    InputSilenceScheduleRecurring_weeklySchedule:
-      description: "Recurring silence windows keyed by day of week, evaluated in the\
-        \ schedule `timeZone` or in UTC when it is omitted. At least one day must\
-        \ be listed, and a day with no entry is never silenced. Each window covers\
-        \ `startTime` up to but not including `endTime`."
-      properties:
-        monday:
-          description: "Silence windows for this day. Each window uses the schedule\
-            \ time zone, and windows on the same day cannot overlap."
-          items:
-            $ref: "#/components/schemas/InputSilenceTimeRange"
-          minItems: 1
-          type: array
-          default: null
-        tuesday:
-          description: "Silence windows for this day. Each window uses the schedule\
-            \ time zone, and windows on the same day cannot overlap."
-          items:
-            $ref: "#/components/schemas/InputSilenceTimeRange"
-          minItems: 1
-          type: array
-          default: null
-        wednesday:
-          description: "Silence windows for this day. Each window uses the schedule\
-            \ time zone, and windows on the same day cannot overlap."
-          items:
-            $ref: "#/components/schemas/InputSilenceTimeRange"
-          minItems: 1
-          type: array
-          default: null
-        thursday:
-          description: "Silence windows for this day. Each window uses the schedule\
-            \ time zone, and windows on the same day cannot overlap."
-          items:
-            $ref: "#/components/schemas/InputSilenceTimeRange"
-          minItems: 1
-          type: array
-          default: null
-        friday:
-          description: "Silence windows for this day. Each window uses the schedule\
-            \ time zone, and windows on the same day cannot overlap."
-          items:
-            $ref: "#/components/schemas/InputSilenceTimeRange"
-          minItems: 1
-          type: array
-          default: null
-        saturday:
-          description: "Silence windows for this day. Each window uses the schedule\
-            \ time zone, and windows on the same day cannot overlap."
-          items:
-            $ref: "#/components/schemas/InputSilenceTimeRange"
-          minItems: 1
-          type: array
-          default: null
-        sunday:
-          description: "Silence windows for this day. Each window uses the schedule\
-            \ time zone, and windows on the same day cannot overlap."
-          items:
-            $ref: "#/components/schemas/InputSilenceTimeRange"
-          minItems: 1
-          type: array
-          default: null
-    OutputSilenceScheduleRecurring_weeklySchedule:
-      description: "Recurring silence windows keyed by day of week, evaluated in the\
-        \ schedule `timeZone` or in UTC when it is omitted. A day with no entry is\
-        \ never silenced. Each window covers `startTime` up to but not including `endTime`."
-      properties:
-        monday:
-          description: "Silence windows for this day. Each window uses the schedule\
-            \ time zone, and windows on the same day cannot overlap."
-          items:
-            $ref: "#/components/schemas/SilenceTimeRange"
-          type: array
-          default: null
-        tuesday:
-          description: "Silence windows for this day. Each window uses the schedule\
-            \ time zone, and windows on the same day cannot overlap."
-          items:
-            $ref: "#/components/schemas/SilenceTimeRange"
-          type: array
-          default: null
-        wednesday:
-          description: "Silence windows for this day. Each window uses the schedule\
-            \ time zone, and windows on the same day cannot overlap."
-          items:
-            $ref: "#/components/schemas/SilenceTimeRange"
-          type: array
-          default: null
-        thursday:
-          description: "Silence windows for this day. Each window uses the schedule\
-            \ time zone, and windows on the same day cannot overlap."
-          items:
-            $ref: "#/components/schemas/SilenceTimeRange"
-          type: array
-          default: null
-        friday:
-          description: "Silence windows for this day. Each window uses the schedule\
-            \ time zone, and windows on the same day cannot overlap."
-          items:
-            $ref: "#/components/schemas/SilenceTimeRange"
-          type: array
-          default: null
-        saturday:
-          description: "Silence windows for this day. Each window uses the schedule\
-            \ time zone, and windows on the same day cannot overlap."
-          items:
-            $ref: "#/components/schemas/SilenceTimeRange"
-          type: array
-          default: null
-        sunday:
-          description: "Silence windows for this day. Each window uses the schedule\
-            \ time zone, and windows on the same day cannot overlap."
-          items:
-            $ref: "#/components/schemas/SilenceTimeRange"
-          type: array
-          default: null
     WidgetOngoingAlertsOverlay_filters:
       description: "Narrows the drawn alerts. An alert must match every listed filter,\
         \ and a filter matches when the alert has any of its values."
@@ -49836,6 +49834,122 @@ components:
           items:
             $ref: "#/components/schemas/InputGraphVisualizationSlo_filters_keys_inner"
           maxItems: 50
+          type: array
+          default: null
+    InputSilenceScheduleRecurring_weeklySchedule:
+      description: "Recurring silence windows keyed by day of week, evaluated in the\
+        \ schedule `timeZone` or in UTC when it is omitted. At least one day must\
+        \ be listed, and a day with no entry is never silenced. Each window covers\
+        \ `startTime` up to but not including `endTime`."
+      properties:
+        monday:
+          description: "Silence windows for this day. Each window uses the schedule\
+            \ time zone, and windows on the same day cannot overlap."
+          items:
+            $ref: "#/components/schemas/InputSilenceTimeRange"
+          minItems: 1
+          type: array
+          default: null
+        tuesday:
+          description: "Silence windows for this day. Each window uses the schedule\
+            \ time zone, and windows on the same day cannot overlap."
+          items:
+            $ref: "#/components/schemas/InputSilenceTimeRange"
+          minItems: 1
+          type: array
+          default: null
+        wednesday:
+          description: "Silence windows for this day. Each window uses the schedule\
+            \ time zone, and windows on the same day cannot overlap."
+          items:
+            $ref: "#/components/schemas/InputSilenceTimeRange"
+          minItems: 1
+          type: array
+          default: null
+        thursday:
+          description: "Silence windows for this day. Each window uses the schedule\
+            \ time zone, and windows on the same day cannot overlap."
+          items:
+            $ref: "#/components/schemas/InputSilenceTimeRange"
+          minItems: 1
+          type: array
+          default: null
+        friday:
+          description: "Silence windows for this day. Each window uses the schedule\
+            \ time zone, and windows on the same day cannot overlap."
+          items:
+            $ref: "#/components/schemas/InputSilenceTimeRange"
+          minItems: 1
+          type: array
+          default: null
+        saturday:
+          description: "Silence windows for this day. Each window uses the schedule\
+            \ time zone, and windows on the same day cannot overlap."
+          items:
+            $ref: "#/components/schemas/InputSilenceTimeRange"
+          minItems: 1
+          type: array
+          default: null
+        sunday:
+          description: "Silence windows for this day. Each window uses the schedule\
+            \ time zone, and windows on the same day cannot overlap."
+          items:
+            $ref: "#/components/schemas/InputSilenceTimeRange"
+          minItems: 1
+          type: array
+          default: null
+    OutputSilenceScheduleRecurring_weeklySchedule:
+      description: "Recurring silence windows keyed by day of week, evaluated in the\
+        \ schedule `timeZone` or in UTC when it is omitted. A day with no entry is\
+        \ never silenced. Each window covers `startTime` up to but not including `endTime`."
+      properties:
+        monday:
+          description: "Silence windows for this day. Each window uses the schedule\
+            \ time zone, and windows on the same day cannot overlap."
+          items:
+            $ref: "#/components/schemas/SilenceTimeRange"
+          type: array
+          default: null
+        tuesday:
+          description: "Silence windows for this day. Each window uses the schedule\
+            \ time zone, and windows on the same day cannot overlap."
+          items:
+            $ref: "#/components/schemas/SilenceTimeRange"
+          type: array
+          default: null
+        wednesday:
+          description: "Silence windows for this day. Each window uses the schedule\
+            \ time zone, and windows on the same day cannot overlap."
+          items:
+            $ref: "#/components/schemas/SilenceTimeRange"
+          type: array
+          default: null
+        thursday:
+          description: "Silence windows for this day. Each window uses the schedule\
+            \ time zone, and windows on the same day cannot overlap."
+          items:
+            $ref: "#/components/schemas/SilenceTimeRange"
+          type: array
+          default: null
+        friday:
+          description: "Silence windows for this day. Each window uses the schedule\
+            \ time zone, and windows on the same day cannot overlap."
+          items:
+            $ref: "#/components/schemas/SilenceTimeRange"
+          type: array
+          default: null
+        saturday:
+          description: "Silence windows for this day. Each window uses the schedule\
+            \ time zone, and windows on the same day cannot overlap."
+          items:
+            $ref: "#/components/schemas/SilenceTimeRange"
+          type: array
+          default: null
+        sunday:
+          description: "Silence windows for this day. Each window uses the schedule\
+            \ time zone, and windows on the same day cannot overlap."
+          items:
+            $ref: "#/components/schemas/SilenceTimeRange"
           type: array
           default: null
     ProcessorParamsCreatorCategory_clauses_inner:

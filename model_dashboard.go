@@ -29,6 +29,8 @@ type Dashboard struct {
 	Graphs []Graph `json:"graphs"`
 	// Dashboard-wide filters applied to every widget on the dashboard.
 	Filters []DashboardSummaryFiltersInner `json:"filters,omitempty"`
+	// Ordered tabs splitting the dashboard widgets into separate pages. When omitted or empty, the dashboard shows all its widgets on a single page.
+	Tabs []DashboardTabsInner `json:"tabs,omitempty"`
 	// Key/value tags applied to the resource. Use them to organize resources and to satisfy tag policies.
 	Tags []Tag `json:"tags,omitempty"`
 	// Relative time preset used when opening the dashboard.
@@ -191,6 +193,38 @@ func (o *Dashboard) SetFilters(v []DashboardSummaryFiltersInner) {
 	o.Filters = v
 }
 
+// GetTabs returns the Tabs field value if set, zero value otherwise.
+func (o *Dashboard) GetTabs() []DashboardTabsInner {
+	if o == nil || IsNil(o.Tabs) {
+		var ret []DashboardTabsInner
+		return ret
+	}
+	return o.Tabs
+}
+
+// GetTabsOk returns a tuple with the Tabs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Dashboard) GetTabsOk() ([]DashboardTabsInner, bool) {
+	if o == nil || IsNil(o.Tabs) {
+		return nil, false
+	}
+	return o.Tabs, true
+}
+
+// HasTabs returns a boolean if a field has been set.
+func (o *Dashboard) HasTabs() bool {
+	if o != nil && !IsNil(o.Tabs) {
+		return true
+	}
+
+	return false
+}
+
+// SetTabs gets a reference to the given []DashboardTabsInner and assigns it to the Tabs field.
+func (o *Dashboard) SetTabs(v []DashboardTabsInner) {
+	o.Tabs = v
+}
+
 // GetTags returns the Tags field value if set, zero value otherwise.
 func (o *Dashboard) GetTags() []Tag {
 	if o == nil || IsNil(o.Tags) {
@@ -336,6 +370,9 @@ func (o Dashboard) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Filters) {
 		toSerialize["filters"] = o.Filters
 	}
+	if !IsNil(o.Tabs) {
+		toSerialize["tabs"] = o.Tabs
+	}
 	if !IsNil(o.Tags) {
 		toSerialize["tags"] = o.Tags
 	}
@@ -399,6 +436,7 @@ func (o *Dashboard) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "owner")
 		delete(additionalProperties, "graphs")
 		delete(additionalProperties, "filters")
+		delete(additionalProperties, "tabs")
 		delete(additionalProperties, "tags")
 		delete(additionalProperties, "timePreset")
 		delete(additionalProperties, "clusterIds")

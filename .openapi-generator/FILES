@@ -177,6 +177,7 @@ docs/DashboardFolderWithDashboardCount.md
 docs/DashboardFoldersAPI.md
 docs/DashboardSummary.md
 docs/DashboardSummaryFiltersInner.md
+docs/DashboardTabsInner.md
 docs/DashboardsAPI.md
 docs/DataDeletionRequest.md
 docs/DataDeletionRequestExecution.md
@@ -1029,6 +1030,7 @@ docs/UpdateDashboardGraphRequestVisualization.md
 docs/UpdateDashboardGraphResponse.md
 docs/UpdateDashboardRequest.md
 docs/UpdateDashboardRequestFiltersInner.md
+docs/UpdateDashboardRequestTabsInner.md
 docs/UpdateDashboardResponse.md
 docs/UpdateIngestionApiKeyRequest.md
 docs/UpdateIngestionApiKeyResponse.md
@@ -1217,6 +1219,7 @@ model_dashboard_folder.go
 model_dashboard_folder_with_dashboard_count.go
 model_dashboard_summary.go
 model_dashboard_summary_filters_inner.go
+model_dashboard_tabs_inner.go
 model_data_deletion_request.go
 model_data_deletion_request_execution.go
 model_data_deletion_request_execution_progress.go
@@ -2033,6 +2036,7 @@ model_update_dashboard_graph_request_visualization.go
 model_update_dashboard_graph_response.go
 model_update_dashboard_request.go
 model_update_dashboard_request_filters_inner.go
+model_update_dashboard_request_tabs_inner.go
 model_update_dashboard_response.go
 model_update_ingestion_api_key_request.go
 model_update_ingestion_api_key_response.go

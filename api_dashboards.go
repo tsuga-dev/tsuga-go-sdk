@@ -81,7 +81,7 @@ type DashboardsAPI interface {
 	/*
 		UpdateDashboard Method for UpdateDashboard
 
-		Updates a dashboard by ID, such as its widgets (graphs, charts), filters or folder. Top-level fields are patched and omitted ones keep their values, but a sent array replaces the stored one whole: a `graphs` array missing a widget deletes that widget. Read the dashboard first and send back every widget you keep, or change one widget with the dashboard graph update.
+		Updates a dashboard by ID, such as its widgets (graphs, charts), tabs, filters or folder. Top-level fields are patched and omitted ones keep their values, but a sent array replaces the stored one whole: a `graphs` array missing a widget deletes that widget, and a `tabs` array adds, renames, reorders or deletes tabs. Read the dashboard first and send back every widget you keep, or change one widget with the dashboard graph update.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param id Identifier of the saved dashboard to update. Use the `id` returned by dashboard query, get, or create responses.
@@ -119,7 +119,7 @@ type DashboardsAPICreateDashboardRequest struct {
 	createDashboardRequest *CreateDashboardRequest
 }
 
-// Dashboard create or update request. Provide the dashboard identity, owner team, widgets, filters, tags, and optional time preset and default clusters.
+// Dashboard create or update request. Provide the dashboard identity, owner team, widgets, filters, tabs, tags, and optional time preset and default clusters.
 func (r DashboardsAPICreateDashboardRequest) CreateDashboardRequest(createDashboardRequest CreateDashboardRequest) DashboardsAPICreateDashboardRequest {
 	r.createDashboardRequest = &createDashboardRequest
 	return r
@@ -660,7 +660,7 @@ func (r DashboardsAPIUpdateDashboardRequest) Execute() (*UpdateDashboardResponse
 /*
 UpdateDashboard Method for UpdateDashboard
 
-Updates a dashboard by ID, such as its widgets (graphs, charts), filters or folder. Top-level fields are patched and omitted ones keep their values, but a sent array replaces the stored one whole: a `graphs` array missing a widget deletes that widget. Read the dashboard first and send back every widget you keep, or change one widget with the dashboard graph update.
+Updates a dashboard by ID, such as its widgets (graphs, charts), tabs, filters or folder. Top-level fields are patched and omitted ones keep their values, but a sent array replaces the stored one whole: a `graphs` array missing a widget deletes that widget, and a `tabs` array adds, renames, reorders or deletes tabs. Read the dashboard first and send back every widget you keep, or change one widget with the dashboard graph update.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param id Identifier of the saved dashboard to update. Use the `id` returned by dashboard query, get, or create responses.

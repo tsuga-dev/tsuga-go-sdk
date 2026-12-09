@@ -26,6 +26,8 @@ type UpdateDashboardRequest struct {
 	Graphs []InputGraph `json:"graphs,omitempty"`
 	// Dashboard-wide filters applied to every widget on the dashboard.
 	Filters []UpdateDashboardRequestFiltersInner `json:"filters,omitempty"`
+	// Ordered tabs splitting the dashboard widgets into separate pages. When omitted or empty, the dashboard shows all its widgets on a single page. Omit on update to keep the current tabs, or pass an empty array to remove them.
+	Tabs []UpdateDashboardRequestTabsInner `json:"tabs,omitempty"`
 	// Key/value tags to apply to the resource. Tag policies may require specific keys or values.
 	Tags []InputTag `json:"tags,omitempty"`
 	// Relative time preset used when opening the dashboard. Optional; create defaults to `past-30-minutes` when omitted, and update omission preserves the current value.
@@ -182,6 +184,38 @@ func (o *UpdateDashboardRequest) HasFilters() bool {
 // SetFilters gets a reference to the given []UpdateDashboardRequestFiltersInner and assigns it to the Filters field.
 func (o *UpdateDashboardRequest) SetFilters(v []UpdateDashboardRequestFiltersInner) {
 	o.Filters = v
+}
+
+// GetTabs returns the Tabs field value if set, zero value otherwise.
+func (o *UpdateDashboardRequest) GetTabs() []UpdateDashboardRequestTabsInner {
+	if o == nil || IsNil(o.Tabs) {
+		var ret []UpdateDashboardRequestTabsInner
+		return ret
+	}
+	return o.Tabs
+}
+
+// GetTabsOk returns a tuple with the Tabs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateDashboardRequest) GetTabsOk() ([]UpdateDashboardRequestTabsInner, bool) {
+	if o == nil || IsNil(o.Tabs) {
+		return nil, false
+	}
+	return o.Tabs, true
+}
+
+// HasTabs returns a boolean if a field has been set.
+func (o *UpdateDashboardRequest) HasTabs() bool {
+	if o != nil && !IsNil(o.Tabs) {
+		return true
+	}
+
+	return false
+}
+
+// SetTabs gets a reference to the given []UpdateDashboardRequestTabsInner and assigns it to the Tabs field.
+func (o *UpdateDashboardRequest) SetTabs(v []UpdateDashboardRequestTabsInner) {
+	o.Tabs = v
 }
 
 // GetTags returns the Tags field value if set, zero value otherwise.
@@ -346,6 +380,9 @@ func (o UpdateDashboardRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Filters) {
 		toSerialize["filters"] = o.Filters
 	}
+	if !IsNil(o.Tabs) {
+		toSerialize["tabs"] = o.Tabs
+	}
 	if !IsNil(o.Tags) {
 		toSerialize["tags"] = o.Tags
 	}
@@ -384,6 +421,7 @@ func (o *UpdateDashboardRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "owner")
 		delete(additionalProperties, "graphs")
 		delete(additionalProperties, "filters")
+		delete(additionalProperties, "tabs")
 		delete(additionalProperties, "tags")
 		delete(additionalProperties, "timePreset")
 		delete(additionalProperties, "clusterIds")

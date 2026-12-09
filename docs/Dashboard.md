@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **Owner** | **string** | ID of the team that owns the dashboard. Set by the caller on create or update and used for dashboard access control. | 
 **Graphs** | [**[]Graph**](Graph.md) | Ordered widgets that compose the dashboard | 
 **Filters** | Pointer to [**[]DashboardSummaryFiltersInner**](DashboardSummaryFiltersInner.md) | Dashboard-wide filters applied to every widget on the dashboard. | [optional] 
+**Tabs** | Pointer to [**[]DashboardTabsInner**](DashboardTabsInner.md) | Ordered tabs splitting the dashboard widgets into separate pages. When omitted or empty, the dashboard shows all its widgets on a single page. | [optional] 
 **Tags** | Pointer to [**[]Tag**](Tag.md) | Key/value tags applied to the resource. Use them to organize resources and to satisfy tag policies. | [optional] 
 **TimePreset** | Pointer to **string** | Relative time preset used when opening the dashboard. | [optional] 
 **ClusterIds** | Pointer to **[]string** | Clusters selected when opening the dashboard. | [optional] 
@@ -137,6 +138,31 @@ SetFilters sets Filters field to given value.
 `func (o *Dashboard) HasFilters() bool`
 
 HasFilters returns a boolean if a field has been set.
+
+### GetTabs
+
+`func (o *Dashboard) GetTabs() []DashboardTabsInner`
+
+GetTabs returns the Tabs field if non-nil, zero value otherwise.
+
+### GetTabsOk
+
+`func (o *Dashboard) GetTabsOk() (*[]DashboardTabsInner, bool)`
+
+GetTabsOk returns a tuple with the Tabs field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTabs
+
+`func (o *Dashboard) SetTabs(v []DashboardTabsInner)`
+
+SetTabs sets Tabs field to given value.
+
+### HasTabs
+
+`func (o *Dashboard) HasTabs() bool`
+
+HasTabs returns a boolean if a field has been set.
 
 ### GetTags
 
