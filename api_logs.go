@@ -20,6 +20,20 @@ import (
 type LogsAPI interface {
 
 	/*
+		FindLogContrastSets Method for FindLogContrastSets
+
+		Finds what a group of logs, such as an error spike, has in common that other logs do not, for example errors after a release against the hour before, or error logs against the rest of the service: compares a target log group with a baseline and returns the attribute values over-represented in the target, such as a version, host or pod, and the numeric attributes whose distribution shifted. Each group has its own time range, so a before/after comparison is one call. For failing or slow requests, compare spans with the traces contrast sets: spans carry the status code and the duration that logs lack. See [Logs](/documentation/explore/logs).
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@return LogsAPIFindLogContrastSetsRequest
+	*/
+	FindLogContrastSets(ctx context.Context) LogsAPIFindLogContrastSetsRequest
+
+	// FindLogContrastSetsExecute executes the request
+	//  @return FindLogContrastSetsResponse
+	FindLogContrastSetsExecute(r LogsAPIFindLogContrastSetsRequest) (*FindLogContrastSetsResponse, *http.Response, error)
+
+	/*
 		GetErrorPatternIncrease Method for GetErrorPatternIncrease
 
 		Finds a team's error log patterns whose count increased in the time range: spikes in existing errors. For errors first seen in the range, use new error patterns. See [Logs](/documentation/explore/logs).
@@ -92,6 +106,149 @@ type LogsAPI interface {
 
 // LogsAPIService LogsAPI service
 type LogsAPIService service
+
+type LogsAPIFindLogContrastSetsRequest struct {
+	ctx                        context.Context
+	ApiService                 LogsAPI
+	findLogContrastSetsRequest *FindLogContrastSetsRequest
+	clusterId                  *string
+}
+
+// Contrast-set request. Provide the target group to explain and the baseline to compare it against, plus optional significance tuning. Send &#x60;clusterId&#x60; as a query parameter, not in the JSON body.
+func (r LogsAPIFindLogContrastSetsRequest) FindLogContrastSetsRequest(findLogContrastSetsRequest FindLogContrastSetsRequest) LogsAPIFindLogContrastSetsRequest {
+	r.findLogContrastSetsRequest = &findLogContrastSetsRequest
+	return r
+}
+
+// Telemetry cluster to target. Required when the organization has multiple clusters; omit only for single-cluster organizations.
+func (r LogsAPIFindLogContrastSetsRequest) ClusterId(clusterId string) LogsAPIFindLogContrastSetsRequest {
+	r.clusterId = &clusterId
+	return r
+}
+
+func (r LogsAPIFindLogContrastSetsRequest) Execute() (*FindLogContrastSetsResponse, *http.Response, error) {
+	return r.ApiService.FindLogContrastSetsExecute(r)
+}
+
+/*
+FindLogContrastSets Method for FindLogContrastSets
+
+Finds what a group of logs, such as an error spike, has in common that other logs do not, for example errors after a release against the hour before, or error logs against the rest of the service: compares a target log group with a baseline and returns the attribute values over-represented in the target, such as a version, host or pod, and the numeric attributes whose distribution shifted. Each group has its own time range, so a before/after comparison is one call. For failing or slow requests, compare spans with the traces contrast sets: spans carry the status code and the duration that logs lack. See [Logs](/documentation/explore/logs).
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return LogsAPIFindLogContrastSetsRequest
+*/
+func (a *LogsAPIService) FindLogContrastSets(ctx context.Context) LogsAPIFindLogContrastSetsRequest {
+	return LogsAPIFindLogContrastSetsRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return FindLogContrastSetsResponse
+func (a *LogsAPIService) FindLogContrastSetsExecute(r LogsAPIFindLogContrastSetsRequest) (*FindLogContrastSetsResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *FindLogContrastSetsResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogsAPIService.FindLogContrastSets")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/logs/contrast-sets"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.findLogContrastSetsRequest == nil {
+		return localVarReturnValue, nil, reportError("findLogContrastSetsRequest is required and must be specified")
+	}
+
+	if r.clusterId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "clusterId", r.clusterId, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.findLogContrastSetsRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
+			var v ClientErrorEnvelope
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode >= 500 {
+			var v ServerErrorEnvelope
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type LogsAPIGetErrorPatternIncreaseRequest struct {
 	ctx        context.Context

@@ -308,7 +308,7 @@ import (
 
 func main() {
 	id := "id_example" // string | Identifier of the public token to update. Use the `id` returned by public token list, get, or create responses.
-	updatePublicTokenRequest := *openapiclient.NewUpdatePublicTokenRequest("Name_example", "Owner_example", "ApplicationType_example", []string{"AllowedUrlPrefixes_example"}, []openapiclient.InputTag{*openapiclient.NewInputTag("Key_example", "Value_example")}, []string{"TeamOverrideFields_example"}) // UpdatePublicTokenRequest | RUM public token update request. Provide the full definition, including name, owner team, allowed URL prefixes, tags including an `env` tag, and team override fields. `collectClientIp` is optional and keeps its current value when omitted. The application type must match the existing token and the token value itself never changes.
+	updatePublicTokenRequest := *openapiclient.NewUpdatePublicTokenRequest("Name_example", "Owner_example", "ApplicationType_example", []string{"AllowedUrlPrefixes_example"}, []openapiclient.InputTag{*openapiclient.NewInputTag("Key_example", "Value_example")}, []string{"TeamOverrideFields_example"}) // UpdatePublicTokenRequest | RUM public token update request. Provide the full definition, including name, owner team, allowed URL prefixes, tags including an `env` tag, and team override fields. `collectClientIp` and `envOverrideFields` are optional and keep their current value when omitted. The application type must match the existing token and the token value itself never changes.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -338,7 +338,7 @@ Other parameters are passed through a pointer to a apiUpdatePublicTokenRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **updatePublicTokenRequest** | [**UpdatePublicTokenRequest**](UpdatePublicTokenRequest.md) | RUM public token update request. Provide the full definition, including name, owner team, allowed URL prefixes, tags including an &#x60;env&#x60; tag, and team override fields. &#x60;collectClientIp&#x60; is optional and keeps its current value when omitted. The application type must match the existing token and the token value itself never changes. | 
+ **updatePublicTokenRequest** | [**UpdatePublicTokenRequest**](UpdatePublicTokenRequest.md) | RUM public token update request. Provide the full definition, including name, owner team, allowed URL prefixes, tags including an &#x60;env&#x60; tag, and team override fields. &#x60;collectClientIp&#x60; and &#x60;envOverrideFields&#x60; are optional and keep their current value when omitted. The application type must match the existing token and the token value itself never changes. | 
 
 ### Return type
 

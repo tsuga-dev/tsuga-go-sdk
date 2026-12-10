@@ -17,7 +17,7 @@ import (
 // checks if the ContrastSetShift type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ContrastSetShift{}
 
-// ContrastSetShift struct for ContrastSetShift
+// ContrastSetShift How the values of the attribute moved from the baseline to the target. Read `histogram` for the direction.
 type ContrastSetShift struct {
 	// How far apart the two groups are, as a ratio: 1 means no change, 3 means about three times apart. It does not tell which group is larger. Read `histogram` for the direction.
 	QuantileLift float32 `json:"quantileLift"`

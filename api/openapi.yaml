@@ -8,7 +8,7 @@ info:
     \ and retrieve documentation or API-reference content. Public API requests authenticate\
     \ with Bearer tokens such as operation keys. See [API reference](/documentation/api)."
   title: Tsuga Public API
-  version: 20261209.22.0+a8c71a6
+  version: 20261210.34.0+97211ed
 servers:
 - url: https://api.tsuga.com
 security:
@@ -335,6 +335,8 @@ paths:
                 value: production
               teamOverrideFields:
               - service
+              envOverrideFields:
+              - context.deployment.environment.name
             schema:
               $ref: "#/components/schemas/createIngestionApiKey_request"
         description: "Ingestion API key creation request. Provide a kebab-case name,\
@@ -549,10 +551,13 @@ paths:
                 value: production
               teamOverrideFields:
               - service
+              envOverrideFields:
+              - context.deployment.environment.name
             schema:
               $ref: "#/components/schemas/updateIngestionApiKey_request"
         description: "Ingestion API key update request. Provide the full metadata\
-          \ definition, including name, owner team, tags, and team override fields."
+          \ definition, including name, owner team, tags, and team override fields.\
+          \ Env override fields are optional and keep their current value when omitted."
         required: true
       responses:
         "200":
@@ -599,6 +604,363 @@ paths:
               style: simple
       tags:
       - ingestion-api-keys
+  /v1/saml-configs:
+    get:
+      description: "Lists the SAML single sign-on (SSO) configurations of the organization.\
+        \ Requires the SAML configurations permission, which only a Global admin can\
+        \ grant to an operation API key. See [SAML configuration](/documentation/account-and-settings/authentication/saml-configuration)."
+      operationId: listSamlConfigs
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListSamlConfigsResponse"
+          description: Successful response
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientErrorEnvelope"
+          description: Client error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerErrorEnvelope"
+          description: Server error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+      tags:
+      - authentication
+    post:
+      description: "Creates a SAML configuration, which turns on SAML sign-in for\
+        \ its email domains. Each domain must already be an allowed domain of the\
+        \ organization and not used by another SAML configuration. Requires the SAML\
+        \ configurations permission, which only a Global admin can grant to an operation\
+        \ API key."
+      operationId: createSamlConfig
+      requestBody:
+        content:
+          application/json:
+            example:
+              domains:
+              - acme.com
+              provider: okta
+              idpEntityId: http://www.okta.com/exk1a2b3c4d5e6f7g8h9
+              ssoUrl: https://acme.okta.com/app/acme_tsuga_1/exk1a2b3c4d5e6f7g8h9/sso/saml
+              certificate: MIIDqDCCApCgAwIBAgIGAY...
+              jitConfig:
+                type: enabled
+                teamAssignment:
+                  attributeName: groups
+                  fallbackTeamId: team-123-abc
+                globalRoleAssignment:
+                  attributeName: tsugaRole
+                  defaultRole:
+                    type: public_viewer
+                teamRoleAssignment:
+                  defaultRole: viewer
+            schema:
+              $ref: "#/components/schemas/createSamlConfig_request"
+        description: "SAML configuration create or update request. Provide the email\
+          \ domains, the identity provider metadata (entity ID, SSO URL, and signing\
+          \ certificate), and the just-in-time provisioning settings."
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateSamlConfigResponse"
+          description: Successful response
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientErrorEnvelope"
+          description: Client error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerErrorEnvelope"
+          description: Server error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+      tags:
+      - authentication
+  /v1/saml-configs/{id}:
+    delete:
+      description: "Deletes a SAML configuration by ID. Members of its domains can\
+        \ no longer sign in through the identity provider and must use another sign-in\
+        \ method allowed by the organization. Requires the SAML configurations permission,\
+        \ which only a Global admin can grant to an operation API key."
+      operationId: deleteSamlConfig
+      parameters:
+      - description: "Identifier of the SAML configuration to delete. Use the `id`\
+          \ returned by SAML configuration list, get, create, or update responses."
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          description: "Folder filter for dashboard query results. Optional; pass\
+            \ a folder ID to return dashboards in that folder, or null to return only\
+            \ dashboards that are not in any folder."
+          maxLength: 250
+          minLength: 1
+          nullable: true
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteSamlConfigResponse"
+          description: Successful response
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientErrorEnvelope"
+          description: Client error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerErrorEnvelope"
+          description: Server error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+      tags:
+      - authentication
+    get:
+      description: "Retrieves one SAML configuration by ID. Requires the SAML configurations\
+        \ permission, which only a Global admin can grant to an operation API key."
+      operationId: getSamlConfig
+      parameters:
+      - description: Identifier of the SAML configuration to retrieve. Use the `id`
+          returned by SAML configuration list or create responses.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          description: "Folder filter for dashboard query results. Optional; pass\
+            \ a folder ID to return dashboards in that folder, or null to return only\
+            \ dashboards that are not in any folder."
+          maxLength: 250
+          minLength: 1
+          nullable: true
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetSamlConfigResponse"
+          description: Successful response
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientErrorEnvelope"
+          description: Client error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerErrorEnvelope"
+          description: Server error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+      tags:
+      - authentication
+    put:
+      description: "Updates a SAML configuration by ID. The request replaces the whole\
+        \ configuration, so send every field. Enabling just-in-time provisioning fails\
+        \ while SCIM provisioning is enabled. Requires the SAML configurations permission,\
+        \ which only a Global admin can grant to an operation API key."
+      operationId: updateSamlConfig
+      parameters:
+      - description: "Identifier of the SAML configuration to update. Use the `id`\
+          \ returned by SAML configuration list, get, or create responses."
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          description: "Folder filter for dashboard query results. Optional; pass\
+            \ a folder ID to return dashboards in that folder, or null to return only\
+            \ dashboards that are not in any folder."
+          maxLength: 250
+          minLength: 1
+          nullable: true
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            example:
+              domains:
+              - acme.com
+              provider: okta
+              idpEntityId: http://www.okta.com/exk1a2b3c4d5e6f7g8h9
+              ssoUrl: https://acme.okta.com/app/acme_tsuga_1/exk1a2b3c4d5e6f7g8h9/sso/saml
+              certificate: MIIDqDCCApCgAwIBAgIGAY...
+              jitConfig:
+                type: enabled
+                teamAssignment:
+                  attributeName: groups
+                  fallbackTeamId: team-123-abc
+                globalRoleAssignment:
+                  attributeName: tsugaRole
+                  defaultRole:
+                    type: public_viewer
+                teamRoleAssignment:
+                  defaultRole: viewer
+            schema:
+              $ref: "#/components/schemas/createSamlConfig_request"
+        description: "SAML configuration create or update request. Provide the email\
+          \ domains, the identity provider metadata (entity ID, SSO URL, and signing\
+          \ certificate), and the just-in-time provisioning settings."
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UpdateSamlConfigResponse"
+          description: Successful response
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientErrorEnvelope"
+          description: Client error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerErrorEnvelope"
+          description: Server error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+      tags:
+      - authentication
   /v1/me:
     get:
       description: "Returns who the request is authenticated as: for an operation\
@@ -1529,9 +1891,9 @@ paths:
               $ref: "#/components/schemas/updatePublicToken_request"
         description: "RUM public token update request. Provide the full definition,\
           \ including name, owner team, allowed URL prefixes, tags including an `env`\
-          \ tag, and team override fields. `collectClientIp` is optional and keeps\
-          \ its current value when omitted. The application type must match the existing\
-          \ token and the token value itself never changes."
+          \ tag, and team override fields. `collectClientIp` and `envOverrideFields`\
+          \ are optional and keep their current value when omitted. The application\
+          \ type must match the existing token and the token value itself never changes."
         required: true
       responses:
         "200":
@@ -6713,6 +7075,95 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/GetErrorPatternIncreaseResponse"
+          description: Successful response
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientErrorEnvelope"
+          description: Client error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerErrorEnvelope"
+          description: Server error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+      tags:
+      - logs
+  /v1/logs/contrast-sets:
+    post:
+      description: "Finds what a group of logs, such as an error spike, has in common\
+        \ that other logs do not, for example errors after a release against the hour\
+        \ before, or error logs against the rest of the service: compares a target\
+        \ log group with a baseline and returns the attribute values over-represented\
+        \ in the target, such as a version, host or pod, and the numeric attributes\
+        \ whose distribution shifted. Each group has its own time range, so a before/after\
+        \ comparison is one call. For failing or slow requests, compare spans with\
+        \ the traces contrast sets: spans carry the status code and the duration that\
+        \ logs lack. See [Logs](/documentation/explore/logs)."
+      operationId: findLogContrastSets
+      parameters:
+      - description: Telemetry cluster to target. Required when the organization has
+          multiple clusters; omit only for single-cluster organizations.
+        explode: true
+        in: query
+        name: clusterId
+        required: false
+        schema:
+          maxLength: 250
+          minLength: 1
+          type: string
+        style: form
+      requestBody:
+        content:
+          application/json:
+            example:
+              targetGroup:
+                filter: context.service.name:checkout level:error
+                timeRange:
+                  from: 1704067200
+                  to: 1704070800
+              baselineGroup:
+                filter: context.service.name:checkout level:error
+                timeRange:
+                  from: 1704063600
+                  to: 1704067200
+            schema:
+              $ref: "#/components/schemas/findLogContrastSets_request"
+        description: "Contrast-set request. Provide the target group to explain and\
+          \ the baseline to compare it against, plus optional significance tuning.\
+          \ Send `clusterId` as a query parameter, not in the JSON body."
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FindLogContrastSetsResponse"
           description: Successful response
           headers:
             x-request-id:
@@ -15221,6 +15672,8 @@ components:
             value: production
           teamOverrideFields:
           - service
+          envOverrideFields:
+          - context.deployment.environment.name
           key: tsuga_in:v1:abc123xyx7Qm
       properties:
         requestId:
@@ -15247,6 +15700,9 @@ components:
         teamOverrideFields:
         - teamOverrideFields
         - teamOverrideFields
+        envOverrideFields:
+        - envOverrideFields
+        - envOverrideFields
       properties:
         id:
           description: Tsuga-generated ingestion API key ID assigned when the key
@@ -15278,6 +15734,13 @@ components:
             type: string
           type: array
           default: null
+        envOverrideFields:
+          description: Telemetry attribute names used to override the `env` tag of
+            data sent with this key.
+          items:
+            type: string
+          type: array
+          default: null
       required:
       - id
       - keyLastCharacters
@@ -15300,6 +15763,9 @@ components:
           teamOverrideFields:
           - teamOverrideFields
           - teamOverrideFields
+          envOverrideFields:
+          - envOverrideFields
+          - envOverrideFields
       properties:
         requestId:
           description: Identifier used to trace the lifecycle of this API request
@@ -15325,6 +15791,9 @@ components:
           teamOverrideFields:
           - teamOverrideFields
           - teamOverrideFields
+          envOverrideFields:
+          - envOverrideFields
+          - envOverrideFields
         - id: id
           name: name
           keyLastCharacters: keyLastCharacters
@@ -15337,6 +15806,9 @@ components:
           teamOverrideFields:
           - teamOverrideFields
           - teamOverrideFields
+          envOverrideFields:
+          - envOverrideFields
+          - envOverrideFields
         metadata:
           pagination:
             totalCount: 7
@@ -15371,6 +15843,9 @@ components:
           teamOverrideFields:
           - teamOverrideFields
           - teamOverrideFields
+          envOverrideFields:
+          - envOverrideFields
+          - envOverrideFields
       properties:
         requestId:
           description: Identifier used to trace the lifecycle of this API request
@@ -15381,6 +15856,183 @@ components:
       - data
       - requestId
     DeleteIngestionApiKeyResponse:
+      example:
+        requestId: requestId
+        data:
+          success: true
+      properties:
+        requestId:
+          description: Identifier used to trace the lifecycle of this API request
+          type: string
+        data:
+          $ref: "#/components/schemas/DeleteResponse"
+      required:
+      - data
+      - requestId
+    SamlConfig:
+      description: "SAML single sign-on configuration of the organization: the identity\
+        \ provider that members of the listed email domains sign in through. See [SAML\
+        \ configuration](/documentation/account-and-settings/authentication/saml-configuration)."
+      example:
+        id: id
+        domains:
+        - domains
+        - domains
+        provider: okta
+        idpEntityId: idpEntityId
+        ssoUrl: ssoUrl
+        certificate: certificate
+        jitConfig:
+          type: disabled
+      properties:
+        id:
+          description: Unique identifier of the SAML configuration. Generated by Tsuga.
+          type: string
+        domains:
+          description: "Email domains whose members sign in through this identity\
+            \ provider. Each domain must already be an allowed domain of the organization,\
+            \ and a domain can belong to only one SAML configuration."
+          items:
+            type: string
+          type: array
+          default: null
+        provider:
+          description: Identity provider type. It only changes the setup help shown
+            in the app; use `other` for any provider not listed.
+          enum:
+          - okta
+          - google
+          - microsoft-entra
+          - other
+          type: string
+        idpEntityId:
+          description: "Entity ID (issuer) of the identity provider, as shown in its\
+            \ SAML application metadata."
+          type: string
+        ssoUrl:
+          description: "HTTPS single sign-on URL of the identity provider, where Tsuga\
+            \ sends SAML authentication requests."
+          type: string
+        certificate:
+          description: "Public X.509 signing certificate of the identity provider,\
+            \ used to verify SAML responses. It is not a secret."
+          type: string
+        jitConfig:
+          $ref: "#/components/schemas/SamlConfig_jitConfig"
+      required:
+      - certificate
+      - domains
+      - id
+      - idpEntityId
+      - jitConfig
+      - provider
+      - ssoUrl
+    CreateSamlConfigResponse:
+      example:
+        requestId: requestId
+        data:
+          id: id
+          domains:
+          - domains
+          - domains
+          provider: okta
+          idpEntityId: idpEntityId
+          ssoUrl: ssoUrl
+          certificate: certificate
+          jitConfig:
+            type: disabled
+      properties:
+        requestId:
+          description: Identifier used to trace the lifecycle of this API request
+          type: string
+        data:
+          $ref: "#/components/schemas/SamlConfig"
+      required:
+      - data
+      - requestId
+    ListSamlConfigsResponse:
+      example:
+        requestId: requestId
+        data:
+        - id: id
+          domains:
+          - domains
+          - domains
+          provider: okta
+          idpEntityId: idpEntityId
+          ssoUrl: ssoUrl
+          certificate: certificate
+          jitConfig:
+            type: disabled
+        - id: id
+          domains:
+          - domains
+          - domains
+          provider: okta
+          idpEntityId: idpEntityId
+          ssoUrl: ssoUrl
+          certificate: certificate
+          jitConfig:
+            type: disabled
+      properties:
+        requestId:
+          description: Identifier used to trace the lifecycle of this API request
+          type: string
+        data:
+          items:
+            $ref: "#/components/schemas/SamlConfig"
+          type: array
+          default: null
+      required:
+      - data
+      - requestId
+    GetSamlConfigResponse:
+      example:
+        requestId: requestId
+        data:
+          id: id
+          domains:
+          - domains
+          - domains
+          provider: okta
+          idpEntityId: idpEntityId
+          ssoUrl: ssoUrl
+          certificate: certificate
+          jitConfig:
+            type: disabled
+      properties:
+        requestId:
+          description: Identifier used to trace the lifecycle of this API request
+          type: string
+        data:
+          $ref: "#/components/schemas/SamlConfig"
+      required:
+      - data
+      - requestId
+    UpdateSamlConfigResponse:
+      example:
+        requestId: requestId
+        data:
+          id: id
+          domains:
+          - domains
+          - domains
+          provider: okta
+          idpEntityId: idpEntityId
+          ssoUrl: ssoUrl
+          certificate: certificate
+          jitConfig:
+            type: disabled
+      properties:
+        requestId:
+          description: Identifier used to trace the lifecycle of this API request
+          type: string
+        data:
+          $ref: "#/components/schemas/SamlConfig"
+      required:
+      - data
+      - requestId
+    DeleteSamlConfigResponse:
       example:
         requestId: requestId
         data:
@@ -15424,6 +16076,7 @@ components:
             span-route: read
             monitor: read
             allowed-domains: read
+            saml-config: read
             queue: read
             quality-report: read
             billing: read
@@ -15490,6 +16143,7 @@ components:
           span-route: read
           monitor: read
           allowed-domains: read
+          saml-config: read
           queue: read
           quality-report: read
           billing: read
@@ -15600,6 +16254,7 @@ components:
             span-route: read
             monitor: read
             allowed-domains: read
+            saml-config: read
             queue: read
             quality-report: read
             billing: read
@@ -15652,6 +16307,7 @@ components:
             span-route: read
             monitor: read
             allowed-domains: read
+            saml-config: read
             queue: read
             quality-report: read
             billing: read
@@ -15726,6 +16382,7 @@ components:
             span-route: read
             monitor: read
             allowed-domains: read
+            saml-config: read
             queue: read
             quality-report: read
             billing: read
@@ -15817,6 +16474,7 @@ components:
             span-route: read
             monitor: read
             allowed-domains: read
+            saml-config: read
             queue: read
             quality-report: read
             billing: read
@@ -15916,6 +16574,9 @@ components:
         teamOverrideFields:
         - teamOverrideFields
         - teamOverrideFields
+        envOverrideFields:
+        - envOverrideFields
+        - envOverrideFields
       properties:
         id:
           description: Tsuga-generated RUM public token ID assigned when the token
@@ -15970,6 +16631,13 @@ components:
             type: string
           type: array
           default: null
+        envOverrideFields:
+          description: Telemetry attribute names used to override the `env` tag of
+            data sent with this token.
+          items:
+            type: string
+          type: array
+          default: null
       required:
       - allowedUrlPrefixes
       - applicationType
@@ -16000,6 +16668,9 @@ components:
           teamOverrideFields:
           - teamOverrideFields
           - teamOverrideFields
+          envOverrideFields:
+          - envOverrideFields
+          - envOverrideFields
       properties:
         requestId:
           description: Identifier used to trace the lifecycle of this API request
@@ -16030,6 +16701,9 @@ components:
           teamOverrideFields:
           - teamOverrideFields
           - teamOverrideFields
+          envOverrideFields:
+          - envOverrideFields
+          - envOverrideFields
       properties:
         requestId:
           description: Identifier used to trace the lifecycle of this API request
@@ -16060,6 +16734,9 @@ components:
           teamOverrideFields:
           - teamOverrideFields
           - teamOverrideFields
+          envOverrideFields:
+          - envOverrideFields
+          - envOverrideFields
         - id: id
           name: name
           token: token
@@ -16077,6 +16754,9 @@ components:
           teamOverrideFields:
           - teamOverrideFields
           - teamOverrideFields
+          envOverrideFields:
+          - envOverrideFields
+          - envOverrideFields
         metadata:
           pagination:
             totalCount: 7
@@ -16116,6 +16796,9 @@ components:
           teamOverrideFields:
           - teamOverrideFields
           - teamOverrideFields
+          envOverrideFields:
+          - envOverrideFields
+          - envOverrideFields
       properties:
         requestId:
           description: Identifier used to trace the lifecycle of this API request
@@ -19603,6 +20286,63 @@ components:
       required:
       - data
       - requestId
+    FindLogContrastSetsResponse:
+      example:
+        requestId: requestId
+        data:
+          contrastSets:
+          - type: categorical
+            attr: attr
+            values:
+            - value: value
+              targetSupport: 0.8008281904610115
+              baselineSupport: 6.027456183070403
+              lift: 1.4658129805029452
+              pValue: 5.962133916683182
+            - value: value
+              targetSupport: 0.8008281904610115
+              baselineSupport: 6.027456183070403
+              lift: 1.4658129805029452
+              pValue: 5.962133916683182
+            otherValues:
+            - value: value
+              targetSupport: 5.637376656633329
+              baselineSupport: 2.3021358869347655
+            - value: value
+              targetSupport: 5.637376656633329
+              baselineSupport: 2.3021358869347655
+          - type: categorical
+            attr: attr
+            values:
+            - value: value
+              targetSupport: 0.8008281904610115
+              baselineSupport: 6.027456183070403
+              lift: 1.4658129805029452
+              pValue: 5.962133916683182
+            - value: value
+              targetSupport: 0.8008281904610115
+              baselineSupport: 6.027456183070403
+              lift: 1.4658129805029452
+              pValue: 5.962133916683182
+            otherValues:
+            - value: value
+              targetSupport: 5.637376656633329
+              baselineSupport: 2.3021358869347655
+            - value: value
+              targetSupport: 5.637376656633329
+              baselineSupport: 2.3021358869347655
+          targetGroupCount: 7.061401241503109
+          baselineGroupCount: 9.301444243932576
+          failedAttributeCount: 3.616076749251911
+      properties:
+        requestId:
+          description: Identifier used to trace the lifecycle of this API request
+          type: string
+        data:
+          $ref: "#/components/schemas/FindLogContrastSetsResponse_data"
+      required:
+      - data
+      - requestId
     GetMetricAssetsUsageResponse:
       example:
         requestId: requestId
@@ -22159,6 +22899,7 @@ components:
           - no-debug-logs-in-prod
           - no-sensitive-data-in-logs
           - no-sensitive-data-in-spans
+          - no-reserved-span-attribute-conflicts
           - no-multiline-logs
           - no-error-logs-as-info
           - no-empty-dashboards
@@ -34485,6 +35226,79 @@ components:
       - threshold
       - type
       title: InputTimeSliceSloConfiguration
+    LogCategoricalContrastSet:
+      example:
+        type: categorical
+        attr: attr
+        values:
+        - value: value
+          targetSupport: 0.8008281904610115
+          baselineSupport: 6.027456183070403
+          lift: 1.4658129805029452
+          pValue: 5.962133916683182
+        - value: value
+          targetSupport: 0.8008281904610115
+          baselineSupport: 6.027456183070403
+          lift: 1.4658129805029452
+          pValue: 5.962133916683182
+        otherValues:
+        - value: value
+          targetSupport: 5.637376656633329
+          baselineSupport: 2.3021358869347655
+        - value: value
+          targetSupport: 5.637376656633329
+          baselineSupport: 2.3021358869347655
+      properties:
+        type:
+          description: The attribute is compared value by value.
+          enum:
+          - categorical
+          type: string
+        attr:
+          description: "Log attribute dot-path this contrast set is about, such as\
+            \ `context.env`."
+          type: string
+        values:
+          description: "Values over-represented in the target group that cleared the\
+            \ lift, support, and significance gates, strongest first. These are the\
+            \ findings."
+          items:
+            $ref: "#/components/schemas/LogContrastSetValue"
+          type: array
+          default: null
+        otherValues:
+          description: "The attribute's other frequent values in the target group,\
+            \ by target percentage descending, as context for reading `values`. Never\
+            \ overlaps `values`."
+          items:
+            $ref: "#/components/schemas/LogContrastSetOtherValue"
+          type: array
+          default: null
+      required:
+      - attr
+      - otherValues
+      - type
+      - values
+      title: LogCategoricalContrastSet
+    LogDistributionContrastSet:
+      properties:
+        type:
+          description: "The attribute is numeric, such as a duration, and is compared\
+            \ by the shape of its values."
+          enum:
+          - distribution
+          type: string
+        attr:
+          description: "Log attribute dot-path this contrast set is about, such as\
+            \ `context.env`."
+          type: string
+        shift:
+          $ref: "#/components/schemas/LogContrastSetShift"
+      required:
+      - attr
+      - shift
+      - type
+      title: LogDistributionContrastSet
     CategoricalContrastSet:
       example:
         type: categorical
@@ -34589,6 +35403,7 @@ components:
           span-route: read
           monitor: read
           allowed-domains: read
+          saml-config: read
           queue: read
           quality-report: read
           billing: read
@@ -35835,6 +36650,8 @@ components:
           value: production
         teamOverrideFields:
         - service
+        envOverrideFields:
+        - context.deployment.environment.name
         key: tsuga_in:v1:abc123xyx7Qm
       properties:
         id:
@@ -35863,6 +36680,13 @@ components:
         teamOverrideFields:
           description: Telemetry attribute names used to override ownership for data
             sent with this key.
+          items:
+            type: string
+          type: array
+          default: null
+        envOverrideFields:
+          description: Telemetry attribute names used to override the `env` tag of
+            data sent with this key.
           items:
             type: string
           type: array
@@ -37366,6 +38190,122 @@ components:
       - formula
       - queries
       title: InputSloQueryFormula
+    LogContrastSetValue:
+      example:
+        value: value
+        targetSupport: 0.8008281904610115
+        baselineSupport: 6.027456183070403
+        lift: 1.4658129805029452
+        pValue: 5.962133916683182
+      properties:
+        value:
+          description: The attribute value this row is about.
+          type: string
+        targetSupport:
+          description: "Percentage of target logs carrying this value, from 0 to 100."
+          type: number
+        baselineSupport:
+          description: "Percentage of baseline logs carrying this value, from 0 to\
+            \ 100."
+          type: number
+        lift:
+          description: "`targetSupport / baselineSupport`: how many times more frequent\
+            \ the value is in the target group. Absent when the value never appears\
+            \ in the baseline, which makes the lift unbounded."
+          type: number
+        pValue:
+          description: Probability that a difference this large would occur if the
+            value were unrelated to the split. Smaller is stronger.
+          type: number
+      required:
+      - baselineSupport
+      - pValue
+      - targetSupport
+      - value
+      title: LogContrastSetValue
+    LogContrastSetOtherValue:
+      example:
+        value: value
+        targetSupport: 5.637376656633329
+        baselineSupport: 2.3021358869347655
+      properties:
+        value:
+          description: The attribute value this row is about.
+          type: string
+        targetSupport:
+          description: "Percentage of target logs carrying this value, from 0 to 100."
+          type: number
+        baselineSupport:
+          description: "Percentage of baseline logs carrying this value, from 0 to\
+            \ 100."
+          type: number
+      required:
+      - baselineSupport
+      - targetSupport
+      - value
+      title: LogContrastSetOtherValue
+    LogContrastSetHistogram:
+      description: "Counts of the samples of each group in shared bins, to compare\
+        \ the shapes of the two groups bin by bin."
+      properties:
+        bounds:
+          description: "Bin edges, in the unit of the attribute. One more item than\
+            \ each count list. The bins go from the 2nd to the 98th percentile of\
+            \ both groups, so they do not hold all samples."
+          items:
+            type: number
+          type: array
+          default: null
+        targetCounts:
+          description: Number of target samples in each bin.
+          items:
+            type: number
+          type: array
+          default: null
+        baselineCounts:
+          description: Number of baseline samples in each bin.
+          items:
+            type: number
+          type: array
+          default: null
+      required:
+      - baselineCounts
+      - bounds
+      - targetCounts
+      title: LogContrastSetHistogram
+    LogContrastSetShift:
+      description: How the values of the attribute moved from the baseline to the
+        target. Read `histogram` for the direction.
+      properties:
+        quantileLift:
+          description: "How far apart the two groups are, as a ratio: 1 means no change,\
+            \ 3 means about three times apart. It does not tell which group is larger.\
+            \ Read `histogram` for the direction."
+          type: number
+        ks:
+          description: "Kolmogorov-Smirnov statistic, from 0 to 1: the largest gap\
+            \ between the two cumulative distributions."
+          type: number
+        pValue:
+          description: Probability that a difference this large would occur if the
+            two groups had the same distribution. Smaller is stronger.
+          type: number
+        targetSampleCount:
+          description: Number of target logs that carry the attribute.
+          type: number
+        baselineSampleCount:
+          description: Number of baseline logs that carry the attribute.
+          type: number
+        histogram:
+          $ref: "#/components/schemas/LogContrastSetHistogram"
+      required:
+      - baselineSampleCount
+      - histogram
+      - ks
+      - pValue
+      - quantileLift
+      - targetSampleCount
+      title: LogContrastSetShift
     ContrastSetValue:
       example:
         value: value
@@ -37423,6 +38363,8 @@ components:
       - value
       title: ContrastSetOtherValue
     ContrastSetHistogram:
+      description: "Counts of the samples of each group in shared bins, to compare\
+        \ the shapes of the two groups bin by bin."
       properties:
         bounds:
           description: "Bin edges, in the unit of the attribute. One more item than\
@@ -37450,6 +38392,8 @@ components:
       - targetCounts
       title: ContrastSetHistogram
     ContrastSetShift:
+      description: How the values of the attribute moved from the baseline to the
+        target. Read `histogram` for the direction.
       properties:
         quantileLift:
           description: "How far apart the two groups are, as a ratio: 1 means no change,\
@@ -37535,6 +38479,30 @@ components:
       - id
       - visualization
       title: InputGraph
+    InputTimeRange:
+      description: Inclusive time range for telemetry queries. Use Unix timestamps
+        in seconds unless the field description says milliseconds.
+      properties:
+        from:
+          description: Start of the query window as a Unix timestamp in seconds
+          format: int64
+          maximum: 4927737600
+          minimum: 1456444800
+          type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
+        to:
+          description: End of the query window as a Unix timestamp in seconds
+          format: int64
+          maximum: 4927737600
+          minimum: 1456444800
+          type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
+      required:
+      - from
+      - to
+      title: InputTimeRange
     InputV2TimeRange:
       description: Inclusive time range for telemetry queries using Unix timestamps
         in milliseconds.
@@ -37561,30 +38529,6 @@ components:
       - from
       - to
       title: InputV2TimeRange
-    InputTimeRange:
-      description: Inclusive time range for telemetry queries. Use Unix timestamps
-        in seconds unless the field description says milliseconds.
-      properties:
-        from:
-          description: Start of the query window as a Unix timestamp in seconds
-          format: int64
-          maximum: 4927737600
-          minimum: 1456444800
-          type: integer
-          errorMessage:
-            maximum: must be a Unix timestamp in seconds
-        to:
-          description: End of the query window as a Unix timestamp in seconds
-          format: int64
-          maximum: 4927737600
-          minimum: 1456444800
-          type: integer
-          errorMessage:
-            maximum: must be a Unix timestamp in seconds
-      required:
-      - from
-      - to
-      title: InputTimeRange
     queryOngoingAlerts_request_filters_owners:
       description: "Restrict results to alerts whose monitor, or whose SLO for an\
         \ SLO alert, is owned by any of these team IDs"
@@ -37810,6 +38754,23 @@ components:
           nullable: true
           type: array
           default: null
+        envOverrideFields:
+          description: "Telemetry attribute names used to override the `env` tag of\
+            \ data sent with this key. The first attribute with a non-empty value\
+            \ wins; data without any keeps the key's `env` tag. Send null to clear\
+            \ existing override fields, or omit it on update to keep them."
+          items:
+            maxLength: 250
+            minLength: 1
+            pattern: ^\S(?:.*\S)?$
+            type: string
+            errorMessage:
+              pattern: Must not start or end with whitespace.
+          maxItems: 3
+          minItems: 1
+          nullable: true
+          type: array
+          default: null
       required:
       - name
       - owner
@@ -37817,7 +38778,8 @@ components:
       - teamOverrideFields
     updateIngestionApiKey_request:
       description: "Ingestion API key update request. Provide the full metadata definition,\
-        \ including name, owner team, tags, and team override fields."
+        \ including name, owner team, tags, and team override fields. Env override\
+        \ fields are optional and keep their current value when omitted."
       properties:
         name:
           description: Kebab-case name for the ingestion API key.
@@ -37850,11 +38812,200 @@ components:
           nullable: true
           type: array
           default: null
+        envOverrideFields:
+          description: "Telemetry attribute names used to override the `env` tag of\
+            \ data sent with this key. The first attribute with a non-empty value\
+            \ wins; data without any keeps the key's `env` tag. Send null to clear\
+            \ existing override fields, or omit it on update to keep them."
+          items:
+            maxLength: 250
+            minLength: 1
+            pattern: ^\S(?:.*\S)?$
+            type: string
+            errorMessage:
+              pattern: Must not start or end with whitespace.
+          maxItems: 3
+          minItems: 1
+          nullable: true
+          type: array
+          default: null
       required:
       - name
       - owner
       - tags
       - teamOverrideFields
+    createSamlConfig_request_jitConfig_oneOf:
+      example:
+        type: disabled
+      properties:
+        type:
+          enum:
+          - disabled
+          type: string
+      required:
+      - type
+    createSamlConfig_request_jitConfig_oneOf_1_teamAssignment:
+      description: Teams that a provisioned user joins. Omit it to provision users
+        without a team.
+      properties:
+        attributeName:
+          description: "SAML attribute that carries the team names, such as `groups`\
+            \ or `memberOf`. Tsuga converts each value to kebab-case and adds the\
+            \ user to the team with that name."
+          maxLength: 250
+          minLength: 1
+          type: string
+        fallbackTeamId:
+          description: "ID of an existing team that the user joins when the SAML attribute\
+            \ is absent or no team assignment succeeds. The request fails if the team\
+            \ does not exist, and the team cannot be deleted while a SAML configuration\
+            \ uses it."
+          type: string
+        teamCreationEnabled:
+          description: "Set this to `true` to create a team for an attribute value\
+            \ that matches no existing team. When `false` (the default), Tsuga skips\
+            \ that value."
+          type: boolean
+      required:
+      - fallbackTeamId
+    createSamlConfig_request_jitConfig_oneOf_1_globalRoleAssignment_defaultRole:
+      description: "Global role that Tsuga assigns when the SAML attribute is absent\
+        \ or names no known role: a built-in role `type`, or `custom` with the `customRoleId`\
+        \ of a custom role. A custom role cannot be deleted while a SAML configuration\
+        \ uses it."
+      discriminator:
+        mapping:
+          admin: "#/components/schemas/InputUserRoleBuiltIn"
+          public_editor: "#/components/schemas/InputUserRoleBuiltIn"
+          public_viewer: "#/components/schemas/InputUserRoleBuiltIn"
+          teams_only: "#/components/schemas/InputUserRoleBuiltIn"
+          custom: "#/components/schemas/InputUserRoleCustom"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/InputUserRoleBuiltIn"
+      - $ref: "#/components/schemas/InputUserRoleCustom"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: admin, public_editor,\
+          \ public_viewer, teams_only, custom"
+    createSamlConfig_request_jitConfig_oneOf_1_globalRoleAssignment:
+      description: Global role of a provisioned user. Omit it to give every provisioned
+        user the `public_viewer` role.
+      properties:
+        attributeName:
+          description: "SAML attribute that carries the global role: a built-in role\
+            \ key or the name of a custom role, matched without case."
+          maxLength: 250
+          minLength: 1
+          type: string
+        defaultRole:
+          $ref: "#/components/schemas/createSamlConfig_request_jitConfig_oneOf_1_globalRoleAssignment_defaultRole"
+      required:
+      - defaultRole
+    createSamlConfig_request_jitConfig_oneOf_1_teamRoleAssignment:
+      description: Role of a provisioned user in each team it joins. Omit it to give
+        the `viewer` team role.
+      properties:
+        attributeName:
+          description: SAML attribute that carries the team role key.
+          maxLength: 250
+          minLength: 1
+          type: string
+        defaultRole:
+          description: Team role that Tsuga assigns when the SAML attribute is absent
+            or holds an unknown team role key.
+          enum:
+          - admin
+          - editor
+          - viewer
+          type: string
+      required:
+      - defaultRole
+    createSamlConfig_request_jitConfig_oneOf_1:
+      properties:
+        type:
+          enum:
+          - enabled
+          type: string
+        teamAssignment:
+          $ref: "#/components/schemas/createSamlConfig_request_jitConfig_oneOf_1_teamAssignment"
+        globalRoleAssignment:
+          $ref: "#/components/schemas/createSamlConfig_request_jitConfig_oneOf_1_globalRoleAssignment"
+        teamRoleAssignment:
+          $ref: "#/components/schemas/createSamlConfig_request_jitConfig_oneOf_1_teamRoleAssignment"
+      required:
+      - type
+    createSamlConfig_request_jitConfig:
+      description: "Just-in-time (JIT) provisioning settings. When `type` is `enabled`,\
+        \ Tsuga creates a user at their first SAML sign-in and assigns their teams\
+        \ and roles. Enabling it fails while SCIM provisioning is enabled. See [JIT\
+        \ provisioning](/documentation/account-and-settings/authentication/jit-provisioning)."
+      discriminator:
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/createSamlConfig_request_jitConfig_oneOf"
+      - $ref: "#/components/schemas/createSamlConfig_request_jitConfig_oneOf_1"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: disabled, enabled"
+    createSamlConfig_request:
+      description: "SAML configuration create or update request. Provide the email\
+        \ domains, the identity provider metadata (entity ID, SSO URL, and signing\
+        \ certificate), and the just-in-time provisioning settings."
+      properties:
+        domains:
+          description: "Email domains whose members sign in through this identity\
+            \ provider. Each domain must already be an allowed domain of the organization,\
+            \ and a domain can belong to only one SAML configuration."
+          items:
+            format: lowercase-domain
+            maxLength: 250
+            minLength: 1
+            type: string
+          maxItems: 20
+          minItems: 1
+          type: array
+          default: null
+        provider:
+          description: Identity provider type. It only changes the setup help shown
+            in the app; use `other` for any provider not listed.
+          enum:
+          - okta
+          - google
+          - microsoft-entra
+          - other
+          type: string
+        idpEntityId:
+          description: "Entity ID (issuer) of the identity provider, as shown in its\
+            \ SAML application metadata."
+          maxLength: 250
+          minLength: 0
+          type: string
+        ssoUrl:
+          description: "HTTPS single sign-on URL of the identity provider, where Tsuga\
+            \ sends SAML authentication requests."
+          format: uri
+          pattern: "^https://[^/?#@]*([/?#]|$)"
+          type: string
+          errorMessage:
+            pattern: Must be an HTTPS URL without credentials (user:password@).
+        certificate:
+          description: "Public X.509 signing certificate of the identity provider,\
+            \ used to verify SAML responses. It is not a secret."
+          maxLength: 50000
+          minLength: 0
+          type: string
+        jitConfig:
+          $ref: "#/components/schemas/createSamlConfig_request_jitConfig"
+      required:
+      - certificate
+      - domains
+      - idpEntityId
+      - jitConfig
+      - provider
+      - ssoUrl
     createOperationApiKey_request_permissions:
       description: "Resource types the key can act on, each mapped to `read` or `write`.\
         \ `write` also grants read access. A resource type absent from the map is\
@@ -37880,6 +39031,7 @@ components:
         span-route: read
         monitor: read
         allowed-domains: read
+        saml-config: read
         queue: read
         quality-report: read
         billing: read
@@ -38023,6 +39175,13 @@ components:
           type: string
         allowed-domains:
           description: Email domains whose users are allowed to join the organization.
+          enum:
+          - read
+          - write
+          type: string
+        saml-config:
+          description: "SAML single sign-on configurations: the identity providers\
+            \ that members of the organization sign in through."
           enum:
           - read
           - write
@@ -38310,6 +39469,23 @@ components:
           nullable: true
           type: array
           default: null
+        envOverrideFields:
+          description: "Telemetry attribute names used to override the `env` tag of\
+            \ data sent with this token. The first attribute with a non-empty value\
+            \ wins; data without any keeps the token's `env` tag. Send null to clear\
+            \ existing override fields, or omit it on update to keep them."
+          items:
+            maxLength: 250
+            minLength: 1
+            pattern: ^\S(?:.*\S)?$
+            type: string
+            errorMessage:
+              pattern: Must not start or end with whitespace.
+          maxItems: 3
+          minItems: 1
+          nullable: true
+          type: array
+          default: null
       required:
       - allowedUrlPrefixes
       - applicationType
@@ -38320,9 +39496,9 @@ components:
     updatePublicToken_request:
       description: "RUM public token update request. Provide the full definition,\
         \ including name, owner team, allowed URL prefixes, tags including an `env`\
-        \ tag, and team override fields. `collectClientIp` is optional and keeps its\
-        \ current value when omitted. The application type must match the existing\
-        \ token and the token value itself never changes."
+        \ tag, and team override fields. `collectClientIp` and `envOverrideFields`\
+        \ are optional and keep their current value when omitted. The application\
+        \ type must match the existing token and the token value itself never changes."
       properties:
         name:
           description: Kebab-case name for the RUM public token.
@@ -38375,6 +39551,23 @@ components:
             maxLength: 250
             minLength: 1
             type: string
+          maxItems: 3
+          minItems: 1
+          nullable: true
+          type: array
+          default: null
+        envOverrideFields:
+          description: "Telemetry attribute names used to override the `env` tag of\
+            \ data sent with this token. The first attribute with a non-empty value\
+            \ wins; data without any keeps the token's `env` tag. Send null to clear\
+            \ existing override fields, or omit it on update to keep them."
+          items:
+            maxLength: 250
+            minLength: 1
+            pattern: ^\S(?:.*\S)?$
+            type: string
+            errorMessage:
+              pattern: Must not start or end with whitespace.
           maxItems: 3
           minItems: 1
           nullable: true
@@ -40267,6 +41460,96 @@ components:
           type: string
       required:
       - accountFriendlyName
+    findLogContrastSets_request_targetGroup:
+      description: "The target group: a Tsuga query and the time range it is evaluated\
+        \ over."
+      properties:
+        filter:
+          description: "Tsuga query selecting the target logs. Terms are ANDed by\
+            \ whitespace, as in `context.service.name:checkout level:error`."
+          format: tsuga-query
+          maxLength: 10000
+          minLength: 0
+          type: string
+        timeRange:
+          $ref: "#/components/schemas/InputTimeRange"
+      required:
+      - filter
+      - timeRange
+    findLogContrastSets_request_baselineGroup:
+      description: "The baseline group: a Tsuga query and the time range it is evaluated\
+        \ over."
+      properties:
+        filter:
+          description: "Tsuga query selecting the baseline logs. Terms are ANDed by\
+            \ whitespace, as in `context.service.name:checkout level:error`."
+          format: tsuga-query
+          maxLength: 10000
+          minLength: 0
+          type: string
+        timeRange:
+          $ref: "#/components/schemas/InputTimeRange"
+      required:
+      - filter
+      - timeRange
+    findLogContrastSets_request:
+      description: "Contrast-set request. Provide the target group to explain and\
+        \ the baseline to compare it against, plus optional significance tuning. Send\
+        \ `clusterId` as a query parameter, not in the JSON body."
+      properties:
+        targetGroup:
+          $ref: "#/components/schemas/findLogContrastSets_request_targetGroup"
+        baselineGroup:
+          $ref: "#/components/schemas/findLogContrastSets_request_baselineGroup"
+        candidateAttrs:
+          description: "Log attribute dot-paths to test, such as `context.service.version`\
+            \ or `context.host.name`. Attributes referenced by either group filter,\
+            \ and their known sibling attributes for the same field, such as `severity_text`\
+            \ for `level`, are always excluded, so the contrasted condition does not\
+            \ come back as a finding. Omit or pass an empty array to let Tsuga test\
+            \ the log attributes, `message` and `timestamp` aside, that take more\
+            \ than one value across samples of both groups, most frequent in the target\
+            \ first; when none varies, `contrastSets` is empty. Numeric attributes\
+            \ with mostly distinct values, such as a duration, come back as `distribution`\
+            \ entries."
+          items:
+            description: "Folder filter for dashboard query results. Optional; pass\
+              \ a folder ID to return dashboards in that folder, or null to return\
+              \ only dashboards that are not in any folder."
+            maxLength: 250
+            minLength: 1
+            nullable: true
+            type: string
+          maxItems: 20
+          type: array
+          default: null
+        topK:
+          description: "Maximum number of findings to return, strongest first. A finding\
+            \ is one attribute/value pair, and findings are grouped into one `contrastSets`\
+            \ entry per attribute, so a result carries at most this many `values`\
+            \ rows across possibly fewer entries. Valid values are 1 through 100.\
+            \ Defaults to 10."
+          maximum: 100
+          minimum: 1
+          type: integer
+        minLift:
+          description: "Minimum lift a value must reach to be reported as a finding.\
+            \ Lift is the value's coverage of the target group divided by its coverage\
+            \ of the baseline, so `2` keeps only values at least twice as frequent\
+            \ in the target. Raise it to cut weak findings. Defaults to 1.5."
+          minimum: 1
+          type: number
+        minSupport:
+          description: "Support floor as a percentage: a value is reported as a finding\
+            \ only when it covers at least this much of the target group or of the\
+            \ baseline group. Valid values are 0 through 100. Raise it to drop findings\
+            \ that explain only a handful of logs. Defaults to 0.5."
+          maximum: 100
+          minimum: 0
+          type: number
+      required:
+      - baselineGroup
+      - targetGroup
     createMetricRoute_request_processors_inner_oneOf_params_attributes_inner:
       properties:
         originAttribute:
@@ -44280,6 +45563,106 @@ components:
           default: null
       required:
       - alertsPage
+    SamlConfig_jitConfig_oneOf_teamAssignment:
+      description: Teams that a provisioned user joins. Omit it to provision users
+        without a team.
+      properties:
+        attributeName:
+          description: "SAML attribute that carries the team names, such as `groups`\
+            \ or `memberOf`. Tsuga converts each value to kebab-case and adds the\
+            \ user to the team with that name."
+          type: string
+        fallbackTeamId:
+          description: "ID of an existing team that the user joins when the SAML attribute\
+            \ is absent or no team assignment succeeds. The request fails if the team\
+            \ does not exist, and the team cannot be deleted while a SAML configuration\
+            \ uses it."
+          type: string
+        teamCreationEnabled:
+          description: "Set this to `true` to create a team for an attribute value\
+            \ that matches no existing team. When `false` (the default), Tsuga skips\
+            \ that value."
+          type: boolean
+      required:
+      - fallbackTeamId
+    SamlConfig_jitConfig_oneOf_globalRoleAssignment_defaultRole:
+      description: "Global role that Tsuga assigns when the SAML attribute is absent\
+        \ or names no known role: a built-in role `type`, or `custom` with the `customRoleId`\
+        \ of a custom role. A custom role cannot be deleted while a SAML configuration\
+        \ uses it."
+      discriminator:
+        mapping:
+          admin: "#/components/schemas/UserRoleBuiltIn"
+          public_editor: "#/components/schemas/UserRoleBuiltIn"
+          public_viewer: "#/components/schemas/UserRoleBuiltIn"
+          teams_only: "#/components/schemas/UserRoleBuiltIn"
+          custom: "#/components/schemas/UserRoleCustom"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/UserRoleBuiltIn"
+      - $ref: "#/components/schemas/UserRoleCustom"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: admin, public_editor,\
+          \ public_viewer, teams_only, custom"
+    SamlConfig_jitConfig_oneOf_globalRoleAssignment:
+      description: Global role of a provisioned user. Omit it to give every provisioned
+        user the `public_viewer` role.
+      properties:
+        attributeName:
+          description: "SAML attribute that carries the global role: a built-in role\
+            \ key or the name of a custom role, matched without case."
+          type: string
+        defaultRole:
+          $ref: "#/components/schemas/SamlConfig_jitConfig_oneOf_globalRoleAssignment_defaultRole"
+      required:
+      - defaultRole
+    SamlConfig_jitConfig_oneOf_teamRoleAssignment:
+      description: Role of a provisioned user in each team it joins. Omit it to give
+        the `viewer` team role.
+      properties:
+        attributeName:
+          description: SAML attribute that carries the team role key.
+          type: string
+        defaultRole:
+          description: Team role that Tsuga assigns when the SAML attribute is absent
+            or holds an unknown team role key.
+          enum:
+          - admin
+          - editor
+          - viewer
+          type: string
+      required:
+      - defaultRole
+    SamlConfig_jitConfig_oneOf:
+      properties:
+        type:
+          enum:
+          - enabled
+          type: string
+        teamAssignment:
+          $ref: "#/components/schemas/SamlConfig_jitConfig_oneOf_teamAssignment"
+        globalRoleAssignment:
+          $ref: "#/components/schemas/SamlConfig_jitConfig_oneOf_globalRoleAssignment"
+        teamRoleAssignment:
+          $ref: "#/components/schemas/SamlConfig_jitConfig_oneOf_teamRoleAssignment"
+      required:
+      - type
+    SamlConfig_jitConfig:
+      description: "Just-in-time (JIT) provisioning settings. When `type` is `enabled`,\
+        \ Tsuga creates a user at their first SAML sign-in and assigns their teams\
+        \ and roles. Enabling it fails while SCIM provisioning is enabled. See [JIT\
+        \ provisioning](/documentation/account-and-settings/authentication/jit-provisioning)."
+      discriminator:
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/createSamlConfig_request_jitConfig_oneOf"
+      - $ref: "#/components/schemas/SamlConfig_jitConfig_oneOf"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: disabled, enabled"
     GetMeResponse_data:
       description: Identity and access for the credential used on the request. Returned
         for any valid public API credential and discriminated by `type` because the
@@ -46968,6 +48351,96 @@ components:
           default: null
       required:
       - errorPatternIncreases
+    FindLogContrastSetsResponse_data_contrastSets_inner:
+      discriminator:
+        mapping:
+          categorical: "#/components/schemas/LogCategoricalContrastSet"
+          distribution: "#/components/schemas/LogDistributionContrastSet"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/LogCategoricalContrastSet"
+      - $ref: "#/components/schemas/LogDistributionContrastSet"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: categorical, distribution"
+    FindLogContrastSetsResponse_data:
+      example:
+        contrastSets:
+        - type: categorical
+          attr: attr
+          values:
+          - value: value
+            targetSupport: 0.8008281904610115
+            baselineSupport: 6.027456183070403
+            lift: 1.4658129805029452
+            pValue: 5.962133916683182
+          - value: value
+            targetSupport: 0.8008281904610115
+            baselineSupport: 6.027456183070403
+            lift: 1.4658129805029452
+            pValue: 5.962133916683182
+          otherValues:
+          - value: value
+            targetSupport: 5.637376656633329
+            baselineSupport: 2.3021358869347655
+          - value: value
+            targetSupport: 5.637376656633329
+            baselineSupport: 2.3021358869347655
+        - type: categorical
+          attr: attr
+          values:
+          - value: value
+            targetSupport: 0.8008281904610115
+            baselineSupport: 6.027456183070403
+            lift: 1.4658129805029452
+            pValue: 5.962133916683182
+          - value: value
+            targetSupport: 0.8008281904610115
+            baselineSupport: 6.027456183070403
+            lift: 1.4658129805029452
+            pValue: 5.962133916683182
+          otherValues:
+          - value: value
+            targetSupport: 5.637376656633329
+            baselineSupport: 2.3021358869347655
+          - value: value
+            targetSupport: 5.637376656633329
+            baselineSupport: 2.3021358869347655
+        targetGroupCount: 7.061401241503109
+        baselineGroupCount: 9.301444243932576
+        failedAttributeCount: 3.616076749251911
+      properties:
+        contrastSets:
+          description: "One entry per attribute that separates the two groups, strongest\
+            \ first. Read `type` first: a categorical entry lists values, a distribution\
+            \ entry describes how a numeric attribute shifted. An attribute with the\
+            \ same value strings as a stronger entry is left out, so two boolean attributes\
+            \ appear as one entry. Empty when nothing cleared the gates, which means\
+            \ the target and the baseline look alike on the attributes tested."
+          items:
+            $ref: "#/components/schemas/FindLogContrastSetsResponse_data_contrastSets_inner"
+          type: array
+          default: null
+        targetGroupCount:
+          description: "Number of logs matched by the target group filter over its\
+            \ time range. Not a sample: it is a plain count over the whole group."
+          type: number
+        baselineGroupCount:
+          description: "Number of logs matched by the baseline group filter over its\
+            \ time range. Not a sample: it is a plain count over the whole group."
+          type: number
+        failedAttributeCount:
+          description: "Number of candidate attributes Tsuga dropped because a query\
+            \ for them failed. Those attributes were not tested at all, so a high\
+            \ count next to an empty `contrastSets` means the comparison was incomplete,\
+            \ not that the two groups are alike."
+          type: number
+      required:
+      - baselineGroupCount
+      - contrastSets
+      - failedAttributeCount
+      - targetGroupCount
     GetMetricAssetsUsageResponse_data_assets_inner:
       description: A dashboard or monitor that queries this metric.
       example:

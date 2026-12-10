@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Owner** | **string** | Team ID that will own and manage the ingestion API key. | 
 **Tags** | [**[]InputTag**](InputTag.md) | Key/value tags to apply to the resource. Tag policies may require specific keys or values. | 
 **TeamOverrideFields** | **[]string** | Array form. | 
+**EnvOverrideFields** | Pointer to **[]string** | Telemetry attribute names used to override the &#x60;env&#x60; tag of data sent with this key. The first attribute with a non-empty value wins; data without any keeps the key&#39;s &#x60;env&#x60; tag. Send null to clear existing override fields, or omit it on update to keep them. | [optional] 
 
 ## Methods
 
@@ -118,6 +119,41 @@ SetTeamOverrideFields sets TeamOverrideFields field to given value.
 `func (o *UpdateIngestionApiKeyRequest) UnsetTeamOverrideFields()`
 
 UnsetTeamOverrideFields ensures that no value is present for TeamOverrideFields, not even an explicit nil
+### GetEnvOverrideFields
+
+`func (o *UpdateIngestionApiKeyRequest) GetEnvOverrideFields() []string`
+
+GetEnvOverrideFields returns the EnvOverrideFields field if non-nil, zero value otherwise.
+
+### GetEnvOverrideFieldsOk
+
+`func (o *UpdateIngestionApiKeyRequest) GetEnvOverrideFieldsOk() (*[]string, bool)`
+
+GetEnvOverrideFieldsOk returns a tuple with the EnvOverrideFields field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEnvOverrideFields
+
+`func (o *UpdateIngestionApiKeyRequest) SetEnvOverrideFields(v []string)`
+
+SetEnvOverrideFields sets EnvOverrideFields field to given value.
+
+### HasEnvOverrideFields
+
+`func (o *UpdateIngestionApiKeyRequest) HasEnvOverrideFields() bool`
+
+HasEnvOverrideFields returns a boolean if a field has been set.
+
+### SetEnvOverrideFieldsNil
+
+`func (o *UpdateIngestionApiKeyRequest) SetEnvOverrideFieldsNil(b bool)`
+
+ SetEnvOverrideFieldsNil sets the value for EnvOverrideFields to be an explicit nil
+
+### UnsetEnvOverrideFields
+`func (o *UpdateIngestionApiKeyRequest) UnsetEnvOverrideFields()`
+
+UnsetEnvOverrideFields ensures that no value is present for EnvOverrideFields, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

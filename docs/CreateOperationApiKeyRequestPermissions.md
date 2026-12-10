@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **SpanRoute** | Pointer to **string** | Span routes, which select newly ingested spans and apply processors to them. | [optional] 
 **Monitor** | Pointer to **string** | Monitors, the alert definitions evaluated against telemetry. | [optional] 
 **AllowedDomains** | Pointer to **string** | Email domains whose users are allowed to join the organization. | [optional] 
+**SamlConfig** | Pointer to **string** | SAML single sign-on configurations: the identity providers that members of the organization sign in through. | [optional] 
 **Queue** | Pointer to **string** | Message queues of the catalog, inferred from telemetry. | [optional] 
 **QualityReport** | Pointer to **string** | Telemetry quality reports. | [optional] 
 **Billing** | Pointer to **string** | Ingested data volume billed to the organization. | [optional] 
@@ -563,6 +564,31 @@ SetAllowedDomains sets AllowedDomains field to given value.
 `func (o *CreateOperationApiKeyRequestPermissions) HasAllowedDomains() bool`
 
 HasAllowedDomains returns a boolean if a field has been set.
+
+### GetSamlConfig
+
+`func (o *CreateOperationApiKeyRequestPermissions) GetSamlConfig() string`
+
+GetSamlConfig returns the SamlConfig field if non-nil, zero value otherwise.
+
+### GetSamlConfigOk
+
+`func (o *CreateOperationApiKeyRequestPermissions) GetSamlConfigOk() (*string, bool)`
+
+GetSamlConfigOk returns a tuple with the SamlConfig field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSamlConfig
+
+`func (o *CreateOperationApiKeyRequestPermissions) SetSamlConfig(v string)`
+
+SetSamlConfig sets SamlConfig field to given value.
+
+### HasSamlConfig
+
+`func (o *CreateOperationApiKeyRequestPermissions) HasSamlConfig() bool`
+
+HasSamlConfig returns a boolean if a field has been set.
 
 ### GetQueue
 

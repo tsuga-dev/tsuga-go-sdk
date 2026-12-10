@@ -15,9 +15,39 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"strings"
 )
 
 type AuthenticationAPI interface {
+
+	/*
+		CreateSamlConfig Method for CreateSamlConfig
+
+		Creates a SAML configuration, which turns on SAML sign-in for its email domains. Each domain must already be an allowed domain of the organization and not used by another SAML configuration. Requires the SAML configurations permission, which only a Global admin can grant to an operation API key.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@return AuthenticationAPICreateSamlConfigRequest
+	*/
+	CreateSamlConfig(ctx context.Context) AuthenticationAPICreateSamlConfigRequest
+
+	// CreateSamlConfigExecute executes the request
+	//  @return CreateSamlConfigResponse
+	CreateSamlConfigExecute(r AuthenticationAPICreateSamlConfigRequest) (*CreateSamlConfigResponse, *http.Response, error)
+
+	/*
+		DeleteSamlConfig Method for DeleteSamlConfig
+
+		Deletes a SAML configuration by ID. Members of its domains can no longer sign in through the identity provider and must use another sign-in method allowed by the organization. Requires the SAML configurations permission, which only a Global admin can grant to an operation API key.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param id Identifier of the SAML configuration to delete. Use the `id` returned by SAML configuration list, get, create, or update responses.
+		@return AuthenticationAPIDeleteSamlConfigRequest
+	*/
+	DeleteSamlConfig(ctx context.Context, id string) AuthenticationAPIDeleteSamlConfigRequest
+
+	// DeleteSamlConfigExecute executes the request
+	//  @return DeleteSamlConfigResponse
+	DeleteSamlConfigExecute(r AuthenticationAPIDeleteSamlConfigRequest) (*DeleteSamlConfigResponse, *http.Response, error)
 
 	/*
 		GetMe Method for GetMe
@@ -32,10 +62,318 @@ type AuthenticationAPI interface {
 	// GetMeExecute executes the request
 	//  @return GetMeResponse
 	GetMeExecute(r AuthenticationAPIGetMeRequest) (*GetMeResponse, *http.Response, error)
+
+	/*
+		GetSamlConfig Method for GetSamlConfig
+
+		Retrieves one SAML configuration by ID. Requires the SAML configurations permission, which only a Global admin can grant to an operation API key.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param id Identifier of the SAML configuration to retrieve. Use the `id` returned by SAML configuration list or create responses.
+		@return AuthenticationAPIGetSamlConfigRequest
+	*/
+	GetSamlConfig(ctx context.Context, id string) AuthenticationAPIGetSamlConfigRequest
+
+	// GetSamlConfigExecute executes the request
+	//  @return GetSamlConfigResponse
+	GetSamlConfigExecute(r AuthenticationAPIGetSamlConfigRequest) (*GetSamlConfigResponse, *http.Response, error)
+
+	/*
+		ListSamlConfigs Method for ListSamlConfigs
+
+		Lists the SAML single sign-on (SSO) configurations of the organization. Requires the SAML configurations permission, which only a Global admin can grant to an operation API key. See [SAML configuration](/documentation/account-and-settings/authentication/saml-configuration).
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@return AuthenticationAPIListSamlConfigsRequest
+	*/
+	ListSamlConfigs(ctx context.Context) AuthenticationAPIListSamlConfigsRequest
+
+	// ListSamlConfigsExecute executes the request
+	//  @return ListSamlConfigsResponse
+	ListSamlConfigsExecute(r AuthenticationAPIListSamlConfigsRequest) (*ListSamlConfigsResponse, *http.Response, error)
+
+	/*
+		UpdateSamlConfig Method for UpdateSamlConfig
+
+		Updates a SAML configuration by ID. The request replaces the whole configuration, so send every field. Enabling just-in-time provisioning fails while SCIM provisioning is enabled. Requires the SAML configurations permission, which only a Global admin can grant to an operation API key.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param id Identifier of the SAML configuration to update. Use the `id` returned by SAML configuration list, get, or create responses.
+		@return AuthenticationAPIUpdateSamlConfigRequest
+	*/
+	UpdateSamlConfig(ctx context.Context, id string) AuthenticationAPIUpdateSamlConfigRequest
+
+	// UpdateSamlConfigExecute executes the request
+	//  @return UpdateSamlConfigResponse
+	UpdateSamlConfigExecute(r AuthenticationAPIUpdateSamlConfigRequest) (*UpdateSamlConfigResponse, *http.Response, error)
 }
 
 // AuthenticationAPIService AuthenticationAPI service
 type AuthenticationAPIService service
+
+type AuthenticationAPICreateSamlConfigRequest struct {
+	ctx                     context.Context
+	ApiService              AuthenticationAPI
+	createSamlConfigRequest *CreateSamlConfigRequest
+}
+
+// SAML configuration create or update request. Provide the email domains, the identity provider metadata (entity ID, SSO URL, and signing certificate), and the just-in-time provisioning settings.
+func (r AuthenticationAPICreateSamlConfigRequest) CreateSamlConfigRequest(createSamlConfigRequest CreateSamlConfigRequest) AuthenticationAPICreateSamlConfigRequest {
+	r.createSamlConfigRequest = &createSamlConfigRequest
+	return r
+}
+
+func (r AuthenticationAPICreateSamlConfigRequest) Execute() (*CreateSamlConfigResponse, *http.Response, error) {
+	return r.ApiService.CreateSamlConfigExecute(r)
+}
+
+/*
+CreateSamlConfig Method for CreateSamlConfig
+
+Creates a SAML configuration, which turns on SAML sign-in for its email domains. Each domain must already be an allowed domain of the organization and not used by another SAML configuration. Requires the SAML configurations permission, which only a Global admin can grant to an operation API key.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return AuthenticationAPICreateSamlConfigRequest
+*/
+func (a *AuthenticationAPIService) CreateSamlConfig(ctx context.Context) AuthenticationAPICreateSamlConfigRequest {
+	return AuthenticationAPICreateSamlConfigRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return CreateSamlConfigResponse
+func (a *AuthenticationAPIService) CreateSamlConfigExecute(r AuthenticationAPICreateSamlConfigRequest) (*CreateSamlConfigResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateSamlConfigResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AuthenticationAPIService.CreateSamlConfig")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/saml-configs"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.createSamlConfigRequest == nil {
+		return localVarReturnValue, nil, reportError("createSamlConfigRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.createSamlConfigRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
+			var v ClientErrorEnvelope
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode >= 500 {
+			var v ServerErrorEnvelope
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type AuthenticationAPIDeleteSamlConfigRequest struct {
+	ctx        context.Context
+	ApiService AuthenticationAPI
+	id         string
+}
+
+func (r AuthenticationAPIDeleteSamlConfigRequest) Execute() (*DeleteSamlConfigResponse, *http.Response, error) {
+	return r.ApiService.DeleteSamlConfigExecute(r)
+}
+
+/*
+DeleteSamlConfig Method for DeleteSamlConfig
+
+Deletes a SAML configuration by ID. Members of its domains can no longer sign in through the identity provider and must use another sign-in method allowed by the organization. Requires the SAML configurations permission, which only a Global admin can grant to an operation API key.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id Identifier of the SAML configuration to delete. Use the `id` returned by SAML configuration list, get, create, or update responses.
+	@return AuthenticationAPIDeleteSamlConfigRequest
+*/
+func (a *AuthenticationAPIService) DeleteSamlConfig(ctx context.Context, id string) AuthenticationAPIDeleteSamlConfigRequest {
+	return AuthenticationAPIDeleteSamlConfigRequest{
+		ApiService: a,
+		ctx:        ctx,
+		id:         id,
+	}
+}
+
+// Execute executes the request
+//
+//	@return DeleteSamlConfigResponse
+func (a *AuthenticationAPIService) DeleteSamlConfigExecute(r AuthenticationAPIDeleteSamlConfigRequest) (*DeleteSamlConfigResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *DeleteSamlConfigResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AuthenticationAPIService.DeleteSamlConfig")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/saml-configs/{id}"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if strlen(r.id) < 1 {
+		return localVarReturnValue, nil, reportError("id must have at least 1 elements")
+	}
+	if strlen(r.id) > 250 {
+		return localVarReturnValue, nil, reportError("id must have less than 250 elements")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
+			var v ClientErrorEnvelope
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode >= 500 {
+			var v ServerErrorEnvelope
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type AuthenticationAPIGetMeRequest struct {
 	ctx        context.Context
@@ -100,6 +438,401 @@ func (a *AuthenticationAPIService) GetMeExecute(r AuthenticationAPIGetMeRequest)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
+			var v ClientErrorEnvelope
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode >= 500 {
+			var v ServerErrorEnvelope
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type AuthenticationAPIGetSamlConfigRequest struct {
+	ctx        context.Context
+	ApiService AuthenticationAPI
+	id         string
+}
+
+func (r AuthenticationAPIGetSamlConfigRequest) Execute() (*GetSamlConfigResponse, *http.Response, error) {
+	return r.ApiService.GetSamlConfigExecute(r)
+}
+
+/*
+GetSamlConfig Method for GetSamlConfig
+
+Retrieves one SAML configuration by ID. Requires the SAML configurations permission, which only a Global admin can grant to an operation API key.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id Identifier of the SAML configuration to retrieve. Use the `id` returned by SAML configuration list or create responses.
+	@return AuthenticationAPIGetSamlConfigRequest
+*/
+func (a *AuthenticationAPIService) GetSamlConfig(ctx context.Context, id string) AuthenticationAPIGetSamlConfigRequest {
+	return AuthenticationAPIGetSamlConfigRequest{
+		ApiService: a,
+		ctx:        ctx,
+		id:         id,
+	}
+}
+
+// Execute executes the request
+//
+//	@return GetSamlConfigResponse
+func (a *AuthenticationAPIService) GetSamlConfigExecute(r AuthenticationAPIGetSamlConfigRequest) (*GetSamlConfigResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetSamlConfigResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AuthenticationAPIService.GetSamlConfig")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/saml-configs/{id}"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if strlen(r.id) < 1 {
+		return localVarReturnValue, nil, reportError("id must have at least 1 elements")
+	}
+	if strlen(r.id) > 250 {
+		return localVarReturnValue, nil, reportError("id must have less than 250 elements")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
+			var v ClientErrorEnvelope
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode >= 500 {
+			var v ServerErrorEnvelope
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type AuthenticationAPIListSamlConfigsRequest struct {
+	ctx        context.Context
+	ApiService AuthenticationAPI
+}
+
+func (r AuthenticationAPIListSamlConfigsRequest) Execute() (*ListSamlConfigsResponse, *http.Response, error) {
+	return r.ApiService.ListSamlConfigsExecute(r)
+}
+
+/*
+ListSamlConfigs Method for ListSamlConfigs
+
+Lists the SAML single sign-on (SSO) configurations of the organization. Requires the SAML configurations permission, which only a Global admin can grant to an operation API key. See [SAML configuration](/documentation/account-and-settings/authentication/saml-configuration).
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return AuthenticationAPIListSamlConfigsRequest
+*/
+func (a *AuthenticationAPIService) ListSamlConfigs(ctx context.Context) AuthenticationAPIListSamlConfigsRequest {
+	return AuthenticationAPIListSamlConfigsRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ListSamlConfigsResponse
+func (a *AuthenticationAPIService) ListSamlConfigsExecute(r AuthenticationAPIListSamlConfigsRequest) (*ListSamlConfigsResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListSamlConfigsResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AuthenticationAPIService.ListSamlConfigs")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/saml-configs"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
+			var v ClientErrorEnvelope
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode >= 500 {
+			var v ServerErrorEnvelope
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type AuthenticationAPIUpdateSamlConfigRequest struct {
+	ctx                     context.Context
+	ApiService              AuthenticationAPI
+	id                      string
+	createSamlConfigRequest *CreateSamlConfigRequest
+}
+
+// SAML configuration create or update request. Provide the email domains, the identity provider metadata (entity ID, SSO URL, and signing certificate), and the just-in-time provisioning settings.
+func (r AuthenticationAPIUpdateSamlConfigRequest) CreateSamlConfigRequest(createSamlConfigRequest CreateSamlConfigRequest) AuthenticationAPIUpdateSamlConfigRequest {
+	r.createSamlConfigRequest = &createSamlConfigRequest
+	return r
+}
+
+func (r AuthenticationAPIUpdateSamlConfigRequest) Execute() (*UpdateSamlConfigResponse, *http.Response, error) {
+	return r.ApiService.UpdateSamlConfigExecute(r)
+}
+
+/*
+UpdateSamlConfig Method for UpdateSamlConfig
+
+Updates a SAML configuration by ID. The request replaces the whole configuration, so send every field. Enabling just-in-time provisioning fails while SCIM provisioning is enabled. Requires the SAML configurations permission, which only a Global admin can grant to an operation API key.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id Identifier of the SAML configuration to update. Use the `id` returned by SAML configuration list, get, or create responses.
+	@return AuthenticationAPIUpdateSamlConfigRequest
+*/
+func (a *AuthenticationAPIService) UpdateSamlConfig(ctx context.Context, id string) AuthenticationAPIUpdateSamlConfigRequest {
+	return AuthenticationAPIUpdateSamlConfigRequest{
+		ApiService: a,
+		ctx:        ctx,
+		id:         id,
+	}
+}
+
+// Execute executes the request
+//
+//	@return UpdateSamlConfigResponse
+func (a *AuthenticationAPIService) UpdateSamlConfigExecute(r AuthenticationAPIUpdateSamlConfigRequest) (*UpdateSamlConfigResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *UpdateSamlConfigResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AuthenticationAPIService.UpdateSamlConfig")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/saml-configs/{id}"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if strlen(r.id) < 1 {
+		return localVarReturnValue, nil, reportError("id must have at least 1 elements")
+	}
+	if strlen(r.id) > 250 {
+		return localVarReturnValue, nil, reportError("id must have less than 250 elements")
+	}
+	if r.createSamlConfigRequest == nil {
+		return localVarReturnValue, nil, reportError("createSamlConfigRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.createSamlConfigRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

@@ -17,7 +17,7 @@ import (
 // checks if the UpdateIngestionApiKeyRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &UpdateIngestionApiKeyRequest{}
 
-// UpdateIngestionApiKeyRequest Ingestion API key update request. Provide the full metadata definition, including name, owner team, tags, and team override fields.
+// UpdateIngestionApiKeyRequest Ingestion API key update request. Provide the full metadata definition, including name, owner team, tags, and team override fields. Env override fields are optional and keep their current value when omitted.
 type UpdateIngestionApiKeyRequest struct {
 	// Kebab-case name for the ingestion API key.
 	Name string `json:"name"`
@@ -26,7 +26,9 @@ type UpdateIngestionApiKeyRequest struct {
 	// Key/value tags to apply to the resource. Tag policies may require specific keys or values.
 	Tags []InputTag `json:"tags"`
 	// Array form.
-	TeamOverrideFields   []string `json:"teamOverrideFields"`
+	TeamOverrideFields []string `json:"teamOverrideFields"`
+	// Telemetry attribute names used to override the `env` tag of data sent with this key. The first attribute with a non-empty value wins; data without any keeps the key's `env` tag. Send null to clear existing override fields, or omit it on update to keep them.
+	EnvOverrideFields    []string `json:"envOverrideFields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -151,6 +153,39 @@ func (o *UpdateIngestionApiKeyRequest) SetTeamOverrideFields(v []string) {
 	o.TeamOverrideFields = v
 }
 
+// GetEnvOverrideFields returns the EnvOverrideFields field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateIngestionApiKeyRequest) GetEnvOverrideFields() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.EnvOverrideFields
+}
+
+// GetEnvOverrideFieldsOk returns a tuple with the EnvOverrideFields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateIngestionApiKeyRequest) GetEnvOverrideFieldsOk() ([]string, bool) {
+	if o == nil || IsNil(o.EnvOverrideFields) {
+		return nil, false
+	}
+	return o.EnvOverrideFields, true
+}
+
+// HasEnvOverrideFields returns a boolean if a field has been set.
+func (o *UpdateIngestionApiKeyRequest) HasEnvOverrideFields() bool {
+	if o != nil && !IsNil(o.EnvOverrideFields) {
+		return true
+	}
+
+	return false
+}
+
+// SetEnvOverrideFields gets a reference to the given []string and assigns it to the EnvOverrideFields field.
+func (o *UpdateIngestionApiKeyRequest) SetEnvOverrideFields(v []string) {
+	o.EnvOverrideFields = v
+}
+
 func (o UpdateIngestionApiKeyRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -166,6 +201,9 @@ func (o UpdateIngestionApiKeyRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["tags"] = o.Tags
 	if o.TeamOverrideFields != nil {
 		toSerialize["teamOverrideFields"] = o.TeamOverrideFields
+	}
+	if o.EnvOverrideFields != nil {
+		toSerialize["envOverrideFields"] = o.EnvOverrideFields
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -217,6 +255,7 @@ func (o *UpdateIngestionApiKeyRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "owner")
 		delete(additionalProperties, "tags")
 		delete(additionalProperties, "teamOverrideFields")
+		delete(additionalProperties, "envOverrideFields")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -644,7 +644,7 @@ type PublicTokensAPIUpdatePublicTokenRequest struct {
 	updatePublicTokenRequest *UpdatePublicTokenRequest
 }
 
-// RUM public token update request. Provide the full definition, including name, owner team, allowed URL prefixes, tags including an &#x60;env&#x60; tag, and team override fields. &#x60;collectClientIp&#x60; is optional and keeps its current value when omitted. The application type must match the existing token and the token value itself never changes.
+// RUM public token update request. Provide the full definition, including name, owner team, allowed URL prefixes, tags including an &#x60;env&#x60; tag, and team override fields. &#x60;collectClientIp&#x60; and &#x60;envOverrideFields&#x60; are optional and keep their current value when omitted. The application type must match the existing token and the token value itself never changes.
 func (r PublicTokensAPIUpdatePublicTokenRequest) UpdatePublicTokenRequest(updatePublicTokenRequest UpdatePublicTokenRequest) PublicTokensAPIUpdatePublicTokenRequest {
 	r.updatePublicTokenRequest = &updatePublicTokenRequest
 	return r

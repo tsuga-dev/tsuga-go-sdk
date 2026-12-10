@@ -4,12 +4,81 @@ All URIs are relative to *https://api.tsuga.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**FindLogContrastSets**](LogsAPI.md#FindLogContrastSets) | **Post** /v1/logs/contrast-sets | 
 [**GetErrorPatternIncrease**](LogsAPI.md#GetErrorPatternIncrease) | **Get** /v1/logs/patterns/increase | 
 [**GetLogAttributes**](LogsAPI.md#GetLogAttributes) | **Get** /v1/logs/attributes | 
 [**GetLogPatterns**](LogsAPI.md#GetLogPatterns) | **Get** /v1/logs/patterns | 
 [**GetNewErrorPatterns**](LogsAPI.md#GetNewErrorPatterns) | **Get** /v1/logs/patterns/new | 
 [**SearchLogs**](LogsAPI.md#SearchLogs) | **Get** /v1/logs/search | 
 
+
+
+## FindLogContrastSets
+
+> FindLogContrastSetsResponse FindLogContrastSets(ctx).FindLogContrastSetsRequest(findLogContrastSetsRequest).ClusterId(clusterId).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/tsuga-dev/tsuga-go-sdk"
+)
+
+func main() {
+	findLogContrastSetsRequest := *openapiclient.NewFindLogContrastSetsRequest(*openapiclient.NewFindLogContrastSetsRequestTargetGroup("Filter_example", *openapiclient.NewInputTimeRange(int64(123), int64(123))), *openapiclient.NewFindLogContrastSetsRequestBaselineGroup("Filter_example", *openapiclient.NewInputTimeRange(int64(123), int64(123)))) // FindLogContrastSetsRequest | Contrast-set request. Provide the target group to explain and the baseline to compare it against, plus optional significance tuning. Send `clusterId` as a query parameter, not in the JSON body.
+	clusterId := "clusterId_example" // string | Telemetry cluster to target. Required when the organization has multiple clusters; omit only for single-cluster organizations. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.LogsAPI.FindLogContrastSets(context.Background()).FindLogContrastSetsRequest(findLogContrastSetsRequest).ClusterId(clusterId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `LogsAPI.FindLogContrastSets``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `FindLogContrastSets`: FindLogContrastSetsResponse
+	fmt.Fprintf(os.Stdout, "Response from `LogsAPI.FindLogContrastSets`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiFindLogContrastSetsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **findLogContrastSetsRequest** | [**FindLogContrastSetsRequest**](FindLogContrastSetsRequest.md) | Contrast-set request. Provide the target group to explain and the baseline to compare it against, plus optional significance tuning. Send &#x60;clusterId&#x60; as a query parameter, not in the JSON body. | 
+ **clusterId** | **string** | Telemetry cluster to target. Required when the organization has multiple clusters; omit only for single-cluster organizations. | 
+
+### Return type
+
+[**FindLogContrastSetsResponse**](FindLogContrastSetsResponse.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
 
 
 ## GetErrorPatternIncrease

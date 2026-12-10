@@ -17,7 +17,7 @@ import (
 // checks if the UpdatePublicTokenRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &UpdatePublicTokenRequest{}
 
-// UpdatePublicTokenRequest RUM public token update request. Provide the full definition, including name, owner team, allowed URL prefixes, tags including an `env` tag, and team override fields. `collectClientIp` is optional and keeps its current value when omitted. The application type must match the existing token and the token value itself never changes.
+// UpdatePublicTokenRequest RUM public token update request. Provide the full definition, including name, owner team, allowed URL prefixes, tags including an `env` tag, and team override fields. `collectClientIp` and `envOverrideFields` are optional and keep their current value when omitted. The application type must match the existing token and the token value itself never changes.
 type UpdatePublicTokenRequest struct {
 	// Kebab-case name for the RUM public token.
 	Name string `json:"name"`
@@ -32,7 +32,9 @@ type UpdatePublicTokenRequest struct {
 	// Key/value tags to apply to the resource. Tag policies may require specific keys or values.
 	Tags []InputTag `json:"tags"`
 	// Array form.
-	TeamOverrideFields   []string `json:"teamOverrideFields"`
+	TeamOverrideFields []string `json:"teamOverrideFields"`
+	// Telemetry attribute names used to override the `env` tag of data sent with this token. The first attribute with a non-empty value wins; data without any keeps the token's `env` tag. Send null to clear existing override fields, or omit it on update to keep them.
+	EnvOverrideFields    []string `json:"envOverrideFields,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -239,6 +241,39 @@ func (o *UpdatePublicTokenRequest) SetTeamOverrideFields(v []string) {
 	o.TeamOverrideFields = v
 }
 
+// GetEnvOverrideFields returns the EnvOverrideFields field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdatePublicTokenRequest) GetEnvOverrideFields() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.EnvOverrideFields
+}
+
+// GetEnvOverrideFieldsOk returns a tuple with the EnvOverrideFields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdatePublicTokenRequest) GetEnvOverrideFieldsOk() ([]string, bool) {
+	if o == nil || IsNil(o.EnvOverrideFields) {
+		return nil, false
+	}
+	return o.EnvOverrideFields, true
+}
+
+// HasEnvOverrideFields returns a boolean if a field has been set.
+func (o *UpdatePublicTokenRequest) HasEnvOverrideFields() bool {
+	if o != nil && !IsNil(o.EnvOverrideFields) {
+		return true
+	}
+
+	return false
+}
+
+// SetEnvOverrideFields gets a reference to the given []string and assigns it to the EnvOverrideFields field.
+func (o *UpdatePublicTokenRequest) SetEnvOverrideFields(v []string) {
+	o.EnvOverrideFields = v
+}
+
 func (o UpdatePublicTokenRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -259,6 +294,9 @@ func (o UpdatePublicTokenRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["tags"] = o.Tags
 	if o.TeamOverrideFields != nil {
 		toSerialize["teamOverrideFields"] = o.TeamOverrideFields
+	}
+	if o.EnvOverrideFields != nil {
+		toSerialize["envOverrideFields"] = o.EnvOverrideFields
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -315,6 +353,7 @@ func (o *UpdatePublicTokenRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "collectClientIp")
 		delete(additionalProperties, "tags")
 		delete(additionalProperties, "teamOverrideFields")
+		delete(additionalProperties, "envOverrideFields")
 		o.AdditionalProperties = additionalProperties
 	}
 

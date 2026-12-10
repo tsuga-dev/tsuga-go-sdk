@@ -308,7 +308,7 @@ import (
 
 func main() {
 	id := "id_example" // string | Identifier of the ingestion API key to update. Use the `id` returned by ingestion API key list, get, or create responses.
-	updateIngestionApiKeyRequest := *openapiclient.NewUpdateIngestionApiKeyRequest("Name_example", "Owner_example", []openapiclient.InputTag{*openapiclient.NewInputTag("Key_example", "Value_example")}, []string{"TeamOverrideFields_example"}) // UpdateIngestionApiKeyRequest | Ingestion API key update request. Provide the full metadata definition, including name, owner team, tags, and team override fields.
+	updateIngestionApiKeyRequest := *openapiclient.NewUpdateIngestionApiKeyRequest("Name_example", "Owner_example", []openapiclient.InputTag{*openapiclient.NewInputTag("Key_example", "Value_example")}, []string{"TeamOverrideFields_example"}) // UpdateIngestionApiKeyRequest | Ingestion API key update request. Provide the full metadata definition, including name, owner team, tags, and team override fields. Env override fields are optional and keep their current value when omitted.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -338,7 +338,7 @@ Other parameters are passed through a pointer to a apiUpdateIngestionApiKeyReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **updateIngestionApiKeyRequest** | [**UpdateIngestionApiKeyRequest**](UpdateIngestionApiKeyRequest.md) | Ingestion API key update request. Provide the full metadata definition, including name, owner team, tags, and team override fields. | 
+ **updateIngestionApiKeyRequest** | [**UpdateIngestionApiKeyRequest**](UpdateIngestionApiKeyRequest.md) | Ingestion API key update request. Provide the full metadata definition, including name, owner team, tags, and team override fields. Env override fields are optional and keep their current value when omitted. | 
 
 ### Return type
 

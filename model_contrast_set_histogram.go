@@ -17,7 +17,7 @@ import (
 // checks if the ContrastSetHistogram type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ContrastSetHistogram{}
 
-// ContrastSetHistogram struct for ContrastSetHistogram
+// ContrastSetHistogram Counts of the samples of each group in shared bins, to compare the shapes of the two groups bin by bin.
 type ContrastSetHistogram struct {
 	// Bin edges, in the unit of the attribute. One more item than each count list. The bins go from the 2nd to the 98th percentile of both groups, so they do not hold all samples.
 	Bounds []float32 `json:"bounds"`

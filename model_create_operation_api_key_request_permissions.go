@@ -58,6 +58,8 @@ type CreateOperationApiKeyRequestPermissions struct {
 	Monitor *string `json:"monitor,omitempty"`
 	// Email domains whose users are allowed to join the organization.
 	AllowedDomains *string `json:"allowed-domains,omitempty"`
+	// SAML single sign-on configurations: the identity providers that members of the organization sign in through.
+	SamlConfig *string `json:"saml-config,omitempty"`
 	// Message queues of the catalog, inferred from telemetry.
 	Queue *string `json:"queue,omitempty"`
 	// Telemetry quality reports.
@@ -758,6 +760,38 @@ func (o *CreateOperationApiKeyRequestPermissions) HasAllowedDomains() bool {
 // SetAllowedDomains gets a reference to the given string and assigns it to the AllowedDomains field.
 func (o *CreateOperationApiKeyRequestPermissions) SetAllowedDomains(v string) {
 	o.AllowedDomains = &v
+}
+
+// GetSamlConfig returns the SamlConfig field value if set, zero value otherwise.
+func (o *CreateOperationApiKeyRequestPermissions) GetSamlConfig() string {
+	if o == nil || IsNil(o.SamlConfig) {
+		var ret string
+		return ret
+	}
+	return *o.SamlConfig
+}
+
+// GetSamlConfigOk returns a tuple with the SamlConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateOperationApiKeyRequestPermissions) GetSamlConfigOk() (*string, bool) {
+	if o == nil || IsNil(o.SamlConfig) {
+		return nil, false
+	}
+	return o.SamlConfig, true
+}
+
+// HasSamlConfig returns a boolean if a field has been set.
+func (o *CreateOperationApiKeyRequestPermissions) HasSamlConfig() bool {
+	if o != nil && !IsNil(o.SamlConfig) {
+		return true
+	}
+
+	return false
+}
+
+// SetSamlConfig gets a reference to the given string and assigns it to the SamlConfig field.
+func (o *CreateOperationApiKeyRequestPermissions) SetSamlConfig(v string) {
+	o.SamlConfig = &v
 }
 
 // GetQueue returns the Queue field value if set, zero value otherwise.
@@ -1470,6 +1504,9 @@ func (o CreateOperationApiKeyRequestPermissions) ToMap() (map[string]interface{}
 	if !IsNil(o.AllowedDomains) {
 		toSerialize["allowed-domains"] = o.AllowedDomains
 	}
+	if !IsNil(o.SamlConfig) {
+		toSerialize["saml-config"] = o.SamlConfig
+	}
 	if !IsNil(o.Queue) {
 		toSerialize["queue"] = o.Queue
 	}
@@ -1572,6 +1609,7 @@ func (o *CreateOperationApiKeyRequestPermissions) UnmarshalJSON(data []byte) (er
 		delete(additionalProperties, "span-route")
 		delete(additionalProperties, "monitor")
 		delete(additionalProperties, "allowed-domains")
+		delete(additionalProperties, "saml-config")
 		delete(additionalProperties, "queue")
 		delete(additionalProperties, "quality-report")
 		delete(additionalProperties, "billing")

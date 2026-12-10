@@ -644,7 +644,7 @@ type IngestionApiKeysAPIUpdateIngestionApiKeyRequest struct {
 	updateIngestionApiKeyRequest *UpdateIngestionApiKeyRequest
 }
 
-// Ingestion API key update request. Provide the full metadata definition, including name, owner team, tags, and team override fields.
+// Ingestion API key update request. Provide the full metadata definition, including name, owner team, tags, and team override fields. Env override fields are optional and keep their current value when omitted.
 func (r IngestionApiKeysAPIUpdateIngestionApiKeyRequest) UpdateIngestionApiKeyRequest(updateIngestionApiKeyRequest UpdateIngestionApiKeyRequest) IngestionApiKeysAPIUpdateIngestionApiKeyRequest {
 	r.updateIngestionApiKeyRequest = &updateIngestionApiKeyRequest
 	return r
