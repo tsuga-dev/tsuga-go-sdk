@@ -98,6 +98,8 @@ type CreateOperationApiKeyRequestPermissions struct {
 	Rum *string `json:"rum,omitempty"`
 	// User accounts of the organization.
 	User *string `json:"user,omitempty"`
+	// Organization role each user holds. `write` lets the key change it, and needs a key scoped to all teams.
+	UserPermissions *string `json:"user-permissions,omitempty"`
 	// Invitations for people who do not belong to the organization yet.
 	UserInvitation       *string `json:"user-invitation,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -1402,6 +1404,38 @@ func (o *CreateOperationApiKeyRequestPermissions) SetUser(v string) {
 	o.User = &v
 }
 
+// GetUserPermissions returns the UserPermissions field value if set, zero value otherwise.
+func (o *CreateOperationApiKeyRequestPermissions) GetUserPermissions() string {
+	if o == nil || IsNil(o.UserPermissions) {
+		var ret string
+		return ret
+	}
+	return *o.UserPermissions
+}
+
+// GetUserPermissionsOk returns a tuple with the UserPermissions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateOperationApiKeyRequestPermissions) GetUserPermissionsOk() (*string, bool) {
+	if o == nil || IsNil(o.UserPermissions) {
+		return nil, false
+	}
+	return o.UserPermissions, true
+}
+
+// HasUserPermissions returns a boolean if a field has been set.
+func (o *CreateOperationApiKeyRequestPermissions) HasUserPermissions() bool {
+	if o != nil && !IsNil(o.UserPermissions) {
+		return true
+	}
+
+	return false
+}
+
+// SetUserPermissions gets a reference to the given string and assigns it to the UserPermissions field.
+func (o *CreateOperationApiKeyRequestPermissions) SetUserPermissions(v string) {
+	o.UserPermissions = &v
+}
+
 // GetUserInvitation returns the UserInvitation field value if set, zero value otherwise.
 func (o *CreateOperationApiKeyRequestPermissions) GetUserInvitation() string {
 	if o == nil || IsNil(o.UserInvitation) {
@@ -1564,6 +1598,9 @@ func (o CreateOperationApiKeyRequestPermissions) ToMap() (map[string]interface{}
 	if !IsNil(o.User) {
 		toSerialize["user"] = o.User
 	}
+	if !IsNil(o.UserPermissions) {
+		toSerialize["user-permissions"] = o.UserPermissions
+	}
 	if !IsNil(o.UserInvitation) {
 		toSerialize["user-invitation"] = o.UserInvitation
 	}
@@ -1629,6 +1666,7 @@ func (o *CreateOperationApiKeyRequestPermissions) UnmarshalJSON(data []byte) (er
 		delete(additionalProperties, "traces")
 		delete(additionalProperties, "rum")
 		delete(additionalProperties, "user")
+		delete(additionalProperties, "user-permissions")
 		delete(additionalProperties, "user-invitation")
 		o.AdditionalProperties = additionalProperties
 	}

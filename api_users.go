@@ -21,6 +21,20 @@ import (
 type UsersAPI interface {
 
 	/*
+		BulkUpdateUserRoles Method for BulkUpdateUserRoles
+
+		Changes the organization role (global role) of several users at once, to one built-in or custom role. The caller needs write access on user permissions. The request is refused when it would leave the organization without a global admin. For the role a user holds in a team, use the team membership update. See [Members](/documentation/account-and-settings/members).
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@return UsersAPIBulkUpdateUserRolesRequest
+	*/
+	BulkUpdateUserRoles(ctx context.Context) UsersAPIBulkUpdateUserRolesRequest
+
+	// BulkUpdateUserRolesExecute executes the request
+	//  @return BulkUpdateUserRolesResponse
+	BulkUpdateUserRolesExecute(r UsersAPIBulkUpdateUserRolesRequest) (*BulkUpdateUserRolesResponse, *http.Response, error)
+
+	/*
 		GetUser Method for GetUser
 
 		Retrieves one user by ID.
@@ -52,6 +66,139 @@ type UsersAPI interface {
 
 // UsersAPIService UsersAPI service
 type UsersAPIService service
+
+type UsersAPIBulkUpdateUserRolesRequest struct {
+	ctx                        context.Context
+	ApiService                 UsersAPI
+	bulkUpdateUserRolesRequest *BulkUpdateUserRolesRequest
+}
+
+// Organization role update request. Provide the users and the role they all get.
+func (r UsersAPIBulkUpdateUserRolesRequest) BulkUpdateUserRolesRequest(bulkUpdateUserRolesRequest BulkUpdateUserRolesRequest) UsersAPIBulkUpdateUserRolesRequest {
+	r.bulkUpdateUserRolesRequest = &bulkUpdateUserRolesRequest
+	return r
+}
+
+func (r UsersAPIBulkUpdateUserRolesRequest) Execute() (*BulkUpdateUserRolesResponse, *http.Response, error) {
+	return r.ApiService.BulkUpdateUserRolesExecute(r)
+}
+
+/*
+BulkUpdateUserRoles Method for BulkUpdateUserRoles
+
+Changes the organization role (global role) of several users at once, to one built-in or custom role. The caller needs write access on user permissions. The request is refused when it would leave the organization without a global admin. For the role a user holds in a team, use the team membership update. See [Members](/documentation/account-and-settings/members).
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return UsersAPIBulkUpdateUserRolesRequest
+*/
+func (a *UsersAPIService) BulkUpdateUserRoles(ctx context.Context) UsersAPIBulkUpdateUserRolesRequest {
+	return UsersAPIBulkUpdateUserRolesRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return BulkUpdateUserRolesResponse
+func (a *UsersAPIService) BulkUpdateUserRolesExecute(r UsersAPIBulkUpdateUserRolesRequest) (*BulkUpdateUserRolesResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *BulkUpdateUserRolesResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UsersAPIService.BulkUpdateUserRoles")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/users/bulk-update-role"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.bulkUpdateUserRolesRequest == nil {
+		return localVarReturnValue, nil, reportError("bulkUpdateUserRolesRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.bulkUpdateUserRolesRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
+			var v ClientErrorEnvelope
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode >= 500 {
+			var v ServerErrorEnvelope
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type UsersAPIGetUserRequest struct {
 	ctx        context.Context

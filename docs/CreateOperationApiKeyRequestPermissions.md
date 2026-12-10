@@ -44,6 +44,7 @@ Name | Type | Description | Notes
 **Traces** | Pointer to **string** | Ingested spans, through search and aggregation endpoints. | [optional] 
 **Rum** | Pointer to **string** | Ingested RUM events, through search and aggregation endpoints. | [optional] 
 **User** | Pointer to **string** | User accounts of the organization. | [optional] 
+**UserPermissions** | Pointer to **string** | Organization role each user holds. &#x60;write&#x60; lets the key change it, and needs a key scoped to all teams. | [optional] 
 **UserInvitation** | Pointer to **string** | Invitations for people who do not belong to the organization yet. | [optional] 
 
 ## Methods
@@ -1064,6 +1065,31 @@ SetUser sets User field to given value.
 `func (o *CreateOperationApiKeyRequestPermissions) HasUser() bool`
 
 HasUser returns a boolean if a field has been set.
+
+### GetUserPermissions
+
+`func (o *CreateOperationApiKeyRequestPermissions) GetUserPermissions() string`
+
+GetUserPermissions returns the UserPermissions field if non-nil, zero value otherwise.
+
+### GetUserPermissionsOk
+
+`func (o *CreateOperationApiKeyRequestPermissions) GetUserPermissionsOk() (*string, bool)`
+
+GetUserPermissionsOk returns a tuple with the UserPermissions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUserPermissions
+
+`func (o *CreateOperationApiKeyRequestPermissions) SetUserPermissions(v string)`
+
+SetUserPermissions sets UserPermissions field to given value.
+
+### HasUserPermissions
+
+`func (o *CreateOperationApiKeyRequestPermissions) HasUserPermissions() bool`
+
+HasUserPermissions returns a boolean if a field has been set.
 
 ### GetUserInvitation
 

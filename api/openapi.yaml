@@ -8,7 +8,7 @@ info:
     \ and retrieve documentation or API-reference content. Public API requests authenticate\
     \ with Bearer tokens such as operation keys. See [API reference](/documentation/api)."
   title: Tsuga Public API
-  version: 20261210.34.0+97211ed
+  version: 20261210.48.0+df2bd26
 servers:
 - url: https://api.tsuga.com
 security:
@@ -15128,6 +15128,75 @@ paths:
               style: simple
       tags:
       - users
+  /v1/users/bulk-update-role:
+    put:
+      description: "Changes the organization role (global role) of several users at\
+        \ once, to one built-in or custom role. The caller needs write access on user\
+        \ permissions. The request is refused when it would leave the organization\
+        \ without a global admin. For the role a user holds in a team, use the team\
+        \ membership update. See [Members](/documentation/account-and-settings/members)."
+      operationId: bulkUpdateUserRoles
+      requestBody:
+        content:
+          application/json:
+            example:
+              selection:
+                type: ids
+                ids:
+                - user-123-abc
+                - user-456-def
+              role:
+                type: public_editor
+            schema:
+              $ref: "#/components/schemas/bulkUpdateUserRoles_request"
+        description: Organization role update request. Provide the users and the role
+          they all get.
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BulkUpdateUserRolesResponse"
+          description: Successful response
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientErrorEnvelope"
+          description: Client error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerErrorEnvelope"
+          description: Server error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+      tags:
+      - users
   /v1/widget-shares/{id}:
     get:
       description: "Resolves a widget share link, whose unfurl only shows an image,\
@@ -16096,6 +16165,7 @@ components:
             traces: read
             rum: read
             user: read
+            user-permissions: read
             user-invitation: read
           keyLastCharacters: keyLastCharacters
           expiresAt: expiresAt
@@ -16163,6 +16233,7 @@ components:
           traces: read
           rum: read
           user: read
+          user-permissions: read
           user-invitation: read
         keyLastCharacters: keyLastCharacters
         expiresAt: expiresAt
@@ -16274,6 +16345,7 @@ components:
             traces: read
             rum: read
             user: read
+            user-permissions: read
             user-invitation: read
           keyLastCharacters: keyLastCharacters
           expiresAt: expiresAt
@@ -16327,6 +16399,7 @@ components:
             traces: read
             rum: read
             user: read
+            user-permissions: read
             user-invitation: read
           keyLastCharacters: keyLastCharacters
           expiresAt: expiresAt
@@ -16402,6 +16475,7 @@ components:
             traces: read
             rum: read
             user: read
+            user-permissions: read
             user-invitation: read
           keyLastCharacters: keyLastCharacters
           expiresAt: expiresAt
@@ -16494,6 +16568,7 @@ components:
             traces: read
             rum: read
             user: read
+            user-permissions: read
             user-invitation: read
           keyLastCharacters: keyLastCharacters
           expiresAt: expiresAt
@@ -26967,6 +27042,20 @@ components:
       required:
       - data
       - requestId
+    BulkUpdateUserRolesResponse:
+      example:
+        requestId: requestId
+        data: {}
+      properties:
+        requestId:
+          description: Identifier used to trace the lifecycle of this API request
+          type: string
+        data:
+          properties: {}
+          type: object
+      required:
+      - data
+      - requestId
     WidgetShare:
       description: "A widget share link created from Analytics or a dashboard widget,\
         \ with the query it renders. See [Share links](/documentation/visualize/analytics/index#share-links)."
@@ -35423,6 +35512,7 @@ components:
           traces: read
           rum: read
           user: read
+          user-permissions: read
           user-invitation: read
         keyLastCharacters: keyLastCharacters
         expiresAt: expiresAt
@@ -36365,6 +36455,30 @@ components:
       - name
       - nodeType
       - serviceType
+    InputUsersSelectionIds:
+      properties:
+        type:
+          description: Selects the users listed in `ids`.
+          enum:
+          - ids
+          type: string
+        ids:
+          description: Users to select. The request changes no role when one of them
+            does not exist.
+          items:
+            description: Identifier of a user. Use the `id` returned by list users
+              responses.
+            maxLength: 250
+            minLength: 1
+            type: string
+          maxItems: 500
+          minItems: 1
+          type: array
+          uniqueItems: true
+          default: null
+      required:
+      - ids
+      - type
     OngoingMonitorAlert:
       description: "Monitor alert that is currently open. The embedded monitor carries\
         \ the queries, formula and group-by that produced it, so a caller can replay\
@@ -39051,6 +39165,7 @@ components:
         traces: read
         rum: read
         user: read
+        user-permissions: read
         user-invitation: read
       properties:
         investigations:
@@ -39297,6 +39412,13 @@ components:
           type: string
         user:
           description: User accounts of the organization.
+          enum:
+          - read
+          - write
+          type: string
+        user-permissions:
+          description: "Organization role each user holds. `write` lets the key change\
+            \ it, and needs a key scoped to all teams."
           enum:
           - read
           - write
@@ -44487,6 +44609,19 @@ components:
       required:
       - baselineGroup
       - targetGroup
+    bulkUpdateUserRoles_request:
+      description: Organization role update request. Provide the users and the role
+        they all get.
+      properties:
+        selection:
+          allOf:
+          - $ref: "#/components/schemas/InputUsersSelectionIds"
+          description: "Users whose organization role changes, discriminated on `type`."
+        role:
+          $ref: "#/components/schemas/inviteUsers_request_inner_userRole"
+      required:
+      - role
+      - selection
     InputProcessor_anyOf_params:
       description: "Map processor configuration. The `subtype` discriminator selects\
         \ whether existing attributes are copied or moved to new names, or used to\

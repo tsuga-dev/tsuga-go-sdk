@@ -78,6 +78,8 @@ docs/BulkRemoveUsersFromTeamRequest.md
 docs/BulkRemoveUsersFromTeamResponse.md
 docs/BulkRemoveUsersFromTeamResponseData.md
 docs/BulkRemoveUsersFromTeamResponseDataResultsInner.md
+docs/BulkUpdateUserRolesRequest.md
+docs/BulkUpdateUserRolesResponse.md
 docs/BurnRateAlert.md
 docs/CancelDataDeletionRequestResponse.md
 docs/CategoricalContrastSet.md
@@ -587,6 +589,7 @@ docs/InputTimelineSection.md
 docs/InputTsugaAssetTagPolicy.md
 docs/InputUserRoleBuiltIn.md
 docs/InputUserRoleCustom.md
+docs/InputUsersSelectionIds.md
 docs/InputV2TimeRange.md
 docs/InputWebhookAuthenticationBasic.md
 docs/InputWebhookAuthenticationBearer.md
@@ -1156,6 +1159,8 @@ model_bulk_remove_users_from_team_request.go
 model_bulk_remove_users_from_team_response.go
 model_bulk_remove_users_from_team_response_data.go
 model_bulk_remove_users_from_team_response_data_results_inner.go
+model_bulk_update_user_roles_request.go
+model_bulk_update_user_roles_response.go
 model_burn_rate_alert.go
 model_cancel_data_deletion_request_response.go
 model_categorical_contrast_set.go
@@ -1655,6 +1660,7 @@ model_input_timeline_section.go
 model_input_tsuga_asset_tag_policy.go
 model_input_user_role_built_in.go
 model_input_user_role_custom.go
+model_input_users_selection_ids.go
 model_input_v2_time_range.go
 model_input_webhook_authentication_basic.go
 model_input_webhook_authentication_bearer.go

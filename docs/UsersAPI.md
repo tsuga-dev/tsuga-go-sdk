@@ -4,9 +4,76 @@ All URIs are relative to *https://api.tsuga.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**BulkUpdateUserRoles**](UsersAPI.md#BulkUpdateUserRoles) | **Put** /v1/users/bulk-update-role | 
 [**GetUser**](UsersAPI.md#GetUser) | **Get** /v1/users/{id} | 
 [**ListUsers**](UsersAPI.md#ListUsers) | **Get** /v1/users | 
 
+
+
+## BulkUpdateUserRoles
+
+> BulkUpdateUserRolesResponse BulkUpdateUserRoles(ctx).BulkUpdateUserRolesRequest(bulkUpdateUserRolesRequest).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/tsuga-dev/tsuga-go-sdk"
+)
+
+func main() {
+	bulkUpdateUserRolesRequest := *openapiclient.NewBulkUpdateUserRolesRequest(*openapiclient.NewInputUsersSelectionIds("Type_example", []string{"Ids_example"}), openapiclient.inviteUsers_request_inner_userRole{InputUserRoleBuiltIn: openapiclient.NewInputUserRoleBuiltIn("Type_example")}) // BulkUpdateUserRolesRequest | Organization role update request. Provide the users and the role they all get.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.UsersAPI.BulkUpdateUserRoles(context.Background()).BulkUpdateUserRolesRequest(bulkUpdateUserRolesRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.BulkUpdateUserRoles``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BulkUpdateUserRoles`: BulkUpdateUserRolesResponse
+	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.BulkUpdateUserRoles`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBulkUpdateUserRolesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **bulkUpdateUserRolesRequest** | [**BulkUpdateUserRolesRequest**](BulkUpdateUserRolesRequest.md) | Organization role update request. Provide the users and the role they all get. | 
+
+### Return type
+
+[**BulkUpdateUserRolesResponse**](BulkUpdateUserRolesResponse.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
 
 
 ## GetUser
