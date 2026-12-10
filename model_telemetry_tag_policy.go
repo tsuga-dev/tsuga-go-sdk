@@ -22,7 +22,7 @@ var _ MappedNullable = &TelemetryTagPolicy{}
 type TelemetryTagPolicy struct {
 	// Policy applies to telemetry data points during ingestion or evaluation.
 	Type string `json:"type"`
-	// Telemetry signals covered by the policy. An empty array means logs, metrics, and traces.
+	// Telemetry signals covered by the policy. An empty array means logs, metrics, traces, and RUM events.
 	AssetTypes []string `json:"assetTypes"`
 	// When true, Tsuga annotates non-compliant telemetry with tag policy warnings instead of only measuring violations.
 	ShouldInsertWarning bool `json:"shouldInsertWarning"`
