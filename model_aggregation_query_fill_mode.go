@@ -14,38 +14,38 @@ import (
 	"fmt"
 )
 
-// checks if the MonitorAggregationQueryFillMode type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &MonitorAggregationQueryFillMode{}
+// checks if the AggregationQueryFillMode type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &AggregationQueryFillMode{}
 
-// MonitorAggregationQueryFillMode How missing aggregation points should be filled.
-type MonitorAggregationQueryFillMode struct {
+// AggregationQueryFillMode How missing aggregation points should be filled.
+type AggregationQueryFillMode struct {
 	// `zero` fills missing points with zero. `null` keeps missing points null.
 	Type                 string `json:"type"`
 	AdditionalProperties map[string]interface{}
 }
 
-type _MonitorAggregationQueryFillMode MonitorAggregationQueryFillMode
+type _AggregationQueryFillMode AggregationQueryFillMode
 
-// NewMonitorAggregationQueryFillMode instantiates a new MonitorAggregationQueryFillMode object
+// NewAggregationQueryFillMode instantiates a new AggregationQueryFillMode object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMonitorAggregationQueryFillMode(type_ string) *MonitorAggregationQueryFillMode {
-	this := MonitorAggregationQueryFillMode{}
+func NewAggregationQueryFillMode(type_ string) *AggregationQueryFillMode {
+	this := AggregationQueryFillMode{}
 	this.Type = type_
 	return &this
 }
 
-// NewMonitorAggregationQueryFillModeWithDefaults instantiates a new MonitorAggregationQueryFillMode object
+// NewAggregationQueryFillModeWithDefaults instantiates a new AggregationQueryFillMode object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewMonitorAggregationQueryFillModeWithDefaults() *MonitorAggregationQueryFillMode {
-	this := MonitorAggregationQueryFillMode{}
+func NewAggregationQueryFillModeWithDefaults() *AggregationQueryFillMode {
+	this := AggregationQueryFillMode{}
 	return &this
 }
 
 // GetType returns the Type field value
-func (o *MonitorAggregationQueryFillMode) GetType() string {
+func (o *AggregationQueryFillMode) GetType() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -56,7 +56,7 @@ func (o *MonitorAggregationQueryFillMode) GetType() string {
 
 // GetTypeOk returns a tuple with the Type field value
 // and a boolean to check if the value has been set.
-func (o *MonitorAggregationQueryFillMode) GetTypeOk() (*string, bool) {
+func (o *AggregationQueryFillMode) GetTypeOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -64,11 +64,11 @@ func (o *MonitorAggregationQueryFillMode) GetTypeOk() (*string, bool) {
 }
 
 // SetType sets field value
-func (o *MonitorAggregationQueryFillMode) SetType(v string) {
+func (o *AggregationQueryFillMode) SetType(v string) {
 	o.Type = v
 }
 
-func (o MonitorAggregationQueryFillMode) MarshalJSON() ([]byte, error) {
+func (o AggregationQueryFillMode) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -76,7 +76,7 @@ func (o MonitorAggregationQueryFillMode) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o MonitorAggregationQueryFillMode) ToMap() (map[string]interface{}, error) {
+func (o AggregationQueryFillMode) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["type"] = o.Type
 
@@ -87,7 +87,7 @@ func (o MonitorAggregationQueryFillMode) ToMap() (map[string]interface{}, error)
 	return toSerialize, nil
 }
 
-func (o *MonitorAggregationQueryFillMode) UnmarshalJSON(data []byte) (err error) {
+func (o *AggregationQueryFillMode) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -109,15 +109,15 @@ func (o *MonitorAggregationQueryFillMode) UnmarshalJSON(data []byte) (err error)
 		}
 	}
 
-	varMonitorAggregationQueryFillMode := _MonitorAggregationQueryFillMode{}
+	varAggregationQueryFillMode := _AggregationQueryFillMode{}
 
-	err = json.Unmarshal(data, &varMonitorAggregationQueryFillMode)
+	err = json.Unmarshal(data, &varAggregationQueryFillMode)
 
 	if err != nil {
 		return err
 	}
 
-	*o = MonitorAggregationQueryFillMode(varMonitorAggregationQueryFillMode)
+	*o = AggregationQueryFillMode(varAggregationQueryFillMode)
 
 	additionalProperties := make(map[string]interface{})
 
@@ -129,38 +129,38 @@ func (o *MonitorAggregationQueryFillMode) UnmarshalJSON(data []byte) (err error)
 	return err
 }
 
-type NullableMonitorAggregationQueryFillMode struct {
-	value *MonitorAggregationQueryFillMode
+type NullableAggregationQueryFillMode struct {
+	value *AggregationQueryFillMode
 	isSet bool
 }
 
-func (v NullableMonitorAggregationQueryFillMode) Get() *MonitorAggregationQueryFillMode {
+func (v NullableAggregationQueryFillMode) Get() *AggregationQueryFillMode {
 	return v.value
 }
 
-func (v *NullableMonitorAggregationQueryFillMode) Set(val *MonitorAggregationQueryFillMode) {
+func (v *NullableAggregationQueryFillMode) Set(val *AggregationQueryFillMode) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableMonitorAggregationQueryFillMode) IsSet() bool {
+func (v NullableAggregationQueryFillMode) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableMonitorAggregationQueryFillMode) Unset() {
+func (v *NullableAggregationQueryFillMode) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableMonitorAggregationQueryFillMode(val *MonitorAggregationQueryFillMode) *NullableMonitorAggregationQueryFillMode {
-	return &NullableMonitorAggregationQueryFillMode{value: val, isSet: true}
+func NewNullableAggregationQueryFillMode(val *AggregationQueryFillMode) *NullableAggregationQueryFillMode {
+	return &NullableAggregationQueryFillMode{value: val, isSet: true}
 }
 
-func (v NullableMonitorAggregationQueryFillMode) MarshalJSON() ([]byte, error) {
+func (v NullableAggregationQueryFillMode) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableMonitorAggregationQueryFillMode) UnmarshalJSON(src []byte) error {
+func (v *NullableAggregationQueryFillMode) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

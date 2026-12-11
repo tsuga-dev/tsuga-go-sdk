@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Mode** | [**MonitorAggregationQueryFillMode**](MonitorAggregationQueryFillMode.md) |  | 
+**Mode** | [**AggregationQueryFillMode**](AggregationQueryFillMode.md) |  | 
 
 ## Methods
 
 ### NewInputMonitorAggregationQueryFill
 
-`func NewInputMonitorAggregationQueryFill(mode MonitorAggregationQueryFillMode, ) *InputMonitorAggregationQueryFill`
+`func NewInputMonitorAggregationQueryFill(mode AggregationQueryFillMode, ) *InputMonitorAggregationQueryFill`
 
 NewInputMonitorAggregationQueryFill instantiates a new InputMonitorAggregationQueryFill object
 This constructor will assign default values to properties that have it defined,
@@ -27,20 +27,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetMode
 
-`func (o *InputMonitorAggregationQueryFill) GetMode() MonitorAggregationQueryFillMode`
+`func (o *InputMonitorAggregationQueryFill) GetMode() AggregationQueryFillMode`
 
 GetMode returns the Mode field if non-nil, zero value otherwise.
 
 ### GetModeOk
 
-`func (o *InputMonitorAggregationQueryFill) GetModeOk() (*MonitorAggregationQueryFillMode, bool)`
+`func (o *InputMonitorAggregationQueryFill) GetModeOk() (*AggregationQueryFillMode, bool)`
 
 GetModeOk returns a tuple with the Mode field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMode
 
-`func (o *InputMonitorAggregationQueryFill) SetMode(v MonitorAggregationQueryFillMode)`
+`func (o *InputMonitorAggregationQueryFill) SetMode(v AggregationQueryFillMode)`
 
 SetMode sets Mode field to given value.
 

@@ -19,7 +19,7 @@ var _ MappedNullable = &InputMonitorAggregationQueryFill{}
 
 // InputMonitorAggregationQueryFill Missing-point fill behavior for aggregation results. Optional; when omitted, threshold monitors fill missing points with zero and anomaly monitors keep them null.
 type InputMonitorAggregationQueryFill struct {
-	Mode                 MonitorAggregationQueryFillMode `json:"mode"`
+	Mode                 AggregationQueryFillMode `json:"mode"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -29,7 +29,7 @@ type _InputMonitorAggregationQueryFill InputMonitorAggregationQueryFill
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInputMonitorAggregationQueryFill(mode MonitorAggregationQueryFillMode) *InputMonitorAggregationQueryFill {
+func NewInputMonitorAggregationQueryFill(mode AggregationQueryFillMode) *InputMonitorAggregationQueryFill {
 	this := InputMonitorAggregationQueryFill{}
 	this.Mode = mode
 	return &this
@@ -44,9 +44,9 @@ func NewInputMonitorAggregationQueryFillWithDefaults() *InputMonitorAggregationQ
 }
 
 // GetMode returns the Mode field value
-func (o *InputMonitorAggregationQueryFill) GetMode() MonitorAggregationQueryFillMode {
+func (o *InputMonitorAggregationQueryFill) GetMode() AggregationQueryFillMode {
 	if o == nil {
-		var ret MonitorAggregationQueryFillMode
+		var ret AggregationQueryFillMode
 		return ret
 	}
 
@@ -55,7 +55,7 @@ func (o *InputMonitorAggregationQueryFill) GetMode() MonitorAggregationQueryFill
 
 // GetModeOk returns a tuple with the Mode field value
 // and a boolean to check if the value has been set.
-func (o *InputMonitorAggregationQueryFill) GetModeOk() (*MonitorAggregationQueryFillMode, bool) {
+func (o *InputMonitorAggregationQueryFill) GetModeOk() (*AggregationQueryFillMode, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -63,7 +63,7 @@ func (o *InputMonitorAggregationQueryFill) GetModeOk() (*MonitorAggregationQuery
 }
 
 // SetMode sets field value
-func (o *InputMonitorAggregationQueryFill) SetMode(v MonitorAggregationQueryFillMode) {
+func (o *InputMonitorAggregationQueryFill) SetMode(v AggregationQueryFillMode) {
 	o.Mode = v
 }
 

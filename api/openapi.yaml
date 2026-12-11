@@ -8,7 +8,7 @@ info:
     \ and retrieve documentation or API-reference content. Public API requests authenticate\
     \ with Bearer tokens such as operation keys. See [API reference](/documentation/api)."
   title: Tsuga Public API
-  version: 20261210.48.0+df2bd26
+  version: 20261211.26.0+4b99c6a
 servers:
 - url: https://api.tsuga.com
 security:
@@ -47,6 +47,9 @@ tags:
     \ content. Use these endpoints to power in-product help and documentation search.\
     \ See [Documentation](/documentation)."
   name: docs
+- description: "Operations for explaining why a chart spiked, dropped or changed shape,\
+    \ across logs, metrics and traces. See [Explain](/documentation/visualize/explain)."
+  name: explain
 - description: Operations for submitting feedback about Tsuga tools and APIs for Tsuga
     review.
   name: feedback
@@ -4497,6 +4500,93 @@ paths:
               style: simple
       tags:
       - feedback
+  /v1/explain/timeseries:
+    post:
+      description: "Explains a chart spike, drop or changing curve by finding the\
+        \ attribute values whose share follows its shape, across logs, metrics or\
+        \ traces. Returns ranked findings, escaped follow-up filters and numeric curves\
+        \ on a shared time axis. Preserve the chart queries, formula, bucket size\
+        \ and group filters, and include time around the change. To compare failing\
+        \ versus healthy events or before versus after a deployment, use contrast\
+        \ sets instead. Scores are investigation leads, not proof of root cause. See\
+        \ [Explain](/documentation/visualize/explain)."
+      operationId: explainTimeseries
+      parameters:
+      - description: Telemetry cluster to target. Required when the organization has
+          multiple clusters; omit only for single-cluster organizations.
+        explode: true
+        in: query
+        name: clusterId
+        required: false
+        schema:
+          maxLength: 250
+          minLength: 1
+          type: string
+        style: form
+      requestBody:
+        content:
+          application/json:
+            example:
+              timeRange:
+                from: 1704067200000
+                to: 1704068100000
+              dataSource: logs
+              queries:
+              - aggregate:
+                  type: count
+                filter: context.service.name:checkout level:ERROR
+              aggregationWindow: 1m
+            schema:
+              $ref: "#/components/schemas/explainTimeseries_request"
+        description: "Chart query to explain, with a surrounding time range in milliseconds.\
+          \ Pin any selected chart group in the query filters. Send clusterId as a\
+          \ query parameter."
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExplainTimeseriesResponse"
+          description: Successful response
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientErrorEnvelope"
+          description: Client error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerErrorEnvelope"
+          description: Server error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+      tags:
+      - explain
   /v1/interesting-fields:
     post:
       description: "Ranks the log, trace and metric fields most used for a scope,\
@@ -19362,6 +19452,107 @@ components:
           type: string
         data:
           $ref: "#/components/schemas/Feedback"
+      required:
+      - data
+      - requestId
+    ExplainTimeseriesResponse:
+      example:
+        requestId: requestId
+        data:
+          status: complete
+          partialReason: deadline
+          clusterId: clusterId
+          dataSource: logs
+          timeRange:
+            from: 0
+            to: 6
+          queries:
+          - aggregate:
+              type: count
+              field: field
+            functions:
+            - type: per-second
+            - type: per-second
+            fill:
+              mode:
+                type: zero
+            timeAggregate: avg
+            metricKind: gauge
+            filter: filter
+          - aggregate:
+              type: count
+              field: field
+            functions:
+            - type: per-second
+            - type: per-second
+            fill:
+              mode:
+                type: zero
+            timeAggregate: avg
+            metricKind: gauge
+            filter: filter
+          formula: formula
+          aggregationWindow: aggregationWindow
+          timestamps:
+          - 1
+          - 1
+          target:
+          - 5.962133916683182
+          - 5.962133916683182
+          findings:
+          - key: key
+            value: value
+            valueType: string
+            filter: filter
+            values:
+            - 5.637376656633329
+            - 5.637376656633329
+            score: 2.3021358869347655
+          - key: key
+            value: value
+            valueType: string
+            filter: filter
+            values:
+            - 5.637376656633329
+            - 5.637376656633329
+            score: 2.3021358869347655
+          coverage:
+            candidateAttributeCount: 7.061401241503109
+            analyzedAttributeCount: 9.301444243932576
+            failedAttributeCount: 3.616076749251911
+            skippedAttributeCount: 2.027123023002322
+          otherValues:
+          - key: key
+            value: value
+            valueType: string
+            filter: filter
+            values:
+            - 4.145608029883936
+            - 4.145608029883936
+          - key: key
+            value: value
+            valueType: string
+            filter: filter
+            values:
+            - 4.145608029883936
+            - 4.145608029883936
+          seasonality:
+            type: complete
+            matchingPeriods:
+            - one_hour
+            - one_hour
+            oneHour:
+            - 7.386281948385884
+            - 7.386281948385884
+            oneDay:
+            - 1.2315135367772556
+            - 1.2315135367772556
+      properties:
+        requestId:
+          description: Identifier used to trace the lifecycle of this API request
+          type: string
+        data:
+          $ref: "#/components/schemas/ExplainTimeseriesResponse_data"
       required:
       - data
       - requestId
@@ -37056,6 +37247,62 @@ components:
       errorMessage:
         discriminator: "value of tag \"type\" must be one of: per-second, per-minute,\
           \ per-hour, rate, increase, log, power, sqrt, last, time-offset, cumsum"
+    AggregationQuery:
+      example:
+        aggregate:
+          type: count
+          field: field
+        functions:
+        - type: per-second
+        - type: per-second
+        fill:
+          mode:
+            type: zero
+        timeAggregate: avg
+        metricKind: gauge
+        filter: filter
+      properties:
+        aggregate:
+          $ref: "#/components/schemas/Aggregate"
+        functions:
+          description: Post-processing functions applied to aggregation results
+          items:
+            $ref: "#/components/schemas/Function"
+          type: array
+          default: null
+        fill:
+          $ref: "#/components/schemas/AggregationQuery_fill"
+        timeAggregate:
+          description: "Per-series rollup applied within each time bucket before the\
+            \ cross-series aggregate. Use it on metric queries when `aggregate.type`\
+            \ is `sum` and no `rate`, `increase`, or `last` function is present. When\
+            \ omitted, Tsuga derives the rollup from the metric type."
+          enum:
+          - avg
+          - sum
+          - min
+          - max
+          - last
+          type: string
+        metricKind:
+          description: "Variant of the metric in `aggregate.field` to query, for metric\
+            \ names reported under several kinds (for instance both cumulative and\
+            \ delta). When omitted, Tsuga picks one variant by type and temporality\
+            \ precedence."
+          enum:
+          - gauge
+          - cumulative-counter
+          - delta-counter
+          - cumulative-histogram
+          - delta-histogram
+          - summary
+          type: string
+        filter:
+          description: Filter to apply to the aggregation
+          type: string
+      required:
+      - aggregate
+      title: AggregationQuery
     MonitorAggregationQuery:
       description: Single aggregation query evaluated by a monitor or SLO.
       example:
@@ -37081,7 +37328,7 @@ components:
           type: array
           default: null
         fill:
-          $ref: "#/components/schemas/MonitorAggregationQuery_fill"
+          $ref: "#/components/schemas/AggregationQuery_fill"
         timeAggregate:
           description: "Per-series rollup applied within each time bucket before the\
             \ cross-series aggregate. Use it on metric queries when `aggregate.type`\
@@ -37429,49 +37676,6 @@ components:
       - color
       - from
       title: GaugeColorThreshold
-    AggregationQuery:
-      properties:
-        aggregate:
-          $ref: "#/components/schemas/Aggregate"
-        functions:
-          description: Post-processing functions applied to aggregation results
-          items:
-            $ref: "#/components/schemas/Function"
-          type: array
-          default: null
-        fill:
-          $ref: "#/components/schemas/MonitorAggregationQuery_fill"
-        timeAggregate:
-          description: "Per-series rollup applied within each time bucket before the\
-            \ cross-series aggregate. Use it on metric queries when `aggregate.type`\
-            \ is `sum` and no `rate`, `increase`, or `last` function is present. When\
-            \ omitted, Tsuga derives the rollup from the metric type."
-          enum:
-          - avg
-          - sum
-          - min
-          - max
-          - last
-          type: string
-        metricKind:
-          description: "Variant of the metric in `aggregate.field` to query, for metric\
-            \ names reported under several kinds (for instance both cumulative and\
-            \ delta). When omitted, Tsuga picks one variant by type and temporality\
-            \ precedence."
-          enum:
-          - gauge
-          - cumulative-counter
-          - delta-counter
-          - cumulative-histogram
-          - delta-histogram
-          - summary
-          type: string
-        filter:
-          description: Filter to apply to the aggregation
-          type: string
-      required:
-      - aggregate
-      title: AggregationQuery
     AggregationGroupBy:
       example:
         fields:
@@ -37847,7 +38051,7 @@ components:
           type: array
           default: null
         fill:
-          $ref: "#/components/schemas/MonitorAggregationQuery_fill"
+          $ref: "#/components/schemas/AggregationQuery_fill"
         timeAggregate:
           description: "Per-series rollup applied within each time bucket before the\
             \ cross-series aggregate. Use it on metric queries when `aggregate.type`\
@@ -38593,30 +38797,6 @@ components:
       - id
       - visualization
       title: InputGraph
-    InputTimeRange:
-      description: Inclusive time range for telemetry queries. Use Unix timestamps
-        in seconds unless the field description says milliseconds.
-      properties:
-        from:
-          description: Start of the query window as a Unix timestamp in seconds
-          format: int64
-          maximum: 4927737600
-          minimum: 1456444800
-          type: integer
-          errorMessage:
-            maximum: must be a Unix timestamp in seconds
-        to:
-          description: End of the query window as a Unix timestamp in seconds
-          format: int64
-          maximum: 4927737600
-          minimum: 1456444800
-          type: integer
-          errorMessage:
-            maximum: must be a Unix timestamp in seconds
-      required:
-      - from
-      - to
-      title: InputTimeRange
     InputV2TimeRange:
       description: Inclusive time range for telemetry queries using Unix timestamps
         in milliseconds.
@@ -38643,6 +38823,30 @@ components:
       - from
       - to
       title: InputV2TimeRange
+    InputTimeRange:
+      description: Inclusive time range for telemetry queries. Use Unix timestamps
+        in seconds unless the field description says milliseconds.
+      properties:
+        from:
+          description: Start of the query window as a Unix timestamp in seconds
+          format: int64
+          maximum: 4927737600
+          minimum: 1456444800
+          type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
+        to:
+          description: End of the query window as a Unix timestamp in seconds
+          format: int64
+          maximum: 4927737600
+          minimum: 1456444800
+          type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
+      required:
+      - from
+      - to
+      title: InputTimeRange
     queryOngoingAlerts_request_filters_owners:
       description: "Restrict results to alerts whose monitor, or whose SLO for an\
         \ SLO alert, is owned by any of these team IDs"
@@ -41068,6 +41272,71 @@ components:
           type: string
       required:
       - content
+    explainTimeseries_request:
+      description: "Chart query to explain, with a surrounding time range in milliseconds.\
+        \ Pin any selected chart group in the query filters. Send clusterId as a query\
+        \ parameter."
+      properties:
+        timeRange:
+          $ref: "#/components/schemas/InputV2TimeRange"
+        queries:
+          description: "Aggregations that may be combined together in the same query.\
+            \ Each item is referenced from `formula` as q1, q2, and so on, in submission\
+            \ order. For dataSource \"metrics\", each aggregate's `field` is the metric\
+            \ name, not an attribute; to count distinct values of an attribute use\
+            \ unique-count with field \"<metricName>.context.<attribute>\" (e.g. \"\
+            system.cpu.utilization.context.host.name\")."
+          items:
+            $ref: "#/components/schemas/InputAggregationQuery"
+          maxItems: 15
+          minItems: 1
+          type: array
+          default: null
+        dataSource:
+          description: "Telemetry source queried by this aggregation: `logs`, `metrics`,\
+            \ or `traces`."
+          enum:
+          - logs
+          - metrics
+          - traces
+          type: string
+        formula:
+          description: "Formula referencing query outputs, such as `q1 + q2`, to compute\
+            \ derived results. Defaults to `q1`. Formulas may reference only submitted\
+            \ queries (`q1` through `qN`); undefined query references return 400.\
+            \ Only `+`, `-`, `*`, `/` and parentheses over query references and numbers\
+            \ are supported, with no functions such as `max()`."
+          format: tsuga-formula
+          maxLength: 250
+          minLength: 0
+          type: string
+          errorMessage:
+            format: "Must be a simple mathematical formula, and all variables in it\
+              \ should refer to queries (q1, q2, etc.). The formula you provided is\
+              \ invalid: ${0}"
+        aggregationWindow:
+          description: "Time bucket size, such as 10s, 1m or 1h. Choose a window that\
+            \ produces at most 1000 buckets."
+          maxLength: 250
+          pattern: "^0*[1-9]\\d*[smhdw]$"
+          type: string
+          errorMessage:
+            pattern: "must be a positive whole number followed by s, m, h, d or w,\
+              \ such as \"10s\", \"1m\" or \"1h\"."
+        includeOtherValues:
+          description: Include comparison curves for other returned values of each
+            finding attribute. Defaults to false.
+          type: boolean
+        includeSeasonality:
+          description: Also compare with the same query one hour and one day earlier.
+            Defaults to false. A comparison failure does not discard the attribute
+            findings.
+          type: boolean
+      required:
+      - aggregationWindow
+      - dataSource
+      - queries
+      - timeRange
     getInterestingFields_request_scope_inner:
       properties:
         key:
@@ -45975,6 +46244,399 @@ components:
       required:
       - id
       - name
+    ExplainTimeseriesResponse_data_timeRange:
+      description: "Analyzed time window, resolved to absolute bounds."
+      example:
+        from: 0
+        to: 6
+      properties:
+        from:
+          description: Start of the analyzed window as a Unix timestamp in milliseconds.
+          type: integer
+        to:
+          description: End of the analyzed window as a Unix timestamp in milliseconds.
+          type: integer
+      required:
+      - from
+      - to
+    ExplainTimeseriesResponse_data_findings_inner:
+      example:
+        key: key
+        value: value
+        valueType: string
+        filter: filter
+        values:
+        - 5.637376656633329
+        - 5.637376656633329
+        score: 2.3021358869347655
+      properties:
+        key:
+          description: "Attribute dot-path, such as `context.service.version`."
+          type: string
+        value:
+          description: "Exact attribute value, represented as text even for numbers."
+          type: string
+        valueType:
+          description: Whether the attribute holds this value as a string or as a
+            number.
+          enum:
+          - string
+          - number
+          type: string
+        filter:
+          description: Escaped TQL equality predicate for this attribute and value.
+            AND it with each original query filter to investigate the finding within
+            the same scope.
+          type: string
+        values:
+          description: Aggregated values aligned index by index with `timestamps`.
+            A missing or non-finite value is null. Values use the unit of the query
+            or formula.
+          items:
+            nullable: true
+            type: number
+          type: array
+          default: null
+        score:
+          description: Algorithm confidence score used to rank how the attribute value
+            follows the curve shape. Higher is stronger. This is neither a probability
+            of causation nor a percentage of the change explained.
+          type: number
+      required:
+      - filter
+      - key
+      - score
+      - value
+      - valueType
+      - values
+    ExplainTimeseriesResponse_data_coverage:
+      description: Scope of the attribute analysis. Counts that are unknown after
+        an interruption are omitted.
+      example:
+        candidateAttributeCount: 7.061401241503109
+        analyzedAttributeCount: 9.301444243932576
+        failedAttributeCount: 3.616076749251911
+        skippedAttributeCount: 2.027123023002322
+      properties:
+        candidateAttributeCount:
+          description: Candidate count reported when the target curve arrived.
+          type: number
+        analyzedAttributeCount:
+          description: Number of attribute result frames received.
+          type: number
+        failedAttributeCount:
+          description: Attributes whose queries failed. Unknown until the terminal
+            event arrives.
+          type: number
+        skippedAttributeCount:
+          description: Candidates excluded by the analysis candidate limit. Unknown
+            until the terminal event arrives.
+          type: number
+      required:
+      - analyzedAttributeCount
+    ExplainTimeseriesResponse_data_otherValues_inner:
+      example:
+        key: key
+        value: value
+        valueType: string
+        filter: filter
+        values:
+        - 4.145608029883936
+        - 4.145608029883936
+      properties:
+        key:
+          description: "Attribute dot-path, such as `context.service.version`."
+          type: string
+        value:
+          description: "Exact attribute value, represented as text even for numbers."
+          type: string
+        valueType:
+          description: Whether the attribute holds this value as a string or as a
+            number.
+          enum:
+          - string
+          - number
+          type: string
+        filter:
+          description: Escaped TQL equality predicate for this attribute and value.
+            AND it with each original query filter to investigate the finding within
+            the same scope.
+          type: string
+        values:
+          description: Aggregated values aligned index by index with `timestamps`.
+            A missing or non-finite value is null. Values use the unit of the query
+            or formula.
+          items:
+            nullable: true
+            type: number
+          type: array
+          default: null
+      required:
+      - filter
+      - key
+      - value
+      - valueType
+      - values
+    ExplainTimeseriesResponse_data_seasonality_oneOf:
+      example:
+        type: complete
+        matchingPeriods:
+        - one_hour
+        - one_hour
+        oneHour:
+        - 7.386281948385884
+        - 7.386281948385884
+        oneDay:
+        - 1.2315135367772556
+        - 1.2315135367772556
+      properties:
+        type:
+          description: The historical comparison completed.
+          enum:
+          - complete
+          type: string
+        matchingPeriods:
+          description: Earlier windows whose shape matches the current curve. Empty
+            means neither comparison matched; it does not establish a root cause.
+          items:
+            enum:
+            - one_hour
+            - one_day
+            type: string
+          type: array
+          default: null
+        oneHour:
+          description: Aggregated values aligned index by index with `timestamps`.
+            A missing or non-finite value is null. Values use the unit of the query
+            or formula.
+          items:
+            nullable: true
+            type: number
+          type: array
+          default: null
+        oneDay:
+          description: Aggregated values aligned index by index with `timestamps`.
+            A missing or non-finite value is null. Values use the unit of the query
+            or formula.
+          items:
+            nullable: true
+            type: number
+          type: array
+          default: null
+      required:
+      - matchingPeriods
+      - oneDay
+      - oneHour
+      - type
+    ExplainTimeseriesResponse_data_seasonality_oneOf_1:
+      properties:
+        type:
+          description: The historical comparison failed independently.
+          enum:
+          - failed
+          type: string
+        message:
+          description: Reason the historical comparison is unavailable.
+          type: string
+      required:
+      - message
+      - type
+    ExplainTimeseriesResponse_data_seasonality:
+      description: "Optional comparison with the same query one hour and one day earlier,\
+        \ aligned to the current timestamps."
+      discriminator:
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/ExplainTimeseriesResponse_data_seasonality_oneOf"
+      - $ref: "#/components/schemas/ExplainTimeseriesResponse_data_seasonality_oneOf_1"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: complete, failed"
+    ExplainTimeseriesResponse_data:
+      description: Explain findings and their numeric evidence on a shared time axis.
+      example:
+        status: complete
+        partialReason: deadline
+        clusterId: clusterId
+        dataSource: logs
+        timeRange:
+          from: 0
+          to: 6
+        queries:
+        - aggregate:
+            type: count
+            field: field
+          functions:
+          - type: per-second
+          - type: per-second
+          fill:
+            mode:
+              type: zero
+          timeAggregate: avg
+          metricKind: gauge
+          filter: filter
+        - aggregate:
+            type: count
+            field: field
+          functions:
+          - type: per-second
+          - type: per-second
+          fill:
+            mode:
+              type: zero
+          timeAggregate: avg
+          metricKind: gauge
+          filter: filter
+        formula: formula
+        aggregationWindow: aggregationWindow
+        timestamps:
+        - 1
+        - 1
+        target:
+        - 5.962133916683182
+        - 5.962133916683182
+        findings:
+        - key: key
+          value: value
+          valueType: string
+          filter: filter
+          values:
+          - 5.637376656633329
+          - 5.637376656633329
+          score: 2.3021358869347655
+        - key: key
+          value: value
+          valueType: string
+          filter: filter
+          values:
+          - 5.637376656633329
+          - 5.637376656633329
+          score: 2.3021358869347655
+        coverage:
+          candidateAttributeCount: 7.061401241503109
+          analyzedAttributeCount: 9.301444243932576
+          failedAttributeCount: 3.616076749251911
+          skippedAttributeCount: 2.027123023002322
+        otherValues:
+        - key: key
+          value: value
+          valueType: string
+          filter: filter
+          values:
+          - 4.145608029883936
+          - 4.145608029883936
+        - key: key
+          value: value
+          valueType: string
+          filter: filter
+          values:
+          - 4.145608029883936
+          - 4.145608029883936
+        seasonality:
+          type: complete
+          matchingPeriods:
+          - one_hour
+          - one_hour
+          oneHour:
+          - 7.386281948385884
+          - 7.386281948385884
+          oneDay:
+          - 1.2315135367772556
+          - 1.2315135367772556
+      properties:
+        status:
+          description: Whether all scheduled attribute analyses completed. Complete
+            does not mean every available attribute was tested; inspect coverage for
+            skipped candidates.
+          enum:
+          - complete
+          - partial
+          type: string
+        partialReason:
+          description: Reason usable results are incomplete. Absent for a complete
+            analysis.
+          enum:
+          - deadline
+          - client-abort
+          - stream-error
+          - stream-incomplete
+          - cluster-attributes-failed
+          type: string
+        clusterId:
+          description: Resolved telemetry cluster identifier.
+          type: string
+        dataSource:
+          description: "Telemetry source queried by this aggregation: `logs`, `metrics`,\
+            \ or `traces`."
+          enum:
+          - logs
+          - metrics
+          - traces
+          type: string
+        timeRange:
+          $ref: "#/components/schemas/ExplainTimeseriesResponse_data_timeRange"
+        queries:
+          description: "Aggregations that may be combined together in the same query.\
+            \ Each item is referenced from `formula` as q1, q2, and so on, in submission\
+            \ order."
+          items:
+            $ref: "#/components/schemas/AggregationQuery"
+          type: array
+          default: null
+        formula:
+          description: Effective query reference or formula whose curve was analyzed.
+          type: string
+        aggregationWindow:
+          description: Effective time bucket size.
+          type: string
+        timestamps:
+          description: Shared ascending bucket timestamps in Unix milliseconds. Every
+            value array aligns with this axis.
+          items:
+            type: integer
+          type: array
+          default: null
+        target:
+          description: Aggregated values aligned index by index with `timestamps`.
+            A missing or non-finite value is null. Values use the unit of the query
+            or formula.
+          items:
+            nullable: true
+            type: number
+          type: array
+          default: null
+        findings:
+          description: "Strongest attribute/value findings first, each with its comparison\
+            \ curve. Empty means no finding was returned among the attributes tested;\
+            \ inspect status and coverage before drawing conclusions."
+          items:
+            $ref: "#/components/schemas/ExplainTimeseriesResponse_data_findings_inner"
+          type: array
+          default: null
+        coverage:
+          $ref: "#/components/schemas/ExplainTimeseriesResponse_data_coverage"
+        otherValues:
+          description: "Other returned values of the finding attributes, for comparison.\
+            \ These are context, not ranked findings. Only present when requested."
+          items:
+            $ref: "#/components/schemas/ExplainTimeseriesResponse_data_otherValues_inner"
+          type: array
+          default: null
+        seasonality:
+          $ref: "#/components/schemas/ExplainTimeseriesResponse_data_seasonality"
+      required:
+      - aggregationWindow
+      - clusterId
+      - coverage
+      - dataSource
+      - findings
+      - formula
+      - queries
+      - status
+      - target
+      - timeRange
+      - timestamps
     GetInterestingFieldsResponse_data_logs_inner_usage:
       description: "Distinct-artifact counts by usage kind, explaining why the field\
         \ ranked where it did; a dashboard referencing the field the same way in many\
@@ -52207,7 +52869,7 @@ components:
       - w
       - x
       - "y"
-    MonitorAggregationQuery_fill_mode:
+    AggregationQuery_fill_mode:
       description: How missing aggregation points should be filled.
       example:
         type: zero
@@ -52221,7 +52883,7 @@ components:
           type: string
       required:
       - type
-    MonitorAggregationQuery_fill:
+    AggregationQuery_fill:
       description: Missing-point fill behavior for aggregation results. Optional;
         omit to keep missing points null.
       example:
@@ -52229,7 +52891,7 @@ components:
           type: zero
       properties:
         mode:
-          $ref: "#/components/schemas/MonitorAggregationQuery_fill_mode"
+          $ref: "#/components/schemas/AggregationQuery_fill_mode"
       required:
       - mode
     InputMonitorAggregationQuery_fill:
@@ -52238,7 +52900,7 @@ components:
         \ monitors keep them null."
       properties:
         mode:
-          $ref: "#/components/schemas/MonitorAggregationQuery_fill_mode"
+          $ref: "#/components/schemas/AggregationQuery_fill_mode"
       required:
       - mode
   securitySchemes:

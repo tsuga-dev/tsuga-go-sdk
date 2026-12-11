@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Aggregate** | [**Aggregate**](Aggregate.md) |  | 
 **Functions** | Pointer to [**[]Function**](Function.md) | Post-processing functions applied to aggregation results | [optional] 
-**Fill** | Pointer to [**MonitorAggregationQueryFill**](MonitorAggregationQueryFill.md) |  | [optional] 
+**Fill** | Pointer to [**AggregationQueryFill**](AggregationQueryFill.md) |  | [optional] 
 **TimeAggregate** | Pointer to **string** | Per-series rollup applied within each time bucket before the cross-series aggregate. Use it on metric queries when &#x60;aggregate.type&#x60; is &#x60;sum&#x60; and no &#x60;rate&#x60;, &#x60;increase&#x60;, or &#x60;last&#x60; function is present. When omitted, Tsuga derives the rollup from the metric type. | [optional] 
 **MetricKind** | Pointer to **string** | Variant of the metric in &#x60;aggregate.field&#x60; to query, for metric names reported under several kinds (for instance both cumulative and delta). When omitted, Tsuga picks one variant by type and temporality precedence. | [optional] 
 **Filter** | Pointer to **string** | Filter to apply to the aggregation | [optional] 
@@ -77,20 +77,20 @@ HasFunctions returns a boolean if a field has been set.
 
 ### GetFill
 
-`func (o *AggregationQuery) GetFill() MonitorAggregationQueryFill`
+`func (o *AggregationQuery) GetFill() AggregationQueryFill`
 
 GetFill returns the Fill field if non-nil, zero value otherwise.
 
 ### GetFillOk
 
-`func (o *AggregationQuery) GetFillOk() (*MonitorAggregationQueryFill, bool)`
+`func (o *AggregationQuery) GetFillOk() (*AggregationQueryFill, bool)`
 
 GetFillOk returns a tuple with the Fill field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFill
 
-`func (o *AggregationQuery) SetFill(v MonitorAggregationQueryFill)`
+`func (o *AggregationQuery) SetFill(v AggregationQueryFill)`
 
 SetFill sets Fill field to given value.
 

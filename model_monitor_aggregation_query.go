@@ -21,8 +21,8 @@ var _ MappedNullable = &MonitorAggregationQuery{}
 type MonitorAggregationQuery struct {
 	Aggregate Aggregate `json:"aggregate"`
 	// Post-processing functions applied to aggregation results
-	Functions []Function                   `json:"functions,omitempty"`
-	Fill      *MonitorAggregationQueryFill `json:"fill,omitempty"`
+	Functions []Function            `json:"functions,omitempty"`
+	Fill      *AggregationQueryFill `json:"fill,omitempty"`
 	// Per-series rollup applied within each time bucket before the cross-series aggregate. Use it on metric queries when `aggregate.type` is `sum` and no `rate`, `increase`, or `last` function is present. When omitted, Tsuga derives the rollup from the metric type.
 	TimeAggregate *string `json:"timeAggregate,omitempty"`
 	// Variant of the metric in `aggregate.field` to query, for metric names reported under several kinds (for instance both cumulative and delta). When omitted, Tsuga picks one variant by type and temporality precedence.
@@ -110,9 +110,9 @@ func (o *MonitorAggregationQuery) SetFunctions(v []Function) {
 }
 
 // GetFill returns the Fill field value if set, zero value otherwise.
-func (o *MonitorAggregationQuery) GetFill() MonitorAggregationQueryFill {
+func (o *MonitorAggregationQuery) GetFill() AggregationQueryFill {
 	if o == nil || IsNil(o.Fill) {
-		var ret MonitorAggregationQueryFill
+		var ret AggregationQueryFill
 		return ret
 	}
 	return *o.Fill
@@ -120,7 +120,7 @@ func (o *MonitorAggregationQuery) GetFill() MonitorAggregationQueryFill {
 
 // GetFillOk returns a tuple with the Fill field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MonitorAggregationQuery) GetFillOk() (*MonitorAggregationQueryFill, bool) {
+func (o *MonitorAggregationQuery) GetFillOk() (*AggregationQueryFill, bool) {
 	if o == nil || IsNil(o.Fill) {
 		return nil, false
 	}
@@ -136,8 +136,8 @@ func (o *MonitorAggregationQuery) HasFill() bool {
 	return false
 }
 
-// SetFill gets a reference to the given MonitorAggregationQueryFill and assigns it to the Fill field.
-func (o *MonitorAggregationQuery) SetFill(v MonitorAggregationQueryFill) {
+// SetFill gets a reference to the given AggregationQueryFill and assigns it to the Fill field.
+func (o *MonitorAggregationQuery) SetFill(v AggregationQueryFill) {
 	o.Fill = &v
 }
 
