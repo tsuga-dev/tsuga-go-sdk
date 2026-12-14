@@ -25,6 +25,7 @@ Name | Type | Description | Notes
 **Monitor** | Pointer to **string** | Monitors, the alert definitions evaluated against telemetry. | [optional] 
 **AllowedDomains** | Pointer to **string** | Email domains whose users are allowed to join the organization. | [optional] 
 **SamlConfig** | Pointer to **string** | SAML single sign-on configurations: the identity providers that members of the organization sign in through. | [optional] 
+**SensitiveDataScannerRule** | Pointer to **string** | Sensitive data scanner rules: which data sources each rule scans and how it redacts matches. | [optional] 
 **Queue** | Pointer to **string** | Message queues of the catalog, inferred from telemetry. | [optional] 
 **QualityReport** | Pointer to **string** | Telemetry quality reports. | [optional] 
 **Billing** | Pointer to **string** | Ingested data volume billed to the organization. | [optional] 
@@ -590,6 +591,31 @@ SetSamlConfig sets SamlConfig field to given value.
 `func (o *CreateOperationApiKeyRequestPermissions) HasSamlConfig() bool`
 
 HasSamlConfig returns a boolean if a field has been set.
+
+### GetSensitiveDataScannerRule
+
+`func (o *CreateOperationApiKeyRequestPermissions) GetSensitiveDataScannerRule() string`
+
+GetSensitiveDataScannerRule returns the SensitiveDataScannerRule field if non-nil, zero value otherwise.
+
+### GetSensitiveDataScannerRuleOk
+
+`func (o *CreateOperationApiKeyRequestPermissions) GetSensitiveDataScannerRuleOk() (*string, bool)`
+
+GetSensitiveDataScannerRuleOk returns a tuple with the SensitiveDataScannerRule field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSensitiveDataScannerRule
+
+`func (o *CreateOperationApiKeyRequestPermissions) SetSensitiveDataScannerRule(v string)`
+
+SetSensitiveDataScannerRule sets SensitiveDataScannerRule field to given value.
+
+### HasSensitiveDataScannerRule
+
+`func (o *CreateOperationApiKeyRequestPermissions) HasSensitiveDataScannerRule() bool`
+
+HasSensitiveDataScannerRule returns a boolean if a field has been set.
 
 ### GetQueue
 

@@ -39,7 +39,7 @@ var (
 	queryDescape    = strings.NewReplacer("%5B", "[", "%5D", "]")
 )
 
-// APIClient manages communication with the Tsuga Public API API v20261211.26.0+4b99c6a
+// APIClient manages communication with the Tsuga Public API API v20261214.12.0+29a4835
 // In most cases there should be only one, shared, APIClient.
 type APIClient struct {
 	cfg    *Configuration
@@ -118,6 +118,8 @@ type APIClient struct {
 	RumAPI RumAPI
 
 	RumRoutesAPI RumRoutesAPI
+
+	SensitiveDataScannerAPI SensitiveDataScannerAPI
 
 	ServicesAPI ServicesAPI
 
@@ -204,6 +206,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.RoutesAPI = (*RoutesAPIService)(&c.common)
 	c.RumAPI = (*RumAPIService)(&c.common)
 	c.RumRoutesAPI = (*RumRoutesAPIService)(&c.common)
+	c.SensitiveDataScannerAPI = (*SensitiveDataScannerAPIService)(&c.common)
 	c.ServicesAPI = (*ServicesAPIService)(&c.common)
 	c.ShortUrlsAPI = (*ShortUrlsAPIService)(&c.common)
 	c.SlosAPI = (*SlosAPIService)(&c.common)

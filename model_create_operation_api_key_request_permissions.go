@@ -60,6 +60,8 @@ type CreateOperationApiKeyRequestPermissions struct {
 	AllowedDomains *string `json:"allowed-domains,omitempty"`
 	// SAML single sign-on configurations: the identity providers that members of the organization sign in through.
 	SamlConfig *string `json:"saml-config,omitempty"`
+	// Sensitive data scanner rules: which data sources each rule scans and how it redacts matches.
+	SensitiveDataScannerRule *string `json:"sensitive-data-scanner-rule,omitempty"`
 	// Message queues of the catalog, inferred from telemetry.
 	Queue *string `json:"queue,omitempty"`
 	// Telemetry quality reports.
@@ -794,6 +796,38 @@ func (o *CreateOperationApiKeyRequestPermissions) HasSamlConfig() bool {
 // SetSamlConfig gets a reference to the given string and assigns it to the SamlConfig field.
 func (o *CreateOperationApiKeyRequestPermissions) SetSamlConfig(v string) {
 	o.SamlConfig = &v
+}
+
+// GetSensitiveDataScannerRule returns the SensitiveDataScannerRule field value if set, zero value otherwise.
+func (o *CreateOperationApiKeyRequestPermissions) GetSensitiveDataScannerRule() string {
+	if o == nil || IsNil(o.SensitiveDataScannerRule) {
+		var ret string
+		return ret
+	}
+	return *o.SensitiveDataScannerRule
+}
+
+// GetSensitiveDataScannerRuleOk returns a tuple with the SensitiveDataScannerRule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateOperationApiKeyRequestPermissions) GetSensitiveDataScannerRuleOk() (*string, bool) {
+	if o == nil || IsNil(o.SensitiveDataScannerRule) {
+		return nil, false
+	}
+	return o.SensitiveDataScannerRule, true
+}
+
+// HasSensitiveDataScannerRule returns a boolean if a field has been set.
+func (o *CreateOperationApiKeyRequestPermissions) HasSensitiveDataScannerRule() bool {
+	if o != nil && !IsNil(o.SensitiveDataScannerRule) {
+		return true
+	}
+
+	return false
+}
+
+// SetSensitiveDataScannerRule gets a reference to the given string and assigns it to the SensitiveDataScannerRule field.
+func (o *CreateOperationApiKeyRequestPermissions) SetSensitiveDataScannerRule(v string) {
+	o.SensitiveDataScannerRule = &v
 }
 
 // GetQueue returns the Queue field value if set, zero value otherwise.
@@ -1541,6 +1575,9 @@ func (o CreateOperationApiKeyRequestPermissions) ToMap() (map[string]interface{}
 	if !IsNil(o.SamlConfig) {
 		toSerialize["saml-config"] = o.SamlConfig
 	}
+	if !IsNil(o.SensitiveDataScannerRule) {
+		toSerialize["sensitive-data-scanner-rule"] = o.SensitiveDataScannerRule
+	}
 	if !IsNil(o.Queue) {
 		toSerialize["queue"] = o.Queue
 	}
@@ -1647,6 +1684,7 @@ func (o *CreateOperationApiKeyRequestPermissions) UnmarshalJSON(data []byte) (er
 		delete(additionalProperties, "monitor")
 		delete(additionalProperties, "allowed-domains")
 		delete(additionalProperties, "saml-config")
+		delete(additionalProperties, "sensitive-data-scanner-rule")
 		delete(additionalProperties, "queue")
 		delete(additionalProperties, "quality-report")
 		delete(additionalProperties, "billing")
