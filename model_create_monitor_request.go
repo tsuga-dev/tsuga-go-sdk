@@ -31,7 +31,7 @@ type CreateMonitorRequest struct {
 	Priority int32 `json:"priority"`
 	// Team ID that owns and manages the monitor.
 	Owner string `json:"owner"`
-	// ID of the dashboard to link to this monitor for context when investigating alerts. On create: omit or send `null` to leave the monitor unlinked. On update: omit to skip updating this field, send `null` to clear an existing link.
+	// ID of the dashboard to link to this monitor for context when investigating alerts. Its link goes first among the dashboard links. A request that sends `configuration.links` takes the dashboard from their first dashboard link instead, unless `dashboardId` is a new dashboard, or keeps the current one, omitted or resent, while the monitor has no link to it. Without `configuration.links`: on create, omit or send `null` to leave the monitor unlinked; on update, omit to keep the dashboard, and send `null` to remove its link, which makes the next dashboard link the dashboard. A monitor with no room for the link keeps a dashboard it already has, and rejects a new one with a 400.
 	DashboardId NullableString `json:"dashboardId,omitempty"`
 	// Folder to organize this monitor in. Omit on create or send null to leave it unfiled; omit on update to keep its folder, or send null to remove it. A non-null ID must name a readable monitor folder. Assignment does not change ownership, data access, or evaluation state.
 	FolderId NullableString `json:"folderId,omitempty"`

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **Configuration** | [**MonitorConfiguration**](MonitorConfiguration.md) |  | 
 **Priority** | **int32** | Monitor priority from 1 through 5, where 1 is highest priority. | 
 **Permissions** | **string** | &#x60;all&#x60; allows the resource to query all permitted telemetry, &#x60;owning-team-and-public&#x60; limits it to the owning team plus public data, and &#x60;owning-team-only&#x60; limits it to the owning team. | 
-**DashboardId** | Pointer to **string** | ID of the dashboard linked to this monitor for context when investigating alerts. Caller-supplied. Omitted when no dashboard is linked. | [optional] 
+**DashboardId** | Pointer to **string** | ID of the dashboard linked to this monitor for context when investigating alerts: the dashboard of its first dashboard link, except on a monitor that kept its dashboard with no room left for its link. Omitted when no dashboard is linked. | [optional] 
 **FolderId** | Pointer to **string** | ID of the monitor folder containing this monitor. Omitted for unfiled monitors. | [optional] 
 **PauseUntil** | Pointer to **string** | Timestamp until which the monitor is snoozed. Omitted when the monitor is not snoozed. | [optional] 
 **ClusterIds** | **[]string** | Cluster IDs where the monitor is deployed. Empty means all eligible clusters. | 

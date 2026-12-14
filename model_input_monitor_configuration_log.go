@@ -34,6 +34,8 @@ type InputMonitorConfigurationLog struct {
 	AggregationAlertLogic *string `json:"aggregationAlertLogic,omitempty"`
 	// Percentage threshold used when `aggregationAlertLogic` is `proportion`.
 	ProportionAlertThreshold *int32 `json:"proportionAlertThreshold,omitempty"`
+	// Custom links listed on the alert page of this monitor, after the links Tsuga derives from the monitor, in the order of the list. A request's first dashboard link sets the monitor's `dashboardId`, unless `dashboardId` sets a new dashboard, or keeps the current one (omitted or resent, not `null`) while the monitor has no link to it: see `dashboardId`. On update, omitting the list keeps the existing links, and `[]` removes them, except the link to the dashboard `dashboardId` sets or keeps in those two cases.
+	Links []InputMonitorLink `json:"links,omitempty"`
 	// Number of consecutive `timeframe`-minute windows, ending at evaluation time, that must all meet the conditions before the monitor alerts, per group for grouped monitors. 1 or omitted checks a single window. A window that does not meet the conditions breaks the run. An empty window, such as a query with `fill.mode.type` `null` returning nothing, breaks the run under `noDataBehavior` `alert` or `resolve`, takes the previous window's result under `keep_last_status`, and counts as 0 under `consider_zero`. A query without `fill` counts an empty window as 0. When every window is empty (with `keep_last_status`, when the oldest is empty and none breaks the run), `noDataBehavior` applies as for a single window. Above 1, `consecutiveWindows` × `timeframe` must not exceed 4320 minutes (3 days).
 	ConsecutiveWindows *int32 `json:"consecutiveWindows,omitempty"`
 	// Aggregation queries used by alerting. Each query is referenced from formulas as q1, q2, and so on.
@@ -298,6 +300,38 @@ func (o *InputMonitorConfigurationLog) SetProportionAlertThreshold(v int32) {
 	o.ProportionAlertThreshold = &v
 }
 
+// GetLinks returns the Links field value if set, zero value otherwise.
+func (o *InputMonitorConfigurationLog) GetLinks() []InputMonitorLink {
+	if o == nil || IsNil(o.Links) {
+		var ret []InputMonitorLink
+		return ret
+	}
+	return o.Links
+}
+
+// GetLinksOk returns a tuple with the Links field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *InputMonitorConfigurationLog) GetLinksOk() ([]InputMonitorLink, bool) {
+	if o == nil || IsNil(o.Links) {
+		return nil, false
+	}
+	return o.Links, true
+}
+
+// HasLinks returns a boolean if a field has been set.
+func (o *InputMonitorConfigurationLog) HasLinks() bool {
+	if o != nil && !IsNil(o.Links) {
+		return true
+	}
+
+	return false
+}
+
+// SetLinks gets a reference to the given []InputMonitorLink and assigns it to the Links field.
+func (o *InputMonitorConfigurationLog) SetLinks(v []InputMonitorLink) {
+	o.Links = v
+}
+
 // GetConsecutiveWindows returns the ConsecutiveWindows field value if set, zero value otherwise.
 func (o *InputMonitorConfigurationLog) GetConsecutiveWindows() int32 {
 	if o == nil || IsNil(o.ConsecutiveWindows) {
@@ -375,6 +409,9 @@ func (o InputMonitorConfigurationLog) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ProportionAlertThreshold) {
 		toSerialize["proportionAlertThreshold"] = o.ProportionAlertThreshold
 	}
+	if !IsNil(o.Links) {
+		toSerialize["links"] = o.Links
+	}
 	if !IsNil(o.ConsecutiveWindows) {
 		toSerialize["consecutiveWindows"] = o.ConsecutiveWindows
 	}
@@ -448,6 +485,7 @@ func (o *InputMonitorConfigurationLog) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "groupByFields")
 		delete(additionalProperties, "aggregationAlertLogic")
 		delete(additionalProperties, "proportionAlertThreshold")
+		delete(additionalProperties, "links")
 		delete(additionalProperties, "consecutiveWindows")
 		delete(additionalProperties, "queries")
 		o.AdditionalProperties = additionalProperties

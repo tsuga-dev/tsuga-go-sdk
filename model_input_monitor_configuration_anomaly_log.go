@@ -33,6 +33,8 @@ type InputMonitorConfigurationAnomalyLog struct {
 	AggregationAlertLogic *string `json:"aggregationAlertLogic,omitempty"`
 	// Percentage threshold used when `aggregationAlertLogic` is `proportion`.
 	ProportionAlertThreshold *int32 `json:"proportionAlertThreshold,omitempty"`
+	// Custom links listed on the alert page of this monitor, after the links Tsuga derives from the monitor, in the order of the list. A request's first dashboard link sets the monitor's `dashboardId`, unless `dashboardId` sets a new dashboard, or keeps the current one (omitted or resent, not `null`) while the monitor has no link to it: see `dashboardId`. On update, omitting the list keeps the existing links, and `[]` removes them, except the link to the dashboard `dashboardId` sets or keeps in those two cases.
+	Links []InputMonitorLink `json:"links,omitempty"`
 	// Aggregation queries used by alerting. Each query is referenced from formulas as q1, q2, and so on.
 	Queries              []InputMonitorAggregationQuery `json:"queries"`
 	AdditionalProperties map[string]interface{}
@@ -295,6 +297,38 @@ func (o *InputMonitorConfigurationAnomalyLog) SetProportionAlertThreshold(v int3
 	o.ProportionAlertThreshold = &v
 }
 
+// GetLinks returns the Links field value if set, zero value otherwise.
+func (o *InputMonitorConfigurationAnomalyLog) GetLinks() []InputMonitorLink {
+	if o == nil || IsNil(o.Links) {
+		var ret []InputMonitorLink
+		return ret
+	}
+	return o.Links
+}
+
+// GetLinksOk returns a tuple with the Links field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *InputMonitorConfigurationAnomalyLog) GetLinksOk() ([]InputMonitorLink, bool) {
+	if o == nil || IsNil(o.Links) {
+		return nil, false
+	}
+	return o.Links, true
+}
+
+// HasLinks returns a boolean if a field has been set.
+func (o *InputMonitorConfigurationAnomalyLog) HasLinks() bool {
+	if o != nil && !IsNil(o.Links) {
+		return true
+	}
+
+	return false
+}
+
+// SetLinks gets a reference to the given []InputMonitorLink and assigns it to the Links field.
+func (o *InputMonitorConfigurationAnomalyLog) SetLinks(v []InputMonitorLink) {
+	o.Links = v
+}
+
 // GetQueries returns the Queries field value
 func (o *InputMonitorConfigurationAnomalyLog) GetQueries() []InputMonitorAggregationQuery {
 	if o == nil {
@@ -339,6 +373,9 @@ func (o InputMonitorConfigurationAnomalyLog) ToMap() (map[string]interface{}, er
 	}
 	if !IsNil(o.ProportionAlertThreshold) {
 		toSerialize["proportionAlertThreshold"] = o.ProportionAlertThreshold
+	}
+	if !IsNil(o.Links) {
+		toSerialize["links"] = o.Links
 	}
 	toSerialize["queries"] = o.Queries
 
@@ -410,6 +447,7 @@ func (o *InputMonitorConfigurationAnomalyLog) UnmarshalJSON(data []byte) (err er
 		delete(additionalProperties, "groupByFields")
 		delete(additionalProperties, "aggregationAlertLogic")
 		delete(additionalProperties, "proportionAlertThreshold")
+		delete(additionalProperties, "links")
 		delete(additionalProperties, "queries")
 		o.AdditionalProperties = additionalProperties
 	}

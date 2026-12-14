@@ -18,7 +18,7 @@ import (
 // checks if the UpdateMonitorRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &UpdateMonitorRequest{}
 
-// UpdateMonitorRequest Monitor update request. Required fields and the submitted configuration are overwritten; omitted `message`, `tags`, `clusterIds`, `pauseUntil`, and `folderId` keep their existing values. Omitted `dashboardId` keeps the dashboard link; send `null` to clear it.
+// UpdateMonitorRequest Monitor update request. Required fields and the submitted configuration are overwritten, except `configuration.links`: omitting it keeps the stored links. Omitted `message`, `tags`, `clusterIds`, `pauseUntil`, and `folderId` keep their existing values. `dashboardId` and `configuration.links` together set the monitor's dashboard. See [Monitors](/documentation/alert/monitors/index#manage-monitors-outside-the-app).
 type UpdateMonitorRequest struct {
 	// Display name of the monitor and alert source.
 	Name string `json:"name"`

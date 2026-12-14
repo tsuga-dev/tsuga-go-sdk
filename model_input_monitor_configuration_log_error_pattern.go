@@ -29,7 +29,9 @@ type InputMonitorConfigurationLogErrorPattern struct {
 	Filter         InputMonitorConfigurationLogErrorPatternFilter `json:"filter"`
 	// When `true`, every new error pattern alerts on the next evaluation, even if it appeared in a single log. When `false` or omitted, a new pattern alerts only once it has lasted at least 5 minutes and matched at least 20 logs, which filters out one-off errors.
 	AlertOnFirstOccurrence *bool `json:"alertOnFirstOccurrence,omitempty"`
-	AdditionalProperties   map[string]interface{}
+	// Custom links listed on the alert page of this monitor, after the links Tsuga derives from the monitor, in the order of the list. A request's first dashboard link sets the monitor's `dashboardId`, unless `dashboardId` sets a new dashboard, or keeps the current one (omitted or resent, not `null`) while the monitor has no link to it: see `dashboardId`. On update, omitting the list keeps the existing links, and `[]` removes them, except the link to the dashboard `dashboardId` sets or keeps in those two cases.
+	Links                []InputMonitorLink `json:"links,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _InputMonitorConfigurationLogErrorPattern InputMonitorConfigurationLogErrorPattern
@@ -231,6 +233,38 @@ func (o *InputMonitorConfigurationLogErrorPattern) SetAlertOnFirstOccurrence(v b
 	o.AlertOnFirstOccurrence = &v
 }
 
+// GetLinks returns the Links field value if set, zero value otherwise.
+func (o *InputMonitorConfigurationLogErrorPattern) GetLinks() []InputMonitorLink {
+	if o == nil || IsNil(o.Links) {
+		var ret []InputMonitorLink
+		return ret
+	}
+	return o.Links
+}
+
+// GetLinksOk returns a tuple with the Links field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *InputMonitorConfigurationLogErrorPattern) GetLinksOk() ([]InputMonitorLink, bool) {
+	if o == nil || IsNil(o.Links) {
+		return nil, false
+	}
+	return o.Links, true
+}
+
+// HasLinks returns a boolean if a field has been set.
+func (o *InputMonitorConfigurationLogErrorPattern) HasLinks() bool {
+	if o != nil && !IsNil(o.Links) {
+		return true
+	}
+
+	return false
+}
+
+// SetLinks gets a reference to the given []InputMonitorLink and assigns it to the Links field.
+func (o *InputMonitorConfigurationLogErrorPattern) SetLinks(v []InputMonitorLink) {
+	o.Links = v
+}
+
 func (o InputMonitorConfigurationLogErrorPattern) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -247,6 +281,9 @@ func (o InputMonitorConfigurationLogErrorPattern) ToMap() (map[string]interface{
 	toSerialize["filter"] = o.Filter
 	if !IsNil(o.AlertOnFirstOccurrence) {
 		toSerialize["alertOnFirstOccurrence"] = o.AlertOnFirstOccurrence
+	}
+	if !IsNil(o.Links) {
+		toSerialize["links"] = o.Links
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -313,6 +350,7 @@ func (o *InputMonitorConfigurationLogErrorPattern) UnmarshalJSON(data []byte) (e
 		delete(additionalProperties, "noDataBehavior")
 		delete(additionalProperties, "filter")
 		delete(additionalProperties, "alertOnFirstOccurrence")
+		delete(additionalProperties, "links")
 		o.AdditionalProperties = additionalProperties
 	}
 

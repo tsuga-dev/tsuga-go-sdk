@@ -34,7 +34,7 @@ type Monitor struct {
 	Priority int32 `json:"priority"`
 	// `all` allows the resource to query all permitted telemetry, `owning-team-and-public` limits it to the owning team plus public data, and `owning-team-only` limits it to the owning team.
 	Permissions string `json:"permissions"`
-	// ID of the dashboard linked to this monitor for context when investigating alerts. Caller-supplied. Omitted when no dashboard is linked.
+	// ID of the dashboard linked to this monitor for context when investigating alerts: the dashboard of its first dashboard link, except on a monitor that kept its dashboard with no room left for its link. Omitted when no dashboard is linked.
 	DashboardId *string `json:"dashboardId,omitempty"`
 	// ID of the monitor folder containing this monitor. Omitted for unfiled monitors.
 	FolderId *string `json:"folderId,omitempty"`

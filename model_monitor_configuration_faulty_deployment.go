@@ -25,7 +25,9 @@ type MonitorConfigurationFaultyDeployment struct {
 	// Fixed aggregation logic for faulty deployment monitors. Each faulty service version in an environment is evaluated as its own alert group.
 	AggregationAlertLogic string                                     `json:"aggregationAlertLogic"`
 	Filter                MonitorConfigurationFaultyDeploymentFilter `json:"filter"`
-	AdditionalProperties  map[string]interface{}
+	// Custom links listed on the alert page of this monitor, after the links Tsuga derives from the monitor, in the order of the list. A request's first dashboard link sets the monitor's `dashboardId`, unless `dashboardId` sets a new dashboard, or keeps the current one (omitted or resent, not `null`) while the monitor has no link to it: see `dashboardId`. On update, omitting the list keeps the existing links, and `[]` removes them, except the link to the dashboard `dashboardId` sets or keeps in those two cases.
+	Links                []MonitorLink `json:"links,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _MonitorConfigurationFaultyDeployment MonitorConfigurationFaultyDeployment
@@ -157,6 +159,38 @@ func (o *MonitorConfigurationFaultyDeployment) SetFilter(v MonitorConfigurationF
 	o.Filter = v
 }
 
+// GetLinks returns the Links field value if set, zero value otherwise.
+func (o *MonitorConfigurationFaultyDeployment) GetLinks() []MonitorLink {
+	if o == nil || IsNil(o.Links) {
+		var ret []MonitorLink
+		return ret
+	}
+	return o.Links
+}
+
+// GetLinksOk returns a tuple with the Links field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MonitorConfigurationFaultyDeployment) GetLinksOk() ([]MonitorLink, bool) {
+	if o == nil || IsNil(o.Links) {
+		return nil, false
+	}
+	return o.Links, true
+}
+
+// HasLinks returns a boolean if a field has been set.
+func (o *MonitorConfigurationFaultyDeployment) HasLinks() bool {
+	if o != nil && !IsNil(o.Links) {
+		return true
+	}
+
+	return false
+}
+
+// SetLinks gets a reference to the given []MonitorLink and assigns it to the Links field.
+func (o *MonitorConfigurationFaultyDeployment) SetLinks(v []MonitorLink) {
+	o.Links = v
+}
+
 func (o MonitorConfigurationFaultyDeployment) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -170,6 +204,9 @@ func (o MonitorConfigurationFaultyDeployment) ToMap() (map[string]interface{}, e
 	toSerialize["type"] = o.Type
 	toSerialize["aggregationAlertLogic"] = o.AggregationAlertLogic
 	toSerialize["filter"] = o.Filter
+	if !IsNil(o.Links) {
+		toSerialize["links"] = o.Links
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -232,6 +269,7 @@ func (o *MonitorConfigurationFaultyDeployment) UnmarshalJSON(data []byte) (err e
 		delete(additionalProperties, "type")
 		delete(additionalProperties, "aggregationAlertLogic")
 		delete(additionalProperties, "filter")
+		delete(additionalProperties, "links")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **ConsecutiveWindows** | Pointer to **int32** | Number of consecutive windows, each as long as the query&#39;s longest range (&#x60;timeframe&#x60; on read), that must all meet the conditions before the monitor alerts, per group. 1 or omitted checks a single window, ending at evaluation time. Above 1, the windows sit on whole multiples of that range counted from the Unix epoch: the runs between two multiples all check the same windows. A window that does not meet the conditions breaks the run. A window where the query returns no value for a group breaks the run under &#x60;noDataBehavior&#x60; &#x60;alert&#x60; or &#x60;resolve&#x60;, takes the previous window&#39;s result under &#x60;keep_last_status&#x60;, and counts as 0 under &#x60;consider_zero&#x60;. When every window is empty (with &#x60;keep_last_status&#x60;, when the oldest is empty and none breaks the run), &#x60;noDataBehavior&#x60; applies as for a single window. Above 1, &#x60;consecutiveWindows&#x60; × that range must not exceed 4320 minutes (3 days). | [optional] 
 **Conditions** | [**[]InputMonitorConfigurationPromqlConditionsInner**](InputMonitorConfigurationPromqlConditionsInner.md) | Threshold conditions, each comparing the PromQL query&#39;s result to its threshold. All listed conditions must match for a group to alert. | 
 **NoDataBehavior** | **string** | How the monitor updates state when the query returns no value for a group, or no rows at all. &#x60;alert&#x60; enters no-data alert state, &#x60;resolve&#x60; resolves, &#x60;keep_last_status&#x60; preserves the previous state, and &#x60;consider_zero&#x60; evaluates missing values as zero. | 
+**Links** | Pointer to [**[]InputMonitorLink**](InputMonitorLink.md) | Custom links listed on the alert page of this monitor, after the links Tsuga derives from the monitor, in the order of the list. A request&#39;s first dashboard link sets the monitor&#39;s &#x60;dashboardId&#x60;, unless &#x60;dashboardId&#x60; sets a new dashboard, or keeps the current one (omitted or resent, not &#x60;null&#x60;) while the monitor has no link to it: see &#x60;dashboardId&#x60;. On update, omitting the list keeps the existing links, and &#x60;[]&#x60; removes them, except the link to the dashboard &#x60;dashboardId&#x60; sets or keeps in those two cases. | [optional] 
 
 ## Methods
 
@@ -133,6 +134,31 @@ and a boolean to check if the value has been set.
 
 SetNoDataBehavior sets NoDataBehavior field to given value.
 
+
+### GetLinks
+
+`func (o *InputMonitorConfigurationPromql) GetLinks() []InputMonitorLink`
+
+GetLinks returns the Links field if non-nil, zero value otherwise.
+
+### GetLinksOk
+
+`func (o *InputMonitorConfigurationPromql) GetLinksOk() (*[]InputMonitorLink, bool)`
+
+GetLinksOk returns a tuple with the Links field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLinks
+
+`func (o *InputMonitorConfigurationPromql) SetLinks(v []InputMonitorLink)`
+
+SetLinks sets Links field to given value.
+
+### HasLinks
+
+`func (o *InputMonitorConfigurationPromql) HasLinks() bool`
+
+HasLinks returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

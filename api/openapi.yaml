@@ -8,7 +8,7 @@ info:
     \ and retrieve documentation or API-reference content. Public API requests authenticate\
     \ with Bearer tokens such as operation keys. See [API reference](/documentation/api)."
   title: Tsuga Public API
-  version: 20261214.12.0+29a4835
+  version: 20261214.37.0+f618867
 servers:
 - url: https://api.tsuga.com
 security:
@@ -8202,9 +8202,10 @@ paths:
     put:
       description: "Updates a monitor (alert) by ID, such as its query, thresholds\
         \ or snooze (`pauseUntil`, which pauses evaluation). Required fields and the\
-        \ submitted configuration are overwritten; omitted `message`, `tags`, `clusterIds`,\
-        \ `pauseUntil`, and `folderId` keep their existing values. Omitted `dashboardId`\
-        \ keeps the dashboard link; send `null` to clear it."
+        \ submitted configuration are overwritten, except `configuration.links`: omitting\
+        \ it keeps the stored links. Omitted `message`, `tags`, `clusterIds`, `pauseUntil`,\
+        \ and `folderId` keep their existing values. `dashboardId` and `configuration.links`\
+        \ together set the monitor's dashboard. See [Monitors](/documentation/alert/monitors/index#manage-monitors-outside-the-app)."
       operationId: updateMonitor
       parameters:
       - description: Identifier of the saved monitor to update. Use the `id` returned
@@ -8248,6 +8249,16 @@ paths:
                       operator: greater_than
                       threshold: 100
                     noDataBehavior: resolve
+                    links:
+                    - type: dashboard
+                      label: API gateway overview
+                      dashboardId: 789-abc-def
+                    - type: logs
+                      label: API gateway errors
+                      query: level:ERROR service:api-gateway
+                    - type: url
+                      label: Runbook
+                      url: https://example.com/runbooks/api-gateway-errors
                   priority: 1
                   owner: team-123-abc
                   dashboardId: 789-abc-def
@@ -8400,9 +8411,10 @@ paths:
             schema:
               $ref: "#/components/schemas/updateMonitor_request"
         description: "Monitor update request. Required fields and the submitted configuration\
-          \ are overwritten; omitted `message`, `tags`, `clusterIds`, `pauseUntil`,\
-          \ and `folderId` keep their existing values. Omitted `dashboardId` keeps\
-          \ the dashboard link; send `null` to clear it."
+          \ are overwritten, except `configuration.links`: omitting it keeps the stored\
+          \ links. Omitted `message`, `tags`, `clusterIds`, `pauseUntil`, and `folderId`\
+          \ keep their existing values. `dashboardId` and `configuration.links` together\
+          \ set the monitor's dashboard. See [Monitors](/documentation/alert/monitors/index#manage-monitors-outside-the-app)."
         required: true
       responses:
         "200":
@@ -8482,6 +8494,16 @@ paths:
                       operator: greater_than
                       threshold: 100
                     noDataBehavior: resolve
+                    links:
+                    - type: dashboard
+                      label: API gateway overview
+                      dashboardId: 789-abc-def
+                    - type: logs
+                      label: API gateway errors
+                      query: level:ERROR service:api-gateway
+                    - type: url
+                      label: Runbook
+                      url: https://example.com/runbooks/api-gateway-errors
                   priority: 1
                   owner: team-123-abc
                   dashboardId: 789-abc-def
@@ -15900,6 +15922,13 @@ components:
                   replaceNullWith: replaceNullWith
                 aggregationAlertLogic: no_aggregation
                 proportionAlertThreshold: 5
+                links:
+                - type: logs
+                  label: label
+                  query: query
+                - type: logs
+                  label: label
+                  query: query
                 consecutiveWindows: 5
                 queries:
                 - aggregate:
@@ -15983,6 +16012,13 @@ components:
                   replaceNullWith: replaceNullWith
                 aggregationAlertLogic: no_aggregation
                 proportionAlertThreshold: 5
+                links:
+                - type: logs
+                  label: label
+                  query: query
+                - type: logs
+                  label: label
+                  query: query
                 consecutiveWindows: 5
                 queries:
                 - aggregate:
@@ -21414,6 +21450,13 @@ components:
             replaceNullWith: replaceNullWith
           aggregationAlertLogic: no_aggregation
           proportionAlertThreshold: 5
+          links:
+          - type: logs
+            label: label
+            query: query
+          - type: logs
+            label: label
+            query: query
           consecutiveWindows: 5
           queries:
           - aggregate:
@@ -21492,8 +21535,10 @@ components:
           - owning-team-only
           type: string
         dashboardId:
-          description: ID of the dashboard linked to this monitor for context when
-            investigating alerts. Caller-supplied. Omitted when no dashboard is linked.
+          description: "ID of the dashboard linked to this monitor for context when\
+            \ investigating alerts: the dashboard of its first dashboard link, except\
+            \ on a monitor that kept its dashboard with no room left for its link.\
+            \ Omitted when no dashboard is linked."
           type: string
         folderId:
           description: ID of the monitor folder containing this monitor. Omitted for
@@ -21557,6 +21602,13 @@ components:
               replaceNullWith: replaceNullWith
             aggregationAlertLogic: no_aggregation
             proportionAlertThreshold: 5
+            links:
+            - type: logs
+              label: label
+              query: query
+            - type: logs
+              label: label
+              query: query
             consecutiveWindows: 5
             queries:
             - aggregate:
@@ -21626,6 +21678,13 @@ components:
               replaceNullWith: replaceNullWith
             aggregationAlertLogic: no_aggregation
             proportionAlertThreshold: 5
+            links:
+            - type: logs
+              label: label
+              query: query
+            - type: logs
+              label: label
+              query: query
             consecutiveWindows: 5
             queries:
             - aggregate:
@@ -21717,6 +21776,13 @@ components:
               replaceNullWith: replaceNullWith
             aggregationAlertLogic: no_aggregation
             proportionAlertThreshold: 5
+            links:
+            - type: logs
+              label: label
+              query: query
+            - type: logs
+              label: label
+              query: query
             consecutiveWindows: 5
             queries:
             - aggregate:
@@ -21799,6 +21865,13 @@ components:
               replaceNullWith: replaceNullWith
             aggregationAlertLogic: no_aggregation
             proportionAlertThreshold: 5
+            links:
+            - type: logs
+              label: label
+              query: query
+            - type: logs
+              label: label
+              query: query
             consecutiveWindows: 5
             queries:
             - aggregate:
@@ -21881,6 +21954,13 @@ components:
               replaceNullWith: replaceNullWith
             aggregationAlertLogic: no_aggregation
             proportionAlertThreshold: 5
+            links:
+            - type: logs
+              label: label
+              query: query
+            - type: logs
+              label: label
+              query: query
             consecutiveWindows: 5
             queries:
             - aggregate:
@@ -28858,6 +28938,400 @@ components:
       required:
       - customRoleId
       - type
+    MonitorLinkLogs:
+      example:
+        type: logs
+        label: label
+        query: query
+      properties:
+        type:
+          description: Opens `query` in the Log Explorer.
+          enum:
+          - logs
+          type: string
+        label:
+          description: Text of the link.
+          type: string
+        query:
+          description: Tsuga query the explorer opens with.
+          type: string
+      required:
+      - label
+      - query
+      - type
+    MonitorLinkTraces:
+      properties:
+        type:
+          description: Opens `query` in the Trace Explorer.
+          enum:
+          - traces
+          type: string
+        label:
+          description: Text of the link.
+          type: string
+        query:
+          description: Tsuga query the explorer opens with.
+          type: string
+      required:
+      - label
+      - query
+      - type
+    MonitorLinkLogPatterns:
+      properties:
+        type:
+          description: Opens the log patterns of the logs that match `query`.
+          enum:
+          - log-patterns
+          type: string
+        label:
+          description: Text of the link.
+          type: string
+        query:
+          description: Tsuga query the explorer opens with.
+          type: string
+      required:
+      - label
+      - query
+      - type
+    MonitorLinkMetrics:
+      properties:
+        type:
+          description: "Opens `queries` and `formula` in Analytics. The queries read\
+            \ metrics: each aggregate's `field` is a metric name, which a `count`\
+            \ aggregate needs too, and a query without one is rejected."
+          enum:
+          - metrics
+          type: string
+        label:
+          description: Text of the link.
+          type: string
+        queries:
+          description: "Aggregations that may be combined together in the same query.\
+            \ Each item is referenced from `formula` as q1, q2, and so on, in submission\
+            \ order."
+          items:
+            $ref: "#/components/schemas/AggregationQuery"
+          type: array
+          default: null
+        formula:
+          description: "Formula referencing submitted query outputs, such as `q1 +\
+            \ q2`. References must be within `q1` through `qN` for the submitted queries."
+          type: string
+      required:
+      - label
+      - queries
+      - type
+    MonitorLinkDashboard:
+      properties:
+        type:
+          description: Opens the dashboard `dashboardId`.
+          enum:
+          - dashboard
+          type: string
+        label:
+          description: Text of the link.
+          type: string
+        dashboardId:
+          description: ID of the dashboard to open.
+          type: string
+      required:
+      - dashboardId
+      - label
+      - type
+    MonitorLinkService:
+      properties:
+        type:
+          description: Opens the service page of `service`.
+          enum:
+          - service
+          type: string
+        label:
+          description: Text of the link.
+          type: string
+        service:
+          description: Name of the service to open.
+          type: string
+      required:
+      - label
+      - service
+      - type
+    MonitorLinkInfrastructure:
+      properties:
+        type:
+          description: Opens the Kubernetes resource `resourceName` of kind `resourceKind`.
+          enum:
+          - infrastructure
+          type: string
+        label:
+          description: Text of the link.
+          type: string
+        resourceKind:
+          description: Kind of the Kubernetes resource to open.
+          enum:
+          - pod
+          - deployment
+          - statefulset
+          - daemonset
+          - node
+          - namespace
+          type: string
+        resourceName:
+          description: Name of the Kubernetes resource to open.
+          type: string
+      required:
+      - label
+      - resourceKind
+      - resourceName
+      - type
+    MonitorLinkUrl:
+      properties:
+        type:
+          description: Opens `url`.
+          enum:
+          - url
+          type: string
+        label:
+          description: Text of the link.
+          type: string
+        url:
+          description: URL to open.
+          type: string
+      required:
+      - label
+      - type
+      - url
+    InputMonitorLinkLogs:
+      properties:
+        type:
+          description: Opens `query` in the Log Explorer.
+          enum:
+          - logs
+          type: string
+        label:
+          description: Text of the link.
+          maxLength: 75
+          minLength: 1
+          pattern: \S
+          type: string
+          errorMessage:
+            pattern: Must not be blank.
+        query:
+          description: Tsuga query the explorer opens with.
+          format: tsuga-query
+          maxLength: 10000
+          minLength: 0
+          type: string
+      required:
+      - label
+      - query
+      - type
+    InputMonitorLinkTraces:
+      properties:
+        type:
+          description: Opens `query` in the Trace Explorer.
+          enum:
+          - traces
+          type: string
+        label:
+          description: Text of the link.
+          maxLength: 75
+          minLength: 1
+          pattern: \S
+          type: string
+          errorMessage:
+            pattern: Must not be blank.
+        query:
+          description: Tsuga query the explorer opens with.
+          format: tsuga-query
+          maxLength: 10000
+          minLength: 0
+          type: string
+      required:
+      - label
+      - query
+      - type
+    InputMonitorLinkLogPatterns:
+      properties:
+        type:
+          description: Opens the log patterns of the logs that match `query`.
+          enum:
+          - log-patterns
+          type: string
+        label:
+          description: Text of the link.
+          maxLength: 75
+          minLength: 1
+          pattern: \S
+          type: string
+          errorMessage:
+            pattern: Must not be blank.
+        query:
+          description: Tsuga query the explorer opens with.
+          format: tsuga-query
+          maxLength: 10000
+          minLength: 0
+          type: string
+      required:
+      - label
+      - query
+      - type
+    InputMonitorLinkMetrics:
+      properties:
+        type:
+          description: "Opens `queries` and `formula` in Analytics. The queries read\
+            \ metrics: each aggregate's `field` is a metric name, which a `count`\
+            \ aggregate needs too, and a query without one is rejected."
+          enum:
+          - metrics
+          type: string
+        label:
+          description: Text of the link.
+          maxLength: 75
+          minLength: 1
+          pattern: \S
+          type: string
+          errorMessage:
+            pattern: Must not be blank.
+        queries:
+          description: "Aggregations that may be combined together in the same query.\
+            \ Each item is referenced from `formula` as q1, q2, and so on, in submission\
+            \ order. For dataSource \"metrics\", each aggregate's `field` is the metric\
+            \ name, not an attribute; to count distinct values of an attribute use\
+            \ unique-count with field \"<metricName>.context.<attribute>\" (e.g. \"\
+            system.cpu.utilization.context.host.name\")."
+          items:
+            $ref: "#/components/schemas/InputAggregationQuery"
+          maxItems: 15
+          minItems: 1
+          type: array
+          default: null
+        formula:
+          description: "Formula referencing query outputs, such as `q1 + q2`, to compute\
+            \ derived results. Defaults to `q1`. Formulas may reference only submitted\
+            \ queries (`q1` through `qN`); undefined query references return 400.\
+            \ Only `+`, `-`, `*`, `/` and parentheses over query references and numbers\
+            \ are supported, with no functions such as `max()`."
+          format: tsuga-formula
+          maxLength: 250
+          minLength: 0
+          type: string
+          errorMessage:
+            format: "Must be a simple mathematical formula, and all variables in it\
+              \ should refer to queries (q1, q2, etc.). The formula you provided is\
+              \ invalid: ${0}"
+      required:
+      - label
+      - queries
+      - type
+    InputMonitorLinkDashboard:
+      properties:
+        type:
+          description: Opens the dashboard `dashboardId`.
+          enum:
+          - dashboard
+          type: string
+        label:
+          description: Text of the link.
+          maxLength: 75
+          minLength: 1
+          pattern: \S
+          type: string
+          errorMessage:
+            pattern: Must not be blank.
+        dashboardId:
+          description: ID of the dashboard to open.
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - dashboardId
+      - label
+      - type
+    InputMonitorLinkService:
+      properties:
+        type:
+          description: Opens the service page of `service`.
+          enum:
+          - service
+          type: string
+        label:
+          description: Text of the link.
+          maxLength: 75
+          minLength: 1
+          pattern: \S
+          type: string
+          errorMessage:
+            pattern: Must not be blank.
+        service:
+          description: Name of the service to open.
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - label
+      - service
+      - type
+    InputMonitorLinkInfrastructure:
+      properties:
+        type:
+          description: Opens the Kubernetes resource `resourceName` of kind `resourceKind`.
+          enum:
+          - infrastructure
+          type: string
+        label:
+          description: Text of the link.
+          maxLength: 75
+          minLength: 1
+          pattern: \S
+          type: string
+          errorMessage:
+            pattern: Must not be blank.
+        resourceKind:
+          description: Kind of the Kubernetes resource to open.
+          enum:
+          - pod
+          - deployment
+          - statefulset
+          - daemonset
+          - node
+          - namespace
+          type: string
+        resourceName:
+          description: Name of the Kubernetes resource to open.
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - label
+      - resourceKind
+      - resourceName
+      - type
+    InputMonitorLinkUrl:
+      properties:
+        type:
+          description: Opens `url`.
+          enum:
+          - url
+          type: string
+        label:
+          description: Text of the link.
+          maxLength: 75
+          minLength: 1
+          pattern: \S
+          type: string
+          errorMessage:
+            pattern: Must not be blank.
+        url:
+          description: URL to open.
+          format: http-link
+          maxLength: 3000
+          type: string
+          errorMessage:
+            format: Must be an HTTP(S) URL a browser can open.
+      required:
+      - label
+      - type
+      - url
     MonitorConfigurationMetric:
       example:
         type: metric
@@ -28885,6 +29359,13 @@ components:
           replaceNullWith: replaceNullWith
         aggregationAlertLogic: no_aggregation
         proportionAlertThreshold: 5
+        links:
+        - type: logs
+          label: label
+          query: query
+        - type: logs
+          label: label
+          query: query
         consecutiveWindows: 5
         queries:
         - aggregate:
@@ -28961,6 +29442,19 @@ components:
         proportionAlertThreshold:
           description: Percentage threshold used when `aggregationAlertLogic` is `proportion`.
           type: integer
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/MonitorLink"
+          type: array
+          default: null
         consecutiveWindows:
           description: "Number of consecutive `timeframe`-minute windows, ending at\
             \ evaluation time, that must all meet the conditions before the monitor\
@@ -29040,6 +29534,19 @@ components:
         proportionAlertThreshold:
           description: Percentage threshold used when `aggregationAlertLogic` is `proportion`.
           type: integer
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/MonitorLink"
+          type: array
+          default: null
         consecutiveWindows:
           description: "Number of consecutive `timeframe`-minute windows, ending at\
             \ evaluation time, that must all meet the conditions before the monitor\
@@ -29119,6 +29626,19 @@ components:
         proportionAlertThreshold:
           description: Percentage threshold used when `aggregationAlertLogic` is `proportion`.
           type: integer
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/MonitorLink"
+          type: array
+          default: null
         consecutiveWindows:
           description: "Number of consecutive `timeframe`-minute windows, ending at\
             \ evaluation time, that must all meet the conditions before the monitor\
@@ -29198,6 +29718,19 @@ components:
         proportionAlertThreshold:
           description: Percentage threshold used when `aggregationAlertLogic` is `proportion`.
           type: integer
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/MonitorLink"
+          type: array
+          default: null
         consecutiveWindows:
           description: "Number of consecutive `timeframe`-minute windows, ending at\
             \ evaluation time, that must all meet the conditions before the monitor\
@@ -29286,6 +29819,19 @@ components:
           - keep_last_status
           - consider_zero
           type: string
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/MonitorLink"
+          type: array
+          default: null
       required:
       - conditions
       - noDataBehavior
@@ -29334,6 +29880,19 @@ components:
         proportionAlertThreshold:
           description: Percentage threshold used when `aggregationAlertLogic` is `proportion`.
           type: integer
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/MonitorLink"
+          type: array
+          default: null
         queries:
           description: "Aggregation queries used by alerting and SLO evaluation. Each\
             \ query is referenced from formulas as q1, q2, and so on."
@@ -29390,6 +29949,19 @@ components:
         proportionAlertThreshold:
           description: Percentage threshold used when `aggregationAlertLogic` is `proportion`.
           type: integer
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/MonitorLink"
+          type: array
+          default: null
         queries:
           description: "Aggregation queries used by alerting and SLO evaluation. Each\
             \ query is referenced from formulas as q1, q2, and so on."
@@ -29433,6 +30005,19 @@ components:
             \ pattern alerts only once it has lasted at least 5 minutes and matched\
             \ at least 20 logs, which filters out one-off errors."
           type: boolean
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/MonitorLink"
+          type: array
+          default: null
       required:
       - aggregationAlertLogic
       - filter
@@ -29460,6 +30045,19 @@ components:
           type: string
         filter:
           $ref: "#/components/schemas/MonitorConfigurationLogErrorPatternIncrease_filter"
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/MonitorLink"
+          type: array
+          default: null
       required:
       - aggregationAlertLogic
       - filter
@@ -29509,6 +30107,19 @@ components:
         proportionAlertThreshold:
           description: Percentage threshold used when `aggregationAlertLogic` is `proportion`.
           type: integer
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/MonitorLink"
+          type: array
+          default: null
         queries:
           description: "Aggregation queries used by alerting and SLO evaluation. Each\
             \ query is referenced from formulas as q1, q2, and so on."
@@ -29567,6 +30178,19 @@ components:
         proportionAlertThreshold:
           description: Percentage threshold used when `aggregationAlertLogic` is `proportion`.
           type: integer
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/MonitorLink"
+          type: array
+          default: null
         queries:
           description: "Aggregation queries used by alerting and SLO evaluation. Each\
             \ query is referenced from formulas as q1, q2, and so on."
@@ -29610,6 +30234,19 @@ components:
           enum:
           - resolve
           type: string
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/MonitorLink"
+          type: array
+          default: null
       required:
       - aggregationAlertLogic
       - noDataBehavior
@@ -29631,6 +30268,19 @@ components:
           type: string
         filter:
           $ref: "#/components/schemas/MonitorConfigurationK8sFaultyDeployment_filter"
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/MonitorLink"
+          type: array
+          default: null
       required:
       - aggregationAlertLogic
       - filter
@@ -29652,6 +30302,19 @@ components:
           type: string
         filter:
           $ref: "#/components/schemas/MonitorConfigurationFaultyDeployment_filter"
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/MonitorLink"
+          type: array
+          default: null
       required:
       - aggregationAlertLogic
       - filter
@@ -29718,6 +30381,20 @@ components:
           maximum: 99
           minimum: 1
           type: integer
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/InputMonitorLink"
+          maxItems: 10
+          type: array
+          default: null
         consecutiveWindows:
           description: "Number of consecutive `timeframe`-minute windows, ending at\
             \ evaluation time, that must all meet the conditions before the monitor\
@@ -29812,6 +30489,20 @@ components:
           maximum: 99
           minimum: 1
           type: integer
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/InputMonitorLink"
+          maxItems: 10
+          type: array
+          default: null
         consecutiveWindows:
           description: "Number of consecutive `timeframe`-minute windows, ending at\
             \ evaluation time, that must all meet the conditions before the monitor\
@@ -29906,6 +30597,20 @@ components:
           maximum: 99
           minimum: 1
           type: integer
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/InputMonitorLink"
+          maxItems: 10
+          type: array
+          default: null
         consecutiveWindows:
           description: "Number of consecutive `timeframe`-minute windows, ending at\
             \ evaluation time, that must all meet the conditions before the monitor\
@@ -30004,6 +30709,20 @@ components:
           maximum: 99
           minimum: 1
           type: integer
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/InputMonitorLink"
+          maxItems: 10
+          type: array
+          default: null
         consecutiveWindows:
           description: "Number of consecutive `timeframe`-minute windows, ending at\
             \ evaluation time, that must all meet the conditions before the monitor\
@@ -30095,6 +30814,20 @@ components:
           - keep_last_status
           - consider_zero
           type: string
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/InputMonitorLink"
+          maxItems: 10
+          type: array
+          default: null
       required:
       - conditions
       - noDataBehavior
@@ -30153,6 +30886,20 @@ components:
           maximum: 99
           minimum: 1
           type: integer
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/InputMonitorLink"
+          maxItems: 10
+          type: array
+          default: null
         queries:
           description: "Aggregation queries used by alerting. Each query is referenced\
             \ from formulas as q1, q2, and so on."
@@ -30222,6 +30969,20 @@ components:
           maximum: 99
           minimum: 1
           type: integer
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/InputMonitorLink"
+          maxItems: 10
+          type: array
+          default: null
         queries:
           description: "Aggregation queries used by alerting. Each query is referenced\
             \ from formulas as q1, q2, and so on."
@@ -30293,6 +31054,20 @@ components:
           maximum: 99
           minimum: 1
           type: integer
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/InputMonitorLink"
+          maxItems: 10
+          type: array
+          default: null
         queries:
           description: "Aggregation queries used by alerting. Each query is referenced\
             \ from formulas as q1, q2, and so on."
@@ -30368,6 +31143,20 @@ components:
           maximum: 99
           minimum: 1
           type: integer
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/InputMonitorLink"
+          maxItems: 10
+          type: array
+          default: null
         queries:
           description: "Aggregation queries used by alerting. Each query is referenced\
             \ from formulas as q1, q2, and so on."
@@ -30413,6 +31202,20 @@ components:
             \ pattern alerts only once it has lasted at least 5 minutes and matched\
             \ at least 20 logs, which filters out one-off errors."
           type: boolean
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/InputMonitorLink"
+          maxItems: 10
+          type: array
+          default: null
       required:
       - aggregationAlertLogic
       - filter
@@ -30440,6 +31243,20 @@ components:
           type: string
         filter:
           $ref: "#/components/schemas/InputMonitorConfigurationLogErrorPatternIncrease_filter"
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/InputMonitorLink"
+          maxItems: 10
+          type: array
+          default: null
       required:
       - aggregationAlertLogic
       - filter
@@ -30477,6 +31294,20 @@ components:
           enum:
           - resolve
           type: string
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/InputMonitorLink"
+          maxItems: 10
+          type: array
+          default: null
       required:
       - aggregationAlertLogic
       - noDataBehavior
@@ -30498,6 +31329,20 @@ components:
           type: string
         filter:
           $ref: "#/components/schemas/InputMonitorConfigurationK8sFaultyDeployment_filter"
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/InputMonitorLink"
+          maxItems: 10
+          type: array
+          default: null
       required:
       - aggregationAlertLogic
       - filter
@@ -30519,6 +31364,20 @@ components:
           type: string
         filter:
           $ref: "#/components/schemas/InputMonitorConfigurationFaultyDeployment_filter"
+        links:
+          description: "Custom links listed on the alert page of this monitor, after\
+            \ the links Tsuga derives from the monitor, in the order of the list.\
+            \ A request's first dashboard link sets the monitor's `dashboardId`, unless\
+            \ `dashboardId` sets a new dashboard, or keeps the current one (omitted\
+            \ or resent, not `null`) while the monitor has no link to it: see `dashboardId`.\
+            \ On update, omitting the list keeps the existing links, and `[]` removes\
+            \ them, except the link to the dashboard `dashboardId` sets or keeps in\
+            \ those two cases."
+          items:
+            $ref: "#/components/schemas/InputMonitorLink"
+          maxItems: 10
+          type: array
+          default: null
       required:
       - aggregationAlertLogic
       - filter
@@ -37567,6 +38426,13 @@ components:
               replaceNullWith: replaceNullWith
             aggregationAlertLogic: no_aggregation
             proportionAlertThreshold: 5
+            links:
+            - type: logs
+              label: label
+              query: query
+            - type: logs
+              label: label
+              query: query
             consecutiveWindows: 5
             queries:
             - aggregate:
@@ -38157,64 +39023,6 @@ components:
       required:
       - aggregate
       title: AggregationQuery
-    MonitorAggregationQuery:
-      description: Single aggregation query evaluated by a monitor or SLO.
-      example:
-        aggregate:
-          type: count
-          field: field
-        functions:
-        - type: per-second
-        - type: per-second
-        fill:
-          mode:
-            type: zero
-        timeAggregate: avg
-        metricKind: gauge
-        filter: filter
-      properties:
-        aggregate:
-          $ref: "#/components/schemas/Aggregate"
-        functions:
-          description: Post-processing functions applied to aggregation results
-          items:
-            $ref: "#/components/schemas/Function"
-          type: array
-          default: null
-        fill:
-          $ref: "#/components/schemas/AggregationQuery_fill"
-        timeAggregate:
-          description: "Per-series rollup applied within each time bucket before the\
-            \ cross-series aggregate. Use it on metric queries when `aggregate.type`\
-            \ is `sum` and no `rate`, `increase`, or `last` function is present. When\
-            \ omitted, Tsuga derives the rollup from the metric type."
-          enum:
-          - avg
-          - sum
-          - min
-          - max
-          - last
-          type: string
-        metricKind:
-          description: "Variant of the metric in `aggregate.field` to query, for metric\
-            \ names reported under several kinds (for instance both cumulative and\
-            \ delta). When omitted, Tsuga picks one variant by type and temporality\
-            \ precedence."
-          enum:
-          - gauge
-          - cumulative-counter
-          - delta-counter
-          - cumulative-histogram
-          - delta-histogram
-          - summary
-          type: string
-        filter:
-          description: Filter to apply to the aggregation
-          type: string
-      required:
-      - aggregate
-      - filter
-      title: MonitorAggregationQuery
     InputAggregate:
       description: "Aggregation operation for this query. Required for every query;\
         \ `field` is required by all aggregate types except `count`, which needs it\
@@ -38278,6 +39086,169 @@ components:
       errorMessage:
         discriminator: "value of tag \"type\" must be one of: per-second, per-minute,\
           \ per-hour, rate, increase, log, power, sqrt, last, time-offset, cumsum"
+    InputAggregationQuery:
+      properties:
+        aggregate:
+          $ref: "#/components/schemas/InputAggregate"
+        functions:
+          description: Post-processing functions applied to aggregation results. Defaults
+            to an empty array when omitted.
+          items:
+            $ref: "#/components/schemas/InputFunction"
+          maxItems: 10
+          type: array
+          default: null
+        fill:
+          $ref: "#/components/schemas/AggregationQuery_fill"
+        timeAggregate:
+          description: "Per-series rollup applied within each time bucket before the\
+            \ cross-series aggregate. Use it on metric queries when `aggregate.type`\
+            \ is `sum` and no `rate`, `increase`, or `last` function is present. When\
+            \ omitted, Tsuga derives the rollup from the metric type."
+          enum:
+          - avg
+          - sum
+          - min
+          - max
+          - last
+          type: string
+        metricKind:
+          description: "Variant of the metric in `aggregate.field` to query, for metric\
+            \ names reported under several kinds (for instance both cumulative and\
+            \ delta). When omitted, Tsuga picks one variant by type and temporality\
+            \ precedence."
+          enum:
+          - gauge
+          - cumulative-counter
+          - delta-counter
+          - cumulative-histogram
+          - delta-histogram
+          - summary
+          type: string
+        filter:
+          description: Tsuga query filter to apply to the aggregation. Defaults to
+            an empty string when omitted.
+          format: tsuga-query
+          maxLength: 10000
+          minLength: 0
+          type: string
+      required:
+      - aggregate
+      title: InputAggregationQuery
+    MonitorLink:
+      description: Custom link listed on the alert page of a monitor.
+      discriminator:
+        mapping:
+          logs: "#/components/schemas/MonitorLinkLogs"
+          traces: "#/components/schemas/MonitorLinkTraces"
+          log-patterns: "#/components/schemas/MonitorLinkLogPatterns"
+          metrics: "#/components/schemas/MonitorLinkMetrics"
+          dashboard: "#/components/schemas/MonitorLinkDashboard"
+          service: "#/components/schemas/MonitorLinkService"
+          infrastructure: "#/components/schemas/MonitorLinkInfrastructure"
+          url: "#/components/schemas/MonitorLinkUrl"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/MonitorLinkLogs"
+      - $ref: "#/components/schemas/MonitorLinkTraces"
+      - $ref: "#/components/schemas/MonitorLinkLogPatterns"
+      - $ref: "#/components/schemas/MonitorLinkMetrics"
+      - $ref: "#/components/schemas/MonitorLinkDashboard"
+      - $ref: "#/components/schemas/MonitorLinkService"
+      - $ref: "#/components/schemas/MonitorLinkInfrastructure"
+      - $ref: "#/components/schemas/MonitorLinkUrl"
+      required:
+      - type
+      title: MonitorLink
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: logs, traces, log-patterns,\
+          \ metrics, dashboard, service, infrastructure, url"
+    MonitorAggregationQuery:
+      description: Single aggregation query evaluated by a monitor or SLO.
+      example:
+        aggregate:
+          type: count
+          field: field
+        functions:
+        - type: per-second
+        - type: per-second
+        fill:
+          mode:
+            type: zero
+        timeAggregate: avg
+        metricKind: gauge
+        filter: filter
+      properties:
+        aggregate:
+          $ref: "#/components/schemas/Aggregate"
+        functions:
+          description: Post-processing functions applied to aggregation results
+          items:
+            $ref: "#/components/schemas/Function"
+          type: array
+          default: null
+        fill:
+          $ref: "#/components/schemas/AggregationQuery_fill"
+        timeAggregate:
+          description: "Per-series rollup applied within each time bucket before the\
+            \ cross-series aggregate. Use it on metric queries when `aggregate.type`\
+            \ is `sum` and no `rate`, `increase`, or `last` function is present. When\
+            \ omitted, Tsuga derives the rollup from the metric type."
+          enum:
+          - avg
+          - sum
+          - min
+          - max
+          - last
+          type: string
+        metricKind:
+          description: "Variant of the metric in `aggregate.field` to query, for metric\
+            \ names reported under several kinds (for instance both cumulative and\
+            \ delta). When omitted, Tsuga picks one variant by type and temporality\
+            \ precedence."
+          enum:
+          - gauge
+          - cumulative-counter
+          - delta-counter
+          - cumulative-histogram
+          - delta-histogram
+          - summary
+          type: string
+        filter:
+          description: Filter to apply to the aggregation
+          type: string
+      required:
+      - aggregate
+      - filter
+      title: MonitorAggregationQuery
+    InputMonitorLink:
+      description: Custom link listed on the alert page of a monitor.
+      discriminator:
+        mapping:
+          logs: "#/components/schemas/InputMonitorLinkLogs"
+          traces: "#/components/schemas/InputMonitorLinkTraces"
+          log-patterns: "#/components/schemas/InputMonitorLinkLogPatterns"
+          metrics: "#/components/schemas/InputMonitorLinkMetrics"
+          dashboard: "#/components/schemas/InputMonitorLinkDashboard"
+          service: "#/components/schemas/InputMonitorLinkService"
+          infrastructure: "#/components/schemas/InputMonitorLinkInfrastructure"
+          url: "#/components/schemas/InputMonitorLinkUrl"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/InputMonitorLinkLogs"
+      - $ref: "#/components/schemas/InputMonitorLinkTraces"
+      - $ref: "#/components/schemas/InputMonitorLinkLogPatterns"
+      - $ref: "#/components/schemas/InputMonitorLinkMetrics"
+      - $ref: "#/components/schemas/InputMonitorLinkDashboard"
+      - $ref: "#/components/schemas/InputMonitorLinkService"
+      - $ref: "#/components/schemas/InputMonitorLinkInfrastructure"
+      - $ref: "#/components/schemas/InputMonitorLinkUrl"
+      required:
+      - type
+      title: InputMonitorLink
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: logs, traces, log-patterns,\
+          \ metrics, dashboard, service, infrastructure, url"
     InputMonitorAggregationQuery:
       description: Single aggregation query evaluated by a monitor.
       properties:
@@ -38892,55 +39863,6 @@ components:
       - color
       - from
       title: InputGaugeColorThreshold
-    InputAggregationQuery:
-      properties:
-        aggregate:
-          $ref: "#/components/schemas/InputAggregate"
-        functions:
-          description: Post-processing functions applied to aggregation results. Defaults
-            to an empty array when omitted.
-          items:
-            $ref: "#/components/schemas/InputFunction"
-          maxItems: 10
-          type: array
-          default: null
-        fill:
-          $ref: "#/components/schemas/AggregationQuery_fill"
-        timeAggregate:
-          description: "Per-series rollup applied within each time bucket before the\
-            \ cross-series aggregate. Use it on metric queries when `aggregate.type`\
-            \ is `sum` and no `rate`, `increase`, or `last` function is present. When\
-            \ omitted, Tsuga derives the rollup from the metric type."
-          enum:
-          - avg
-          - sum
-          - min
-          - max
-          - last
-          type: string
-        metricKind:
-          description: "Variant of the metric in `aggregate.field` to query, for metric\
-            \ names reported under several kinds (for instance both cumulative and\
-            \ delta). When omitted, Tsuga picks one variant by type and temporality\
-            \ precedence."
-          enum:
-          - gauge
-          - cumulative-counter
-          - delta-counter
-          - cumulative-histogram
-          - delta-histogram
-          - summary
-          type: string
-        filter:
-          description: Tsuga query filter to apply to the aggregation. Defaults to
-            an empty string when omitted.
-          format: tsuga-query
-          maxLength: 10000
-          minLength: 0
-          type: string
-      required:
-      - aggregate
-      title: InputAggregationQuery
     InputAggregationGroupBy:
       properties:
         fields:
@@ -43209,9 +44131,10 @@ components:
           \ faulty-deployment"
     updateMonitor_request:
       description: "Monitor update request. Required fields and the submitted configuration\
-        \ are overwritten; omitted `message`, `tags`, `clusterIds`, `pauseUntil`,\
-        \ and `folderId` keep their existing values. Omitted `dashboardId` keeps the\
-        \ dashboard link; send `null` to clear it."
+        \ are overwritten, except `configuration.links`: omitting it keeps the stored\
+        \ links. Omitted `message`, `tags`, `clusterIds`, `pauseUntil`, and `folderId`\
+        \ keep their existing values. `dashboardId` and `configuration.links` together\
+        \ set the monitor's dashboard. See [Monitors](/documentation/alert/monitors/index#manage-monitors-outside-the-app)."
       properties:
         name:
           description: Display name of the monitor and alert source.
@@ -43345,9 +44268,15 @@ components:
           type: string
         dashboardId:
           description: "ID of the dashboard to link to this monitor for context when\
-            \ investigating alerts. On create: omit or send `null` to leave the monitor\
-            \ unlinked. On update: omit to skip updating this field, send `null` to\
-            \ clear an existing link."
+            \ investigating alerts. Its link goes first among the dashboard links.\
+            \ A request that sends `configuration.links` takes the dashboard from\
+            \ their first dashboard link instead, unless `dashboardId` is a new dashboard,\
+            \ or keeps the current one, omitted or resent, while the monitor has no\
+            \ link to it. Without `configuration.links`: on create, omit or send `null`\
+            \ to leave the monitor unlinked; on update, omit to keep the dashboard,\
+            \ and send `null` to remove its link, which makes the next dashboard link\
+            \ the dashboard. A monitor with no room for the link keeps a dashboard\
+            \ it already has, and rejects a new one with a 400."
           maxLength: 250
           minLength: 1
           nullable: true
@@ -46907,6 +47836,13 @@ components:
                 replaceNullWith: replaceNullWith
               aggregationAlertLogic: no_aggregation
               proportionAlertThreshold: 5
+              links:
+              - type: logs
+                label: label
+                query: query
+              - type: logs
+                label: label
+                query: query
               consecutiveWindows: 5
               queries:
               - aggregate:
@@ -46990,6 +47926,13 @@ components:
                 replaceNullWith: replaceNullWith
               aggregationAlertLogic: no_aggregation
               proportionAlertThreshold: 5
+              links:
+              - type: logs
+                label: label
+                query: query
+              - type: logs
+                label: label
+                query: query
               consecutiveWindows: 5
               queries:
               - aggregate:
@@ -53761,6 +54704,13 @@ components:
             replaceNullWith: replaceNullWith
           aggregationAlertLogic: no_aggregation
           proportionAlertThreshold: 5
+          links:
+          - type: logs
+            label: label
+            query: query
+          - type: logs
+            label: label
+            query: query
           consecutiveWindows: 5
           queries:
           - aggregate:
@@ -53839,8 +54789,10 @@ components:
           - owning-team-only
           type: string
         dashboardId:
-          description: ID of the dashboard linked to this monitor for context when
-            investigating alerts. Caller-supplied. Omitted when no dashboard is linked.
+          description: "ID of the dashboard linked to this monitor for context when\
+            \ investigating alerts: the dashboard of its first dashboard link, except\
+            \ on a monitor that kept its dashboard with no room left for its link.\
+            \ Omitted when no dashboard is linked."
           type: string
         folderId:
           description: ID of the monitor folder containing this monitor. Omitted for

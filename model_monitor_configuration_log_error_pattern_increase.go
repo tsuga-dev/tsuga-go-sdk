@@ -25,8 +25,10 @@ type MonitorConfigurationLogErrorPatternIncrease struct {
 	// Fixed aggregation logic for log error pattern increase monitors. Each pattern whose volume increased is evaluated as its own alert group.
 	AggregationAlertLogic string `json:"aggregationAlertLogic"`
 	// Fixed no-data behavior for log error pattern increase monitors. A pattern group resolves once its volume stops increasing.
-	NoDataBehavior       string                                            `json:"noDataBehavior"`
-	Filter               MonitorConfigurationLogErrorPatternIncreaseFilter `json:"filter"`
+	NoDataBehavior string                                            `json:"noDataBehavior"`
+	Filter         MonitorConfigurationLogErrorPatternIncreaseFilter `json:"filter"`
+	// Custom links listed on the alert page of this monitor, after the links Tsuga derives from the monitor, in the order of the list. A request's first dashboard link sets the monitor's `dashboardId`, unless `dashboardId` sets a new dashboard, or keeps the current one (omitted or resent, not `null`) while the monitor has no link to it: see `dashboardId`. On update, omitting the list keeps the existing links, and `[]` removes them, except the link to the dashboard `dashboardId` sets or keeps in those two cases.
+	Links                []MonitorLink `json:"links,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -197,6 +199,38 @@ func (o *MonitorConfigurationLogErrorPatternIncrease) SetFilter(v MonitorConfigu
 	o.Filter = v
 }
 
+// GetLinks returns the Links field value if set, zero value otherwise.
+func (o *MonitorConfigurationLogErrorPatternIncrease) GetLinks() []MonitorLink {
+	if o == nil || IsNil(o.Links) {
+		var ret []MonitorLink
+		return ret
+	}
+	return o.Links
+}
+
+// GetLinksOk returns a tuple with the Links field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MonitorConfigurationLogErrorPatternIncrease) GetLinksOk() ([]MonitorLink, bool) {
+	if o == nil || IsNil(o.Links) {
+		return nil, false
+	}
+	return o.Links, true
+}
+
+// HasLinks returns a boolean if a field has been set.
+func (o *MonitorConfigurationLogErrorPatternIncrease) HasLinks() bool {
+	if o != nil && !IsNil(o.Links) {
+		return true
+	}
+
+	return false
+}
+
+// SetLinks gets a reference to the given []MonitorLink and assigns it to the Links field.
+func (o *MonitorConfigurationLogErrorPatternIncrease) SetLinks(v []MonitorLink) {
+	o.Links = v
+}
+
 func (o MonitorConfigurationLogErrorPatternIncrease) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -211,6 +245,9 @@ func (o MonitorConfigurationLogErrorPatternIncrease) ToMap() (map[string]interfa
 	toSerialize["aggregationAlertLogic"] = o.AggregationAlertLogic
 	toSerialize["noDataBehavior"] = o.NoDataBehavior
 	toSerialize["filter"] = o.Filter
+	if !IsNil(o.Links) {
+		toSerialize["links"] = o.Links
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -275,6 +312,7 @@ func (o *MonitorConfigurationLogErrorPatternIncrease) UnmarshalJSON(data []byte)
 		delete(additionalProperties, "aggregationAlertLogic")
 		delete(additionalProperties, "noDataBehavior")
 		delete(additionalProperties, "filter")
+		delete(additionalProperties, "links")
 		o.AdditionalProperties = additionalProperties
 	}
 

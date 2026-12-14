@@ -25,7 +25,9 @@ type InputMonitorConfigurationK8sFaultyDeployment struct {
 	// Fixed aggregation logic for Kubernetes faulty deployment monitors. Each faulty workload revision is evaluated as its own alert group.
 	AggregationAlertLogic string                                             `json:"aggregationAlertLogic"`
 	Filter                InputMonitorConfigurationK8sFaultyDeploymentFilter `json:"filter"`
-	AdditionalProperties  map[string]interface{}
+	// Custom links listed on the alert page of this monitor, after the links Tsuga derives from the monitor, in the order of the list. A request's first dashboard link sets the monitor's `dashboardId`, unless `dashboardId` sets a new dashboard, or keeps the current one (omitted or resent, not `null`) while the monitor has no link to it: see `dashboardId`. On update, omitting the list keeps the existing links, and `[]` removes them, except the link to the dashboard `dashboardId` sets or keeps in those two cases.
+	Links                []InputMonitorLink `json:"links,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _InputMonitorConfigurationK8sFaultyDeployment InputMonitorConfigurationK8sFaultyDeployment
@@ -157,6 +159,38 @@ func (o *InputMonitorConfigurationK8sFaultyDeployment) SetFilter(v InputMonitorC
 	o.Filter = v
 }
 
+// GetLinks returns the Links field value if set, zero value otherwise.
+func (o *InputMonitorConfigurationK8sFaultyDeployment) GetLinks() []InputMonitorLink {
+	if o == nil || IsNil(o.Links) {
+		var ret []InputMonitorLink
+		return ret
+	}
+	return o.Links
+}
+
+// GetLinksOk returns a tuple with the Links field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *InputMonitorConfigurationK8sFaultyDeployment) GetLinksOk() ([]InputMonitorLink, bool) {
+	if o == nil || IsNil(o.Links) {
+		return nil, false
+	}
+	return o.Links, true
+}
+
+// HasLinks returns a boolean if a field has been set.
+func (o *InputMonitorConfigurationK8sFaultyDeployment) HasLinks() bool {
+	if o != nil && !IsNil(o.Links) {
+		return true
+	}
+
+	return false
+}
+
+// SetLinks gets a reference to the given []InputMonitorLink and assigns it to the Links field.
+func (o *InputMonitorConfigurationK8sFaultyDeployment) SetLinks(v []InputMonitorLink) {
+	o.Links = v
+}
+
 func (o InputMonitorConfigurationK8sFaultyDeployment) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -170,6 +204,9 @@ func (o InputMonitorConfigurationK8sFaultyDeployment) ToMap() (map[string]interf
 	toSerialize["type"] = o.Type
 	toSerialize["aggregationAlertLogic"] = o.AggregationAlertLogic
 	toSerialize["filter"] = o.Filter
+	if !IsNil(o.Links) {
+		toSerialize["links"] = o.Links
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -232,6 +269,7 @@ func (o *InputMonitorConfigurationK8sFaultyDeployment) UnmarshalJSON(data []byte
 		delete(additionalProperties, "type")
 		delete(additionalProperties, "aggregationAlertLogic")
 		delete(additionalProperties, "filter")
+		delete(additionalProperties, "links")
 		o.AdditionalProperties = additionalProperties
 	}
 
