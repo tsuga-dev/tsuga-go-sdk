@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-15
+
 ### Added
 
 - `Links` on every monitor configuration and its `Input` variant: the custom links shown on the monitor's alert page, as a list of `MonitorLink` (`InputMonitorLink` in requests), one of `MonitorLinkLogs`, `MonitorLinkTraces`, `MonitorLinkLogPatterns`, `MonitorLinkMetrics`, `MonitorLinkDashboard`, `MonitorLinkService`, `MonitorLinkInfrastructure` or `MonitorLinkUrl`. On update, leaving `Links` unset keeps the monitor's links, and an empty list removes them.
