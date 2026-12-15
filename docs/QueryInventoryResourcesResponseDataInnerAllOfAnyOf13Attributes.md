@@ -11,6 +11,9 @@ Name | Type | Description | Notes
 **StartedAt** | Pointer to **string** |  | [optional] 
 **ProtectionEnabled** | Pointer to **bool** |  | [optional] 
 **ProtectionExpiresAt** | Pointer to **string** |  | [optional] 
+**ClusterArn** | Pointer to **string** | ARN of the ECS cluster that runs the task. | [optional] 
+**LaunchType** | Pointer to **string** | Launch type of the task, as AWS reports it, for example &#x60;EC2&#x60;, &#x60;FARGATE&#x60; or &#x60;EXTERNAL&#x60;. | [optional] 
+**TaskDefinitionArn** | Pointer to **string** | ARN of the task definition that the task runs. It ends with the family and the revision, for example &#x60;task-definition/web-api:42&#x60;. | [optional] 
 
 ## Methods
 
@@ -205,6 +208,81 @@ SetProtectionExpiresAt sets ProtectionExpiresAt field to given value.
 `func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) HasProtectionExpiresAt() bool`
 
 HasProtectionExpiresAt returns a boolean if a field has been set.
+
+### GetClusterArn
+
+`func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) GetClusterArn() string`
+
+GetClusterArn returns the ClusterArn field if non-nil, zero value otherwise.
+
+### GetClusterArnOk
+
+`func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) GetClusterArnOk() (*string, bool)`
+
+GetClusterArnOk returns a tuple with the ClusterArn field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClusterArn
+
+`func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) SetClusterArn(v string)`
+
+SetClusterArn sets ClusterArn field to given value.
+
+### HasClusterArn
+
+`func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) HasClusterArn() bool`
+
+HasClusterArn returns a boolean if a field has been set.
+
+### GetLaunchType
+
+`func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) GetLaunchType() string`
+
+GetLaunchType returns the LaunchType field if non-nil, zero value otherwise.
+
+### GetLaunchTypeOk
+
+`func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) GetLaunchTypeOk() (*string, bool)`
+
+GetLaunchTypeOk returns a tuple with the LaunchType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLaunchType
+
+`func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) SetLaunchType(v string)`
+
+SetLaunchType sets LaunchType field to given value.
+
+### HasLaunchType
+
+`func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) HasLaunchType() bool`
+
+HasLaunchType returns a boolean if a field has been set.
+
+### GetTaskDefinitionArn
+
+`func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) GetTaskDefinitionArn() string`
+
+GetTaskDefinitionArn returns the TaskDefinitionArn field if non-nil, zero value otherwise.
+
+### GetTaskDefinitionArnOk
+
+`func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) GetTaskDefinitionArnOk() (*string, bool)`
+
+GetTaskDefinitionArnOk returns a tuple with the TaskDefinitionArn field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTaskDefinitionArn
+
+`func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) SetTaskDefinitionArn(v string)`
+
+SetTaskDefinitionArn sets TaskDefinitionArn field to given value.
+
+### HasTaskDefinitionArn
+
+`func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) HasTaskDefinitionArn() bool`
+
+HasTaskDefinitionArn returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

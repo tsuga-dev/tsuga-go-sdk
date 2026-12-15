@@ -18,13 +18,19 @@ var _ MappedNullable = &QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attr
 
 // QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes struct for QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes
 type QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes struct {
-	Status               *string `json:"status,omitempty"`
-	DesiredStatus        *string `json:"desiredStatus,omitempty"`
-	HealthStatus         *string `json:"healthStatus,omitempty"`
-	AvailabilityZone     *string `json:"availabilityZone,omitempty"`
-	StartedAt            *string `json:"startedAt,omitempty"`
-	ProtectionEnabled    *bool   `json:"protectionEnabled,omitempty"`
-	ProtectionExpiresAt  *string `json:"protectionExpiresAt,omitempty"`
+	Status              *string `json:"status,omitempty"`
+	DesiredStatus       *string `json:"desiredStatus,omitempty"`
+	HealthStatus        *string `json:"healthStatus,omitempty"`
+	AvailabilityZone    *string `json:"availabilityZone,omitempty"`
+	StartedAt           *string `json:"startedAt,omitempty"`
+	ProtectionEnabled   *bool   `json:"protectionEnabled,omitempty"`
+	ProtectionExpiresAt *string `json:"protectionExpiresAt,omitempty"`
+	// ARN of the ECS cluster that runs the task.
+	ClusterArn *string `json:"clusterArn,omitempty"`
+	// Launch type of the task, as AWS reports it, for example `EC2`, `FARGATE` or `EXTERNAL`.
+	LaunchType *string `json:"launchType,omitempty"`
+	// ARN of the task definition that the task runs. It ends with the family and the revision, for example `task-definition/web-api:42`.
+	TaskDefinitionArn    *string `json:"taskDefinitionArn,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -271,6 +277,102 @@ func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) SetProt
 	o.ProtectionExpiresAt = &v
 }
 
+// GetClusterArn returns the ClusterArn field value if set, zero value otherwise.
+func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) GetClusterArn() string {
+	if o == nil || IsNil(o.ClusterArn) {
+		var ret string
+		return ret
+	}
+	return *o.ClusterArn
+}
+
+// GetClusterArnOk returns a tuple with the ClusterArn field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) GetClusterArnOk() (*string, bool) {
+	if o == nil || IsNil(o.ClusterArn) {
+		return nil, false
+	}
+	return o.ClusterArn, true
+}
+
+// HasClusterArn returns a boolean if a field has been set.
+func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) HasClusterArn() bool {
+	if o != nil && !IsNil(o.ClusterArn) {
+		return true
+	}
+
+	return false
+}
+
+// SetClusterArn gets a reference to the given string and assigns it to the ClusterArn field.
+func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) SetClusterArn(v string) {
+	o.ClusterArn = &v
+}
+
+// GetLaunchType returns the LaunchType field value if set, zero value otherwise.
+func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) GetLaunchType() string {
+	if o == nil || IsNil(o.LaunchType) {
+		var ret string
+		return ret
+	}
+	return *o.LaunchType
+}
+
+// GetLaunchTypeOk returns a tuple with the LaunchType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) GetLaunchTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.LaunchType) {
+		return nil, false
+	}
+	return o.LaunchType, true
+}
+
+// HasLaunchType returns a boolean if a field has been set.
+func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) HasLaunchType() bool {
+	if o != nil && !IsNil(o.LaunchType) {
+		return true
+	}
+
+	return false
+}
+
+// SetLaunchType gets a reference to the given string and assigns it to the LaunchType field.
+func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) SetLaunchType(v string) {
+	o.LaunchType = &v
+}
+
+// GetTaskDefinitionArn returns the TaskDefinitionArn field value if set, zero value otherwise.
+func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) GetTaskDefinitionArn() string {
+	if o == nil || IsNil(o.TaskDefinitionArn) {
+		var ret string
+		return ret
+	}
+	return *o.TaskDefinitionArn
+}
+
+// GetTaskDefinitionArnOk returns a tuple with the TaskDefinitionArn field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) GetTaskDefinitionArnOk() (*string, bool) {
+	if o == nil || IsNil(o.TaskDefinitionArn) {
+		return nil, false
+	}
+	return o.TaskDefinitionArn, true
+}
+
+// HasTaskDefinitionArn returns a boolean if a field has been set.
+func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) HasTaskDefinitionArn() bool {
+	if o != nil && !IsNil(o.TaskDefinitionArn) {
+		return true
+	}
+
+	return false
+}
+
+// SetTaskDefinitionArn gets a reference to the given string and assigns it to the TaskDefinitionArn field.
+func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) SetTaskDefinitionArn(v string) {
+	o.TaskDefinitionArn = &v
+}
+
 func (o QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -302,6 +404,15 @@ func (o QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) ToMap() 
 	if !IsNil(o.ProtectionExpiresAt) {
 		toSerialize["protectionExpiresAt"] = o.ProtectionExpiresAt
 	}
+	if !IsNil(o.ClusterArn) {
+		toSerialize["clusterArn"] = o.ClusterArn
+	}
+	if !IsNil(o.LaunchType) {
+		toSerialize["launchType"] = o.LaunchType
+	}
+	if !IsNil(o.TaskDefinitionArn) {
+		toSerialize["taskDefinitionArn"] = o.TaskDefinitionArn
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -331,6 +442,9 @@ func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf13Attributes) Unmarsh
 		delete(additionalProperties, "startedAt")
 		delete(additionalProperties, "protectionEnabled")
 		delete(additionalProperties, "protectionExpiresAt")
+		delete(additionalProperties, "clusterArn")
+		delete(additionalProperties, "launchType")
+		delete(additionalProperties, "taskDefinitionArn")
 		o.AdditionalProperties = additionalProperties
 	}
 

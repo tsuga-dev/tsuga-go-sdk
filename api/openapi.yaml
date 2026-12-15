@@ -8,7 +8,7 @@ info:
     \ and retrieve documentation or API-reference content. Public API requests authenticate\
     \ with Bearer tokens such as operation keys. See [API reference](/documentation/api)."
   title: Tsuga Public API
-  version: 20261214.37.0+f618867
+  version: 20261215.15.0+62496b6
 servers:
 - url: https://api.tsuga.com
 security:
@@ -49302,6 +49302,17 @@ components:
         protectionEnabled:
           type: boolean
         protectionExpiresAt:
+          type: string
+        clusterArn:
+          description: ARN of the ECS cluster that runs the task.
+          type: string
+        launchType:
+          description: "Launch type of the task, as AWS reports it, for example `EC2`,\
+            \ `FARGATE` or `EXTERNAL`."
+          type: string
+        taskDefinitionArn:
+          description: "ARN of the task definition that the task runs. It ends with\
+            \ the family and the revision, for example `task-definition/web-api:42`."
           type: string
     QueryInventoryResourcesResponse_data_inner_allOf_anyOf_13:
       properties:
