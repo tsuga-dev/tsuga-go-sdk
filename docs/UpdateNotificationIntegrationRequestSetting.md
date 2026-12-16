@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
 **AlertSourceConfigId** | **string** |  | 
-**Token** | **string** |  | 
+**Token** | **string** | Bearer token of a Generic Webhook alert source in Rootly. Tsuga sends alerts to that source. | 
 **Url** | **string** |  | 
 **IntegrationKey** | **string** |  | 
 **WebhookUrl** | **string** |  | 
@@ -21,12 +21,13 @@ Name | Type | Description | Notes
 **SiteUrl** | Pointer to **string** |  | [optional] 
 **Email** | Pointer to **string** |  | [optional] 
 **ApiToken** | Pointer to **string** |  | [optional] 
+**ApiKey** | **string** | API key of an API integration in Jira Service Management. Tsuga creates and closes alerts through that integration. | 
 
 ## Methods
 
 ### NewUpdateNotificationIntegrationRequestSetting
 
-`func NewUpdateNotificationIntegrationRequestSetting(type_ string, alertSourceConfigId string, token string, url string, integrationKey string, webhookUrl string, ) *UpdateNotificationIntegrationRequestSetting`
+`func NewUpdateNotificationIntegrationRequestSetting(type_ string, alertSourceConfigId string, token string, url string, integrationKey string, webhookUrl string, apiKey string, ) *UpdateNotificationIntegrationRequestSetting`
 
 NewUpdateNotificationIntegrationRequestSetting instantiates a new UpdateNotificationIntegrationRequestSetting object
 This constructor will assign default values to properties that have it defined,
@@ -445,6 +446,26 @@ SetApiToken sets ApiToken field to given value.
 `func (o *UpdateNotificationIntegrationRequestSetting) HasApiToken() bool`
 
 HasApiToken returns a boolean if a field has been set.
+
+### GetApiKey
+
+`func (o *UpdateNotificationIntegrationRequestSetting) GetApiKey() string`
+
+GetApiKey returns the ApiKey field if non-nil, zero value otherwise.
+
+### GetApiKeyOk
+
+`func (o *UpdateNotificationIntegrationRequestSetting) GetApiKeyOk() (*string, bool)`
+
+GetApiKeyOk returns a tuple with the ApiKey field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetApiKey
+
+`func (o *UpdateNotificationIntegrationRequestSetting) SetApiKey(v string)`
+
+SetApiKey sets ApiKey field to given value.
+
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

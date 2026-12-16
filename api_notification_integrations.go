@@ -67,7 +67,7 @@ type NotificationIntegrationsAPI interface {
 	/*
 		ListNotificationIntegrations Method for ListNotificationIntegrations
 
-		Lists notification destinations (integrations, contact points) such as PagerDuty, incident.io, Grafana IRM, Squadcast, ServiceNow, Jira, Microsoft Teams, Google Chat or webhooks. Slack integrations do not appear here because they are OAuth-based.
+		Lists notification destinations (integrations, contact points) such as PagerDuty, incident.io, Grafana IRM, Squadcast, Rootly, ServiceNow, Jira, Jira Service Management, Microsoft Teams, Google Chat or webhooks. Slack integrations do not appear here because they are OAuth-based.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@return NotificationIntegrationsAPIListNotificationIntegrationsRequest
@@ -518,7 +518,7 @@ func (r NotificationIntegrationsAPIListNotificationIntegrationsRequest) Execute(
 /*
 ListNotificationIntegrations Method for ListNotificationIntegrations
 
-Lists notification destinations (integrations, contact points) such as PagerDuty, incident.io, Grafana IRM, Squadcast, ServiceNow, Jira, Microsoft Teams, Google Chat or webhooks. Slack integrations do not appear here because they are OAuth-based.
+Lists notification destinations (integrations, contact points) such as PagerDuty, incident.io, Grafana IRM, Squadcast, Rootly, ServiceNow, Jira, Jira Service Management, Microsoft Teams, Google Chat or webhooks. Slack integrations do not appear here because they are OAuth-based.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return NotificationIntegrationsAPIListNotificationIntegrationsRequest

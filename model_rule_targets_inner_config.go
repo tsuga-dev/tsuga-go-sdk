@@ -17,17 +17,19 @@ import (
 
 // RuleTargetsInnerConfig - Destination that received the notification. The `type` field discriminates the variant: `email` sends directly to the listed addresses, and every other type routes through the named integration referenced by `integrationId`.
 type RuleTargetsInnerConfig struct {
-	RuleTargetConfigEmail          *RuleTargetConfigEmail
-	RuleTargetConfigGoogleChat     *RuleTargetConfigGoogleChat
-	RuleTargetConfigGrafanaIrm     *RuleTargetConfigGrafanaIrm
-	RuleTargetConfigIncidentIo     *RuleTargetConfigIncidentIo
-	RuleTargetConfigJira           *RuleTargetConfigJira
-	RuleTargetConfigMicrosoftTeams *RuleTargetConfigMicrosoftTeams
-	RuleTargetConfigPagerDuty      *RuleTargetConfigPagerDuty
-	RuleTargetConfigServiceNow     *RuleTargetConfigServiceNow
-	RuleTargetConfigSlack          *RuleTargetConfigSlack
-	RuleTargetConfigSquadcast      *RuleTargetConfigSquadcast
-	RuleTargetConfigWebhook        *RuleTargetConfigWebhook
+	RuleTargetConfigEmail                 *RuleTargetConfigEmail
+	RuleTargetConfigGoogleChat            *RuleTargetConfigGoogleChat
+	RuleTargetConfigGrafanaIrm            *RuleTargetConfigGrafanaIrm
+	RuleTargetConfigIncidentIo            *RuleTargetConfigIncidentIo
+	RuleTargetConfigJira                  *RuleTargetConfigJira
+	RuleTargetConfigJiraServiceManagement *RuleTargetConfigJiraServiceManagement
+	RuleTargetConfigMicrosoftTeams        *RuleTargetConfigMicrosoftTeams
+	RuleTargetConfigPagerDuty             *RuleTargetConfigPagerDuty
+	RuleTargetConfigRootly                *RuleTargetConfigRootly
+	RuleTargetConfigServiceNow            *RuleTargetConfigServiceNow
+	RuleTargetConfigSlack                 *RuleTargetConfigSlack
+	RuleTargetConfigSquadcast             *RuleTargetConfigSquadcast
+	RuleTargetConfigWebhook               *RuleTargetConfigWebhook
 }
 
 // RuleTargetConfigEmailAsRuleTargetsInnerConfig is a convenience function that returns RuleTargetConfigEmail wrapped in RuleTargetsInnerConfig
@@ -65,6 +67,13 @@ func RuleTargetConfigJiraAsRuleTargetsInnerConfig(v *RuleTargetConfigJira) RuleT
 	}
 }
 
+// RuleTargetConfigJiraServiceManagementAsRuleTargetsInnerConfig is a convenience function that returns RuleTargetConfigJiraServiceManagement wrapped in RuleTargetsInnerConfig
+func RuleTargetConfigJiraServiceManagementAsRuleTargetsInnerConfig(v *RuleTargetConfigJiraServiceManagement) RuleTargetsInnerConfig {
+	return RuleTargetsInnerConfig{
+		RuleTargetConfigJiraServiceManagement: v,
+	}
+}
+
 // RuleTargetConfigMicrosoftTeamsAsRuleTargetsInnerConfig is a convenience function that returns RuleTargetConfigMicrosoftTeams wrapped in RuleTargetsInnerConfig
 func RuleTargetConfigMicrosoftTeamsAsRuleTargetsInnerConfig(v *RuleTargetConfigMicrosoftTeams) RuleTargetsInnerConfig {
 	return RuleTargetsInnerConfig{
@@ -76,6 +85,13 @@ func RuleTargetConfigMicrosoftTeamsAsRuleTargetsInnerConfig(v *RuleTargetConfigM
 func RuleTargetConfigPagerDutyAsRuleTargetsInnerConfig(v *RuleTargetConfigPagerDuty) RuleTargetsInnerConfig {
 	return RuleTargetsInnerConfig{
 		RuleTargetConfigPagerDuty: v,
+	}
+}
+
+// RuleTargetConfigRootlyAsRuleTargetsInnerConfig is a convenience function that returns RuleTargetConfigRootly wrapped in RuleTargetsInnerConfig
+func RuleTargetConfigRootlyAsRuleTargetsInnerConfig(v *RuleTargetConfigRootly) RuleTargetsInnerConfig {
+	return RuleTargetsInnerConfig{
+		RuleTargetConfigRootly: v,
 	}
 }
 
@@ -192,6 +208,21 @@ func (dst *RuleTargetsInnerConfig) UnmarshalJSON(data []byte) error {
 		}
 	}
 
+	// check if the discriminator value is 'jira-service-management'
+	if jsonDict["type"] == "jira-service-management" {
+		// try to unmarshal JSON data into RuleTargetConfigJiraServiceManagement
+		err = json.Unmarshal(data, &dst.RuleTargetConfigJiraServiceManagement)
+		if err == nil {
+			err = validator.Validate(dst.RuleTargetConfigJiraServiceManagement)
+		}
+		if err == nil {
+			return nil // data stored in dst.RuleTargetConfigJiraServiceManagement, return on the first match
+		} else {
+			dst.RuleTargetConfigJiraServiceManagement = nil
+			return fmt.Errorf("failed to unmarshal RuleTargetsInnerConfig as RuleTargetConfigJiraServiceManagement: %s", err.Error())
+		}
+	}
+
 	// check if the discriminator value is 'microsoft-teams'
 	if jsonDict["type"] == "microsoft-teams" {
 		// try to unmarshal JSON data into RuleTargetConfigMicrosoftTeams
@@ -219,6 +250,21 @@ func (dst *RuleTargetsInnerConfig) UnmarshalJSON(data []byte) error {
 		} else {
 			dst.RuleTargetConfigPagerDuty = nil
 			return fmt.Errorf("failed to unmarshal RuleTargetsInnerConfig as RuleTargetConfigPagerDuty: %s", err.Error())
+		}
+	}
+
+	// check if the discriminator value is 'rootly'
+	if jsonDict["type"] == "rootly" {
+		// try to unmarshal JSON data into RuleTargetConfigRootly
+		err = json.Unmarshal(data, &dst.RuleTargetConfigRootly)
+		if err == nil {
+			err = validator.Validate(dst.RuleTargetConfigRootly)
+		}
+		if err == nil {
+			return nil // data stored in dst.RuleTargetConfigRootly, return on the first match
+		} else {
+			dst.RuleTargetConfigRootly = nil
+			return fmt.Errorf("failed to unmarshal RuleTargetsInnerConfig as RuleTargetConfigRootly: %s", err.Error())
 		}
 	}
 
@@ -307,12 +353,20 @@ func (src RuleTargetsInnerConfig) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.RuleTargetConfigJira)
 	}
 
+	if src.RuleTargetConfigJiraServiceManagement != nil {
+		return json.Marshal(&src.RuleTargetConfigJiraServiceManagement)
+	}
+
 	if src.RuleTargetConfigMicrosoftTeams != nil {
 		return json.Marshal(&src.RuleTargetConfigMicrosoftTeams)
 	}
 
 	if src.RuleTargetConfigPagerDuty != nil {
 		return json.Marshal(&src.RuleTargetConfigPagerDuty)
+	}
+
+	if src.RuleTargetConfigRootly != nil {
+		return json.Marshal(&src.RuleTargetConfigRootly)
 	}
 
 	if src.RuleTargetConfigServiceNow != nil {
@@ -359,12 +413,20 @@ func (obj *RuleTargetsInnerConfig) GetActualInstance() interface{} {
 		return obj.RuleTargetConfigJira
 	}
 
+	if obj.RuleTargetConfigJiraServiceManagement != nil {
+		return obj.RuleTargetConfigJiraServiceManagement
+	}
+
 	if obj.RuleTargetConfigMicrosoftTeams != nil {
 		return obj.RuleTargetConfigMicrosoftTeams
 	}
 
 	if obj.RuleTargetConfigPagerDuty != nil {
 		return obj.RuleTargetConfigPagerDuty
+	}
+
+	if obj.RuleTargetConfigRootly != nil {
+		return obj.RuleTargetConfigRootly
 	}
 
 	if obj.RuleTargetConfigServiceNow != nil {
@@ -409,12 +471,20 @@ func (obj RuleTargetsInnerConfig) GetActualInstanceValue() interface{} {
 		return *obj.RuleTargetConfigJira
 	}
 
+	if obj.RuleTargetConfigJiraServiceManagement != nil {
+		return *obj.RuleTargetConfigJiraServiceManagement
+	}
+
 	if obj.RuleTargetConfigMicrosoftTeams != nil {
 		return *obj.RuleTargetConfigMicrosoftTeams
 	}
 
 	if obj.RuleTargetConfigPagerDuty != nil {
 		return *obj.RuleTargetConfigPagerDuty
+	}
+
+	if obj.RuleTargetConfigRootly != nil {
+		return *obj.RuleTargetConfigRootly
 	}
 
 	if obj.RuleTargetConfigServiceNow != nil {

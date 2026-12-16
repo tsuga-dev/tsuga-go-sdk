@@ -8,7 +8,7 @@ info:
     \ and retrieve documentation or API-reference content. Public API requests authenticate\
     \ with Bearer tokens such as operation keys. See [API reference](/documentation/api)."
   title: Tsuga Public API
-  version: 20261215.15.0+62496b6
+  version: 20261216.27.0+931dc90
 servers:
 - url: https://api.tsuga.com
 security:
@@ -9499,9 +9499,9 @@ paths:
   /v1/notification-integrations:
     get:
       description: "Lists notification destinations (integrations, contact points)\
-        \ such as PagerDuty, incident.io, Grafana IRM, Squadcast, ServiceNow, Jira,\
-        \ Microsoft Teams, Google Chat or webhooks. Slack integrations do not appear\
-        \ here because they are OAuth-based."
+        \ such as PagerDuty, incident.io, Grafana IRM, Squadcast, Rootly, ServiceNow,\
+        \ Jira, Jira Service Management, Microsoft Teams, Google Chat or webhooks.\
+        \ Slack integrations do not appear here because they are OAuth-based."
       operationId: listNotificationIntegrations
       parameters:
       - description: Maximum number of items to return in this page. Omit to use the
@@ -35757,6 +35757,25 @@ components:
       - integrationId
       - integrationName
       - type
+    RuleTargetConfigRootly:
+      properties:
+        type:
+          description: Rootly target backed by a configured Rootly integration.
+          enum:
+          - rootly
+          type: string
+        integrationId:
+          description: Identifier of the Rootly integration to use
+          type: string
+        integrationName:
+          description: Human readable name of the Rootly integration
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/RenotifyConfig"
+      required:
+      - integrationId
+      - integrationName
+      - type
     RuleTargetConfigJira:
       properties:
         type:
@@ -35793,6 +35812,27 @@ components:
       - integrationName
       - issueType
       - projectKey
+      - type
+    RuleTargetConfigJiraServiceManagement:
+      properties:
+        type:
+          description: Jira Service Management target backed by a configured Jira
+            Service Management integration. It creates an alert while the Tsuga alert
+            fires and closes it on recovery.
+          enum:
+          - jira-service-management
+          type: string
+        integrationId:
+          description: Identifier of the Jira Service Management integration to use
+          type: string
+        integrationName:
+          description: Human readable name of the Jira Service Management integration
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/RenotifyConfig"
+      required:
+      - integrationId
+      - integrationName
       - type
     RuleTargetInputSlack:
       properties:
@@ -35980,6 +36020,23 @@ components:
       required:
       - integrationId
       - type
+    RuleTargetInputRootly:
+      properties:
+        type:
+          description: Rootly target backed by a configured Rootly integration.
+          enum:
+          - rootly
+          type: string
+        integrationId:
+          description: Identifier of the Rootly integration to use
+          maxLength: 250
+          minLength: 1
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/InputRenotifyConfig"
+      required:
+      - integrationId
+      - type
     RuleTargetInputJira:
       properties:
         type:
@@ -36022,6 +36079,25 @@ components:
       - integrationId
       - issueType
       - projectKey
+      - type
+    RuleTargetInputJiraServiceManagement:
+      properties:
+        type:
+          description: Jira Service Management target backed by a configured Jira
+            Service Management integration. It creates an alert while the Tsuga alert
+            fires and closes it on recovery.
+          enum:
+          - jira-service-management
+          type: string
+        integrationId:
+          description: Identifier of the Jira Service Management integration to use
+          maxLength: 250
+          minLength: 1
+          type: string
+        renotifyConfig:
+          $ref: "#/components/schemas/InputRenotifyConfig"
+      required:
+      - integrationId
       - type
     InputSilenceScheduleOneTime:
       description: One-time silence schedule with specific start and end times
@@ -37868,6 +37944,20 @@ components:
       required:
       - type
       - webhookUrlLastChars
+    NotificationIntegrationSettingRootly:
+      properties:
+        type:
+          description: Send alerts to a Rootly Generic Webhook alert source.
+          enum:
+          - rootly
+          type: string
+        tokenLastChars:
+          description: "Redacted bearer token: only its last 4 characters, masked\
+            \ as `****1234`."
+          type: string
+      required:
+      - tokenLastChars
+      - type
     NotificationIntegrationSettingJira:
       properties:
         type:
@@ -37884,6 +37974,20 @@ components:
       - apiTokenLastChars
       - email
       - siteUrl
+      - type
+    NotificationIntegrationSettingJiraServiceManagement:
+      properties:
+        type:
+          description: "Jira Service Management integration, which creates and closes\
+            \ alerts through an API integration."
+          enum:
+          - jira-service-management
+          type: string
+        apiKeyLastChars:
+          description: "Redacted API key: only its last 4 characters, masked as `****1234`."
+          type: string
+      required:
+      - apiKeyLastChars
       - type
     InputWebhookPayloadTemplateJson:
       properties:
@@ -38064,6 +38168,22 @@ components:
       required:
       - type
       - webhookUrl
+    InputNotificationIntegrationRootlySetting:
+      properties:
+        type:
+          description: Send alerts to a Rootly Generic Webhook alert source.
+          enum:
+          - rootly
+          type: string
+        token:
+          description: Bearer token of a Generic Webhook alert source in Rootly. Tsuga
+            sends alerts to that source.
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - token
+      - type
     InputNotificationIntegrationJiraSetting:
       properties:
         type:
@@ -38097,6 +38217,23 @@ components:
       - apiToken
       - email
       - siteUrl
+      - type
+    InputNotificationIntegrationJiraServiceManagementSetting:
+      properties:
+        type:
+          description: "Jira Service Management integration, which creates and closes\
+            \ alerts through an API integration."
+          enum:
+          - jira-service-management
+          type: string
+        apiKey:
+          description: API key of an API integration in Jira Service Management. Tsuga
+            creates and closes alerts through that integration.
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - apiKey
       - type
     InputWebhookPayloadTemplateUpdateJson:
       properties:
@@ -44376,7 +44513,9 @@ components:
           servicenow: "#/components/schemas/RuleTargetInputServiceNow"
           google-chat: "#/components/schemas/RuleTargetInputGoogleChat"
           squadcast: "#/components/schemas/RuleTargetInputSquadcast"
+          rootly: "#/components/schemas/RuleTargetInputRootly"
           jira: "#/components/schemas/RuleTargetInputJira"
+          jira-service-management: "#/components/schemas/RuleTargetInputJiraServiceManagement"
         propertyName: type
       oneOf:
       - $ref: "#/components/schemas/RuleTargetInputSlack"
@@ -44389,13 +44528,15 @@ components:
       - $ref: "#/components/schemas/RuleTargetInputServiceNow"
       - $ref: "#/components/schemas/RuleTargetInputGoogleChat"
       - $ref: "#/components/schemas/RuleTargetInputSquadcast"
+      - $ref: "#/components/schemas/RuleTargetInputRootly"
       - $ref: "#/components/schemas/RuleTargetInputJira"
+      - $ref: "#/components/schemas/RuleTargetInputJiraServiceManagement"
       required:
       - type
       errorMessage:
         discriminator: "value of tag \"type\" must be one of: slack, incident-io,\
           \ pagerduty, email, grafana-irm, microsoft-teams, webhook, servicenow, google-chat,\
-          \ squadcast, jira"
+          \ squadcast, rootly, jira, jira-service-management"
     createNotificationRule_request_targets_inner:
       properties:
         id:
@@ -44743,7 +44884,9 @@ components:
           servicenow: "#/components/schemas/InputNotificationIntegrationServicenowSetting"
           google-chat: "#/components/schemas/InputNotificationIntegrationGoogleChatSetting"
           squadcast: "#/components/schemas/InputNotificationIntegrationSquadcastSetting"
+          rootly: "#/components/schemas/InputNotificationIntegrationRootlySetting"
           jira: "#/components/schemas/InputNotificationIntegrationJiraSetting"
+          jira-service-management: "#/components/schemas/InputNotificationIntegrationJiraServiceManagementSetting"
         propertyName: type
       oneOf:
       - $ref: "#/components/schemas/InputNotificationIntegrationIncidentIoSetting"
@@ -44754,13 +44897,15 @@ components:
       - $ref: "#/components/schemas/InputNotificationIntegrationServicenowSetting"
       - $ref: "#/components/schemas/InputNotificationIntegrationGoogleChatSetting"
       - $ref: "#/components/schemas/InputNotificationIntegrationSquadcastSetting"
+      - $ref: "#/components/schemas/InputNotificationIntegrationRootlySetting"
       - $ref: "#/components/schemas/InputNotificationIntegrationJiraSetting"
+      - $ref: "#/components/schemas/InputNotificationIntegrationJiraServiceManagementSetting"
       required:
       - type
       errorMessage:
         discriminator: "value of tag \"type\" must be one of: incident-io, grafana-irm,\
           \ pagerduty, microsoft-teams, webhook, servicenow, google-chat, squadcast,\
-          \ jira"
+          \ rootly, jira, jira-service-management"
     createNotificationIntegration_request:
       description: "Notification integration create request containing the display\
         \ name, owning team, destination setting, and tags. `setting.type` cannot\
@@ -44805,7 +44950,9 @@ components:
           servicenow: "#/components/schemas/InputNotificationIntegrationServicenowSettingUpdate"
           google-chat: "#/components/schemas/InputNotificationIntegrationGoogleChatSettingUpdate"
           squadcast: "#/components/schemas/InputNotificationIntegrationSquadcastSettingUpdate"
+          rootly: "#/components/schemas/InputNotificationIntegrationRootlySetting"
           jira: "#/components/schemas/InputNotificationIntegrationJiraSettingUpdate"
+          jira-service-management: "#/components/schemas/InputNotificationIntegrationJiraServiceManagementSetting"
         propertyName: type
       oneOf:
       - $ref: "#/components/schemas/InputNotificationIntegrationIncidentIoSetting"
@@ -44816,13 +44963,15 @@ components:
       - $ref: "#/components/schemas/InputNotificationIntegrationServicenowSettingUpdate"
       - $ref: "#/components/schemas/InputNotificationIntegrationGoogleChatSettingUpdate"
       - $ref: "#/components/schemas/InputNotificationIntegrationSquadcastSettingUpdate"
+      - $ref: "#/components/schemas/InputNotificationIntegrationRootlySetting"
       - $ref: "#/components/schemas/InputNotificationIntegrationJiraSettingUpdate"
+      - $ref: "#/components/schemas/InputNotificationIntegrationJiraServiceManagementSetting"
       required:
       - type
       errorMessage:
         discriminator: "value of tag \"type\" must be one of: incident-io, grafana-irm,\
           \ pagerduty, microsoft-teams, webhook, servicenow, google-chat, squadcast,\
-          \ jira"
+          \ rootly, jira, jira-service-management"
     updateNotificationIntegration_request:
       description: Notification integration update request. `owner` has to be sent
         on every update; the other omitted fields keep their existing values.
@@ -51572,7 +51721,9 @@ components:
           servicenow: "#/components/schemas/RuleTargetConfigServiceNow"
           google-chat: "#/components/schemas/RuleTargetConfigGoogleChat"
           squadcast: "#/components/schemas/RuleTargetConfigSquadcast"
+          rootly: "#/components/schemas/RuleTargetConfigRootly"
           jira: "#/components/schemas/RuleTargetConfigJira"
+          jira-service-management: "#/components/schemas/RuleTargetConfigJiraServiceManagement"
         propertyName: type
       oneOf:
       - $ref: "#/components/schemas/RuleTargetConfigSlack"
@@ -51585,13 +51736,15 @@ components:
       - $ref: "#/components/schemas/RuleTargetConfigServiceNow"
       - $ref: "#/components/schemas/RuleTargetConfigGoogleChat"
       - $ref: "#/components/schemas/RuleTargetConfigSquadcast"
+      - $ref: "#/components/schemas/RuleTargetConfigRootly"
       - $ref: "#/components/schemas/RuleTargetConfigJira"
+      - $ref: "#/components/schemas/RuleTargetConfigJiraServiceManagement"
       required:
       - type
       errorMessage:
         discriminator: "value of tag \"type\" must be one of: slack, incident-io,\
           \ email, grafana-irm, pagerduty, microsoft-teams, webhook, servicenow, google-chat,\
-          \ squadcast, jira"
+          \ squadcast, rootly, jira, jira-service-management"
     Rule_targets_inner:
       example:
         id: id
@@ -51632,7 +51785,9 @@ components:
           servicenow: "#/components/schemas/NotificationIntegrationSettingServicenow"
           google-chat: "#/components/schemas/NotificationIntegrationSettingGoogleChat"
           squadcast: "#/components/schemas/NotificationIntegrationSettingSquadcast"
+          rootly: "#/components/schemas/NotificationIntegrationSettingRootly"
           jira: "#/components/schemas/NotificationIntegrationSettingJira"
+          jira-service-management: "#/components/schemas/NotificationIntegrationSettingJiraServiceManagement"
         propertyName: type
       oneOf:
       - $ref: "#/components/schemas/NotificationIntegrationSettingIncidentIo"
@@ -51643,13 +51798,15 @@ components:
       - $ref: "#/components/schemas/NotificationIntegrationSettingServicenow"
       - $ref: "#/components/schemas/NotificationIntegrationSettingGoogleChat"
       - $ref: "#/components/schemas/NotificationIntegrationSettingSquadcast"
+      - $ref: "#/components/schemas/NotificationIntegrationSettingRootly"
       - $ref: "#/components/schemas/NotificationIntegrationSettingJira"
+      - $ref: "#/components/schemas/NotificationIntegrationSettingJiraServiceManagement"
       required:
       - type
       errorMessage:
         discriminator: "value of tag \"type\" must be one of: incident-io, grafana-irm,\
           \ pagerduty, microsoft-teams, webhook, servicenow, google-chat, squadcast,\
-          \ jira"
+          \ rootly, jira, jira-service-management"
     NotificationSilence_schedule:
       description: "Schedule defining when the silence is active. The `type` field\
         \ discriminates between a `one-time` window and a `recurring` weekly window.\

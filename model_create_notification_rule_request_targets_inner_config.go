@@ -17,17 +17,19 @@ import (
 
 // CreateNotificationRuleRequestTargetsInnerConfig - Destination that should receive the notification. The `type` field discriminates the variant: `email` sends directly to the listed addresses and needs no integration; every other type routes through the integration identified by `integrationId`, which must already exist (create it first with the notification integration endpoints).
 type CreateNotificationRuleRequestTargetsInnerConfig struct {
-	RuleTargetInputEmail          *RuleTargetInputEmail
-	RuleTargetInputGoogleChat     *RuleTargetInputGoogleChat
-	RuleTargetInputGrafanaIrm     *RuleTargetInputGrafanaIrm
-	RuleTargetInputIncidentIo     *RuleTargetInputIncidentIo
-	RuleTargetInputJira           *RuleTargetInputJira
-	RuleTargetInputMicrosoftTeams *RuleTargetInputMicrosoftTeams
-	RuleTargetInputPagerDuty      *RuleTargetInputPagerDuty
-	RuleTargetInputServiceNow     *RuleTargetInputServiceNow
-	RuleTargetInputSlack          *RuleTargetInputSlack
-	RuleTargetInputSquadcast      *RuleTargetInputSquadcast
-	RuleTargetInputWebhook        *RuleTargetInputWebhook
+	RuleTargetInputEmail                 *RuleTargetInputEmail
+	RuleTargetInputGoogleChat            *RuleTargetInputGoogleChat
+	RuleTargetInputGrafanaIrm            *RuleTargetInputGrafanaIrm
+	RuleTargetInputIncidentIo            *RuleTargetInputIncidentIo
+	RuleTargetInputJira                  *RuleTargetInputJira
+	RuleTargetInputJiraServiceManagement *RuleTargetInputJiraServiceManagement
+	RuleTargetInputMicrosoftTeams        *RuleTargetInputMicrosoftTeams
+	RuleTargetInputPagerDuty             *RuleTargetInputPagerDuty
+	RuleTargetInputRootly                *RuleTargetInputRootly
+	RuleTargetInputServiceNow            *RuleTargetInputServiceNow
+	RuleTargetInputSlack                 *RuleTargetInputSlack
+	RuleTargetInputSquadcast             *RuleTargetInputSquadcast
+	RuleTargetInputWebhook               *RuleTargetInputWebhook
 }
 
 // RuleTargetInputEmailAsCreateNotificationRuleRequestTargetsInnerConfig is a convenience function that returns RuleTargetInputEmail wrapped in CreateNotificationRuleRequestTargetsInnerConfig
@@ -65,6 +67,13 @@ func RuleTargetInputJiraAsCreateNotificationRuleRequestTargetsInnerConfig(v *Rul
 	}
 }
 
+// RuleTargetInputJiraServiceManagementAsCreateNotificationRuleRequestTargetsInnerConfig is a convenience function that returns RuleTargetInputJiraServiceManagement wrapped in CreateNotificationRuleRequestTargetsInnerConfig
+func RuleTargetInputJiraServiceManagementAsCreateNotificationRuleRequestTargetsInnerConfig(v *RuleTargetInputJiraServiceManagement) CreateNotificationRuleRequestTargetsInnerConfig {
+	return CreateNotificationRuleRequestTargetsInnerConfig{
+		RuleTargetInputJiraServiceManagement: v,
+	}
+}
+
 // RuleTargetInputMicrosoftTeamsAsCreateNotificationRuleRequestTargetsInnerConfig is a convenience function that returns RuleTargetInputMicrosoftTeams wrapped in CreateNotificationRuleRequestTargetsInnerConfig
 func RuleTargetInputMicrosoftTeamsAsCreateNotificationRuleRequestTargetsInnerConfig(v *RuleTargetInputMicrosoftTeams) CreateNotificationRuleRequestTargetsInnerConfig {
 	return CreateNotificationRuleRequestTargetsInnerConfig{
@@ -76,6 +85,13 @@ func RuleTargetInputMicrosoftTeamsAsCreateNotificationRuleRequestTargetsInnerCon
 func RuleTargetInputPagerDutyAsCreateNotificationRuleRequestTargetsInnerConfig(v *RuleTargetInputPagerDuty) CreateNotificationRuleRequestTargetsInnerConfig {
 	return CreateNotificationRuleRequestTargetsInnerConfig{
 		RuleTargetInputPagerDuty: v,
+	}
+}
+
+// RuleTargetInputRootlyAsCreateNotificationRuleRequestTargetsInnerConfig is a convenience function that returns RuleTargetInputRootly wrapped in CreateNotificationRuleRequestTargetsInnerConfig
+func RuleTargetInputRootlyAsCreateNotificationRuleRequestTargetsInnerConfig(v *RuleTargetInputRootly) CreateNotificationRuleRequestTargetsInnerConfig {
+	return CreateNotificationRuleRequestTargetsInnerConfig{
+		RuleTargetInputRootly: v,
 	}
 }
 
@@ -192,6 +208,21 @@ func (dst *CreateNotificationRuleRequestTargetsInnerConfig) UnmarshalJSON(data [
 		}
 	}
 
+	// check if the discriminator value is 'jira-service-management'
+	if jsonDict["type"] == "jira-service-management" {
+		// try to unmarshal JSON data into RuleTargetInputJiraServiceManagement
+		err = json.Unmarshal(data, &dst.RuleTargetInputJiraServiceManagement)
+		if err == nil {
+			err = validator.Validate(dst.RuleTargetInputJiraServiceManagement)
+		}
+		if err == nil {
+			return nil // data stored in dst.RuleTargetInputJiraServiceManagement, return on the first match
+		} else {
+			dst.RuleTargetInputJiraServiceManagement = nil
+			return fmt.Errorf("failed to unmarshal CreateNotificationRuleRequestTargetsInnerConfig as RuleTargetInputJiraServiceManagement: %s", err.Error())
+		}
+	}
+
 	// check if the discriminator value is 'microsoft-teams'
 	if jsonDict["type"] == "microsoft-teams" {
 		// try to unmarshal JSON data into RuleTargetInputMicrosoftTeams
@@ -219,6 +250,21 @@ func (dst *CreateNotificationRuleRequestTargetsInnerConfig) UnmarshalJSON(data [
 		} else {
 			dst.RuleTargetInputPagerDuty = nil
 			return fmt.Errorf("failed to unmarshal CreateNotificationRuleRequestTargetsInnerConfig as RuleTargetInputPagerDuty: %s", err.Error())
+		}
+	}
+
+	// check if the discriminator value is 'rootly'
+	if jsonDict["type"] == "rootly" {
+		// try to unmarshal JSON data into RuleTargetInputRootly
+		err = json.Unmarshal(data, &dst.RuleTargetInputRootly)
+		if err == nil {
+			err = validator.Validate(dst.RuleTargetInputRootly)
+		}
+		if err == nil {
+			return nil // data stored in dst.RuleTargetInputRootly, return on the first match
+		} else {
+			dst.RuleTargetInputRootly = nil
+			return fmt.Errorf("failed to unmarshal CreateNotificationRuleRequestTargetsInnerConfig as RuleTargetInputRootly: %s", err.Error())
 		}
 	}
 
@@ -307,12 +353,20 @@ func (src CreateNotificationRuleRequestTargetsInnerConfig) MarshalJSON() ([]byte
 		return json.Marshal(&src.RuleTargetInputJira)
 	}
 
+	if src.RuleTargetInputJiraServiceManagement != nil {
+		return json.Marshal(&src.RuleTargetInputJiraServiceManagement)
+	}
+
 	if src.RuleTargetInputMicrosoftTeams != nil {
 		return json.Marshal(&src.RuleTargetInputMicrosoftTeams)
 	}
 
 	if src.RuleTargetInputPagerDuty != nil {
 		return json.Marshal(&src.RuleTargetInputPagerDuty)
+	}
+
+	if src.RuleTargetInputRootly != nil {
+		return json.Marshal(&src.RuleTargetInputRootly)
 	}
 
 	if src.RuleTargetInputServiceNow != nil {
@@ -359,12 +413,20 @@ func (obj *CreateNotificationRuleRequestTargetsInnerConfig) GetActualInstance() 
 		return obj.RuleTargetInputJira
 	}
 
+	if obj.RuleTargetInputJiraServiceManagement != nil {
+		return obj.RuleTargetInputJiraServiceManagement
+	}
+
 	if obj.RuleTargetInputMicrosoftTeams != nil {
 		return obj.RuleTargetInputMicrosoftTeams
 	}
 
 	if obj.RuleTargetInputPagerDuty != nil {
 		return obj.RuleTargetInputPagerDuty
+	}
+
+	if obj.RuleTargetInputRootly != nil {
+		return obj.RuleTargetInputRootly
 	}
 
 	if obj.RuleTargetInputServiceNow != nil {
@@ -409,12 +471,20 @@ func (obj CreateNotificationRuleRequestTargetsInnerConfig) GetActualInstanceValu
 		return *obj.RuleTargetInputJira
 	}
 
+	if obj.RuleTargetInputJiraServiceManagement != nil {
+		return *obj.RuleTargetInputJiraServiceManagement
+	}
+
 	if obj.RuleTargetInputMicrosoftTeams != nil {
 		return *obj.RuleTargetInputMicrosoftTeams
 	}
 
 	if obj.RuleTargetInputPagerDuty != nil {
 		return *obj.RuleTargetInputPagerDuty
+	}
+
+	if obj.RuleTargetInputRootly != nil {
+		return *obj.RuleTargetInputRootly
 	}
 
 	if obj.RuleTargetInputServiceNow != nil {

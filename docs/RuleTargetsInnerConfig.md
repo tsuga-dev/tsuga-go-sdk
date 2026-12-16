@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** | Slack target backed by a configured Slack integration. | 
 **Channel** | **string** | Slack channel ID that receives the notification | 
-**IntegrationId** | **string** | Identifier of the Jira integration to use | 
-**IntegrationName** | **string** | Human readable name of the Jira integration | 
+**IntegrationId** | **string** | Identifier of the Jira Service Management integration to use | 
+**IntegrationName** | **string** | Human readable name of the Jira Service Management integration | 
 **RenotifyConfig** | Pointer to [**RenotifyConfig**](RenotifyConfig.md) |  | [optional] 
 **Addresses** | **[]string** | Email addresses that will receive the alert | 
 **ProjectKey** | **string** | Key of the Jira project that alert issues are filed into, like \&quot;OPS\&quot;. | 

@@ -17,15 +17,17 @@ import (
 
 // NotificationIntegrationSetting - struct for NotificationIntegrationSetting
 type NotificationIntegrationSetting struct {
-	NotificationIntegrationSettingGoogleChat     *NotificationIntegrationSettingGoogleChat
-	NotificationIntegrationSettingGrafanaIrm     *NotificationIntegrationSettingGrafanaIrm
-	NotificationIntegrationSettingIncidentIo     *NotificationIntegrationSettingIncidentIo
-	NotificationIntegrationSettingJira           *NotificationIntegrationSettingJira
-	NotificationIntegrationSettingMicrosoftTeams *NotificationIntegrationSettingMicrosoftTeams
-	NotificationIntegrationSettingPagerduty      *NotificationIntegrationSettingPagerduty
-	NotificationIntegrationSettingServicenow     *NotificationIntegrationSettingServicenow
-	NotificationIntegrationSettingSquadcast      *NotificationIntegrationSettingSquadcast
-	NotificationIntegrationSettingWebhook        *NotificationIntegrationSettingWebhook
+	NotificationIntegrationSettingGoogleChat            *NotificationIntegrationSettingGoogleChat
+	NotificationIntegrationSettingGrafanaIrm            *NotificationIntegrationSettingGrafanaIrm
+	NotificationIntegrationSettingIncidentIo            *NotificationIntegrationSettingIncidentIo
+	NotificationIntegrationSettingJira                  *NotificationIntegrationSettingJira
+	NotificationIntegrationSettingJiraServiceManagement *NotificationIntegrationSettingJiraServiceManagement
+	NotificationIntegrationSettingMicrosoftTeams        *NotificationIntegrationSettingMicrosoftTeams
+	NotificationIntegrationSettingPagerduty             *NotificationIntegrationSettingPagerduty
+	NotificationIntegrationSettingRootly                *NotificationIntegrationSettingRootly
+	NotificationIntegrationSettingServicenow            *NotificationIntegrationSettingServicenow
+	NotificationIntegrationSettingSquadcast             *NotificationIntegrationSettingSquadcast
+	NotificationIntegrationSettingWebhook               *NotificationIntegrationSettingWebhook
 }
 
 // NotificationIntegrationSettingGoogleChatAsNotificationIntegrationSetting is a convenience function that returns NotificationIntegrationSettingGoogleChat wrapped in NotificationIntegrationSetting
@@ -56,6 +58,13 @@ func NotificationIntegrationSettingJiraAsNotificationIntegrationSetting(v *Notif
 	}
 }
 
+// NotificationIntegrationSettingJiraServiceManagementAsNotificationIntegrationSetting is a convenience function that returns NotificationIntegrationSettingJiraServiceManagement wrapped in NotificationIntegrationSetting
+func NotificationIntegrationSettingJiraServiceManagementAsNotificationIntegrationSetting(v *NotificationIntegrationSettingJiraServiceManagement) NotificationIntegrationSetting {
+	return NotificationIntegrationSetting{
+		NotificationIntegrationSettingJiraServiceManagement: v,
+	}
+}
+
 // NotificationIntegrationSettingMicrosoftTeamsAsNotificationIntegrationSetting is a convenience function that returns NotificationIntegrationSettingMicrosoftTeams wrapped in NotificationIntegrationSetting
 func NotificationIntegrationSettingMicrosoftTeamsAsNotificationIntegrationSetting(v *NotificationIntegrationSettingMicrosoftTeams) NotificationIntegrationSetting {
 	return NotificationIntegrationSetting{
@@ -67,6 +76,13 @@ func NotificationIntegrationSettingMicrosoftTeamsAsNotificationIntegrationSettin
 func NotificationIntegrationSettingPagerdutyAsNotificationIntegrationSetting(v *NotificationIntegrationSettingPagerduty) NotificationIntegrationSetting {
 	return NotificationIntegrationSetting{
 		NotificationIntegrationSettingPagerduty: v,
+	}
+}
+
+// NotificationIntegrationSettingRootlyAsNotificationIntegrationSetting is a convenience function that returns NotificationIntegrationSettingRootly wrapped in NotificationIntegrationSetting
+func NotificationIntegrationSettingRootlyAsNotificationIntegrationSetting(v *NotificationIntegrationSettingRootly) NotificationIntegrationSetting {
+	return NotificationIntegrationSetting{
+		NotificationIntegrationSettingRootly: v,
 	}
 }
 
@@ -161,6 +177,21 @@ func (dst *NotificationIntegrationSetting) UnmarshalJSON(data []byte) error {
 		}
 	}
 
+	// check if the discriminator value is 'jira-service-management'
+	if jsonDict["type"] == "jira-service-management" {
+		// try to unmarshal JSON data into NotificationIntegrationSettingJiraServiceManagement
+		err = json.Unmarshal(data, &dst.NotificationIntegrationSettingJiraServiceManagement)
+		if err == nil {
+			err = validator.Validate(dst.NotificationIntegrationSettingJiraServiceManagement)
+		}
+		if err == nil {
+			return nil // data stored in dst.NotificationIntegrationSettingJiraServiceManagement, return on the first match
+		} else {
+			dst.NotificationIntegrationSettingJiraServiceManagement = nil
+			return fmt.Errorf("failed to unmarshal NotificationIntegrationSetting as NotificationIntegrationSettingJiraServiceManagement: %s", err.Error())
+		}
+	}
+
 	// check if the discriminator value is 'microsoft-teams'
 	if jsonDict["type"] == "microsoft-teams" {
 		// try to unmarshal JSON data into NotificationIntegrationSettingMicrosoftTeams
@@ -188,6 +219,21 @@ func (dst *NotificationIntegrationSetting) UnmarshalJSON(data []byte) error {
 		} else {
 			dst.NotificationIntegrationSettingPagerduty = nil
 			return fmt.Errorf("failed to unmarshal NotificationIntegrationSetting as NotificationIntegrationSettingPagerduty: %s", err.Error())
+		}
+	}
+
+	// check if the discriminator value is 'rootly'
+	if jsonDict["type"] == "rootly" {
+		// try to unmarshal JSON data into NotificationIntegrationSettingRootly
+		err = json.Unmarshal(data, &dst.NotificationIntegrationSettingRootly)
+		if err == nil {
+			err = validator.Validate(dst.NotificationIntegrationSettingRootly)
+		}
+		if err == nil {
+			return nil // data stored in dst.NotificationIntegrationSettingRootly, return on the first match
+		} else {
+			dst.NotificationIntegrationSettingRootly = nil
+			return fmt.Errorf("failed to unmarshal NotificationIntegrationSetting as NotificationIntegrationSettingRootly: %s", err.Error())
 		}
 	}
 
@@ -257,12 +303,20 @@ func (src NotificationIntegrationSetting) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.NotificationIntegrationSettingJira)
 	}
 
+	if src.NotificationIntegrationSettingJiraServiceManagement != nil {
+		return json.Marshal(&src.NotificationIntegrationSettingJiraServiceManagement)
+	}
+
 	if src.NotificationIntegrationSettingMicrosoftTeams != nil {
 		return json.Marshal(&src.NotificationIntegrationSettingMicrosoftTeams)
 	}
 
 	if src.NotificationIntegrationSettingPagerduty != nil {
 		return json.Marshal(&src.NotificationIntegrationSettingPagerduty)
+	}
+
+	if src.NotificationIntegrationSettingRootly != nil {
+		return json.Marshal(&src.NotificationIntegrationSettingRootly)
 	}
 
 	if src.NotificationIntegrationSettingServicenow != nil {
@@ -301,12 +355,20 @@ func (obj *NotificationIntegrationSetting) GetActualInstance() interface{} {
 		return obj.NotificationIntegrationSettingJira
 	}
 
+	if obj.NotificationIntegrationSettingJiraServiceManagement != nil {
+		return obj.NotificationIntegrationSettingJiraServiceManagement
+	}
+
 	if obj.NotificationIntegrationSettingMicrosoftTeams != nil {
 		return obj.NotificationIntegrationSettingMicrosoftTeams
 	}
 
 	if obj.NotificationIntegrationSettingPagerduty != nil {
 		return obj.NotificationIntegrationSettingPagerduty
+	}
+
+	if obj.NotificationIntegrationSettingRootly != nil {
+		return obj.NotificationIntegrationSettingRootly
 	}
 
 	if obj.NotificationIntegrationSettingServicenow != nil {
@@ -343,12 +405,20 @@ func (obj NotificationIntegrationSetting) GetActualInstanceValue() interface{} {
 		return *obj.NotificationIntegrationSettingJira
 	}
 
+	if obj.NotificationIntegrationSettingJiraServiceManagement != nil {
+		return *obj.NotificationIntegrationSettingJiraServiceManagement
+	}
+
 	if obj.NotificationIntegrationSettingMicrosoftTeams != nil {
 		return *obj.NotificationIntegrationSettingMicrosoftTeams
 	}
 
 	if obj.NotificationIntegrationSettingPagerduty != nil {
 		return *obj.NotificationIntegrationSettingPagerduty
+	}
+
+	if obj.NotificationIntegrationSettingRootly != nil {
+		return *obj.NotificationIntegrationSettingRootly
 	}
 
 	if obj.NotificationIntegrationSettingServicenow != nil {

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
 **AlertSourceConfigId** | **string** |  | 
-**Token** | **string** |  | 
+**Token** | **string** | Bearer token of a Generic Webhook alert source in Rootly. Tsuga sends alerts to that source. | 
 **Url** | **string** |  | 
 **IntegrationKey** | **string** |  | 
 **WebhookUrl** | **string** |  | 
@@ -21,12 +21,13 @@ Name | Type | Description | Notes
 **SiteUrl** | **string** | Base URL of the Jira Cloud site, like \&quot;https://your-company.atlassian.net\&quot;. Tsuga files issues against this site. | 
 **Email** | **string** | Atlassian account email used together with the API token for Basic authentication. | 
 **ApiToken** | **string** | Atlassian API token minted for the account, used as the Basic auth password. | 
+**ApiKey** | **string** | API key of an API integration in Jira Service Management. Tsuga creates and closes alerts through that integration. | 
 
 ## Methods
 
 ### NewCreateNotificationIntegrationRequestSetting
 
-`func NewCreateNotificationIntegrationRequestSetting(type_ string, alertSourceConfigId string, token string, url string, integrationKey string, webhookUrl string, method string, authentication InputNotificationIntegrationWebhookSettingAuthentication, customHeaders map[string]string, payloadTemplate InputNotificationIntegrationWebhookSettingPayloadTemplate, instanceName string, username string, password string, siteUrl string, email string, apiToken string, ) *CreateNotificationIntegrationRequestSetting`
+`func NewCreateNotificationIntegrationRequestSetting(type_ string, alertSourceConfigId string, token string, url string, integrationKey string, webhookUrl string, method string, authentication InputNotificationIntegrationWebhookSettingAuthentication, customHeaders map[string]string, payloadTemplate InputNotificationIntegrationWebhookSettingPayloadTemplate, instanceName string, username string, password string, siteUrl string, email string, apiToken string, apiKey string, ) *CreateNotificationIntegrationRequestSetting`
 
 NewCreateNotificationIntegrationRequestSetting instantiates a new CreateNotificationIntegrationRequestSetting object
 This constructor will assign default values to properties that have it defined,
@@ -384,6 +385,26 @@ and a boolean to check if the value has been set.
 `func (o *CreateNotificationIntegrationRequestSetting) SetApiToken(v string)`
 
 SetApiToken sets ApiToken field to given value.
+
+
+### GetApiKey
+
+`func (o *CreateNotificationIntegrationRequestSetting) GetApiKey() string`
+
+GetApiKey returns the ApiKey field if non-nil, zero value otherwise.
+
+### GetApiKeyOk
+
+`func (o *CreateNotificationIntegrationRequestSetting) GetApiKeyOk() (*string, bool)`
+
+GetApiKeyOk returns a tuple with the ApiKey field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetApiKey
+
+`func (o *CreateNotificationIntegrationRequestSetting) SetApiKey(v string)`
+
+SetApiKey sets ApiKey field to given value.
 
 
 

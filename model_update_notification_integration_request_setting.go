@@ -17,15 +17,17 @@ import (
 
 // UpdateNotificationIntegrationRequestSetting - struct for UpdateNotificationIntegrationRequestSetting
 type UpdateNotificationIntegrationRequestSetting struct {
-	InputNotificationIntegrationGoogleChatSettingUpdate *InputNotificationIntegrationGoogleChatSettingUpdate
-	InputNotificationIntegrationGrafanaIrmSetting       *InputNotificationIntegrationGrafanaIrmSetting
-	InputNotificationIntegrationIncidentIoSetting       *InputNotificationIntegrationIncidentIoSetting
-	InputNotificationIntegrationJiraSettingUpdate       *InputNotificationIntegrationJiraSettingUpdate
-	InputNotificationIntegrationMicrosoftTeamsSetting   *InputNotificationIntegrationMicrosoftTeamsSetting
-	InputNotificationIntegrationPagerdutySetting        *InputNotificationIntegrationPagerdutySetting
-	InputNotificationIntegrationServicenowSettingUpdate *InputNotificationIntegrationServicenowSettingUpdate
-	InputNotificationIntegrationSquadcastSettingUpdate  *InputNotificationIntegrationSquadcastSettingUpdate
-	InputNotificationIntegrationWebhookSettingUpdate    *InputNotificationIntegrationWebhookSettingUpdate
+	InputNotificationIntegrationGoogleChatSettingUpdate      *InputNotificationIntegrationGoogleChatSettingUpdate
+	InputNotificationIntegrationGrafanaIrmSetting            *InputNotificationIntegrationGrafanaIrmSetting
+	InputNotificationIntegrationIncidentIoSetting            *InputNotificationIntegrationIncidentIoSetting
+	InputNotificationIntegrationJiraServiceManagementSetting *InputNotificationIntegrationJiraServiceManagementSetting
+	InputNotificationIntegrationJiraSettingUpdate            *InputNotificationIntegrationJiraSettingUpdate
+	InputNotificationIntegrationMicrosoftTeamsSetting        *InputNotificationIntegrationMicrosoftTeamsSetting
+	InputNotificationIntegrationPagerdutySetting             *InputNotificationIntegrationPagerdutySetting
+	InputNotificationIntegrationRootlySetting                *InputNotificationIntegrationRootlySetting
+	InputNotificationIntegrationServicenowSettingUpdate      *InputNotificationIntegrationServicenowSettingUpdate
+	InputNotificationIntegrationSquadcastSettingUpdate       *InputNotificationIntegrationSquadcastSettingUpdate
+	InputNotificationIntegrationWebhookSettingUpdate         *InputNotificationIntegrationWebhookSettingUpdate
 }
 
 // InputNotificationIntegrationGoogleChatSettingUpdateAsUpdateNotificationIntegrationRequestSetting is a convenience function that returns InputNotificationIntegrationGoogleChatSettingUpdate wrapped in UpdateNotificationIntegrationRequestSetting
@@ -49,6 +51,13 @@ func InputNotificationIntegrationIncidentIoSettingAsUpdateNotificationIntegratio
 	}
 }
 
+// InputNotificationIntegrationJiraServiceManagementSettingAsUpdateNotificationIntegrationRequestSetting is a convenience function that returns InputNotificationIntegrationJiraServiceManagementSetting wrapped in UpdateNotificationIntegrationRequestSetting
+func InputNotificationIntegrationJiraServiceManagementSettingAsUpdateNotificationIntegrationRequestSetting(v *InputNotificationIntegrationJiraServiceManagementSetting) UpdateNotificationIntegrationRequestSetting {
+	return UpdateNotificationIntegrationRequestSetting{
+		InputNotificationIntegrationJiraServiceManagementSetting: v,
+	}
+}
+
 // InputNotificationIntegrationJiraSettingUpdateAsUpdateNotificationIntegrationRequestSetting is a convenience function that returns InputNotificationIntegrationJiraSettingUpdate wrapped in UpdateNotificationIntegrationRequestSetting
 func InputNotificationIntegrationJiraSettingUpdateAsUpdateNotificationIntegrationRequestSetting(v *InputNotificationIntegrationJiraSettingUpdate) UpdateNotificationIntegrationRequestSetting {
 	return UpdateNotificationIntegrationRequestSetting{
@@ -67,6 +76,13 @@ func InputNotificationIntegrationMicrosoftTeamsSettingAsUpdateNotificationIntegr
 func InputNotificationIntegrationPagerdutySettingAsUpdateNotificationIntegrationRequestSetting(v *InputNotificationIntegrationPagerdutySetting) UpdateNotificationIntegrationRequestSetting {
 	return UpdateNotificationIntegrationRequestSetting{
 		InputNotificationIntegrationPagerdutySetting: v,
+	}
+}
+
+// InputNotificationIntegrationRootlySettingAsUpdateNotificationIntegrationRequestSetting is a convenience function that returns InputNotificationIntegrationRootlySetting wrapped in UpdateNotificationIntegrationRequestSetting
+func InputNotificationIntegrationRootlySettingAsUpdateNotificationIntegrationRequestSetting(v *InputNotificationIntegrationRootlySetting) UpdateNotificationIntegrationRequestSetting {
+	return UpdateNotificationIntegrationRequestSetting{
+		InputNotificationIntegrationRootlySetting: v,
 	}
 }
 
@@ -161,6 +177,21 @@ func (dst *UpdateNotificationIntegrationRequestSetting) UnmarshalJSON(data []byt
 		}
 	}
 
+	// check if the discriminator value is 'jira-service-management'
+	if jsonDict["type"] == "jira-service-management" {
+		// try to unmarshal JSON data into InputNotificationIntegrationJiraServiceManagementSetting
+		err = json.Unmarshal(data, &dst.InputNotificationIntegrationJiraServiceManagementSetting)
+		if err == nil {
+			err = validator.Validate(dst.InputNotificationIntegrationJiraServiceManagementSetting)
+		}
+		if err == nil {
+			return nil // data stored in dst.InputNotificationIntegrationJiraServiceManagementSetting, return on the first match
+		} else {
+			dst.InputNotificationIntegrationJiraServiceManagementSetting = nil
+			return fmt.Errorf("failed to unmarshal UpdateNotificationIntegrationRequestSetting as InputNotificationIntegrationJiraServiceManagementSetting: %s", err.Error())
+		}
+	}
+
 	// check if the discriminator value is 'microsoft-teams'
 	if jsonDict["type"] == "microsoft-teams" {
 		// try to unmarshal JSON data into InputNotificationIntegrationMicrosoftTeamsSetting
@@ -188,6 +219,21 @@ func (dst *UpdateNotificationIntegrationRequestSetting) UnmarshalJSON(data []byt
 		} else {
 			dst.InputNotificationIntegrationPagerdutySetting = nil
 			return fmt.Errorf("failed to unmarshal UpdateNotificationIntegrationRequestSetting as InputNotificationIntegrationPagerdutySetting: %s", err.Error())
+		}
+	}
+
+	// check if the discriminator value is 'rootly'
+	if jsonDict["type"] == "rootly" {
+		// try to unmarshal JSON data into InputNotificationIntegrationRootlySetting
+		err = json.Unmarshal(data, &dst.InputNotificationIntegrationRootlySetting)
+		if err == nil {
+			err = validator.Validate(dst.InputNotificationIntegrationRootlySetting)
+		}
+		if err == nil {
+			return nil // data stored in dst.InputNotificationIntegrationRootlySetting, return on the first match
+		} else {
+			dst.InputNotificationIntegrationRootlySetting = nil
+			return fmt.Errorf("failed to unmarshal UpdateNotificationIntegrationRequestSetting as InputNotificationIntegrationRootlySetting: %s", err.Error())
 		}
 	}
 
@@ -253,6 +299,10 @@ func (src UpdateNotificationIntegrationRequestSetting) MarshalJSON() ([]byte, er
 		return json.Marshal(&src.InputNotificationIntegrationIncidentIoSetting)
 	}
 
+	if src.InputNotificationIntegrationJiraServiceManagementSetting != nil {
+		return json.Marshal(&src.InputNotificationIntegrationJiraServiceManagementSetting)
+	}
+
 	if src.InputNotificationIntegrationJiraSettingUpdate != nil {
 		return json.Marshal(&src.InputNotificationIntegrationJiraSettingUpdate)
 	}
@@ -263,6 +313,10 @@ func (src UpdateNotificationIntegrationRequestSetting) MarshalJSON() ([]byte, er
 
 	if src.InputNotificationIntegrationPagerdutySetting != nil {
 		return json.Marshal(&src.InputNotificationIntegrationPagerdutySetting)
+	}
+
+	if src.InputNotificationIntegrationRootlySetting != nil {
+		return json.Marshal(&src.InputNotificationIntegrationRootlySetting)
 	}
 
 	if src.InputNotificationIntegrationServicenowSettingUpdate != nil {
@@ -297,6 +351,10 @@ func (obj *UpdateNotificationIntegrationRequestSetting) GetActualInstance() inte
 		return obj.InputNotificationIntegrationIncidentIoSetting
 	}
 
+	if obj.InputNotificationIntegrationJiraServiceManagementSetting != nil {
+		return obj.InputNotificationIntegrationJiraServiceManagementSetting
+	}
+
 	if obj.InputNotificationIntegrationJiraSettingUpdate != nil {
 		return obj.InputNotificationIntegrationJiraSettingUpdate
 	}
@@ -307,6 +365,10 @@ func (obj *UpdateNotificationIntegrationRequestSetting) GetActualInstance() inte
 
 	if obj.InputNotificationIntegrationPagerdutySetting != nil {
 		return obj.InputNotificationIntegrationPagerdutySetting
+	}
+
+	if obj.InputNotificationIntegrationRootlySetting != nil {
+		return obj.InputNotificationIntegrationRootlySetting
 	}
 
 	if obj.InputNotificationIntegrationServicenowSettingUpdate != nil {
@@ -339,6 +401,10 @@ func (obj UpdateNotificationIntegrationRequestSetting) GetActualInstanceValue() 
 		return *obj.InputNotificationIntegrationIncidentIoSetting
 	}
 
+	if obj.InputNotificationIntegrationJiraServiceManagementSetting != nil {
+		return *obj.InputNotificationIntegrationJiraServiceManagementSetting
+	}
+
 	if obj.InputNotificationIntegrationJiraSettingUpdate != nil {
 		return *obj.InputNotificationIntegrationJiraSettingUpdate
 	}
@@ -349,6 +415,10 @@ func (obj UpdateNotificationIntegrationRequestSetting) GetActualInstanceValue() 
 
 	if obj.InputNotificationIntegrationPagerdutySetting != nil {
 		return *obj.InputNotificationIntegrationPagerdutySetting
+	}
+
+	if obj.InputNotificationIntegrationRootlySetting != nil {
+		return *obj.InputNotificationIntegrationRootlySetting
 	}
 
 	if obj.InputNotificationIntegrationServicenowSettingUpdate != nil {

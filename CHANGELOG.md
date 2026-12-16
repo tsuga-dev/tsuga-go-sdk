@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `NotificationIntegrationSettingJiraServiceManagement` and `InputNotificationIntegrationJiraServiceManagementSetting`: Jira Service Management integrations, set by their `ApiKey`.
+- `RuleTargetConfigJiraServiceManagement` and `RuleTargetInputJiraServiceManagement`: Jira Service Management destinations for notification rules and adaptive rules' fallback targets.
+- `NotificationIntegrationSettingRootly` and `InputNotificationIntegrationRootlySetting`: Rootly integrations, set by their `Token`.
+- `RuleTargetConfigRootly` and `RuleTargetInputRootly`: Rootly destinations for notification rules and adaptive rules' fallback targets.
+
 ## [1.15.0] - 2026-12-15
 
 ### Added

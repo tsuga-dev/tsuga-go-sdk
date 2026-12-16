@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
 **AlertSourceConfigId** | **string** |  | 
-**TokenLastChars** | **string** |  | 
+**TokenLastChars** | **string** | Redacted bearer token: only its last 4 characters, masked as &#x60;****1234&#x60;. | 
 **UrlLastChars** | **string** |  | 
 **IntegrationKeyLastChars** | **string** |  | 
 **WebhookUrlLastChars** | **string** |  | 
@@ -21,12 +21,13 @@ Name | Type | Description | Notes
 **SiteUrl** | **string** |  | 
 **Email** | **string** |  | 
 **ApiTokenLastChars** | **string** |  | 
+**ApiKeyLastChars** | **string** | Redacted API key: only its last 4 characters, masked as &#x60;****1234&#x60;. | 
 
 ## Methods
 
 ### NewNotificationIntegrationSetting
 
-`func NewNotificationIntegrationSetting(type_ string, alertSourceConfigId string, tokenLastChars string, urlLastChars string, integrationKeyLastChars string, webhookUrlLastChars string, method string, authentication NotificationIntegrationSettingWebhookAuthentication, payloadTemplate NotificationIntegrationSettingWebhookPayloadTemplate, instanceName string, username string, passwordLastChars string, siteUrl string, email string, apiTokenLastChars string, ) *NotificationIntegrationSetting`
+`func NewNotificationIntegrationSetting(type_ string, alertSourceConfigId string, tokenLastChars string, urlLastChars string, integrationKeyLastChars string, webhookUrlLastChars string, method string, authentication NotificationIntegrationSettingWebhookAuthentication, payloadTemplate NotificationIntegrationSettingWebhookPayloadTemplate, instanceName string, username string, passwordLastChars string, siteUrl string, email string, apiTokenLastChars string, apiKeyLastChars string, ) *NotificationIntegrationSetting`
 
 NewNotificationIntegrationSetting instantiates a new NotificationIntegrationSetting object
 This constructor will assign default values to properties that have it defined,
@@ -389,6 +390,26 @@ and a boolean to check if the value has been set.
 `func (o *NotificationIntegrationSetting) SetApiTokenLastChars(v string)`
 
 SetApiTokenLastChars sets ApiTokenLastChars field to given value.
+
+
+### GetApiKeyLastChars
+
+`func (o *NotificationIntegrationSetting) GetApiKeyLastChars() string`
+
+GetApiKeyLastChars returns the ApiKeyLastChars field if non-nil, zero value otherwise.
+
+### GetApiKeyLastCharsOk
+
+`func (o *NotificationIntegrationSetting) GetApiKeyLastCharsOk() (*string, bool)`
+
+GetApiKeyLastCharsOk returns a tuple with the ApiKeyLastChars field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetApiKeyLastChars
+
+`func (o *NotificationIntegrationSetting) SetApiKeyLastChars(v string)`
+
+SetApiKeyLastChars sets ApiKeyLastChars field to given value.
 
 
 
