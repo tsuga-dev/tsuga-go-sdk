@@ -58,6 +58,8 @@ type CreateOperationApiKeyRequestPermissions struct {
 	Monitor *string `json:"monitor,omitempty"`
 	// Email domains whose users are allowed to join the organization.
 	AllowedDomains *string `json:"allowed-domains,omitempty"`
+	// Connections: the external databases, such as BigQuery or PostgreSQL, that Tsuga queries with SQL. Passwords and client secrets are never returned.
+	ExternalDatastoreConnection *string `json:"external-datastore-connection,omitempty"`
 	// SAML single sign-on configurations: the identity providers that members of the organization sign in through.
 	SamlConfig *string `json:"saml-config,omitempty"`
 	// Sensitive data scanner rules: which data sources each rule scans and how it redacts matches.
@@ -764,6 +766,38 @@ func (o *CreateOperationApiKeyRequestPermissions) HasAllowedDomains() bool {
 // SetAllowedDomains gets a reference to the given string and assigns it to the AllowedDomains field.
 func (o *CreateOperationApiKeyRequestPermissions) SetAllowedDomains(v string) {
 	o.AllowedDomains = &v
+}
+
+// GetExternalDatastoreConnection returns the ExternalDatastoreConnection field value if set, zero value otherwise.
+func (o *CreateOperationApiKeyRequestPermissions) GetExternalDatastoreConnection() string {
+	if o == nil || IsNil(o.ExternalDatastoreConnection) {
+		var ret string
+		return ret
+	}
+	return *o.ExternalDatastoreConnection
+}
+
+// GetExternalDatastoreConnectionOk returns a tuple with the ExternalDatastoreConnection field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateOperationApiKeyRequestPermissions) GetExternalDatastoreConnectionOk() (*string, bool) {
+	if o == nil || IsNil(o.ExternalDatastoreConnection) {
+		return nil, false
+	}
+	return o.ExternalDatastoreConnection, true
+}
+
+// HasExternalDatastoreConnection returns a boolean if a field has been set.
+func (o *CreateOperationApiKeyRequestPermissions) HasExternalDatastoreConnection() bool {
+	if o != nil && !IsNil(o.ExternalDatastoreConnection) {
+		return true
+	}
+
+	return false
+}
+
+// SetExternalDatastoreConnection gets a reference to the given string and assigns it to the ExternalDatastoreConnection field.
+func (o *CreateOperationApiKeyRequestPermissions) SetExternalDatastoreConnection(v string) {
+	o.ExternalDatastoreConnection = &v
 }
 
 // GetSamlConfig returns the SamlConfig field value if set, zero value otherwise.
@@ -1572,6 +1606,9 @@ func (o CreateOperationApiKeyRequestPermissions) ToMap() (map[string]interface{}
 	if !IsNil(o.AllowedDomains) {
 		toSerialize["allowed-domains"] = o.AllowedDomains
 	}
+	if !IsNil(o.ExternalDatastoreConnection) {
+		toSerialize["external-datastore-connection"] = o.ExternalDatastoreConnection
+	}
 	if !IsNil(o.SamlConfig) {
 		toSerialize["saml-config"] = o.SamlConfig
 	}
@@ -1683,6 +1720,7 @@ func (o *CreateOperationApiKeyRequestPermissions) UnmarshalJSON(data []byte) (er
 		delete(additionalProperties, "span-route")
 		delete(additionalProperties, "monitor")
 		delete(additionalProperties, "allowed-domains")
+		delete(additionalProperties, "external-datastore-connection")
 		delete(additionalProperties, "saml-config")
 		delete(additionalProperties, "sensitive-data-scanner-rule")
 		delete(additionalProperties, "queue")

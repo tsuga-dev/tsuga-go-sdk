@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **SpanRoute** | Pointer to **string** | Span routes, which select newly ingested spans and apply processors to them. | [optional] 
 **Monitor** | Pointer to **string** | Monitors, the alert definitions evaluated against telemetry. | [optional] 
 **AllowedDomains** | Pointer to **string** | Email domains whose users are allowed to join the organization. | [optional] 
+**ExternalDatastoreConnection** | Pointer to **string** | Connections: the external databases, such as BigQuery or PostgreSQL, that Tsuga queries with SQL. Passwords and client secrets are never returned. | [optional] 
 **SamlConfig** | Pointer to **string** | SAML single sign-on configurations: the identity providers that members of the organization sign in through. | [optional] 
 **SensitiveDataScannerRule** | Pointer to **string** | Sensitive data scanner rules: which data sources each rule scans and how it redacts matches. | [optional] 
 **Queue** | Pointer to **string** | Message queues of the catalog, inferred from telemetry. | [optional] 
@@ -566,6 +567,31 @@ SetAllowedDomains sets AllowedDomains field to given value.
 `func (o *CreateOperationApiKeyRequestPermissions) HasAllowedDomains() bool`
 
 HasAllowedDomains returns a boolean if a field has been set.
+
+### GetExternalDatastoreConnection
+
+`func (o *CreateOperationApiKeyRequestPermissions) GetExternalDatastoreConnection() string`
+
+GetExternalDatastoreConnection returns the ExternalDatastoreConnection field if non-nil, zero value otherwise.
+
+### GetExternalDatastoreConnectionOk
+
+`func (o *CreateOperationApiKeyRequestPermissions) GetExternalDatastoreConnectionOk() (*string, bool)`
+
+GetExternalDatastoreConnectionOk returns a tuple with the ExternalDatastoreConnection field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExternalDatastoreConnection
+
+`func (o *CreateOperationApiKeyRequestPermissions) SetExternalDatastoreConnection(v string)`
+
+SetExternalDatastoreConnection sets ExternalDatastoreConnection field to given value.
+
+### HasExternalDatastoreConnection
+
+`func (o *CreateOperationApiKeyRequestPermissions) HasExternalDatastoreConnection() bool`
+
+HasExternalDatastoreConnection returns a boolean if a field has been set.
 
 ### GetSamlConfig
 

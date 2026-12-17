@@ -8,7 +8,7 @@ info:
     \ and retrieve documentation or API-reference content. Public API requests authenticate\
     \ with Bearer tokens such as operation keys. See [API reference](/documentation/api)."
   title: Tsuga Public API
-  version: 20261216.27.0+931dc90
+  version: 20261216.59.0+7bae037
 servers:
 - url: https://api.tsuga.com
 security:
@@ -27,6 +27,10 @@ tags:
 - description: "Operations for listing Tsuga clusters that hold observability data.\
     \ Use these endpoints to choose cluster scope for telemetry queries. See [Clusters](/documentation/account-and-settings/clusters)."
   name: clusters
+- description: "Operations for external datastore connections: the external databases,\
+    \ such as BigQuery, PostgreSQL, MySQL, or Databricks, that Tsuga queries with\
+    \ SQL. See [Connections](/documentation/account-and-settings/connections)."
+  name: external-datastore-connections
 - description: "Operations for custom global roles. Use these endpoints to define\
     \ which teams, telemetry signals, and resource types the holders of a role can\
     \ access. See [Custom global roles](/documentation/account-and-settings/roles-and-permissions#custom-global-roles)."
@@ -1994,6 +1998,352 @@ paths:
               style: simple
       tags:
       - clusters
+  /v1/external-datastore-connections:
+    get:
+      description: "Lists the connections of the organization: the external databases\
+        \ that Tsuga queries with SQL. Requires the Connections permission, which\
+        \ only a Global admin can grant to an operation API key. See [Connections](/documentation/account-and-settings/connections)."
+      operationId: listExternalDatastoreConnections
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListExternalDatastoreConnectionsResponse"
+          description: Successful response
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientErrorEnvelope"
+          description: Client error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerErrorEnvelope"
+          description: Server error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+      tags:
+      - external-datastore-connections
+    post:
+      description: "Creates a connection to an external database. The cluster and\
+        \ the owning team must exist. Tsuga does not test the connection: a wrong\
+        \ setting shows up when a query runs. Requires the Connections permission,\
+        \ which only a Global admin can grant to an operation API key. The key must\
+        \ be scoped to all teams."
+      operationId: createExternalDatastoreConnection
+      requestBody:
+        content:
+          application/json:
+            example:
+              name: Orders database
+              connectionParams:
+                type: postgres
+                user: tsuga_reader
+                password: my-password
+                host: orders.db.internal
+                port: 5432
+                dbName: orders
+                sslRequire: true
+              clusterId: abc-123-def
+              owner: team-123-abc
+              enabledForAggregationWidgets: true
+            schema:
+              $ref: "#/components/schemas/createExternalDatastoreConnection_request"
+        description: "Connection create request. Provide the database settings, including\
+          \ its password or client secret, the cluster that queries it, and the owning\
+          \ team."
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateExternalDatastoreConnectionResponse"
+          description: Successful response
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientErrorEnvelope"
+          description: Client error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerErrorEnvelope"
+          description: Server error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+      tags:
+      - external-datastore-connections
+  /v1/external-datastore-connections/{id}:
+    delete:
+      description: "Deletes a connection by ID. Queries and widgets that use it stop\
+        \ returning data. Requires the Connections permission, which only a Global\
+        \ admin can grant to an operation API key. The key must be scoped to all teams."
+      operationId: deleteExternalDatastoreConnection
+      parameters:
+      - description: "Identifier of the connection to delete. Use the `id` returned\
+          \ by connection list, get, create, or update responses."
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          description: "Folder filter for dashboard query results. Optional; pass\
+            \ a folder ID to return dashboards in that folder, or null to return only\
+            \ dashboards that are not in any folder."
+          maxLength: 250
+          minLength: 1
+          nullable: true
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteExternalDatastoreConnectionResponse"
+          description: Successful response
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientErrorEnvelope"
+          description: Client error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerErrorEnvelope"
+          description: Server error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+      tags:
+      - external-datastore-connections
+    get:
+      description: "Retrieves one connection by ID. Requires the Connections permission,\
+        \ which only a Global admin can grant to an operation API key."
+      operationId: getExternalDatastoreConnection
+      parameters:
+      - description: Identifier of the connection to retrieve. Use the `id` returned
+          by connection list or create responses.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          description: "Folder filter for dashboard query results. Optional; pass\
+            \ a folder ID to return dashboards in that folder, or null to return only\
+            \ dashboards that are not in any folder."
+          maxLength: 250
+          minLength: 1
+          nullable: true
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetExternalDatastoreConnectionResponse"
+          description: Successful response
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientErrorEnvelope"
+          description: Client error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerErrorEnvelope"
+          description: Server error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+      tags:
+      - external-datastore-connections
+    put:
+      description: "Updates a connection by ID. The request replaces the connection,\
+        \ except that an omitted `connectionParams`, password, or client secret keeps\
+        \ its stored value. The database type cannot change. Requires the Connections\
+        \ permission, which only a Global admin can grant to an operation API key.\
+        \ The key must be scoped to all teams."
+      operationId: updateExternalDatastoreConnection
+      parameters:
+      - description: "Identifier of the connection to update. Use the `id` returned\
+          \ by connection list, get, or create responses."
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          description: "Folder filter for dashboard query results. Optional; pass\
+            \ a folder ID to return dashboards in that folder, or null to return only\
+            \ dashboards that are not in any folder."
+          maxLength: 250
+          minLength: 1
+          nullable: true
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            example:
+              name: Orders database
+              connectionParams:
+                type: postgres
+                user: tsuga_reader
+                host: orders-replica.db.internal
+                port: 5432
+                dbName: orders
+                sslRequire: true
+              clusterId: abc-123-def
+              owner: team-123-abc
+              enabledForAggregationWidgets: true
+            schema:
+              $ref: "#/components/schemas/updateExternalDatastoreConnection_request"
+        description: "Connection update request. Send every field except `connectionParams`,\
+          \ which you can omit to keep the stored database settings. In `connectionParams`,\
+          \ omit the password or client secret to keep the stored one."
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UpdateExternalDatastoreConnectionResponse"
+          description: Successful response
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientErrorEnvelope"
+          description: Client error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerErrorEnvelope"
+          description: Server error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+      tags:
+      - external-datastore-connections
   /v1/custom-roles:
     get:
       description: "Lists every custom global role (RBAC permissions, access control)\
@@ -16496,6 +16846,7 @@ components:
             span-route: read
             monitor: read
             allowed-domains: read
+            external-datastore-connection: read
             saml-config: read
             sensitive-data-scanner-rule: read
             queue: read
@@ -16565,6 +16916,7 @@ components:
           span-route: read
           monitor: read
           allowed-domains: read
+          external-datastore-connection: read
           saml-config: read
           sensitive-data-scanner-rule: read
           queue: read
@@ -16678,6 +17030,7 @@ components:
             span-route: read
             monitor: read
             allowed-domains: read
+            external-datastore-connection: read
             saml-config: read
             sensitive-data-scanner-rule: read
             queue: read
@@ -16733,6 +17086,7 @@ components:
             span-route: read
             monitor: read
             allowed-domains: read
+            external-datastore-connection: read
             saml-config: read
             sensitive-data-scanner-rule: read
             queue: read
@@ -16810,6 +17164,7 @@ components:
             span-route: read
             monitor: read
             allowed-domains: read
+            external-datastore-connection: read
             saml-config: read
             sensitive-data-scanner-rule: read
             queue: read
@@ -16904,6 +17259,7 @@ components:
             span-route: read
             monitor: read
             allowed-domains: read
+            external-datastore-connection: read
             saml-config: read
             sensitive-data-scanner-rule: read
             queue: read
@@ -17316,6 +17672,173 @@ components:
             $ref: "#/components/schemas/Cluster"
           type: array
           default: null
+      required:
+      - data
+      - requestId
+    ExternalDatastoreConnection:
+      description: "External database that Tsuga queries with SQL from a cluster,\
+        \ such as BigQuery, PostgreSQL, MySQL, or Databricks. Passwords and client\
+        \ secrets are never returned. See [Connections](/documentation/account-and-settings/connections)."
+      example:
+        id: id
+        name: name
+        connectionParams:
+          type: big-query
+          auth:
+            type: workload-identity-direct-access
+            projectId: projectId
+            workloadIdentityCredentialFile: workloadIdentityCredentialFile
+        clusterId: clusterId
+        owner: owner
+        enabledForAggregationWidgets: true
+      properties:
+        id:
+          description: Unique identifier of the connection. Generated by Tsuga.
+          type: string
+        name:
+          description: Display name of the connection.
+          type: string
+        connectionParams:
+          $ref: "#/components/schemas/ExternalDatastoreConnection_connectionParams"
+        clusterId:
+          description: ID of the Tsuga cluster that runs the queries and must reach
+            the database.
+          nullable: true
+          type: string
+        owner:
+          description: ID of the team that owns the connection.
+          type: string
+        enabledForAggregationWidgets:
+          description: Whether dashboard widgets can chart the results of SQL queries
+            on this connection.
+          type: boolean
+      required:
+      - connectionParams
+      - enabledForAggregationWidgets
+      - id
+      - name
+      - owner
+    ListExternalDatastoreConnectionsResponse:
+      example:
+        requestId: requestId
+        data:
+        - id: id
+          name: name
+          connectionParams:
+            type: big-query
+            auth:
+              type: workload-identity-direct-access
+              projectId: projectId
+              workloadIdentityCredentialFile: workloadIdentityCredentialFile
+          clusterId: clusterId
+          owner: owner
+          enabledForAggregationWidgets: true
+        - id: id
+          name: name
+          connectionParams:
+            type: big-query
+            auth:
+              type: workload-identity-direct-access
+              projectId: projectId
+              workloadIdentityCredentialFile: workloadIdentityCredentialFile
+          clusterId: clusterId
+          owner: owner
+          enabledForAggregationWidgets: true
+      properties:
+        requestId:
+          description: Identifier used to trace the lifecycle of this API request
+          type: string
+        data:
+          items:
+            $ref: "#/components/schemas/ExternalDatastoreConnection"
+          type: array
+          default: null
+      required:
+      - data
+      - requestId
+    GetExternalDatastoreConnectionResponse:
+      example:
+        requestId: requestId
+        data:
+          id: id
+          name: name
+          connectionParams:
+            type: big-query
+            auth:
+              type: workload-identity-direct-access
+              projectId: projectId
+              workloadIdentityCredentialFile: workloadIdentityCredentialFile
+          clusterId: clusterId
+          owner: owner
+          enabledForAggregationWidgets: true
+      properties:
+        requestId:
+          description: Identifier used to trace the lifecycle of this API request
+          type: string
+        data:
+          $ref: "#/components/schemas/ExternalDatastoreConnection"
+      required:
+      - data
+      - requestId
+    CreateExternalDatastoreConnectionResponse:
+      example:
+        requestId: requestId
+        data:
+          id: id
+          name: name
+          connectionParams:
+            type: big-query
+            auth:
+              type: workload-identity-direct-access
+              projectId: projectId
+              workloadIdentityCredentialFile: workloadIdentityCredentialFile
+          clusterId: clusterId
+          owner: owner
+          enabledForAggregationWidgets: true
+      properties:
+        requestId:
+          description: Identifier used to trace the lifecycle of this API request
+          type: string
+        data:
+          $ref: "#/components/schemas/ExternalDatastoreConnection"
+      required:
+      - data
+      - requestId
+    UpdateExternalDatastoreConnectionResponse:
+      example:
+        requestId: requestId
+        data:
+          id: id
+          name: name
+          connectionParams:
+            type: big-query
+            auth:
+              type: workload-identity-direct-access
+              projectId: projectId
+              workloadIdentityCredentialFile: workloadIdentityCredentialFile
+          clusterId: clusterId
+          owner: owner
+          enabledForAggregationWidgets: true
+      properties:
+        requestId:
+          description: Identifier used to trace the lifecycle of this API request
+          type: string
+        data:
+          $ref: "#/components/schemas/ExternalDatastoreConnection"
+      required:
+      - data
+      - requestId
+    DeleteExternalDatastoreConnectionResponse:
+      example:
+        requestId: requestId
+        data:
+          success: true
+      properties:
+        requestId:
+          description: Identifier used to trace the lifecycle of this API request
+          type: string
+        data:
+          $ref: "#/components/schemas/DeleteResponse"
       required:
       - data
       - requestId
@@ -37471,6 +37994,7 @@ components:
           span-route: read
           monitor: read
           allowed-domains: read
+          external-datastore-connection: read
           saml-config: read
           sensitive-data-scanner-rule: read
           queue: read
@@ -37605,6 +38129,205 @@ components:
       - name
       - orgId
       - role
+      - type
+    OngoingMonitorAlert:
+      description: "Monitor alert that is currently open. The embedded monitor carries\
+        \ the queries, formula and group-by that produced it, so a caller can replay\
+        \ the same aggregation to investigate."
+      example:
+        type: monitor
+        alertId: alertId
+        monitor:
+          id: id
+          name: name
+          owner: owner
+          message: message
+          tags:
+          - key: key
+            value: value
+          - key: key
+            value: value
+          configuration:
+            type: metric
+            conditions:
+            - formula: formula
+              operator: greater_than
+              threshold: 0.8008281904610115
+            - formula: formula
+              operator: greater_than
+              threshold: 0.8008281904610115
+            noDataBehavior: alert
+            timeframe: 6.027456183070403
+            groupByFields:
+            - fields:
+              - fields
+              - fields
+              limit: 1.4658129805029452
+              sortOrder: asc
+              replaceNullWith: replaceNullWith
+            - fields:
+              - fields
+              - fields
+              limit: 1.4658129805029452
+              sortOrder: asc
+              replaceNullWith: replaceNullWith
+            aggregationAlertLogic: no_aggregation
+            proportionAlertThreshold: 5
+            links:
+            - type: logs
+              label: label
+              query: query
+            - type: logs
+              label: label
+              query: query
+            consecutiveWindows: 5
+            queries:
+            - aggregate:
+                type: count
+                field: field
+              functions:
+              - type: per-second
+              - type: per-second
+              fill:
+                mode:
+                  type: zero
+              timeAggregate: avg
+              metricKind: gauge
+              filter: filter
+            - aggregate:
+                type: count
+                field: field
+              functions:
+              - type: per-second
+              - type: per-second
+              fill:
+                mode:
+                  type: zero
+              timeAggregate: avg
+              metricKind: gauge
+              filter: filter
+          priority: 2
+          permissions: all
+          dashboardId: dashboardId
+          folderId: folderId
+          pauseUntil: pauseUntil
+          clusterIds:
+          - clusterIds
+          - clusterIds
+        transitionId: transitionId
+        clusterId: clusterId
+        currentState: alert
+        currentStateSince: currentStateSince
+        triggeredBy:
+        - key:
+            type: number
+            number: number
+        - key:
+            type: number
+            number: number
+      properties:
+        type:
+          description: Discriminator identifying an alert raised by a monitor.
+          enum:
+          - monitor
+          type: string
+        alertId:
+          description: "ID of the alert, the same from its start to its end. Omitted\
+            \ for an alert open since before alert IDs were recorded."
+          type: string
+        monitor:
+          $ref: "#/components/schemas/OngoingMonitorAlert_monitor"
+        transitionId:
+          description: "ID of the state transition that opened this alert. It stays\
+            \ the same for as long as the alert remains open, so it identifies the\
+            \ alert across successive polls."
+          type: string
+        clusterId:
+          description: Cluster the alert was raised on. Omitted for alerts that are
+            not scoped to a cluster.
+          type: string
+        currentState:
+          description: Current alert state. `alert` means the condition is breached;
+            `alert_no_data` means evaluation stopped receiving data and the monitor
+            is configured to alert on that.
+          enum:
+          - alert
+          - alert_no_data
+          type: string
+        currentStateSince:
+          description: Time the alert entered `currentState`. Use it as the anchor
+            when building the time range of a query that investigates the alert.
+          type: string
+        triggeredBy:
+          description: "Group-by dimension values that triggered the alert, one entry\
+            \ per firing group. Empty when the monitor or SLO has no group-by. Combine\
+            \ these with the asset configuration to scope an investigation query to\
+            \ the firing group."
+          items:
+            additionalProperties:
+              $ref: "#/components/schemas/OngoingMonitorAlert_triggeredBy_inner_value"
+            type: object
+          type: array
+          default: null
+      required:
+      - currentState
+      - currentStateSince
+      - monitor
+      - transitionId
+      - triggeredBy
+      - type
+    OngoingSloAlert:
+      description: "SLO alert that is currently open, carrying the breached SLO and\
+        \ the alert configuration that fired."
+      properties:
+        type:
+          description: Discriminator identifying an alert raised by an SLO.
+          enum:
+          - slo
+          type: string
+        slo:
+          $ref: "#/components/schemas/Slo"
+        sloAlert:
+          $ref: "#/components/schemas/OngoingSloAlert_sloAlert"
+        transitionId:
+          description: "ID of the state transition that opened this alert. It stays\
+            \ the same for as long as the alert remains open, so it identifies the\
+            \ alert across successive polls."
+          type: string
+        clusterId:
+          description: Cluster the alert was raised on. Omitted for alerts that are
+            not scoped to a cluster.
+          type: string
+        currentState:
+          description: Current alert state. `alert` means the condition is breached;
+            `alert_no_data` means evaluation stopped receiving data and the monitor
+            is configured to alert on that.
+          enum:
+          - alert
+          - alert_no_data
+          type: string
+        currentStateSince:
+          description: Time the alert entered `currentState`. Use it as the anchor
+            when building the time range of a query that investigates the alert.
+          type: string
+        triggeredBy:
+          description: "Group-by dimension values that triggered the alert, one entry\
+            \ per firing group. Empty when the monitor or SLO has no group-by. Combine\
+            \ these with the asset configuration to scope an investigation query to\
+            \ the firing group."
+          items:
+            additionalProperties:
+              $ref: "#/components/schemas/OngoingMonitorAlert_triggeredBy_inner_value"
+            type: object
+          type: array
+          default: null
+      required:
+      - currentState
+      - currentStateSince
+      - slo
+      - sloAlert
+      - transitionId
+      - triggeredBy
       - type
     WebhookAuthenticationBearer:
       properties:
@@ -38519,205 +39242,6 @@ components:
           default: null
       required:
       - ids
-      - type
-    OngoingMonitorAlert:
-      description: "Monitor alert that is currently open. The embedded monitor carries\
-        \ the queries, formula and group-by that produced it, so a caller can replay\
-        \ the same aggregation to investigate."
-      example:
-        type: monitor
-        alertId: alertId
-        monitor:
-          id: id
-          name: name
-          owner: owner
-          message: message
-          tags:
-          - key: key
-            value: value
-          - key: key
-            value: value
-          configuration:
-            type: metric
-            conditions:
-            - formula: formula
-              operator: greater_than
-              threshold: 0.8008281904610115
-            - formula: formula
-              operator: greater_than
-              threshold: 0.8008281904610115
-            noDataBehavior: alert
-            timeframe: 6.027456183070403
-            groupByFields:
-            - fields:
-              - fields
-              - fields
-              limit: 1.4658129805029452
-              sortOrder: asc
-              replaceNullWith: replaceNullWith
-            - fields:
-              - fields
-              - fields
-              limit: 1.4658129805029452
-              sortOrder: asc
-              replaceNullWith: replaceNullWith
-            aggregationAlertLogic: no_aggregation
-            proportionAlertThreshold: 5
-            links:
-            - type: logs
-              label: label
-              query: query
-            - type: logs
-              label: label
-              query: query
-            consecutiveWindows: 5
-            queries:
-            - aggregate:
-                type: count
-                field: field
-              functions:
-              - type: per-second
-              - type: per-second
-              fill:
-                mode:
-                  type: zero
-              timeAggregate: avg
-              metricKind: gauge
-              filter: filter
-            - aggregate:
-                type: count
-                field: field
-              functions:
-              - type: per-second
-              - type: per-second
-              fill:
-                mode:
-                  type: zero
-              timeAggregate: avg
-              metricKind: gauge
-              filter: filter
-          priority: 2
-          permissions: all
-          dashboardId: dashboardId
-          folderId: folderId
-          pauseUntil: pauseUntil
-          clusterIds:
-          - clusterIds
-          - clusterIds
-        transitionId: transitionId
-        clusterId: clusterId
-        currentState: alert
-        currentStateSince: currentStateSince
-        triggeredBy:
-        - key:
-            type: number
-            number: number
-        - key:
-            type: number
-            number: number
-      properties:
-        type:
-          description: Discriminator identifying an alert raised by a monitor.
-          enum:
-          - monitor
-          type: string
-        alertId:
-          description: "ID of the alert, the same from its start to its end. Omitted\
-            \ for an alert open since before alert IDs were recorded."
-          type: string
-        monitor:
-          $ref: "#/components/schemas/OngoingMonitorAlert_monitor"
-        transitionId:
-          description: "ID of the state transition that opened this alert. It stays\
-            \ the same for as long as the alert remains open, so it identifies the\
-            \ alert across successive polls."
-          type: string
-        clusterId:
-          description: Cluster the alert was raised on. Omitted for alerts that are
-            not scoped to a cluster.
-          type: string
-        currentState:
-          description: Current alert state. `alert` means the condition is breached;
-            `alert_no_data` means evaluation stopped receiving data and the monitor
-            is configured to alert on that.
-          enum:
-          - alert
-          - alert_no_data
-          type: string
-        currentStateSince:
-          description: Time the alert entered `currentState`. Use it as the anchor
-            when building the time range of a query that investigates the alert.
-          type: string
-        triggeredBy:
-          description: "Group-by dimension values that triggered the alert, one entry\
-            \ per firing group. Empty when the monitor or SLO has no group-by. Combine\
-            \ these with the asset configuration to scope an investigation query to\
-            \ the firing group."
-          items:
-            additionalProperties:
-              $ref: "#/components/schemas/OngoingMonitorAlert_triggeredBy_inner_value"
-            type: object
-          type: array
-          default: null
-      required:
-      - currentState
-      - currentStateSince
-      - monitor
-      - transitionId
-      - triggeredBy
-      - type
-    OngoingSloAlert:
-      description: "SLO alert that is currently open, carrying the breached SLO and\
-        \ the alert configuration that fired."
-      properties:
-        type:
-          description: Discriminator identifying an alert raised by an SLO.
-          enum:
-          - slo
-          type: string
-        slo:
-          $ref: "#/components/schemas/Slo"
-        sloAlert:
-          $ref: "#/components/schemas/OngoingSloAlert_sloAlert"
-        transitionId:
-          description: "ID of the state transition that opened this alert. It stays\
-            \ the same for as long as the alert remains open, so it identifies the\
-            \ alert across successive polls."
-          type: string
-        clusterId:
-          description: Cluster the alert was raised on. Omitted for alerts that are
-            not scoped to a cluster.
-          type: string
-        currentState:
-          description: Current alert state. `alert` means the condition is breached;
-            `alert_no_data` means evaluation stopped receiving data and the monitor
-            is configured to alert on that.
-          enum:
-          - alert
-          - alert_no_data
-          type: string
-        currentStateSince:
-          description: Time the alert entered `currentState`. Use it as the anchor
-            when building the time range of a query that investigates the alert.
-          type: string
-        triggeredBy:
-          description: "Group-by dimension values that triggered the alert, one entry\
-            \ per firing group. Empty when the monitor or SLO has no group-by. Combine\
-            \ these with the asset configuration to scope an investigation query to\
-            \ the firing group."
-          items:
-            additionalProperties:
-              $ref: "#/components/schemas/OngoingMonitorAlert_triggeredBy_inner_value"
-            type: object
-          type: array
-          default: null
-      required:
-      - currentState
-      - currentStateSince
-      - slo
-      - sloAlert
-      - transitionId
-      - triggeredBy
       - type
     InputTag:
       properties:
@@ -41262,6 +41786,7 @@ components:
         span-route: read
         monitor: read
         allowed-domains: read
+        external-datastore-connection: read
         saml-config: read
         sensitive-data-scanner-rule: read
         queue: read
@@ -41408,6 +41933,14 @@ components:
           type: string
         allowed-domains:
           description: Email domains whose users are allowed to join the organization.
+          enum:
+          - read
+          - write
+          type: string
+        external-datastore-connection:
+          description: "Connections: the external databases, such as BigQuery or PostgreSQL,\
+            \ that Tsuga queries with SQL. Passwords and client secrets are never\
+            \ returned."
           enum:
           - read
           - write
@@ -41827,6 +42360,423 @@ components:
       - owner
       - tags
       - teamOverrideFields
+    createExternalDatastoreConnection_request_connectionParams_oneOf_auth_oneOf:
+      properties:
+        type:
+          enum:
+          - workload-identity-direct-access
+          type: string
+        projectId:
+          description: ID of the Google Cloud project that holds the BigQuery datasets.
+          maxLength: 250
+          minLength: 1
+          type: string
+        workloadIdentityCredentialFile:
+          description: "Content of the workload identity federation credential configuration\
+            \ file downloaded from Google Cloud, as JSON text. It holds no secret."
+          maxLength: 50000
+          minLength: 0
+          type: string
+      required:
+      - projectId
+      - type
+      - workloadIdentityCredentialFile
+    createExternalDatastoreConnection_request_connectionParams_oneOf_auth_oneOf_1:
+      properties:
+        type:
+          enum:
+          - gcp-cluster-identity
+          type: string
+        projectId:
+          description: ID of the Google Cloud project that holds the BigQuery datasets.
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - projectId
+      - type
+    createExternalDatastoreConnection_request_connectionParams_oneOf_auth:
+      description: "How the cluster authenticates to BigQuery: `workload-identity-direct-access`\
+        \ through workload identity federation, or `gcp-cluster-identity` with the\
+        \ service account of a cluster running on Google Cloud."
+      discriminator:
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/createExternalDatastoreConnection_request_connectionParams_oneOf_auth_oneOf"
+      - $ref: "#/components/schemas/createExternalDatastoreConnection_request_connectionParams_oneOf_auth_oneOf_1"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: workload-identity-direct-access,\
+          \ gcp-cluster-identity"
+    createExternalDatastoreConnection_request_connectionParams_oneOf:
+      properties:
+        type:
+          enum:
+          - big-query
+          type: string
+        auth:
+          $ref: "#/components/schemas/createExternalDatastoreConnection_request_connectionParams_oneOf_auth"
+      required:
+      - auth
+      - type
+    createExternalDatastoreConnection_request_connectionParams_oneOf_1:
+      properties:
+        type:
+          enum:
+          - postgres
+          type: string
+        user:
+          description: Database user that Tsuga connects as. Grant it read-only access.
+          maxLength: 250
+          minLength: 0
+          type: string
+        password:
+          description: "Password of the database user. Write-only: Tsuga stores it\
+            \ encrypted and never returns it."
+          maxLength: 250
+          minLength: 0
+          type: string
+        host:
+          description: "Host name or IP address of the database server, reachable\
+            \ from the cluster."
+          maxLength: 250
+          minLength: 0
+          type: string
+        port:
+          description: TCP port of the database server.
+          maximum: 65535
+          minimum: 1
+          type: integer
+        dbName:
+          description: Name of the database to query.
+          maxLength: 250
+          minLength: 0
+          type: string
+        sslRequire:
+          description: Whether the connection must use TLS.
+          type: boolean
+      required:
+      - dbName
+      - host
+      - password
+      - port
+      - sslRequire
+      - type
+      - user
+    createExternalDatastoreConnection_request_connectionParams_oneOf_2:
+      properties:
+        type:
+          enum:
+          - my-sql
+          type: string
+        user:
+          description: Database user that Tsuga connects as. Grant it read-only access.
+          maxLength: 250
+          minLength: 0
+          type: string
+        password:
+          description: "Password of the database user. Write-only: Tsuga stores it\
+            \ encrypted and never returns it."
+          maxLength: 250
+          minLength: 0
+          type: string
+        host:
+          description: "Host name or IP address of the database server, reachable\
+            \ from the cluster."
+          maxLength: 250
+          minLength: 0
+          type: string
+        port:
+          description: TCP port of the database server.
+          maximum: 65535
+          minimum: 1
+          type: integer
+        dbName:
+          description: Name of the database to query.
+          maxLength: 250
+          minLength: 0
+          type: string
+        sslRequire:
+          description: Whether the connection must use TLS.
+          type: boolean
+      required:
+      - dbName
+      - host
+      - password
+      - port
+      - sslRequire
+      - type
+      - user
+    createExternalDatastoreConnection_request_connectionParams_oneOf_3:
+      properties:
+        type:
+          enum:
+          - databricks
+          type: string
+        host:
+          description: "Host name of the Databricks workspace, such as `dbc-1234abcd-5678.cloud.databricks.com`,\
+            \ without scheme."
+          maxLength: 250
+          minLength: 1
+          type: string
+        warehouseId:
+          description: ID of the Databricks SQL warehouse that runs the queries.
+          maxLength: 250
+          minLength: 1
+          type: string
+        clientId:
+          description: OAuth client ID of the Databricks service principal.
+          maxLength: 250
+          minLength: 1
+          type: string
+        clientSecret:
+          description: "OAuth secret of the Databricks service principal. Write-only:\
+            \ Tsuga stores it encrypted and never returns it."
+          maxLength: 250
+          minLength: 1
+          type: string
+        catalog:
+          description: Default Unity Catalog catalog of the queries.
+          maxLength: 250
+          minLength: 0
+          type: string
+        schema:
+          description: Default schema of the queries.
+          maxLength: 250
+          minLength: 0
+          type: string
+      required:
+      - clientId
+      - clientSecret
+      - host
+      - type
+      - warehouseId
+    createExternalDatastoreConnection_request_connectionParams:
+      description: Database type and the settings to reach it. `type` cannot change
+        once the connection exists.
+      discriminator:
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/createExternalDatastoreConnection_request_connectionParams_oneOf"
+      - $ref: "#/components/schemas/createExternalDatastoreConnection_request_connectionParams_oneOf_1"
+      - $ref: "#/components/schemas/createExternalDatastoreConnection_request_connectionParams_oneOf_2"
+      - $ref: "#/components/schemas/createExternalDatastoreConnection_request_connectionParams_oneOf_3"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: big-query, postgres,\
+          \ my-sql, databricks"
+    createExternalDatastoreConnection_request:
+      description: "Connection create request. Provide the database settings, including\
+        \ its password or client secret, the cluster that queries it, and the owning\
+        \ team."
+      properties:
+        name:
+          description: Display name of the connection.
+          maxLength: 250
+          minLength: 0
+          type: string
+        connectionParams:
+          $ref: "#/components/schemas/createExternalDatastoreConnection_request_connectionParams"
+        clusterId:
+          description: ID of the Tsuga cluster that runs the queries and must reach
+            the database.
+          maxLength: 250
+          minLength: 0
+          type: string
+        owner:
+          description: ID of the team that owns the connection.
+          maxLength: 250
+          minLength: 0
+          type: string
+        enabledForAggregationWidgets:
+          description: Whether dashboard widgets can chart the results of SQL queries
+            on this connection.
+          type: boolean
+      required:
+      - clusterId
+      - connectionParams
+      - enabledForAggregationWidgets
+      - name
+      - owner
+    updateExternalDatastoreConnection_request_connectionParams_oneOf:
+      properties:
+        type:
+          enum:
+          - postgres
+          type: string
+        user:
+          description: Database user that Tsuga connects as. Grant it read-only access.
+          maxLength: 250
+          minLength: 0
+          type: string
+        password:
+          description: "Password of the database user. Write-only: Tsuga stores it\
+            \ encrypted and never returns it."
+          maxLength: 250
+          minLength: 0
+          type: string
+        host:
+          description: "Host name or IP address of the database server, reachable\
+            \ from the cluster."
+          maxLength: 250
+          minLength: 0
+          type: string
+        port:
+          description: TCP port of the database server.
+          maximum: 65535
+          minimum: 1
+          type: integer
+        dbName:
+          description: Name of the database to query.
+          maxLength: 250
+          minLength: 0
+          type: string
+        sslRequire:
+          description: Whether the connection must use TLS.
+          type: boolean
+      required:
+      - dbName
+      - host
+      - port
+      - sslRequire
+      - type
+      - user
+    updateExternalDatastoreConnection_request_connectionParams_oneOf_1:
+      properties:
+        type:
+          enum:
+          - my-sql
+          type: string
+        user:
+          description: Database user that Tsuga connects as. Grant it read-only access.
+          maxLength: 250
+          minLength: 0
+          type: string
+        password:
+          description: "Password of the database user. Write-only: Tsuga stores it\
+            \ encrypted and never returns it."
+          maxLength: 250
+          minLength: 0
+          type: string
+        host:
+          description: "Host name or IP address of the database server, reachable\
+            \ from the cluster."
+          maxLength: 250
+          minLength: 0
+          type: string
+        port:
+          description: TCP port of the database server.
+          maximum: 65535
+          minimum: 1
+          type: integer
+        dbName:
+          description: Name of the database to query.
+          maxLength: 250
+          minLength: 0
+          type: string
+        sslRequire:
+          description: Whether the connection must use TLS.
+          type: boolean
+      required:
+      - dbName
+      - host
+      - port
+      - sslRequire
+      - type
+      - user
+    updateExternalDatastoreConnection_request_connectionParams_oneOf_2:
+      properties:
+        type:
+          enum:
+          - databricks
+          type: string
+        host:
+          description: "Host name of the Databricks workspace, such as `dbc-1234abcd-5678.cloud.databricks.com`,\
+            \ without scheme."
+          maxLength: 250
+          minLength: 1
+          type: string
+        warehouseId:
+          description: ID of the Databricks SQL warehouse that runs the queries.
+          maxLength: 250
+          minLength: 1
+          type: string
+        clientId:
+          description: OAuth client ID of the Databricks service principal.
+          maxLength: 250
+          minLength: 1
+          type: string
+        clientSecret:
+          description: "OAuth secret of the Databricks service principal. Write-only:\
+            \ Tsuga stores it encrypted and never returns it."
+          maxLength: 250
+          minLength: 1
+          type: string
+        catalog:
+          description: Default Unity Catalog catalog of the queries.
+          maxLength: 250
+          minLength: 0
+          type: string
+        schema:
+          description: Default schema of the queries.
+          maxLength: 250
+          minLength: 0
+          type: string
+      required:
+      - clientId
+      - host
+      - type
+      - warehouseId
+    updateExternalDatastoreConnection_request_connectionParams:
+      description: Database type and the settings to reach it. `type` cannot change
+        once the connection exists. Omit the password or client secret to keep the
+        stored one.
+      discriminator:
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/createExternalDatastoreConnection_request_connectionParams_oneOf"
+      - $ref: "#/components/schemas/updateExternalDatastoreConnection_request_connectionParams_oneOf"
+      - $ref: "#/components/schemas/updateExternalDatastoreConnection_request_connectionParams_oneOf_1"
+      - $ref: "#/components/schemas/updateExternalDatastoreConnection_request_connectionParams_oneOf_2"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: big-query, postgres,\
+          \ my-sql, databricks"
+    updateExternalDatastoreConnection_request:
+      description: "Connection update request. Send every field except `connectionParams`,\
+        \ which you can omit to keep the stored database settings. In `connectionParams`,\
+        \ omit the password or client secret to keep the stored one."
+      properties:
+        name:
+          description: Display name of the connection.
+          maxLength: 250
+          minLength: 0
+          type: string
+        connectionParams:
+          $ref: "#/components/schemas/updateExternalDatastoreConnection_request_connectionParams"
+        clusterId:
+          description: ID of the Tsuga cluster that runs the queries and must reach
+            the database.
+          maxLength: 250
+          minLength: 0
+          type: string
+        owner:
+          description: ID of the team that owns the connection.
+          maxLength: 250
+          minLength: 0
+          type: string
+        enabledForAggregationWidgets:
+          description: Whether dashboard widgets can chart the results of SQL queries
+            on this connection.
+          type: boolean
+      required:
+      - clusterId
+      - enabledForAggregationWidgets
+      - name
+      - owner
     createCustomRole_request_teamScope:
       description: "Teams the role grants its asset permissions on. `all` covers every\
         \ team, `public` covers public teams only, `specific` covers the listed teams,\
@@ -48292,6 +49242,170 @@ components:
           default: null
       required:
       - attributes
+    ExternalDatastoreConnection_connectionParams_oneOf_auth_oneOf:
+      example:
+        type: workload-identity-direct-access
+        projectId: projectId
+        workloadIdentityCredentialFile: workloadIdentityCredentialFile
+      properties:
+        type:
+          enum:
+          - workload-identity-direct-access
+          type: string
+        projectId:
+          description: ID of the Google Cloud project that holds the BigQuery datasets.
+          type: string
+        workloadIdentityCredentialFile:
+          description: "Content of the workload identity federation credential configuration\
+            \ file downloaded from Google Cloud, as JSON text. It holds no secret."
+          type: string
+      required:
+      - projectId
+      - type
+      - workloadIdentityCredentialFile
+    ExternalDatastoreConnection_connectionParams_oneOf_auth_oneOf_1:
+      properties:
+        type:
+          enum:
+          - gcp-cluster-identity
+          type: string
+        projectId:
+          description: ID of the Google Cloud project that holds the BigQuery datasets.
+          type: string
+      required:
+      - projectId
+      - type
+    ExternalDatastoreConnection_connectionParams_oneOf_auth:
+      description: "How the cluster authenticates to BigQuery: `workload-identity-direct-access`\
+        \ through workload identity federation, or `gcp-cluster-identity` with the\
+        \ service account of a cluster running on Google Cloud."
+      discriminator:
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/ExternalDatastoreConnection_connectionParams_oneOf_auth_oneOf"
+      - $ref: "#/components/schemas/ExternalDatastoreConnection_connectionParams_oneOf_auth_oneOf_1"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: workload-identity-direct-access,\
+          \ gcp-cluster-identity"
+    ExternalDatastoreConnection_connectionParams_oneOf:
+      example:
+        type: big-query
+        auth:
+          type: workload-identity-direct-access
+          projectId: projectId
+          workloadIdentityCredentialFile: workloadIdentityCredentialFile
+      properties:
+        type:
+          enum:
+          - big-query
+          type: string
+        auth:
+          $ref: "#/components/schemas/ExternalDatastoreConnection_connectionParams_oneOf_auth"
+      required:
+      - auth
+      - type
+    ExternalDatastoreConnection_connectionParams_oneOf_1:
+      properties:
+        type:
+          enum:
+          - postgres
+          type: string
+        user:
+          description: Database user that Tsuga connects as. Grant it read-only access.
+          type: string
+        host:
+          description: "Host name or IP address of the database server, reachable\
+            \ from the cluster."
+          type: string
+        port:
+          description: TCP port of the database server.
+          type: integer
+        dbName:
+          description: Name of the database to query.
+          type: string
+        sslRequire:
+          description: Whether the connection must use TLS.
+          type: boolean
+      required:
+      - dbName
+      - host
+      - port
+      - sslRequire
+      - type
+      - user
+    ExternalDatastoreConnection_connectionParams_oneOf_2:
+      properties:
+        type:
+          enum:
+          - my-sql
+          type: string
+        user:
+          description: Database user that Tsuga connects as. Grant it read-only access.
+          type: string
+        host:
+          description: "Host name or IP address of the database server, reachable\
+            \ from the cluster."
+          type: string
+        port:
+          description: TCP port of the database server.
+          type: integer
+        dbName:
+          description: Name of the database to query.
+          type: string
+        sslRequire:
+          description: Whether the connection must use TLS.
+          type: boolean
+      required:
+      - dbName
+      - host
+      - port
+      - sslRequire
+      - type
+      - user
+    ExternalDatastoreConnection_connectionParams_oneOf_3:
+      properties:
+        type:
+          enum:
+          - databricks
+          type: string
+        host:
+          description: "Host name of the Databricks workspace, such as `dbc-1234abcd-5678.cloud.databricks.com`,\
+            \ without scheme."
+          type: string
+        warehouseId:
+          description: ID of the Databricks SQL warehouse that runs the queries.
+          type: string
+        clientId:
+          description: OAuth client ID of the Databricks service principal.
+          type: string
+        catalog:
+          description: Default Unity Catalog catalog of the queries.
+          type: string
+        schema:
+          description: Default schema of the queries.
+          type: string
+      required:
+      - clientId
+      - host
+      - type
+      - warehouseId
+    ExternalDatastoreConnection_connectionParams:
+      description: Database type and the settings to reach it. `type` cannot change
+        once the connection exists. The password and client secret are never returned.
+      discriminator:
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/ExternalDatastoreConnection_connectionParams_oneOf"
+      - $ref: "#/components/schemas/ExternalDatastoreConnection_connectionParams_oneOf_1"
+      - $ref: "#/components/schemas/ExternalDatastoreConnection_connectionParams_oneOf_2"
+      - $ref: "#/components/schemas/ExternalDatastoreConnection_connectionParams_oneOf_3"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: big-query, postgres,\
+          \ my-sql, databricks"
     CustomRole_teamScope:
       description: "Teams the role grants its asset permissions on. `all` covers every\
         \ team, `public` covers public teams only, `specific` covers the listed teams,\
@@ -54653,147 +55767,6 @@ components:
       required:
       - operator
       - value
-    WebhookPayloadTemplateForm_value_value_anyOf_inner:
-      anyOf:
-      - type: string
-      - type: number
-      - type: boolean
-    WebhookPayloadTemplateForm_value_value:
-      anyOf:
-      - type: string
-      - type: number
-      - type: boolean
-      - items:
-          $ref: "#/components/schemas/WebhookPayloadTemplateForm_value_value_anyOf_inner"
-        type: array
-        default: null
-      nullable: true
-    NotificationIntegrationSettingWebhook_authentication:
-      discriminator:
-        mapping:
-          bearer: "#/components/schemas/WebhookAuthenticationBearer"
-          basic: "#/components/schemas/WebhookAuthenticationBasic"
-          custom-header: "#/components/schemas/WebhookAuthenticationCustomHeader"
-          none: "#/components/schemas/WebhookAuthenticationNone"
-        propertyName: type
-      oneOf:
-      - $ref: "#/components/schemas/WebhookAuthenticationBearer"
-      - $ref: "#/components/schemas/WebhookAuthenticationBasic"
-      - $ref: "#/components/schemas/WebhookAuthenticationCustomHeader"
-      - $ref: "#/components/schemas/WebhookAuthenticationNone"
-      required:
-      - type
-      errorMessage:
-        discriminator: "value of tag \"type\" must be one of: bearer, basic, custom-header,\
-          \ none"
-    NotificationIntegrationSettingWebhook_payloadTemplate:
-      discriminator:
-        mapping:
-          json: "#/components/schemas/WebhookPayloadTemplateJson"
-          form: "#/components/schemas/WebhookPayloadTemplateForm"
-        propertyName: type
-      oneOf:
-      - $ref: "#/components/schemas/WebhookPayloadTemplateJson"
-      - $ref: "#/components/schemas/WebhookPayloadTemplateForm"
-      required:
-      - type
-      errorMessage:
-        discriminator: "value of tag \"type\" must be one of: json, form"
-    NotificationIntegrationSettingWebhook_eventNameMapping:
-      properties:
-        ok:
-          type: string
-        alert:
-          type: string
-      required:
-      - alert
-      - ok
-    InputNotificationIntegrationWebhookSetting_authentication:
-      discriminator:
-        mapping:
-          bearer: "#/components/schemas/InputWebhookAuthenticationBearer"
-          basic: "#/components/schemas/InputWebhookAuthenticationBasic"
-          custom-header: "#/components/schemas/InputWebhookAuthenticationCustomHeader"
-          none: "#/components/schemas/InputWebhookAuthenticationNone"
-        propertyName: type
-      oneOf:
-      - $ref: "#/components/schemas/InputWebhookAuthenticationBearer"
-      - $ref: "#/components/schemas/InputWebhookAuthenticationBasic"
-      - $ref: "#/components/schemas/InputWebhookAuthenticationCustomHeader"
-      - $ref: "#/components/schemas/InputWebhookAuthenticationNone"
-      required:
-      - type
-      errorMessage:
-        discriminator: "value of tag \"type\" must be one of: bearer, basic, custom-header,\
-          \ none"
-    InputNotificationIntegrationWebhookSetting_payloadTemplate:
-      discriminator:
-        mapping:
-          json: "#/components/schemas/InputWebhookPayloadTemplateJson"
-          form: "#/components/schemas/InputWebhookPayloadTemplateForm"
-        propertyName: type
-      oneOf:
-      - $ref: "#/components/schemas/InputWebhookPayloadTemplateJson"
-      - $ref: "#/components/schemas/InputWebhookPayloadTemplateForm"
-      required:
-      - type
-      errorMessage:
-        discriminator: "value of tag \"type\" must be one of: json, form"
-    InputNotificationIntegrationWebhookSetting_eventNameMapping:
-      properties:
-        ok:
-          maxLength: 250
-          minLength: 1
-          type: string
-        alert:
-          maxLength: 250
-          minLength: 1
-          type: string
-      required:
-      - alert
-      - ok
-    InputNotificationIntegrationWebhookSettingUpdate_authentication:
-      discriminator:
-        mapping:
-          bearer: "#/components/schemas/InputWebhookAuthenticationUpdateBearer"
-          basic: "#/components/schemas/InputWebhookAuthenticationUpdateBasic"
-          custom-header: "#/components/schemas/InputWebhookAuthenticationUpdateCustomHeader"
-          none: "#/components/schemas/InputWebhookAuthenticationUpdateNone"
-        propertyName: type
-      oneOf:
-      - $ref: "#/components/schemas/InputWebhookAuthenticationUpdateBearer"
-      - $ref: "#/components/schemas/InputWebhookAuthenticationUpdateBasic"
-      - $ref: "#/components/schemas/InputWebhookAuthenticationUpdateCustomHeader"
-      - $ref: "#/components/schemas/InputWebhookAuthenticationUpdateNone"
-      required:
-      - type
-      errorMessage:
-        discriminator: "value of tag \"type\" must be one of: bearer, basic, custom-header,\
-          \ none"
-    InputNotificationIntegrationWebhookSettingUpdate_payloadTemplate:
-      discriminator:
-        mapping:
-          json: "#/components/schemas/InputWebhookPayloadTemplateUpdateJson"
-          form: "#/components/schemas/InputWebhookPayloadTemplateUpdateForm"
-        propertyName: type
-      oneOf:
-      - $ref: "#/components/schemas/InputWebhookPayloadTemplateUpdateJson"
-      - $ref: "#/components/schemas/InputWebhookPayloadTemplateUpdateForm"
-      required:
-      - type
-      errorMessage:
-        discriminator: "value of tag \"type\" must be one of: json, form"
-    InputNotificationIntegrationWebhookSettingUpdate_eventNameMapping:
-      nullable: true
-      properties:
-        ok:
-          maxLength: 250
-          minLength: 1
-          type: string
-        alert:
-          maxLength: 250
-          minLength: 1
-          type: string
     OngoingMonitorAlert_monitor_configuration:
       discriminator:
         mapping:
@@ -55022,6 +55995,147 @@ components:
       - configuration
       - id
       - priority
+    WebhookPayloadTemplateForm_value_value_anyOf_inner:
+      anyOf:
+      - type: string
+      - type: number
+      - type: boolean
+    WebhookPayloadTemplateForm_value_value:
+      anyOf:
+      - type: string
+      - type: number
+      - type: boolean
+      - items:
+          $ref: "#/components/schemas/WebhookPayloadTemplateForm_value_value_anyOf_inner"
+        type: array
+        default: null
+      nullable: true
+    NotificationIntegrationSettingWebhook_authentication:
+      discriminator:
+        mapping:
+          bearer: "#/components/schemas/WebhookAuthenticationBearer"
+          basic: "#/components/schemas/WebhookAuthenticationBasic"
+          custom-header: "#/components/schemas/WebhookAuthenticationCustomHeader"
+          none: "#/components/schemas/WebhookAuthenticationNone"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/WebhookAuthenticationBearer"
+      - $ref: "#/components/schemas/WebhookAuthenticationBasic"
+      - $ref: "#/components/schemas/WebhookAuthenticationCustomHeader"
+      - $ref: "#/components/schemas/WebhookAuthenticationNone"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: bearer, basic, custom-header,\
+          \ none"
+    NotificationIntegrationSettingWebhook_payloadTemplate:
+      discriminator:
+        mapping:
+          json: "#/components/schemas/WebhookPayloadTemplateJson"
+          form: "#/components/schemas/WebhookPayloadTemplateForm"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/WebhookPayloadTemplateJson"
+      - $ref: "#/components/schemas/WebhookPayloadTemplateForm"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: json, form"
+    NotificationIntegrationSettingWebhook_eventNameMapping:
+      properties:
+        ok:
+          type: string
+        alert:
+          type: string
+      required:
+      - alert
+      - ok
+    InputNotificationIntegrationWebhookSetting_authentication:
+      discriminator:
+        mapping:
+          bearer: "#/components/schemas/InputWebhookAuthenticationBearer"
+          basic: "#/components/schemas/InputWebhookAuthenticationBasic"
+          custom-header: "#/components/schemas/InputWebhookAuthenticationCustomHeader"
+          none: "#/components/schemas/InputWebhookAuthenticationNone"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/InputWebhookAuthenticationBearer"
+      - $ref: "#/components/schemas/InputWebhookAuthenticationBasic"
+      - $ref: "#/components/schemas/InputWebhookAuthenticationCustomHeader"
+      - $ref: "#/components/schemas/InputWebhookAuthenticationNone"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: bearer, basic, custom-header,\
+          \ none"
+    InputNotificationIntegrationWebhookSetting_payloadTemplate:
+      discriminator:
+        mapping:
+          json: "#/components/schemas/InputWebhookPayloadTemplateJson"
+          form: "#/components/schemas/InputWebhookPayloadTemplateForm"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/InputWebhookPayloadTemplateJson"
+      - $ref: "#/components/schemas/InputWebhookPayloadTemplateForm"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: json, form"
+    InputNotificationIntegrationWebhookSetting_eventNameMapping:
+      properties:
+        ok:
+          maxLength: 250
+          minLength: 1
+          type: string
+        alert:
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - alert
+      - ok
+    InputNotificationIntegrationWebhookSettingUpdate_authentication:
+      discriminator:
+        mapping:
+          bearer: "#/components/schemas/InputWebhookAuthenticationUpdateBearer"
+          basic: "#/components/schemas/InputWebhookAuthenticationUpdateBasic"
+          custom-header: "#/components/schemas/InputWebhookAuthenticationUpdateCustomHeader"
+          none: "#/components/schemas/InputWebhookAuthenticationUpdateNone"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/InputWebhookAuthenticationUpdateBearer"
+      - $ref: "#/components/schemas/InputWebhookAuthenticationUpdateBasic"
+      - $ref: "#/components/schemas/InputWebhookAuthenticationUpdateCustomHeader"
+      - $ref: "#/components/schemas/InputWebhookAuthenticationUpdateNone"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: bearer, basic, custom-header,\
+          \ none"
+    InputNotificationIntegrationWebhookSettingUpdate_payloadTemplate:
+      discriminator:
+        mapping:
+          json: "#/components/schemas/InputWebhookPayloadTemplateUpdateJson"
+          form: "#/components/schemas/InputWebhookPayloadTemplateUpdateForm"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/InputWebhookPayloadTemplateUpdateJson"
+      - $ref: "#/components/schemas/InputWebhookPayloadTemplateUpdateForm"
+      required:
+      - type
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: json, form"
+    InputNotificationIntegrationWebhookSettingUpdate_eventNameMapping:
+      nullable: true
+      properties:
+        ok:
+          maxLength: 250
+          minLength: 1
+          type: string
+        alert:
+          maxLength: 250
+          minLength: 1
+          type: string
     SeriesV2_group_value:
       anyOf:
       - type: string

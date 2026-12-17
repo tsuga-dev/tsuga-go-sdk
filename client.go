@@ -39,7 +39,7 @@ var (
 	queryDescape    = strings.NewReplacer("%5B", "[", "%5D", "]")
 )
 
-// APIClient manages communication with the Tsuga Public API API v20261216.27.0+931dc90
+// APIClient manages communication with the Tsuga Public API API v20261216.59.0+7bae037
 // In most cases there should be only one, shared, APIClient.
 type APIClient struct {
 	cfg    *Configuration
@@ -68,6 +68,8 @@ type APIClient struct {
 	DocsAPI DocsAPI
 
 	ExplainAPI ExplainAPI
+
+	ExternalDatastoreConnectionsAPI ExternalDatastoreConnectionsAPI
 
 	FeedbackAPI FeedbackAPI
 
@@ -181,6 +183,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.DataDeletionRequestsAPI = (*DataDeletionRequestsAPIService)(&c.common)
 	c.DocsAPI = (*DocsAPIService)(&c.common)
 	c.ExplainAPI = (*ExplainAPIService)(&c.common)
+	c.ExternalDatastoreConnectionsAPI = (*ExternalDatastoreConnectionsAPIService)(&c.common)
 	c.FeedbackAPI = (*FeedbackAPIService)(&c.common)
 	c.GrokAPI = (*GrokAPIService)(&c.common)
 	c.IngestionApiKeysAPI = (*IngestionApiKeysAPIService)(&c.common)
