@@ -39,7 +39,7 @@ var (
 	queryDescape    = strings.NewReplacer("%5B", "[", "%5D", "]")
 )
 
-// APIClient manages communication with the Tsuga Public API API v20261218.3.0+ae52f9a
+// APIClient manages communication with the Tsuga Public API API v20261218.34.0+9da8341
 // In most cases there should be only one, shared, APIClient.
 type APIClient struct {
 	cfg    *Configuration
@@ -82,6 +82,8 @@ type APIClient struct {
 	InventoryAPI InventoryAPI
 
 	InvitationsAPI InvitationsAPI
+
+	IssuesAPI IssuesAPI
 
 	KubernetesExplorerAPI KubernetesExplorerAPI
 
@@ -190,6 +192,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.InterestingFieldsAPI = (*InterestingFieldsAPIService)(&c.common)
 	c.InventoryAPI = (*InventoryAPIService)(&c.common)
 	c.InvitationsAPI = (*InvitationsAPIService)(&c.common)
+	c.IssuesAPI = (*IssuesAPIService)(&c.common)
 	c.KubernetesExplorerAPI = (*KubernetesExplorerAPIService)(&c.common)
 	c.LogsAPI = (*LogsAPIService)(&c.common)
 	c.MetricRoutesAPI = (*MetricRoutesAPIService)(&c.common)

@@ -42,6 +42,8 @@ type CreateOperationApiKeyRequestPermissions struct {
 	CustomRole *string `json:"custom-role,omitempty"`
 	// Data deletion requests, which delete the telemetry events matching a query on a cluster.
 	DataDeletionRequest *string `json:"data-deletion-request,omitempty"`
+	// Error tracking issues: exceptions grouped by stack trace, and their triage state. `write` lets the key change the state of an issue. Reading or changing issues also needs `read` on `logs`.
+	Issue *string `json:"issue,omitempty"`
 	// Ingested log events, through search and aggregation endpoints.
 	Logs *string `json:"logs,omitempty"`
 	// Log routes, which select newly ingested logs and apply processors to them.
@@ -510,6 +512,38 @@ func (o *CreateOperationApiKeyRequestPermissions) HasDataDeletionRequest() bool 
 // SetDataDeletionRequest gets a reference to the given string and assigns it to the DataDeletionRequest field.
 func (o *CreateOperationApiKeyRequestPermissions) SetDataDeletionRequest(v string) {
 	o.DataDeletionRequest = &v
+}
+
+// GetIssue returns the Issue field value if set, zero value otherwise.
+func (o *CreateOperationApiKeyRequestPermissions) GetIssue() string {
+	if o == nil || IsNil(o.Issue) {
+		var ret string
+		return ret
+	}
+	return *o.Issue
+}
+
+// GetIssueOk returns a tuple with the Issue field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateOperationApiKeyRequestPermissions) GetIssueOk() (*string, bool) {
+	if o == nil || IsNil(o.Issue) {
+		return nil, false
+	}
+	return o.Issue, true
+}
+
+// HasIssue returns a boolean if a field has been set.
+func (o *CreateOperationApiKeyRequestPermissions) HasIssue() bool {
+	if o != nil && !IsNil(o.Issue) {
+		return true
+	}
+
+	return false
+}
+
+// SetIssue gets a reference to the given string and assigns it to the Issue field.
+func (o *CreateOperationApiKeyRequestPermissions) SetIssue(v string) {
+	o.Issue = &v
 }
 
 // GetLogs returns the Logs field value if set, zero value otherwise.
@@ -1582,6 +1616,9 @@ func (o CreateOperationApiKeyRequestPermissions) ToMap() (map[string]interface{}
 	if !IsNil(o.DataDeletionRequest) {
 		toSerialize["data-deletion-request"] = o.DataDeletionRequest
 	}
+	if !IsNil(o.Issue) {
+		toSerialize["issue"] = o.Issue
+	}
 	if !IsNil(o.Logs) {
 		toSerialize["logs"] = o.Logs
 	}
@@ -1712,6 +1749,7 @@ func (o *CreateOperationApiKeyRequestPermissions) UnmarshalJSON(data []byte) (er
 		delete(additionalProperties, "cloud-account")
 		delete(additionalProperties, "custom-role")
 		delete(additionalProperties, "data-deletion-request")
+		delete(additionalProperties, "issue")
 		delete(additionalProperties, "logs")
 		delete(additionalProperties, "log-route")
 		delete(additionalProperties, "metrics")

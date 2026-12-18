@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Assets** | [**[]GetMetricAssetsUsageResponseDataAssetsInner**](GetMetricAssetsUsageResponseDataAssetsInner.md) | Dashboards and monitors that currently query this metric. | 
+**Assets** | [**[]GetMetricAssetsUsageResponseDataAssetsInner**](GetMetricAssetsUsageResponseDataAssetsInner.md) | Dashboards, monitors and SLOs that currently query this metric. | 
 
 ## Methods
 

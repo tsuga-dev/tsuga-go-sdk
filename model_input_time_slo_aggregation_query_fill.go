@@ -17,7 +17,7 @@ import (
 // checks if the InputTimeSloAggregationQueryFill type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &InputTimeSloAggregationQueryFill{}
 
-// InputTimeSloAggregationQueryFill Value this query takes in a time slice where it returns no data. `zero` evaluates the formula with 0 for this query. `null` leaves the slice without data, so `noDataBehavior` applies. Defaults to `null` when omitted.
+// InputTimeSloAggregationQueryFill Value this query takes in a time slice where it returns no data. `zero` evaluates the formula with 0 for this query. `null` leaves the slice without data, so `noDataBehavior` applies. Defaults to `null` when omitted. Applies to `count` and `sum` queries only. On a data source other than `metrics`, a `count` or `sum` query without a `rate`, `per-second`, `per-minute` or `per-hour` function is 0 in an empty slice with either fill. A `unique-count` query is 0 in a slice where another query has data. A query with any other aggregate has no value in an empty slice with either fill.
 type InputTimeSloAggregationQueryFill struct {
 	Mode                 AggregationQueryFillMode `json:"mode"`
 	AdditionalProperties map[string]interface{}

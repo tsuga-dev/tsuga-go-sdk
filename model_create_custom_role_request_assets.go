@@ -38,8 +38,6 @@ type CreateCustomRoleRequestAssets struct {
 	// Access granted on this resource type. `write` implies `read`.
 	CustomUsageTag *string `json:"custom-usage-tag,omitempty"`
 	// Access granted on this resource type. `write` implies `read`.
-	DatabricksConnection *string `json:"databricks-connection,omitempty"`
-	// Access granted on this resource type. `write` implies `read`.
 	GithubConnection *string `json:"github-connection,omitempty"`
 	// Access granted on this resource type. `write` implies `read`.
 	LlmProvider *string `json:"llm-provider,omitempty"`
@@ -418,38 +416,6 @@ func (o *CreateCustomRoleRequestAssets) HasCustomUsageTag() bool {
 // SetCustomUsageTag gets a reference to the given string and assigns it to the CustomUsageTag field.
 func (o *CreateCustomRoleRequestAssets) SetCustomUsageTag(v string) {
 	o.CustomUsageTag = &v
-}
-
-// GetDatabricksConnection returns the DatabricksConnection field value if set, zero value otherwise.
-func (o *CreateCustomRoleRequestAssets) GetDatabricksConnection() string {
-	if o == nil || IsNil(o.DatabricksConnection) {
-		var ret string
-		return ret
-	}
-	return *o.DatabricksConnection
-}
-
-// GetDatabricksConnectionOk returns a tuple with the DatabricksConnection field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreateCustomRoleRequestAssets) GetDatabricksConnectionOk() (*string, bool) {
-	if o == nil || IsNil(o.DatabricksConnection) {
-		return nil, false
-	}
-	return o.DatabricksConnection, true
-}
-
-// HasDatabricksConnection returns a boolean if a field has been set.
-func (o *CreateCustomRoleRequestAssets) HasDatabricksConnection() bool {
-	if o != nil && !IsNil(o.DatabricksConnection) {
-		return true
-	}
-
-	return false
-}
-
-// SetDatabricksConnection gets a reference to the given string and assigns it to the DatabricksConnection field.
-func (o *CreateCustomRoleRequestAssets) SetDatabricksConnection(v string) {
-	o.DatabricksConnection = &v
 }
 
 // GetGithubConnection returns the GithubConnection field value if set, zero value otherwise.
@@ -1601,9 +1567,6 @@ func (o CreateCustomRoleRequestAssets) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CustomUsageTag) {
 		toSerialize["custom-usage-tag"] = o.CustomUsageTag
 	}
-	if !IsNil(o.DatabricksConnection) {
-		toSerialize["databricks-connection"] = o.DatabricksConnection
-	}
 	if !IsNil(o.GithubConnection) {
 		toSerialize["github-connection"] = o.GithubConnection
 	}
@@ -1759,7 +1722,6 @@ func (o *CreateCustomRoleRequestAssets) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "audit-log-stream-destination")
 		delete(additionalProperties, "cluster-integration-config")
 		delete(additionalProperties, "custom-usage-tag")
-		delete(additionalProperties, "databricks-connection")
 		delete(additionalProperties, "github-connection")
 		delete(additionalProperties, "llm-provider")
 		delete(additionalProperties, "retention-policy")

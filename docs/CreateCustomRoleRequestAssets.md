@@ -13,7 +13,6 @@ Name | Type | Description | Notes
 **AuditLogStreamDestination** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
 **ClusterIntegrationConfig** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
 **CustomUsageTag** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
-**DatabricksConnection** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
 **GithubConnection** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
 **LlmProvider** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
 **RetentionPolicy** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
@@ -293,31 +292,6 @@ SetCustomUsageTag sets CustomUsageTag field to given value.
 `func (o *CreateCustomRoleRequestAssets) HasCustomUsageTag() bool`
 
 HasCustomUsageTag returns a boolean if a field has been set.
-
-### GetDatabricksConnection
-
-`func (o *CreateCustomRoleRequestAssets) GetDatabricksConnection() string`
-
-GetDatabricksConnection returns the DatabricksConnection field if non-nil, zero value otherwise.
-
-### GetDatabricksConnectionOk
-
-`func (o *CreateCustomRoleRequestAssets) GetDatabricksConnectionOk() (*string, bool)`
-
-GetDatabricksConnectionOk returns a tuple with the DatabricksConnection field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetDatabricksConnection
-
-`func (o *CreateCustomRoleRequestAssets) SetDatabricksConnection(v string)`
-
-SetDatabricksConnection sets DatabricksConnection field to given value.
-
-### HasDatabricksConnection
-
-`func (o *CreateCustomRoleRequestAssets) HasDatabricksConnection() bool`
-
-HasDatabricksConnection returns a boolean if a field has been set.
 
 ### GetGithubConnection
 

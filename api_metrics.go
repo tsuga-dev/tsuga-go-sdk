@@ -38,7 +38,7 @@ type MetricsAPI interface {
 	/*
 		GetMetricAssetsUsage Method for GetMetricAssetsUsage
 
-		Lists the dashboards and monitors whose queries use a metric, before renaming or dropping it. An empty result does not prove the metric unused: PromQL widgets, SLOs and assets the caller cannot read are not covered. See [How to find which assets use a metric](/documentation/explore/guides/how-to-find-which-assets-use-a-metric).
+		Lists the dashboards, monitors and SLOs whose queries use a metric, before renaming or dropping it. An empty result does not prove the metric unused: PromQL widgets and monitors, and assets the caller cannot read, are not covered. See [How to find which assets use a metric](/documentation/explore/guides/how-to-find-which-assets-use-a-metric).
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@return MetricsAPIGetMetricAssetsUsageRequest
@@ -261,7 +261,7 @@ func (r MetricsAPIGetMetricAssetsUsageRequest) Execute() (*GetMetricAssetsUsageR
 /*
 GetMetricAssetsUsage Method for GetMetricAssetsUsage
 
-Lists the dashboards and monitors whose queries use a metric, before renaming or dropping it. An empty result does not prove the metric unused: PromQL widgets, SLOs and assets the caller cannot read are not covered. See [How to find which assets use a metric](/documentation/explore/guides/how-to-find-which-assets-use-a-metric).
+Lists the dashboards, monitors and SLOs whose queries use a metric, before renaming or dropping it. An empty result does not prove the metric unused: PromQL widgets and monitors, and assets the caller cannot read, are not covered. See [How to find which assets use a metric](/documentation/explore/guides/how-to-find-which-assets-use-a-metric).
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return MetricsAPIGetMetricAssetsUsageRequest

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Type** | **string** | &#x60;zero&#x60; fills missing points with zero. &#x60;null&#x60; keeps missing points null. | 
+**Type** | **string** | &#x60;zero&#x60; fills missing points with zero. &#x60;null&#x60; keeps missing points null. The query engine applies the fill to &#x60;count&#x60; and &#x60;sum&#x60; aggregates only. In a &#x60;timeseries&#x60; or &#x60;heatmap&#x60; result on a data source other than &#x60;metrics&#x60;, a &#x60;count&#x60; or &#x60;sum&#x60; without a &#x60;rate&#x60;, &#x60;per-second&#x60;, &#x60;per-minute&#x60; or &#x60;per-hour&#x60; function fills with zero in either mode. | 
 
 ## Methods
 

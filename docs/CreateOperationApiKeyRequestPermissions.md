@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **CloudAccount** | Pointer to **string** | Cloud accounts Tsuga scans to discover resources. | [optional] 
 **CustomRole** | Pointer to **string** | Custom global roles, which define what their holders can access across the organization. | [optional] 
 **DataDeletionRequest** | Pointer to **string** | Data deletion requests, which delete the telemetry events matching a query on a cluster. | [optional] 
+**Issue** | Pointer to **string** | Error tracking issues: exceptions grouped by stack trace, and their triage state. &#x60;write&#x60; lets the key change the state of an issue. Reading or changing issues also needs &#x60;read&#x60; on &#x60;logs&#x60;. | [optional] 
 **Logs** | Pointer to **string** | Ingested log events, through search and aggregation endpoints. | [optional] 
 **LogRoute** | Pointer to **string** | Log routes, which select newly ingested logs and apply processors to them. | [optional] 
 **Metrics** | Pointer to **string** | Ingested metrics, through query and aggregation endpoints. | [optional] 
@@ -367,6 +368,31 @@ SetDataDeletionRequest sets DataDeletionRequest field to given value.
 `func (o *CreateOperationApiKeyRequestPermissions) HasDataDeletionRequest() bool`
 
 HasDataDeletionRequest returns a boolean if a field has been set.
+
+### GetIssue
+
+`func (o *CreateOperationApiKeyRequestPermissions) GetIssue() string`
+
+GetIssue returns the Issue field if non-nil, zero value otherwise.
+
+### GetIssueOk
+
+`func (o *CreateOperationApiKeyRequestPermissions) GetIssueOk() (*string, bool)`
+
+GetIssueOk returns a tuple with the Issue field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIssue
+
+`func (o *CreateOperationApiKeyRequestPermissions) SetIssue(v string)`
+
+SetIssue sets Issue field to given value.
+
+### HasIssue
+
+`func (o *CreateOperationApiKeyRequestPermissions) HasIssue() bool`
+
+HasIssue returns a boolean if a field has been set.
 
 ### GetLogs
 

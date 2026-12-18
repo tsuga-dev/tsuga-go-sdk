@@ -19,7 +19,7 @@ var _ MappedNullable = &AggregationQueryFillMode{}
 
 // AggregationQueryFillMode How missing aggregation points should be filled.
 type AggregationQueryFillMode struct {
-	// `zero` fills missing points with zero. `null` keeps missing points null.
+	// `zero` fills missing points with zero. `null` keeps missing points null. The query engine applies the fill to `count` and `sum` aggregates only. In a `timeseries` or `heatmap` result on a data source other than `metrics`, a `count` or `sum` without a `rate`, `per-second`, `per-minute` or `per-hour` function fills with zero in either mode.
 	Type                 string `json:"type"`
 	AdditionalProperties map[string]interface{}
 }

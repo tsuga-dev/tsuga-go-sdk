@@ -19,7 +19,7 @@ var _ MappedNullable = &GetMetricAssetsUsageResponseData{}
 
 // GetMetricAssetsUsageResponseData struct for GetMetricAssetsUsageResponseData
 type GetMetricAssetsUsageResponseData struct {
-	// Dashboards and monitors that currently query this metric.
+	// Dashboards, monitors and SLOs that currently query this metric.
 	Assets               []GetMetricAssetsUsageResponseDataAssetsInner `json:"assets"`
 	AdditionalProperties map[string]interface{}
 }

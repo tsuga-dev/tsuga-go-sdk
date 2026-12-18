@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** | Kind of asset referencing the metric. | 
-**Id** | **string** | Dashboard or monitor ID for the asset that queries this metric. | 
-**Name** | **string** | Display name of the referencing dashboard or monitor. | 
-**Owner** | **string** | Team ID that owns the referencing dashboard or monitor. | 
+**Id** | **string** | Dashboard, monitor or SLO ID for the asset that queries this metric. | 
+**Name** | **string** | Display name of the referencing dashboard, monitor or SLO. | 
+**Owner** | **string** | Team ID that owns the referencing dashboard, monitor or SLO. | 
 
 ## Methods
 

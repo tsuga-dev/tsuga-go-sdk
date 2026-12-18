@@ -8,7 +8,7 @@ info:
     \ and retrieve documentation or API-reference content. Public API requests authenticate\
     \ with Bearer tokens such as operation keys. See [API reference](/documentation/api)."
   title: Tsuga Public API
-  version: 20261218.3.0+ae52f9a
+  version: 20261218.34.0+9da8341
 servers:
 - url: https://api.tsuga.com
 security:
@@ -67,6 +67,11 @@ tags:
 - description: "Operations for organization invitations. Use these endpoints to invite\
     \ users and inspect invitation lifecycle state. See [How to invite members](/documentation/account-and-settings/guides/how-to-invite-members)."
   name: invitations
+- description: "Operations for error tracking issues: exceptions grouped by stack\
+    \ trace per team, environment and service. Use these endpoints to list and search\
+    \ issues, read one with the fingerprints that find its exceptions in logs and\
+    \ RUM events, and set its state. See [Issues](/documentation/explore/issues)."
+  name: issues
 - description: "Operations for exploring Kubernetes workloads observed from telemetry:\
     \ pods, clusters, namespaces, deployments, StatefulSets, and DaemonSets, plus\
     \ pod and deployment details. Use these endpoints to inspect current workload\
@@ -5579,6 +5584,282 @@ paths:
               style: simple
       tags:
       - inventory
+  /v1/issues/query:
+    post:
+      description: "Lists or searches issues (error tracking: exceptions grouped by\
+        \ stack trace) seen in a period, by team, environment, service, state or text,\
+        \ with their exception count and trend. For error log lines grouped by message,\
+        \ use log patterns. See [Issues](/documentation/explore/issues)."
+      operationId: queryIssues
+      requestBody:
+        content:
+          application/json:
+            example:
+              from: 1704067200
+              to: 1704153600
+              filters:
+                teams:
+                  values:
+                  - checkout
+                envs:
+                  values:
+                  - prod
+                states:
+                  values:
+                  - open
+                  - in_review
+                searchQuery:
+                  value: ValueError
+              sort:
+                by: exceptionCount
+                direction: desc
+              limit: 20
+              offset: 0
+            schema:
+              $ref: "#/components/schemas/queryIssues_request"
+        description: "Issue query request. Lists the issues with exceptions in the\
+          \ period, and pages through them with `limit` and `offset`."
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QueryIssuesResponse"
+          description: Successful response
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientErrorEnvelope"
+          description: Client error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerErrorEnvelope"
+          description: Server error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+      tags:
+      - issues
+  /v1/issues/{id}:
+    get:
+      description: "Retrieves one issue by ID, with its exception count and trend\
+        \ over the period and the fingerprints of its exceptions. To read the exceptions\
+        \ themselves, search logs on `__tsuga_metadata__.error.fingerprint` with the\
+        \ issue's fingerprints. See [Issues](/documentation/explore/issues)."
+      operationId: getIssue
+      parameters:
+      - description: Telemetry cluster that stores the issues. Required when the organization
+          has multiple clusters; omit only for single-cluster organizations.
+        explode: true
+        in: query
+        name: clusterId
+        required: false
+        schema:
+          description: "Folder filter for dashboard query results. Optional; pass\
+            \ a folder ID to return dashboards in that folder, or null to return only\
+            \ dashboards that are not in any folder."
+          maxLength: 250
+          minLength: 1
+          nullable: true
+          type: string
+        style: form
+      - description: Start of the query window as a Unix timestamp in seconds
+        example: 1704067200
+        explode: true
+        in: query
+        name: from
+        required: true
+        schema:
+          format: int64
+          maximum: 4927737600
+          minimum: 1456444800
+          type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
+        style: form
+      - description: End of the query window as a Unix timestamp in seconds
+        example: 1704070800
+        explode: true
+        in: query
+        name: to
+        required: true
+        schema:
+          format: int64
+          maximum: 4927737600
+          minimum: 1456444800
+          type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
+        style: form
+      - description: "Identifier of the issue. Issue identifiers are unique within\
+          \ a cluster only: send the `clusterId` the issue was listed from."
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          description: "Folder filter for dashboard query results. Optional; pass\
+            \ a folder ID to return dashboards in that folder, or null to return only\
+            \ dashboards that are not in any folder."
+          maxLength: 250
+          minLength: 1
+          nullable: true
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetIssueResponse"
+          description: Successful response
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientErrorEnvelope"
+          description: Client error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerErrorEnvelope"
+          description: Server error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+      tags:
+      - issues
+    patch:
+      description: "Sets the state of an issue to triage it: mark it in review, resolved\
+        \ or ignored, or reopen it. It requires write access on the issues of the\
+        \ issue's team, and read access on logs; when no Tsuga team has the issue's\
+        \ team name, only admins and operation keys scoped to all teams can change\
+        \ it. See [Issues](/documentation/explore/issues)."
+      operationId: updateIssue
+      parameters:
+      - description: Telemetry cluster that stores the issues. Required when the organization
+          has multiple clusters; omit only for single-cluster organizations.
+        explode: true
+        in: query
+        name: clusterId
+        required: false
+        schema:
+          maxLength: 250
+          minLength: 1
+          type: string
+        style: form
+      - description: "Identifier of the issue. Issue identifiers are unique within\
+          \ a cluster only: send the `clusterId` the issue was listed from."
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          maxLength: 250
+          minLength: 1
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            example:
+              state: resolved
+            schema:
+              $ref: "#/components/schemas/updateIssue_request"
+        description: Issue update request.
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UpdateIssueResponse"
+          description: Successful response
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientErrorEnvelope"
+          description: Client error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerErrorEnvelope"
+          description: Server error
+          headers:
+            x-request-id:
+              description: "Unique identifier for this API request, useful for debugging\
+                \ and support"
+              explode: false
+              schema:
+                type: string
+              style: simple
+      tags:
+      - issues
   /v1/kubernetes-explorer/pods:
     get:
       description: "Lists Kubernetes (k8s) pods with phase, ready containers, restarts,\
@@ -7668,10 +7949,10 @@ paths:
       - logs
   /v1/metrics/assets-usage:
     get:
-      description: "Lists the dashboards and monitors whose queries use a metric,\
+      description: "Lists the dashboards, monitors and SLOs whose queries use a metric,\
         \ before renaming or dropping it. An empty result does not prove the metric\
-        \ unused: PromQL widgets, SLOs and assets the caller cannot read are not covered.\
-        \ See [How to find which assets use a metric](/documentation/explore/guides/how-to-find-which-assets-use-a-metric)."
+        \ unused: PromQL widgets and monitors, and assets the caller cannot read,\
+        \ are not covered. See [How to find which assets use a metric](/documentation/explore/guides/how-to-find-which-assets-use-a-metric)."
       operationId: getMetricAssetsUsage
       parameters:
       - description: "Metric name to look up, for example `http.server.request.duration`."
@@ -16857,6 +17138,7 @@ components:
             cloud-account: read
             custom-role: read
             data-deletion-request: read
+            issue: read
             logs: read
             log-route: read
             metrics: read
@@ -16927,6 +17209,7 @@ components:
           cloud-account: read
           custom-role: read
           data-deletion-request: read
+          issue: read
           logs: read
           log-route: read
           metrics: read
@@ -17041,6 +17324,7 @@ components:
             cloud-account: read
             custom-role: read
             data-deletion-request: read
+            issue: read
             logs: read
             log-route: read
             metrics: read
@@ -17097,6 +17381,7 @@ components:
             cloud-account: read
             custom-role: read
             data-deletion-request: read
+            issue: read
             logs: read
             log-route: read
             metrics: read
@@ -17175,6 +17460,7 @@ components:
             cloud-account: read
             custom-role: read
             data-deletion-request: read
+            issue: read
             logs: read
             log-route: read
             metrics: read
@@ -17270,6 +17556,7 @@ components:
             cloud-account: read
             custom-role: read
             data-deletion-request: read
+            issue: read
             logs: read
             log-route: read
             metrics: read
@@ -17881,7 +18168,6 @@ components:
           audit-log-stream-destination: read
           cluster-integration-config: read
           custom-usage-tag: read
-          databricks-connection: read
           github-connection: read
           llm-provider: read
           retention-policy: read
@@ -17988,7 +18274,6 @@ components:
             audit-log-stream-destination: read
             cluster-integration-config: read
             custom-usage-tag: read
-            databricks-connection: read
             github-connection: read
             llm-provider: read
             retention-policy: read
@@ -18051,7 +18336,6 @@ components:
             audit-log-stream-destination: read
             cluster-integration-config: read
             custom-usage-tag: read
-            databricks-connection: read
             github-connection: read
             llm-provider: read
             retention-policy: read
@@ -18130,7 +18414,6 @@ components:
             audit-log-stream-destination: read
             cluster-integration-config: read
             custom-usage-tag: read
-            databricks-connection: read
             github-connection: read
             llm-provider: read
             retention-policy: read
@@ -18206,7 +18489,6 @@ components:
             audit-log-stream-destination: read
             cluster-integration-config: read
             custom-usage-tag: read
-            databricks-connection: read
             github-connection: read
             llm-provider: read
             retention-policy: read
@@ -18282,7 +18564,6 @@ components:
             audit-log-stream-destination: read
             cluster-integration-config: read
             custom-usage-tag: read
-            databricks-connection: read
             github-connection: read
             llm-provider: read
             retention-policy: read
@@ -20733,6 +21014,324 @@ components:
           type: string
         data:
           $ref: "#/components/schemas/DeleteResponse"
+      required:
+      - data
+      - requestId
+    Issue:
+      description: "Issue of error tracking: the exceptions of one team, environment\
+        \ and service that share a stack trace, with their count over the requested\
+        \ period. See [Issues](/documentation/explore/issues)."
+      example:
+        issueId: issueId
+        team: team
+        env: env
+        service: service
+        title: title
+        groupingInformation:
+          exceptions:
+          - type: type
+            frames:
+            - module: module
+              function: function
+            - module: module
+              function: function
+          - type: type
+            frames:
+            - module: module
+              function: function
+            - module: module
+              function: function
+          locatedAt:
+            module: module
+            function: function
+        sampleExceptionMessage: sampleExceptionMessage
+        genericExceptionMessage:
+        - type: top
+          values:
+          - values
+          - values
+        - type: top
+          values:
+          - values
+          - values
+        firstSeenAt: 0.8008281904610115
+        lastSeenAt: 6.027456183070403
+        exceptionCount: 1.4658129805029452
+        timeDistribution:
+        - 5.962133916683182
+        - 5.962133916683182
+        sources:
+        - logs
+        - logs
+        state: open
+      properties:
+        issueId:
+          description: "Identifier of the issue, unique within its cluster"
+          type: string
+        team:
+          description: "Team of the issue's exceptions: every exception of an issue\
+            \ has the same team"
+          type: string
+        env:
+          description: Environment of the issue's exceptions
+          type: string
+        service:
+          description: Service of the issue's exceptions
+          type: string
+        title:
+          description: "`<type>: <message>` of the issue's first exception"
+          type: string
+        groupingInformation:
+          $ref: "#/components/schemas/Issue_groupingInformation"
+        sampleExceptionMessage:
+          description: "First stored example of the issue's exception messages, empty\
+            \ when there is none"
+          type: string
+        genericExceptionMessage:
+          description: "Pattern generalizing the issue's exception messages, without\
+            \ the exception type. Absent when the issue has a single distinct message"
+          items:
+            $ref: "#/components/schemas/TokenOutput"
+          type: array
+          default: null
+        firstSeenAt:
+          description: "Unix timestamp in milliseconds of the issue's first exception,\
+            \ whatever the requested period"
+          type: number
+        lastSeenAt:
+          description: "Unix timestamp in milliseconds of the issue's latest exception,\
+            \ whatever the requested period"
+          type: number
+        exceptionCount:
+          description: Exceptions of the issue in the period that the caller can read
+          type: number
+        timeDistribution:
+          description: "Exception counts over consecutive intervals of the period:\
+            \ 10 on a list, 30 on a single issue. Covers the 20 most frequent fingerprints\
+            \ only, absent when it could not be computed"
+          items:
+            type: number
+          type: array
+          default: null
+        sources:
+          description: Telemetry that the issue's exceptions come from
+          items:
+            enum:
+            - logs
+            - rum
+            type: string
+          type: array
+          default: null
+        state:
+          description: '`open` until a caller sets another state'
+          enum:
+          - open
+          - in_review
+          - resolved
+          - ignored
+          type: string
+      required:
+      - env
+      - exceptionCount
+      - firstSeenAt
+      - issueId
+      - lastSeenAt
+      - sampleExceptionMessage
+      - service
+      - sources
+      - state
+      - team
+      - title
+    TokenOutput:
+      anyOf:
+      - $ref: "#/components/schemas/TokenOutput_anyOf"
+      - $ref: "#/components/schemas/TokenOutput_anyOf_1"
+      - $ref: "#/components/schemas/TokenOutput_anyOf_2"
+      - $ref: "#/components/schemas/TokenOutput_anyOf_3"
+      - $ref: "#/components/schemas/TokenOutput_anyOf_4"
+      - $ref: "#/components/schemas/TokenOutput_anyOf_5"
+      - $ref: "#/components/schemas/TokenOutput_anyOf_6"
+      - $ref: "#/components/schemas/TokenOutput_anyOf_7"
+    QueryIssuesResponse:
+      example:
+        requestId: requestId
+        data:
+        - issueId: issueId
+          team: team
+          env: env
+          service: service
+          title: title
+          groupingInformation:
+            exceptions:
+            - type: type
+              frames:
+              - module: module
+                function: function
+              - module: module
+                function: function
+            - type: type
+              frames:
+              - module: module
+                function: function
+              - module: module
+                function: function
+            locatedAt:
+              module: module
+              function: function
+          sampleExceptionMessage: sampleExceptionMessage
+          genericExceptionMessage:
+          - type: top
+            values:
+            - values
+            - values
+          - type: top
+            values:
+            - values
+            - values
+          firstSeenAt: 0.8008281904610115
+          lastSeenAt: 6.027456183070403
+          exceptionCount: 1.4658129805029452
+          timeDistribution:
+          - 5.962133916683182
+          - 5.962133916683182
+          sources:
+          - logs
+          - logs
+          state: open
+        - issueId: issueId
+          team: team
+          env: env
+          service: service
+          title: title
+          groupingInformation:
+            exceptions:
+            - type: type
+              frames:
+              - module: module
+                function: function
+              - module: module
+                function: function
+            - type: type
+              frames:
+              - module: module
+                function: function
+              - module: module
+                function: function
+            locatedAt:
+              module: module
+              function: function
+          sampleExceptionMessage: sampleExceptionMessage
+          genericExceptionMessage:
+          - type: top
+            values:
+            - values
+            - values
+          - type: top
+            values:
+            - values
+            - values
+          firstSeenAt: 0.8008281904610115
+          lastSeenAt: 6.027456183070403
+          exceptionCount: 1.4658129805029452
+          timeDistribution:
+          - 5.962133916683182
+          - 5.962133916683182
+          sources:
+          - logs
+          - logs
+          state: open
+        metadata:
+          pagination:
+            totalCount: 7
+            pageCount: 9
+      properties:
+        requestId:
+          description: Identifier used to trace the lifecycle of this API request
+          type: string
+        data:
+          items:
+            $ref: "#/components/schemas/Issue"
+          type: array
+          default: null
+        metadata:
+          $ref: "#/components/schemas/ResponseMetadata"
+      required:
+      - data
+      - requestId
+    GetIssueResponse:
+      example:
+        requestId: requestId
+        data:
+          issueId: issueId
+          team: team
+          env: env
+          service: service
+          title: title
+          groupingInformation:
+            exceptions:
+            - type: type
+              frames:
+              - module: module
+                function: function
+              - module: module
+                function: function
+            - type: type
+              frames:
+              - module: module
+                function: function
+              - module: module
+                function: function
+            locatedAt:
+              module: module
+              function: function
+          sampleExceptionMessage: sampleExceptionMessage
+          genericExceptionMessage:
+          - type: top
+            values:
+            - values
+            - values
+          - type: top
+            values:
+            - values
+            - values
+          firstSeenAt: 0.8008281904610115
+          lastSeenAt: 6.027456183070403
+          exceptionCount: 1.4658129805029452
+          timeDistribution:
+          - 5.962133916683182
+          - 5.962133916683182
+          sources:
+          - logs
+          - logs
+          state: open
+          issueFingerprints:
+            logs:
+            - logs
+            - logs
+            rum:
+            - rum
+            - rum
+      properties:
+        requestId:
+          description: Identifier used to trace the lifecycle of this API request
+          type: string
+        data:
+          $ref: "#/components/schemas/GetIssueResponse_data"
+      required:
+      - data
+      - requestId
+    UpdateIssueResponse:
+      example:
+        requestId: requestId
+        data:
+          issueId: issueId
+          state: open
+      properties:
+        requestId:
+          description: Identifier used to trace the lifecycle of this API request
+          type: string
+        data:
+          $ref: "#/components/schemas/UpdateIssueResponse_data"
       required:
       - data
       - requestId
@@ -30005,11 +30604,11 @@ components:
             \ empty window, such as a query with `fill.mode.type` `null` returning\
             \ nothing, breaks the run under `noDataBehavior` `alert` or `resolve`,\
             \ takes the previous window's result under `keep_last_status`, and counts\
-            \ as 0 under `consider_zero`. A query without `fill` counts an empty window\
-            \ as 0. When every window is empty (with `keep_last_status`, when the\
-            \ oldest is empty and none breaks the run), `noDataBehavior` applies as\
-            \ for a single window. Above 1, `consecutiveWindows` × `timeframe` must\
-            \ not exceed 4320 minutes (3 days)."
+            \ as 0 under `consider_zero`. A `count` or `sum` query without `fill`\
+            \ counts an empty window as 0. When every window is empty (with `keep_last_status`,\
+            \ when the oldest is empty and none breaks the run), `noDataBehavior`\
+            \ applies as for a single window. Above 1, `consecutiveWindows` × `timeframe`\
+            \ must not exceed 4320 minutes (3 days)."
           type: integer
         queries:
           description: "Aggregation queries used by alerting and SLO evaluation. Each\
@@ -30097,11 +30696,11 @@ components:
             \ empty window, such as a query with `fill.mode.type` `null` returning\
             \ nothing, breaks the run under `noDataBehavior` `alert` or `resolve`,\
             \ takes the previous window's result under `keep_last_status`, and counts\
-            \ as 0 under `consider_zero`. A query without `fill` counts an empty window\
-            \ as 0. When every window is empty (with `keep_last_status`, when the\
-            \ oldest is empty and none breaks the run), `noDataBehavior` applies as\
-            \ for a single window. Above 1, `consecutiveWindows` × `timeframe` must\
-            \ not exceed 4320 minutes (3 days)."
+            \ as 0 under `consider_zero`. A `count` or `sum` query without `fill`\
+            \ counts an empty window as 0. When every window is empty (with `keep_last_status`,\
+            \ when the oldest is empty and none breaks the run), `noDataBehavior`\
+            \ applies as for a single window. Above 1, `consecutiveWindows` × `timeframe`\
+            \ must not exceed 4320 minutes (3 days)."
           type: integer
         queries:
           description: "Aggregation queries used by alerting and SLO evaluation. Each\
@@ -30189,11 +30788,11 @@ components:
             \ empty window, such as a query with `fill.mode.type` `null` returning\
             \ nothing, breaks the run under `noDataBehavior` `alert` or `resolve`,\
             \ takes the previous window's result under `keep_last_status`, and counts\
-            \ as 0 under `consider_zero`. A query without `fill` counts an empty window\
-            \ as 0. When every window is empty (with `keep_last_status`, when the\
-            \ oldest is empty and none breaks the run), `noDataBehavior` applies as\
-            \ for a single window. Above 1, `consecutiveWindows` × `timeframe` must\
-            \ not exceed 4320 minutes (3 days)."
+            \ as 0 under `consider_zero`. A `count` or `sum` query without `fill`\
+            \ counts an empty window as 0. When every window is empty (with `keep_last_status`,\
+            \ when the oldest is empty and none breaks the run), `noDataBehavior`\
+            \ applies as for a single window. Above 1, `consecutiveWindows` × `timeframe`\
+            \ must not exceed 4320 minutes (3 days)."
           type: integer
         queries:
           description: "Aggregation queries used by alerting and SLO evaluation. Each\
@@ -30281,11 +30880,11 @@ components:
             \ empty window, such as a query with `fill.mode.type` `null` returning\
             \ nothing, breaks the run under `noDataBehavior` `alert` or `resolve`,\
             \ takes the previous window's result under `keep_last_status`, and counts\
-            \ as 0 under `consider_zero`. A query without `fill` counts an empty window\
-            \ as 0. When every window is empty (with `keep_last_status`, when the\
-            \ oldest is empty and none breaks the run), `noDataBehavior` applies as\
-            \ for a single window. Above 1, `consecutiveWindows` × `timeframe` must\
-            \ not exceed 4320 minutes (3 days)."
+            \ as 0 under `consider_zero`. A `count` or `sum` query without `fill`\
+            \ counts an empty window as 0. When every window is empty (with `keep_last_status`,\
+            \ when the oldest is empty and none breaks the run), `noDataBehavior`\
+            \ applies as for a single window. Above 1, `consecutiveWindows` × `timeframe`\
+            \ must not exceed 4320 minutes (3 days)."
           type: integer
         queries:
           description: "Aggregation queries used by alerting and SLO evaluation. Each\
@@ -30317,9 +30916,11 @@ components:
             \ example `sum by (service) (...)`): each series its top-level `by (...)`\
             \ returns becomes a group with its own alert, so each `by` label must\
             \ be one its series have, and a query without a top-level `by` must return\
-            \ a single series. Put thresholds in `conditions`, not in the query: a\
-            \ top-level comparison such as `> 1` drops the series that fail it, which\
-            \ then read as no data."
+            \ a single series. A query that returns series no top-level `by` groups,\
+            \ such as `rate(metric[5m])`, `topk(5, metric)` or `sum without (pod)\
+            \ (metric)`, is refused with `400`: wrap it in `sum by (...)` or `sum(...)`.\
+            \ Put thresholds in `conditions`, not in the query: a top-level comparison\
+            \ such as `> 1` drops the series that fail it, which then read as no data."
           type: string
         timeframe:
           description: "Window, in minutes, of each evaluation, set from `query` on\
@@ -30945,11 +31546,11 @@ components:
             \ empty window, such as a query with `fill.mode.type` `null` returning\
             \ nothing, breaks the run under `noDataBehavior` `alert` or `resolve`,\
             \ takes the previous window's result under `keep_last_status`, and counts\
-            \ as 0 under `consider_zero`. A query without `fill` counts an empty window\
-            \ as 0. When every window is empty (with `keep_last_status`, when the\
-            \ oldest is empty and none breaks the run), `noDataBehavior` applies as\
-            \ for a single window. Above 1, `consecutiveWindows` × `timeframe` must\
-            \ not exceed 4320 minutes (3 days)."
+            \ as 0 under `consider_zero`. A `count` or `sum` query without `fill`\
+            \ counts an empty window as 0. When every window is empty (with `keep_last_status`,\
+            \ when the oldest is empty and none breaks the run), `noDataBehavior`\
+            \ applies as for a single window. Above 1, `consecutiveWindows` × `timeframe`\
+            \ must not exceed 4320 minutes (3 days)."
           maximum: 10
           minimum: 1
           type: integer
@@ -31053,11 +31654,11 @@ components:
             \ empty window, such as a query with `fill.mode.type` `null` returning\
             \ nothing, breaks the run under `noDataBehavior` `alert` or `resolve`,\
             \ takes the previous window's result under `keep_last_status`, and counts\
-            \ as 0 under `consider_zero`. A query without `fill` counts an empty window\
-            \ as 0. When every window is empty (with `keep_last_status`, when the\
-            \ oldest is empty and none breaks the run), `noDataBehavior` applies as\
-            \ for a single window. Above 1, `consecutiveWindows` × `timeframe` must\
-            \ not exceed 4320 minutes (3 days)."
+            \ as 0 under `consider_zero`. A `count` or `sum` query without `fill`\
+            \ counts an empty window as 0. When every window is empty (with `keep_last_status`,\
+            \ when the oldest is empty and none breaks the run), `noDataBehavior`\
+            \ applies as for a single window. Above 1, `consecutiveWindows` × `timeframe`\
+            \ must not exceed 4320 minutes (3 days)."
           maximum: 10
           minimum: 1
           type: integer
@@ -31161,11 +31762,11 @@ components:
             \ empty window, such as a query with `fill.mode.type` `null` returning\
             \ nothing, breaks the run under `noDataBehavior` `alert` or `resolve`,\
             \ takes the previous window's result under `keep_last_status`, and counts\
-            \ as 0 under `consider_zero`. A query without `fill` counts an empty window\
-            \ as 0. When every window is empty (with `keep_last_status`, when the\
-            \ oldest is empty and none breaks the run), `noDataBehavior` applies as\
-            \ for a single window. Above 1, `consecutiveWindows` × `timeframe` must\
-            \ not exceed 4320 minutes (3 days)."
+            \ as 0 under `consider_zero`. A `count` or `sum` query without `fill`\
+            \ counts an empty window as 0. When every window is empty (with `keep_last_status`,\
+            \ when the oldest is empty and none breaks the run), `noDataBehavior`\
+            \ applies as for a single window. Above 1, `consecutiveWindows` × `timeframe`\
+            \ must not exceed 4320 minutes (3 days)."
           maximum: 10
           minimum: 1
           type: integer
@@ -31273,11 +31874,11 @@ components:
             \ empty window, such as a query with `fill.mode.type` `null` returning\
             \ nothing, breaks the run under `noDataBehavior` `alert` or `resolve`,\
             \ takes the previous window's result under `keep_last_status`, and counts\
-            \ as 0 under `consider_zero`. A query without `fill` counts an empty window\
-            \ as 0. When every window is empty (with `keep_last_status`, when the\
-            \ oldest is empty and none breaks the run), `noDataBehavior` applies as\
-            \ for a single window. Above 1, `consecutiveWindows` × `timeframe` must\
-            \ not exceed 4320 minutes (3 days)."
+            \ as 0 under `consider_zero`. A `count` or `sum` query without `fill`\
+            \ counts an empty window as 0. When every window is empty (with `keep_last_status`,\
+            \ when the oldest is empty and none breaks the run), `noDataBehavior`\
+            \ applies as for a single window. Above 1, `consecutiveWindows` × `timeframe`\
+            \ must not exceed 4320 minutes (3 days)."
           maximum: 10
           minimum: 1
           type: integer
@@ -31313,9 +31914,11 @@ components:
             \ example `sum by (service) (...)`): each series its top-level `by (...)`\
             \ returns becomes a group with its own alert, so each `by` label must\
             \ be one its series have, and a query without a top-level `by` must return\
-            \ a single series. Put thresholds in `conditions`, not in the query: a\
-            \ top-level comparison such as `> 1` drops the series that fail it, which\
-            \ then read as no data."
+            \ a single series. A query that returns series no top-level `by` groups,\
+            \ such as `rate(metric[5m])`, `topk(5, metric)` or `sum without (pod)\
+            \ (metric)`, is refused with `400`: wrap it in `sum by (...)` or `sum(...)`.\
+            \ Put thresholds in `conditions`, not in the query: a top-level comparison\
+            \ such as `> 1` drops the series that fail it, which then read as no data."
           maxLength: 50000
           minLength: 1
           type: string
@@ -38021,6 +38624,7 @@ components:
           cloud-account: read
           custom-role: read
           data-deletion-request: read
+          issue: read
           logs: read
           log-route: read
           metrics: read
@@ -42015,6 +42619,7 @@ components:
         cloud-account: read
         custom-role: read
         data-deletion-request: read
+        issue: read
         logs: read
         log-route: read
         metrics: read
@@ -42120,6 +42725,14 @@ components:
         data-deletion-request:
           description: "Data deletion requests, which delete the telemetry events\
             \ matching a query on a cluster."
+          enum:
+          - read
+          - write
+          type: string
+        issue:
+          description: "Error tracking issues: exceptions grouped by stack trace,\
+            \ and their triage state. `write` lets the key change the state of an\
+            \ issue. Reading or changing issues also needs `read` on `logs`."
           enum:
           - read
           - write
@@ -43048,7 +43661,6 @@ components:
         audit-log-stream-destination: read
         cluster-integration-config: read
         custom-usage-tag: read
-        databricks-connection: read
         github-connection: read
         llm-provider: read
         retention-policy: read
@@ -43129,12 +43741,6 @@ components:
           - write
           type: string
         custom-usage-tag:
-          description: Access granted on this resource type. `write` implies `read`.
-          enum:
-          - read
-          - write
-          type: string
-        databricks-connection:
           description: Access granted on this resource type. `write` implies `read`.
           enum:
           - read
@@ -44959,6 +45565,200 @@ components:
           type: string
       required:
       - accountFriendlyName
+    queryIssues_request_filters_teams:
+      description: "Keep, or drop with `exclude: true`, the issues of any of these\
+        \ teams"
+      properties:
+        values:
+          description: "Values compared by this filter. When `exclude` is omitted\
+            \ or false, rows matching any value are kept; when `exclude` is true,\
+            \ matching rows are removed."
+          items:
+            maxLength: 250
+            minLength: 1
+            type: string
+          maxItems: 50
+          type: array
+          default: null
+        exclude:
+          description: "If true, exclude rows matching these values instead of including\
+            \ them"
+          type: boolean
+      required:
+      - values
+    queryIssues_request_filters_envs:
+      description: "Keep, or drop with `exclude: true`, the issues of any of these\
+        \ environments"
+      properties:
+        values:
+          description: "Values compared by this filter. When `exclude` is omitted\
+            \ or false, rows matching any value are kept; when `exclude` is true,\
+            \ matching rows are removed."
+          items:
+            maxLength: 250
+            minLength: 1
+            type: string
+          maxItems: 50
+          type: array
+          default: null
+        exclude:
+          description: "If true, exclude rows matching these values instead of including\
+            \ them"
+          type: boolean
+      required:
+      - values
+    queryIssues_request_filters_services:
+      description: "Keep, or drop with `exclude: true`, the issues of any of these\
+        \ services"
+      properties:
+        values:
+          description: "Values compared by this filter. When `exclude` is omitted\
+            \ or false, rows matching any value are kept; when `exclude` is true,\
+            \ matching rows are removed."
+          items:
+            maxLength: 250
+            minLength: 1
+            type: string
+          maxItems: 50
+          type: array
+          default: null
+        exclude:
+          description: "If true, exclude rows matching these values instead of including\
+            \ them"
+          type: boolean
+      required:
+      - values
+    queryIssues_request_filters_states:
+      description: "Keep, or drop with `exclude: true`, the issues in any of these\
+        \ states"
+      properties:
+        values:
+          description: "Values compared by this filter. When `exclude` is omitted\
+            \ or false, rows matching any value are kept; when `exclude` is true,\
+            \ matching rows are removed."
+          items:
+            enum:
+            - open
+            - in_review
+            - resolved
+            - ignored
+            type: string
+          type: array
+          default: null
+        exclude:
+          description: "If true, exclude rows matching these values instead of including\
+            \ them"
+          type: boolean
+      required:
+      - values
+    queryIssues_request_filters_searchQuery:
+      description: Keep the issues matching this search
+      properties:
+        value:
+          description: "Case-insensitive substring matched against the issue title,\
+            \ its exception message examples, and the exception types and frame files\
+            \ it is grouped by. Wildcard characters are treated literally"
+          maxLength: 250
+          minLength: 1
+          type: string
+      required:
+      - value
+    queryIssues_request_filters:
+      description: Optional filters
+      properties:
+        teams:
+          $ref: "#/components/schemas/queryIssues_request_filters_teams"
+        envs:
+          $ref: "#/components/schemas/queryIssues_request_filters_envs"
+        services:
+          $ref: "#/components/schemas/queryIssues_request_filters_services"
+        states:
+          $ref: "#/components/schemas/queryIssues_request_filters_states"
+        searchQuery:
+          $ref: "#/components/schemas/queryIssues_request_filters_searchQuery"
+    queryIssues_request_sort:
+      description: "Most recently seen first when omitted. Ties are broken by `lastSeenAt`\
+        \ descending then id descending for `team`, `env` and `service`, and by id\
+        \ in the sort direction otherwise"
+      properties:
+        by:
+          description: Field to sort the returned issues by
+          enum:
+          - lastSeenAt
+          - firstSeenAt
+          - team
+          - env
+          - service
+          - exceptionCount
+          type: string
+        direction:
+          description: "Sort direction: ascending or descending."
+          enum:
+          - asc
+          - desc
+          type: string
+      required:
+      - by
+      - direction
+    queryIssues_request:
+      description: "Issue query request. Lists the issues with exceptions in the period,\
+        \ and pages through them with `limit` and `offset`."
+      properties:
+        clusterId:
+          description: Telemetry cluster that stores the issues. Required when the
+            organization has multiple clusters; omit only for single-cluster organizations.
+          maxLength: 250
+          minLength: 1
+          type: string
+        from:
+          description: Start of the query window as a Unix timestamp in seconds
+          format: int64
+          maximum: 4927737600
+          minimum: 1456444800
+          type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
+        to:
+          description: End of the query window as a Unix timestamp in seconds
+          format: int64
+          maximum: 4927737600
+          minimum: 1456444800
+          type: integer
+          errorMessage:
+            maximum: must be a Unix timestamp in seconds
+        filters:
+          $ref: "#/components/schemas/queryIssues_request_filters"
+        sort:
+          $ref: "#/components/schemas/queryIssues_request_sort"
+        limit:
+          default: 20
+          description: Maximum number of issues to return in this page. Omit to get
+            20.
+          maximum: 1000
+          minimum: 1
+          type: integer
+        offset:
+          description: "Zero-based index of the first matching item to return. Increase\
+            \ it with `limit` to request later pages. If `limit` is provided without\
+            \ `offset`, the offset defaults to 0."
+          minimum: 0
+          type: integer
+      required:
+      - from
+      - to
+    updateIssue_request:
+      description: Issue update request.
+      properties:
+        state:
+          description: State to give the issue
+          enum:
+          - open
+          - in_review
+          - resolved
+          - ignored
+          type: string
+      required:
+      - state
     findLogContrastSets_request_targetGroup:
       description: "The target group: a Tsuga query and the time range it is evaluated\
         \ over."
@@ -51342,6 +52142,400 @@ components:
           value: value
         - key: key
           value: value
+    Issue_groupingInformation_exceptions_inner_frames_inner:
+      example:
+        module: module
+        function: function
+      properties:
+        module:
+          description: "The frame's file by its last path parts, or its package or\
+            \ class in languages that name one"
+          type: string
+        function:
+          description: Absent when the stack does not name it
+          type: string
+      required:
+      - module
+    Issue_groupingInformation_exceptions_inner:
+      example:
+        type: type
+        frames:
+        - module: module
+          function: function
+        - module: module
+          function: function
+      properties:
+        type:
+          description: "Exception type, such as `ValueError`. Absent when the stack\
+            \ does not name it"
+          type: string
+        frames:
+          description: "App frames in call order, a frame or cycle of frames repeated\
+            \ in a row kept once"
+          items:
+            $ref: "#/components/schemas/Issue_groupingInformation_exceptions_inner_frames_inner"
+          type: array
+          default: null
+      required:
+      - frames
+    Issue_groupingInformation_locatedAt:
+      description: "Only when no exception has an app frame: the deepest library frame\
+        \ outside the standard library, else the frame that raised"
+      example:
+        module: module
+        function: function
+      properties:
+        module:
+          description: "The frame's file by its last path parts, or its package or\
+            \ class in languages that name one"
+          type: string
+        function:
+          description: Absent when the stack does not name it
+          type: string
+      required:
+      - module
+    Issue_groupingInformation:
+      description: "Exception types and frames that the issue is grouped by, absent\
+        \ when it could not be stored or read"
+      example:
+        exceptions:
+        - type: type
+          frames:
+          - module: module
+            function: function
+          - module: module
+            function: function
+        - type: type
+          frames:
+          - module: module
+            function: function
+          - module: module
+            function: function
+        locatedAt:
+          module: module
+          function: function
+      properties:
+        exceptions:
+          description: Root cause first
+          items:
+            $ref: "#/components/schemas/Issue_groupingInformation_exceptions_inner"
+          type: array
+          default: null
+        locatedAt:
+          $ref: "#/components/schemas/Issue_groupingInformation_locatedAt"
+      required:
+      - exceptions
+    TokenOutput_anyOf:
+      description: A position where the messages differ among a few values
+      example:
+        type: top
+        values:
+        - values
+        - values
+      properties:
+        type:
+          enum:
+          - top
+          type: string
+        values:
+          description: The distinct values found at this position
+          items:
+            type: string
+          type: array
+          default: null
+      required:
+      - type
+      - values
+    TokenOutput_anyOf_1:
+      description: A position where the messages hold different IP addresses
+      properties:
+        type:
+          enum:
+          - ip
+          type: string
+        value:
+          description: Always `*.*.*.*`
+          type: string
+      required:
+      - type
+      - value
+    TokenOutput_anyOf_2:
+      description: A position where the messages hold different numbers
+      properties:
+        type:
+          enum:
+          - range
+          type: string
+        min:
+          description: Smallest number found at this position
+          type: number
+        max:
+          description: Largest number found at this position
+          type: number
+      required:
+      - max
+      - min
+      - type
+    TokenOutput_anyOf_3:
+      description: A position where the messages differ among too many values to list
+      properties:
+        type:
+          enum:
+          - variable
+          type: string
+        value:
+          description: Always `*`
+          type: string
+      required:
+      - type
+      - value
+    TokenOutput_anyOf_4:
+      description: Text that every message has at this position
+      properties:
+        type:
+          enum:
+          - text
+          type: string
+        value:
+          description: The text
+          type: string
+      required:
+      - type
+      - value
+    TokenOutput_anyOf_5:
+      description: A position where the messages hold different dates
+      properties:
+        type:
+          enum:
+          - date
+          type: string
+        value:
+          description: "The format shared by the dates at this position, or `*` when\
+            \ their formats differ"
+          type: string
+      required:
+      - type
+      - value
+    TokenOutput_anyOf_6:
+      description: A position where the messages hold a URL
+      properties:
+        type:
+          enum:
+          - url
+          type: string
+        value:
+          description: "The URL when every message has the same one, otherwise the\
+            \ start and end the URLs share around `*`"
+          type: string
+      required:
+      - type
+      - value
+    TokenOutput_anyOf_7:
+      description: A field that every structured message has
+      properties:
+        type:
+          enum:
+          - structure
+          type: string
+        key:
+          description: "Path of the field, one segment per nesting level"
+          items:
+            type: string
+          type: array
+          default: null
+        value:
+          description: Pattern of the field's values
+          items:
+            $ref: "#/components/schemas/TokenOutput"
+          type: array
+          default: null
+      required:
+      - key
+      - type
+      - value
+    GetIssueResponse_data_issueFingerprints:
+      description: "The issue's fingerprints per source, including those with no exception\
+        \ in the period"
+      example:
+        logs:
+        - logs
+        - logs
+        rum:
+        - rum
+        - rum
+      properties:
+        logs:
+          description: As written in `__tsuga_metadata__.error.fingerprint` on its
+            logs
+          items:
+            type: string
+          type: array
+          default: null
+        rum:
+          description: As written in `exceptions.__tsuga_metadata__.error.fingerprint`
+            on its RUM events
+          items:
+            type: string
+          type: array
+          default: null
+      required:
+      - logs
+      - rum
+    GetIssueResponse_data:
+      description: "Issue of error tracking: the exceptions of one team, environment\
+        \ and service that share a stack trace, with their count over the requested\
+        \ period. See [Issues](/documentation/explore/issues)."
+      example:
+        issueId: issueId
+        team: team
+        env: env
+        service: service
+        title: title
+        groupingInformation:
+          exceptions:
+          - type: type
+            frames:
+            - module: module
+              function: function
+            - module: module
+              function: function
+          - type: type
+            frames:
+            - module: module
+              function: function
+            - module: module
+              function: function
+          locatedAt:
+            module: module
+            function: function
+        sampleExceptionMessage: sampleExceptionMessage
+        genericExceptionMessage:
+        - type: top
+          values:
+          - values
+          - values
+        - type: top
+          values:
+          - values
+          - values
+        firstSeenAt: 0.8008281904610115
+        lastSeenAt: 6.027456183070403
+        exceptionCount: 1.4658129805029452
+        timeDistribution:
+        - 5.962133916683182
+        - 5.962133916683182
+        sources:
+        - logs
+        - logs
+        state: open
+        issueFingerprints:
+          logs:
+          - logs
+          - logs
+          rum:
+          - rum
+          - rum
+      properties:
+        issueId:
+          description: "Identifier of the issue, unique within its cluster"
+          type: string
+        team:
+          description: "Team of the issue's exceptions: every exception of an issue\
+            \ has the same team"
+          type: string
+        env:
+          description: Environment of the issue's exceptions
+          type: string
+        service:
+          description: Service of the issue's exceptions
+          type: string
+        title:
+          description: "`<type>: <message>` of the issue's first exception"
+          type: string
+        groupingInformation:
+          $ref: "#/components/schemas/Issue_groupingInformation"
+        sampleExceptionMessage:
+          description: "First stored example of the issue's exception messages, empty\
+            \ when there is none"
+          type: string
+        genericExceptionMessage:
+          description: "Pattern generalizing the issue's exception messages, without\
+            \ the exception type. Absent when the issue has a single distinct message"
+          items:
+            $ref: "#/components/schemas/TokenOutput"
+          type: array
+          default: null
+        firstSeenAt:
+          description: "Unix timestamp in milliseconds of the issue's first exception,\
+            \ whatever the requested period"
+          type: number
+        lastSeenAt:
+          description: "Unix timestamp in milliseconds of the issue's latest exception,\
+            \ whatever the requested period"
+          type: number
+        exceptionCount:
+          description: Exceptions of the issue in the period that the caller can read
+          type: number
+        timeDistribution:
+          description: "Exception counts over consecutive intervals of the period:\
+            \ 10 on a list, 30 on a single issue. Covers the 20 most frequent fingerprints\
+            \ only, absent when it could not be computed"
+          items:
+            type: number
+          type: array
+          default: null
+        sources:
+          description: Telemetry that the issue's exceptions come from
+          items:
+            enum:
+            - logs
+            - rum
+            type: string
+          type: array
+          default: null
+        state:
+          description: '`open` until a caller sets another state'
+          enum:
+          - open
+          - in_review
+          - resolved
+          - ignored
+          type: string
+        issueFingerprints:
+          $ref: "#/components/schemas/GetIssueResponse_data_issueFingerprints"
+      required:
+      - env
+      - exceptionCount
+      - firstSeenAt
+      - issueFingerprints
+      - issueId
+      - lastSeenAt
+      - sampleExceptionMessage
+      - service
+      - sources
+      - state
+      - team
+      - title
+    UpdateIssueResponse_data:
+      description: "The updated issue, with the state it now has"
+      example:
+        issueId: issueId
+        state: open
+      properties:
+        issueId:
+          description: Identifier of the updated issue
+          type: string
+        state:
+          description: State the issue now has
+          enum:
+          - open
+          - in_review
+          - resolved
+          - ignored
+          type: string
+      required:
+      - issueId
+      - state
     ListKubernetesPodsResponse_data_inner_workload:
       description: Kubernetes workload controller that owns the pod. Present when
         workload attributes are observed in pod telemetry.
@@ -52770,7 +53964,7 @@ components:
       - failedAttributeCount
       - targetGroupCount
     GetMetricAssetsUsageResponse_data_assets_inner:
-      description: A dashboard or monitor that queries this metric.
+      description: "A dashboard, monitor or SLO that queries this metric."
       example:
         type: dashboard
         id: id
@@ -52782,15 +53976,17 @@ components:
           enum:
           - dashboard
           - monitor
+          - slo
           type: string
         id:
-          description: Dashboard or monitor ID for the asset that queries this metric.
+          description: "Dashboard, monitor or SLO ID for the asset that queries this\
+            \ metric."
           type: string
         name:
-          description: Display name of the referencing dashboard or monitor.
+          description: "Display name of the referencing dashboard, monitor or SLO."
           type: string
         owner:
-          description: Team ID that owns the referencing dashboard or monitor.
+          description: "Team ID that owns the referencing dashboard, monitor or SLO."
           type: string
       required:
       - id
@@ -52810,7 +54006,7 @@ components:
           owner: owner
       properties:
         assets:
-          description: Dashboards and monitors that currently query this metric.
+          description: "Dashboards, monitors and SLOs that currently query this metric."
           items:
             $ref: "#/components/schemas/GetMetricAssetsUsageResponse_data_assets_inner"
           type: array
@@ -56495,8 +57691,11 @@ components:
         type: zero
       properties:
         type:
-          description: '`zero` fills missing points with zero. `null` keeps missing
-            points null.'
+          description: "`zero` fills missing points with zero. `null` keeps missing\
+            \ points null. The query engine applies the fill to `count` and `sum`\
+            \ aggregates only. In a `timeseries` or `heatmap` result on a data source\
+            \ other than `metrics`, a `count` or `sum` without a `rate`, `per-second`,\
+            \ `per-minute` or `per-hour` function fills with zero in either mode."
           enum:
           - zero
           - "null"
@@ -56526,7 +57725,12 @@ components:
     InputTimeSloAggregationQuery_fill:
       description: "Value this query takes in a time slice where it returns no data.\
         \ `zero` evaluates the formula with 0 for this query. `null` leaves the slice\
-        \ without data, so `noDataBehavior` applies. Defaults to `null` when omitted."
+        \ without data, so `noDataBehavior` applies. Defaults to `null` when omitted.\
+        \ Applies to `count` and `sum` queries only. On a data source other than `metrics`,\
+        \ a `count` or `sum` query without a `rate`, `per-second`, `per-minute` or\
+        \ `per-hour` function is 0 in an empty slice with either fill. A `unique-count`\
+        \ query is 0 in a slice where another query has data. A query with any other\
+        \ aggregate has no value in an empty slice with either fill."
       properties:
         mode:
           $ref: "#/components/schemas/AggregationQuery_fill_mode"

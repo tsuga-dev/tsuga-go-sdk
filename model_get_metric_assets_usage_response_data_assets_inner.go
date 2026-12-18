@@ -17,15 +17,15 @@ import (
 // checks if the GetMetricAssetsUsageResponseDataAssetsInner type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GetMetricAssetsUsageResponseDataAssetsInner{}
 
-// GetMetricAssetsUsageResponseDataAssetsInner A dashboard or monitor that queries this metric.
+// GetMetricAssetsUsageResponseDataAssetsInner A dashboard, monitor or SLO that queries this metric.
 type GetMetricAssetsUsageResponseDataAssetsInner struct {
 	// Kind of asset referencing the metric.
 	Type string `json:"type"`
-	// Dashboard or monitor ID for the asset that queries this metric.
+	// Dashboard, monitor or SLO ID for the asset that queries this metric.
 	Id string `json:"id"`
-	// Display name of the referencing dashboard or monitor.
+	// Display name of the referencing dashboard, monitor or SLO.
 	Name string `json:"name"`
-	// Team ID that owns the referencing dashboard or monitor.
+	// Team ID that owns the referencing dashboard, monitor or SLO.
 	Owner                string `json:"owner"`
 	AdditionalProperties map[string]interface{}
 }
