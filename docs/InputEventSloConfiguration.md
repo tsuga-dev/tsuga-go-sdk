@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** | Configuration kind. Set to &#x60;event&#x60; for SLOs that compute SLI from good and total query formulas over the rolling timeframe. | 
 **DataSource** | **string** | Telemetry source queried by this aggregation: &#x60;logs&#x60;, &#x60;metrics&#x60;, &#x60;traces&#x60;, or &#x60;rum&#x60;. | 
-**GoodQuery** | [**InputSloQueryFormula**](InputSloQueryFormula.md) |  | 
-**TotalQuery** | [**InputSloQueryFormula**](InputSloQueryFormula.md) |  | 
+**GoodQuery** | [**InputEventSloQueryFormula**](InputEventSloQueryFormula.md) |  | 
+**TotalQuery** | [**InputEventSloQueryFormula**](InputEventSloQueryFormula.md) |  | 
 **GroupByFields** | Pointer to [**[]InputAggregationGroupBy**](InputAggregationGroupBy.md) | Nested grouping levels applied to aggregation results, outermost first (e.g. group by service, then by level within each service). Each level splits results further, so the response contains one result per unique combination of group values instead of one aggregated total. Defaults to an empty array (one ungrouped result) when omitted. | [optional] 
 **NoDataBehavior** | **string** | How to treat SLO with no data: good (count as meeting the SLO), bad (count as breaching it) | 
 
@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 
 ### NewInputEventSloConfiguration
 
-`func NewInputEventSloConfiguration(type_ string, dataSource string, goodQuery InputSloQueryFormula, totalQuery InputSloQueryFormula, noDataBehavior string, ) *InputEventSloConfiguration`
+`func NewInputEventSloConfiguration(type_ string, dataSource string, goodQuery InputEventSloQueryFormula, totalQuery InputEventSloQueryFormula, noDataBehavior string, ) *InputEventSloConfiguration`
 
 NewInputEventSloConfiguration instantiates a new InputEventSloConfiguration object
 This constructor will assign default values to properties that have it defined,
@@ -72,40 +72,40 @@ SetDataSource sets DataSource field to given value.
 
 ### GetGoodQuery
 
-`func (o *InputEventSloConfiguration) GetGoodQuery() InputSloQueryFormula`
+`func (o *InputEventSloConfiguration) GetGoodQuery() InputEventSloQueryFormula`
 
 GetGoodQuery returns the GoodQuery field if non-nil, zero value otherwise.
 
 ### GetGoodQueryOk
 
-`func (o *InputEventSloConfiguration) GetGoodQueryOk() (*InputSloQueryFormula, bool)`
+`func (o *InputEventSloConfiguration) GetGoodQueryOk() (*InputEventSloQueryFormula, bool)`
 
 GetGoodQueryOk returns a tuple with the GoodQuery field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetGoodQuery
 
-`func (o *InputEventSloConfiguration) SetGoodQuery(v InputSloQueryFormula)`
+`func (o *InputEventSloConfiguration) SetGoodQuery(v InputEventSloQueryFormula)`
 
 SetGoodQuery sets GoodQuery field to given value.
 
 
 ### GetTotalQuery
 
-`func (o *InputEventSloConfiguration) GetTotalQuery() InputSloQueryFormula`
+`func (o *InputEventSloConfiguration) GetTotalQuery() InputEventSloQueryFormula`
 
 GetTotalQuery returns the TotalQuery field if non-nil, zero value otherwise.
 
 ### GetTotalQueryOk
 
-`func (o *InputEventSloConfiguration) GetTotalQueryOk() (*InputSloQueryFormula, bool)`
+`func (o *InputEventSloConfiguration) GetTotalQueryOk() (*InputEventSloQueryFormula, bool)`
 
 GetTotalQueryOk returns a tuple with the TotalQuery field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalQuery
 
-`func (o *InputEventSloConfiguration) SetTotalQuery(v InputSloQueryFormula)`
+`func (o *InputEventSloConfiguration) SetTotalQuery(v InputEventSloQueryFormula)`
 
 SetTotalQuery sets TotalQuery field to given value.
 

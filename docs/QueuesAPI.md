@@ -83,7 +83,7 @@ Name | Type | Description  | Notes
 
 ## ListQueues
 
-> ListQueuesResponse ListQueues(ctx).Limit(limit).Offset(offset).ClusterId(clusterId).Env(env).StatsWindow(statsWindow).Execute()
+> ListQueuesResponse ListQueues(ctx).Limit(limit).Offset(offset).ClusterId(clusterId).Env(env).Teams(teams).StatsWindow(statsWindow).Execute()
 
 
 
@@ -106,11 +106,12 @@ func main() {
 	offset := int32(56) // int32 | Zero-based index of the first matching item to return. Increase it with `limit` to request later pages. If `limit` is provided without `offset`, the offset defaults to 0. (optional)
 	clusterId := "clusterId_example" // string | Telemetry cluster to target. Omit to use the first cluster in the organization; this does not query all clusters. (optional)
 	env := "env_example" // string | Environment used to restrict the queues. (optional)
+	teams := []*string{"Inner_example"} // []*string | Team names used to restrict the queues to those that services of these teams publish to or consume from, matched on the team attribute of the messaging spans. Rates then count only those spans. Omit to list the queues of every team. (optional)
 	statsWindow := "statsWindow_example" // string | Lookback over messaging spans used to list the queues and compute their rates. Defaults to `1h`. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.QueuesAPI.ListQueues(context.Background()).Limit(limit).Offset(offset).ClusterId(clusterId).Env(env).StatsWindow(statsWindow).Execute()
+	resp, r, err := apiClient.QueuesAPI.ListQueues(context.Background()).Limit(limit).Offset(offset).ClusterId(clusterId).Env(env).Teams(teams).StatsWindow(statsWindow).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `QueuesAPI.ListQueues``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -135,6 +136,7 @@ Name | Type | Description  | Notes
  **offset** | **int32** | Zero-based index of the first matching item to return. Increase it with &#x60;limit&#x60; to request later pages. If &#x60;limit&#x60; is provided without &#x60;offset&#x60;, the offset defaults to 0. | 
  **clusterId** | **string** | Telemetry cluster to target. Omit to use the first cluster in the organization; this does not query all clusters. | 
  **env** | **string** | Environment used to restrict the queues. | 
+ **teams** | **[]string** | Team names used to restrict the queues to those that services of these teams publish to or consume from, matched on the team attribute of the messaging spans. Rates then count only those spans. Omit to list the queues of every team. | 
  **statsWindow** | **string** | Lookback over messaging spans used to list the queues and compute their rates. Defaults to &#x60;1h&#x60;. | 
 
 ### Return type

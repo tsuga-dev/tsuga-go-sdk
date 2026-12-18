@@ -23,9 +23,9 @@ type EventSloConfiguration struct {
 	// Configuration kind. Set to `event` for SLOs that compute SLI from good and total query formulas over the rolling timeframe.
 	Type string `json:"type"`
 	// Telemetry source queried by this aggregation: `logs`, `metrics`, `traces`, or `rum`.
-	DataSource string          `json:"dataSource"`
-	GoodQuery  SloQueryFormula `json:"goodQuery"`
-	TotalQuery SloQueryFormula `json:"totalQuery"`
+	DataSource string               `json:"dataSource"`
+	GoodQuery  EventSloQueryFormula `json:"goodQuery"`
+	TotalQuery EventSloQueryFormula `json:"totalQuery"`
 	// Nested grouping levels applied to the results, outermost first (e.g. group by service, then by level within each service). Each level splits results further, so the response contains one result per unique combination of group values.
 	GroupByFields []AggregationGroupBy `json:"groupByFields,omitempty"`
 	// How to treat SLO with no data: good (count as meeting the SLO), bad (count as breaching it)
@@ -87,7 +87,7 @@ func (o *EventSloConfiguration) validateStringEnumValues(data []byte) error {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEventSloConfiguration(type_ string, dataSource string, goodQuery SloQueryFormula, totalQuery SloQueryFormula, noDataBehavior string) *EventSloConfiguration {
+func NewEventSloConfiguration(type_ string, dataSource string, goodQuery EventSloQueryFormula, totalQuery EventSloQueryFormula, noDataBehavior string) *EventSloConfiguration {
 	this := EventSloConfiguration{}
 	this.Type = type_
 	this.DataSource = dataSource
@@ -154,9 +154,9 @@ func (o *EventSloConfiguration) SetDataSource(v string) {
 }
 
 // GetGoodQuery returns the GoodQuery field value
-func (o *EventSloConfiguration) GetGoodQuery() SloQueryFormula {
+func (o *EventSloConfiguration) GetGoodQuery() EventSloQueryFormula {
 	if o == nil {
-		var ret SloQueryFormula
+		var ret EventSloQueryFormula
 		return ret
 	}
 
@@ -165,7 +165,7 @@ func (o *EventSloConfiguration) GetGoodQuery() SloQueryFormula {
 
 // GetGoodQueryOk returns a tuple with the GoodQuery field value
 // and a boolean to check if the value has been set.
-func (o *EventSloConfiguration) GetGoodQueryOk() (*SloQueryFormula, bool) {
+func (o *EventSloConfiguration) GetGoodQueryOk() (*EventSloQueryFormula, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -173,14 +173,14 @@ func (o *EventSloConfiguration) GetGoodQueryOk() (*SloQueryFormula, bool) {
 }
 
 // SetGoodQuery sets field value
-func (o *EventSloConfiguration) SetGoodQuery(v SloQueryFormula) {
+func (o *EventSloConfiguration) SetGoodQuery(v EventSloQueryFormula) {
 	o.GoodQuery = v
 }
 
 // GetTotalQuery returns the TotalQuery field value
-func (o *EventSloConfiguration) GetTotalQuery() SloQueryFormula {
+func (o *EventSloConfiguration) GetTotalQuery() EventSloQueryFormula {
 	if o == nil {
-		var ret SloQueryFormula
+		var ret EventSloQueryFormula
 		return ret
 	}
 
@@ -189,7 +189,7 @@ func (o *EventSloConfiguration) GetTotalQuery() SloQueryFormula {
 
 // GetTotalQueryOk returns a tuple with the TotalQuery field value
 // and a boolean to check if the value has been set.
-func (o *EventSloConfiguration) GetTotalQueryOk() (*SloQueryFormula, bool) {
+func (o *EventSloConfiguration) GetTotalQueryOk() (*EventSloQueryFormula, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -197,7 +197,7 @@ func (o *EventSloConfiguration) GetTotalQueryOk() (*SloQueryFormula, bool) {
 }
 
 // SetTotalQuery sets field value
-func (o *EventSloConfiguration) SetTotalQuery(v SloQueryFormula) {
+func (o *EventSloConfiguration) SetTotalQuery(v EventSloQueryFormula) {
 	o.TotalQuery = v
 }
 

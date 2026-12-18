@@ -6,11 +6,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** | Configuration kind. Set to &#x60;event&#x60; for SLOs that compute SLI from good and total query formulas over the rolling timeframe. | 
 **DataSource** | **string** | Telemetry source queried by this aggregation: &#x60;logs&#x60;, &#x60;metrics&#x60;, &#x60;traces&#x60;, or &#x60;rum&#x60;. | 
-**GoodQuery** | [**SloQueryFormula**](SloQueryFormula.md) |  | 
-**TotalQuery** | [**SloQueryFormula**](SloQueryFormula.md) |  | 
+**GoodQuery** | [**EventSloQueryFormula**](EventSloQueryFormula.md) |  | 
+**TotalQuery** | [**EventSloQueryFormula**](EventSloQueryFormula.md) |  | 
 **GroupByFields** | Pointer to [**[]AggregationGroupBy**](AggregationGroupBy.md) | Nested grouping levels applied to the results, outermost first (e.g. group by service, then by level within each service). Each level splits results further, so the response contains one result per unique combination of group values. | [optional] 
 **NoDataBehavior** | **string** | How to treat time buckets with no data: good (count as meeting the SLO), bad (count as breaching it), or ignore (exclude from the error budget) | 
-**Query** | [**SloQueryFormula**](SloQueryFormula.md) |  | 
+**Query** | [**TimeSloQueryFormula**](TimeSloQueryFormula.md) |  | 
 **SliceSizeMinutes** | **int32** | Length of each time-SLO evaluation slice in minutes. Required for &#x60;type: time&#x60;. | 
 **Threshold** | [**TimeSliceSloConfigurationThreshold**](TimeSliceSloConfigurationThreshold.md) |  | 
 **Normalizer** | Pointer to [**Normalizer**](Normalizer.md) |  | [optional] 
@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewSloConfiguration
 
-`func NewSloConfiguration(type_ string, dataSource string, goodQuery SloQueryFormula, totalQuery SloQueryFormula, noDataBehavior string, query SloQueryFormula, sliceSizeMinutes int32, threshold TimeSliceSloConfigurationThreshold, ) *SloConfiguration`
+`func NewSloConfiguration(type_ string, dataSource string, goodQuery EventSloQueryFormula, totalQuery EventSloQueryFormula, noDataBehavior string, query TimeSloQueryFormula, sliceSizeMinutes int32, threshold TimeSliceSloConfigurationThreshold, ) *SloConfiguration`
 
 NewSloConfiguration instantiates a new SloConfiguration object
 This constructor will assign default values to properties that have it defined,
@@ -76,40 +76,40 @@ SetDataSource sets DataSource field to given value.
 
 ### GetGoodQuery
 
-`func (o *SloConfiguration) GetGoodQuery() SloQueryFormula`
+`func (o *SloConfiguration) GetGoodQuery() EventSloQueryFormula`
 
 GetGoodQuery returns the GoodQuery field if non-nil, zero value otherwise.
 
 ### GetGoodQueryOk
 
-`func (o *SloConfiguration) GetGoodQueryOk() (*SloQueryFormula, bool)`
+`func (o *SloConfiguration) GetGoodQueryOk() (*EventSloQueryFormula, bool)`
 
 GetGoodQueryOk returns a tuple with the GoodQuery field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetGoodQuery
 
-`func (o *SloConfiguration) SetGoodQuery(v SloQueryFormula)`
+`func (o *SloConfiguration) SetGoodQuery(v EventSloQueryFormula)`
 
 SetGoodQuery sets GoodQuery field to given value.
 
 
 ### GetTotalQuery
 
-`func (o *SloConfiguration) GetTotalQuery() SloQueryFormula`
+`func (o *SloConfiguration) GetTotalQuery() EventSloQueryFormula`
 
 GetTotalQuery returns the TotalQuery field if non-nil, zero value otherwise.
 
 ### GetTotalQueryOk
 
-`func (o *SloConfiguration) GetTotalQueryOk() (*SloQueryFormula, bool)`
+`func (o *SloConfiguration) GetTotalQueryOk() (*EventSloQueryFormula, bool)`
 
 GetTotalQueryOk returns a tuple with the TotalQuery field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalQuery
 
-`func (o *SloConfiguration) SetTotalQuery(v SloQueryFormula)`
+`func (o *SloConfiguration) SetTotalQuery(v EventSloQueryFormula)`
 
 SetTotalQuery sets TotalQuery field to given value.
 
@@ -161,20 +161,20 @@ SetNoDataBehavior sets NoDataBehavior field to given value.
 
 ### GetQuery
 
-`func (o *SloConfiguration) GetQuery() SloQueryFormula`
+`func (o *SloConfiguration) GetQuery() TimeSloQueryFormula`
 
 GetQuery returns the Query field if non-nil, zero value otherwise.
 
 ### GetQueryOk
 
-`func (o *SloConfiguration) GetQueryOk() (*SloQueryFormula, bool)`
+`func (o *SloConfiguration) GetQueryOk() (*TimeSloQueryFormula, bool)`
 
 GetQueryOk returns a tuple with the Query field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetQuery
 
-`func (o *SloConfiguration) SetQuery(v SloQueryFormula)`
+`func (o *SloConfiguration) SetQuery(v TimeSloQueryFormula)`
 
 SetQuery sets Query field to given value.
 

@@ -23,9 +23,9 @@ type InputEventSloConfiguration struct {
 	// Configuration kind. Set to `event` for SLOs that compute SLI from good and total query formulas over the rolling timeframe.
 	Type string `json:"type"`
 	// Telemetry source queried by this aggregation: `logs`, `metrics`, `traces`, or `rum`.
-	DataSource string               `json:"dataSource"`
-	GoodQuery  InputSloQueryFormula `json:"goodQuery"`
-	TotalQuery InputSloQueryFormula `json:"totalQuery"`
+	DataSource string                    `json:"dataSource"`
+	GoodQuery  InputEventSloQueryFormula `json:"goodQuery"`
+	TotalQuery InputEventSloQueryFormula `json:"totalQuery"`
 	// Nested grouping levels applied to aggregation results, outermost first (e.g. group by service, then by level within each service). Each level splits results further, so the response contains one result per unique combination of group values instead of one aggregated total. Defaults to an empty array (one ungrouped result) when omitted.
 	GroupByFields []InputAggregationGroupBy `json:"groupByFields,omitempty"`
 	// How to treat SLO with no data: good (count as meeting the SLO), bad (count as breaching it)
@@ -87,7 +87,7 @@ func (o *InputEventSloConfiguration) validateStringEnumValues(data []byte) error
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInputEventSloConfiguration(type_ string, dataSource string, goodQuery InputSloQueryFormula, totalQuery InputSloQueryFormula, noDataBehavior string) *InputEventSloConfiguration {
+func NewInputEventSloConfiguration(type_ string, dataSource string, goodQuery InputEventSloQueryFormula, totalQuery InputEventSloQueryFormula, noDataBehavior string) *InputEventSloConfiguration {
 	this := InputEventSloConfiguration{}
 	this.Type = type_
 	this.DataSource = dataSource
@@ -154,9 +154,9 @@ func (o *InputEventSloConfiguration) SetDataSource(v string) {
 }
 
 // GetGoodQuery returns the GoodQuery field value
-func (o *InputEventSloConfiguration) GetGoodQuery() InputSloQueryFormula {
+func (o *InputEventSloConfiguration) GetGoodQuery() InputEventSloQueryFormula {
 	if o == nil {
-		var ret InputSloQueryFormula
+		var ret InputEventSloQueryFormula
 		return ret
 	}
 
@@ -165,7 +165,7 @@ func (o *InputEventSloConfiguration) GetGoodQuery() InputSloQueryFormula {
 
 // GetGoodQueryOk returns a tuple with the GoodQuery field value
 // and a boolean to check if the value has been set.
-func (o *InputEventSloConfiguration) GetGoodQueryOk() (*InputSloQueryFormula, bool) {
+func (o *InputEventSloConfiguration) GetGoodQueryOk() (*InputEventSloQueryFormula, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -173,14 +173,14 @@ func (o *InputEventSloConfiguration) GetGoodQueryOk() (*InputSloQueryFormula, bo
 }
 
 // SetGoodQuery sets field value
-func (o *InputEventSloConfiguration) SetGoodQuery(v InputSloQueryFormula) {
+func (o *InputEventSloConfiguration) SetGoodQuery(v InputEventSloQueryFormula) {
 	o.GoodQuery = v
 }
 
 // GetTotalQuery returns the TotalQuery field value
-func (o *InputEventSloConfiguration) GetTotalQuery() InputSloQueryFormula {
+func (o *InputEventSloConfiguration) GetTotalQuery() InputEventSloQueryFormula {
 	if o == nil {
-		var ret InputSloQueryFormula
+		var ret InputEventSloQueryFormula
 		return ret
 	}
 
@@ -189,7 +189,7 @@ func (o *InputEventSloConfiguration) GetTotalQuery() InputSloQueryFormula {
 
 // GetTotalQueryOk returns a tuple with the TotalQuery field value
 // and a boolean to check if the value has been set.
-func (o *InputEventSloConfiguration) GetTotalQueryOk() (*InputSloQueryFormula, bool) {
+func (o *InputEventSloConfiguration) GetTotalQueryOk() (*InputEventSloQueryFormula, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -197,7 +197,7 @@ func (o *InputEventSloConfiguration) GetTotalQueryOk() (*InputSloQueryFormula, b
 }
 
 // SetTotalQuery sets field value
-func (o *InputEventSloConfiguration) SetTotalQuery(v InputSloQueryFormula) {
+func (o *InputEventSloConfiguration) SetTotalQuery(v InputEventSloQueryFormula) {
 	o.TotalQuery = v
 }
 

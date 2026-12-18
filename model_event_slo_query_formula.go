@@ -14,43 +14,43 @@ import (
 	"fmt"
 )
 
-// checks if the InputSloQueryFormula type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &InputSloQueryFormula{}
+// checks if the EventSloQueryFormula type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &EventSloQueryFormula{}
 
-// InputSloQueryFormula Aggregation queries combined by a formula to produce the SLO signal. Formulas reference queries as q1, q2, and so on. Do not send per-query fill; Tsuga derives the fill behavior from the SLO type.
-type InputSloQueryFormula struct {
-	// Aggregation queries used by SLO evaluation. Each query is referenced from formulas as q1, q2, and so on.
-	Queries []InputSloAggregationQuery `json:"queries"`
-	// Formula referencing query outputs, such as `q1 + q2`, to compute derived results. Defaults to `q1`. Formulas may reference only submitted queries (`q1` through `qN`); undefined query references return 400. Only `+`, `-`, `*`, `/` and parentheses over query references and numbers are supported, with no functions such as `max()`.
+// EventSloQueryFormula Aggregation queries combined by a formula to produce the good or total event count of the SLO. Returned queries include the zero fill Tsuga derives for missing points.
+type EventSloQueryFormula struct {
+	// Aggregation queries used by event SLO evaluation. Each query is referenced from formulas as q1, q2, and so on.
+	Queries []EventSloAggregationQuery `json:"queries"`
+	// Formula referencing submitted query outputs, such as `q1 + q2`. References must be within `q1` through `qN` for the submitted queries.
 	Formula              string `json:"formula"`
 	AdditionalProperties map[string]interface{}
 }
 
-type _InputSloQueryFormula InputSloQueryFormula
+type _EventSloQueryFormula EventSloQueryFormula
 
-// NewInputSloQueryFormula instantiates a new InputSloQueryFormula object
+// NewEventSloQueryFormula instantiates a new EventSloQueryFormula object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInputSloQueryFormula(queries []InputSloAggregationQuery, formula string) *InputSloQueryFormula {
-	this := InputSloQueryFormula{}
+func NewEventSloQueryFormula(queries []EventSloAggregationQuery, formula string) *EventSloQueryFormula {
+	this := EventSloQueryFormula{}
 	this.Queries = queries
 	this.Formula = formula
 	return &this
 }
 
-// NewInputSloQueryFormulaWithDefaults instantiates a new InputSloQueryFormula object
+// NewEventSloQueryFormulaWithDefaults instantiates a new EventSloQueryFormula object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewInputSloQueryFormulaWithDefaults() *InputSloQueryFormula {
-	this := InputSloQueryFormula{}
+func NewEventSloQueryFormulaWithDefaults() *EventSloQueryFormula {
+	this := EventSloQueryFormula{}
 	return &this
 }
 
 // GetQueries returns the Queries field value
-func (o *InputSloQueryFormula) GetQueries() []InputSloAggregationQuery {
+func (o *EventSloQueryFormula) GetQueries() []EventSloAggregationQuery {
 	if o == nil {
-		var ret []InputSloAggregationQuery
+		var ret []EventSloAggregationQuery
 		return ret
 	}
 
@@ -59,7 +59,7 @@ func (o *InputSloQueryFormula) GetQueries() []InputSloAggregationQuery {
 
 // GetQueriesOk returns a tuple with the Queries field value
 // and a boolean to check if the value has been set.
-func (o *InputSloQueryFormula) GetQueriesOk() ([]InputSloAggregationQuery, bool) {
+func (o *EventSloQueryFormula) GetQueriesOk() ([]EventSloAggregationQuery, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -67,12 +67,12 @@ func (o *InputSloQueryFormula) GetQueriesOk() ([]InputSloAggregationQuery, bool)
 }
 
 // SetQueries sets field value
-func (o *InputSloQueryFormula) SetQueries(v []InputSloAggregationQuery) {
+func (o *EventSloQueryFormula) SetQueries(v []EventSloAggregationQuery) {
 	o.Queries = v
 }
 
 // GetFormula returns the Formula field value
-func (o *InputSloQueryFormula) GetFormula() string {
+func (o *EventSloQueryFormula) GetFormula() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -83,7 +83,7 @@ func (o *InputSloQueryFormula) GetFormula() string {
 
 // GetFormulaOk returns a tuple with the Formula field value
 // and a boolean to check if the value has been set.
-func (o *InputSloQueryFormula) GetFormulaOk() (*string, bool) {
+func (o *EventSloQueryFormula) GetFormulaOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -91,11 +91,11 @@ func (o *InputSloQueryFormula) GetFormulaOk() (*string, bool) {
 }
 
 // SetFormula sets field value
-func (o *InputSloQueryFormula) SetFormula(v string) {
+func (o *EventSloQueryFormula) SetFormula(v string) {
 	o.Formula = v
 }
 
-func (o InputSloQueryFormula) MarshalJSON() ([]byte, error) {
+func (o EventSloQueryFormula) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -103,7 +103,7 @@ func (o InputSloQueryFormula) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o InputSloQueryFormula) ToMap() (map[string]interface{}, error) {
+func (o EventSloQueryFormula) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["queries"] = o.Queries
 	toSerialize["formula"] = o.Formula
@@ -115,7 +115,7 @@ func (o InputSloQueryFormula) ToMap() (map[string]interface{}, error) {
 	return toSerialize, nil
 }
 
-func (o *InputSloQueryFormula) UnmarshalJSON(data []byte) (err error) {
+func (o *EventSloQueryFormula) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -138,15 +138,15 @@ func (o *InputSloQueryFormula) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
-	varInputSloQueryFormula := _InputSloQueryFormula{}
+	varEventSloQueryFormula := _EventSloQueryFormula{}
 
-	err = json.Unmarshal(data, &varInputSloQueryFormula)
+	err = json.Unmarshal(data, &varEventSloQueryFormula)
 
 	if err != nil {
 		return err
 	}
 
-	*o = InputSloQueryFormula(varInputSloQueryFormula)
+	*o = EventSloQueryFormula(varEventSloQueryFormula)
 
 	additionalProperties := make(map[string]interface{})
 
@@ -159,38 +159,38 @@ func (o *InputSloQueryFormula) UnmarshalJSON(data []byte) (err error) {
 	return err
 }
 
-type NullableInputSloQueryFormula struct {
-	value *InputSloQueryFormula
+type NullableEventSloQueryFormula struct {
+	value *EventSloQueryFormula
 	isSet bool
 }
 
-func (v NullableInputSloQueryFormula) Get() *InputSloQueryFormula {
+func (v NullableEventSloQueryFormula) Get() *EventSloQueryFormula {
 	return v.value
 }
 
-func (v *NullableInputSloQueryFormula) Set(val *InputSloQueryFormula) {
+func (v *NullableEventSloQueryFormula) Set(val *EventSloQueryFormula) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableInputSloQueryFormula) IsSet() bool {
+func (v NullableEventSloQueryFormula) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableInputSloQueryFormula) Unset() {
+func (v *NullableEventSloQueryFormula) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableInputSloQueryFormula(val *InputSloQueryFormula) *NullableInputSloQueryFormula {
-	return &NullableInputSloQueryFormula{value: val, isSet: true}
+func NewNullableEventSloQueryFormula(val *EventSloQueryFormula) *NullableEventSloQueryFormula {
+	return &NullableEventSloQueryFormula{value: val, isSet: true}
 }
 
-func (v NullableInputSloQueryFormula) MarshalJSON() ([]byte, error) {
+func (v NullableEventSloQueryFormula) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableInputSloQueryFormula) UnmarshalJSON(src []byte) error {
+func (v *NullableEventSloQueryFormula) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** | Configuration kind. Set to &#x60;time&#x60; for SLOs that evaluate a query against a threshold in fixed-size time slices. | 
 **DataSource** | **string** | Telemetry source queried by this aggregation: &#x60;logs&#x60;, &#x60;metrics&#x60;, &#x60;traces&#x60;, or &#x60;rum&#x60;. | 
-**Query** | [**SloQueryFormula**](SloQueryFormula.md) |  | 
+**Query** | [**TimeSloQueryFormula**](TimeSloQueryFormula.md) |  | 
 **SliceSizeMinutes** | **int32** | Length of each time-SLO evaluation slice in minutes. Required for &#x60;type: time&#x60;. | 
 **Threshold** | [**TimeSliceSloConfigurationThreshold**](TimeSliceSloConfigurationThreshold.md) |  | 
 **Normalizer** | Pointer to [**Normalizer**](Normalizer.md) |  | [optional] 
@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 
 ### NewTimeSliceSloConfiguration
 
-`func NewTimeSliceSloConfiguration(type_ string, dataSource string, query SloQueryFormula, sliceSizeMinutes int32, threshold TimeSliceSloConfigurationThreshold, noDataBehavior string, ) *TimeSliceSloConfiguration`
+`func NewTimeSliceSloConfiguration(type_ string, dataSource string, query TimeSloQueryFormula, sliceSizeMinutes int32, threshold TimeSliceSloConfigurationThreshold, noDataBehavior string, ) *TimeSliceSloConfiguration`
 
 NewTimeSliceSloConfiguration instantiates a new TimeSliceSloConfiguration object
 This constructor will assign default values to properties that have it defined,
@@ -74,20 +74,20 @@ SetDataSource sets DataSource field to given value.
 
 ### GetQuery
 
-`func (o *TimeSliceSloConfiguration) GetQuery() SloQueryFormula`
+`func (o *TimeSliceSloConfiguration) GetQuery() TimeSloQueryFormula`
 
 GetQuery returns the Query field if non-nil, zero value otherwise.
 
 ### GetQueryOk
 
-`func (o *TimeSliceSloConfiguration) GetQueryOk() (*SloQueryFormula, bool)`
+`func (o *TimeSliceSloConfiguration) GetQueryOk() (*TimeSloQueryFormula, bool)`
 
 GetQueryOk returns a tuple with the Query field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetQuery
 
-`func (o *TimeSliceSloConfiguration) SetQuery(v SloQueryFormula)`
+`func (o *TimeSliceSloConfiguration) SetQuery(v TimeSloQueryFormula)`
 
 SetQuery sets Query field to given value.
 

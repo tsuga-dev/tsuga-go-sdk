@@ -21,7 +21,9 @@ var _ MappedNullable = &GraphVisualizationGroup{}
 // GraphVisualizationGroup struct for GraphVisualizationGroup
 type GraphVisualizationGroup struct {
 	// Full-width header that groups the widgets referencing it through `groupId`. Its name is the widget `name`.
-	Type                 string `json:"type"`
+	Type string `json:"type"`
+	// Background color of the group, from the note palette. Omit it for the default gray.
+	GroupColor           *string `json:"groupColor,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -29,7 +31,8 @@ type _GraphVisualizationGroup GraphVisualizationGroup
 
 func (o *GraphVisualizationGroup) validateStringEnumValues(data []byte) error {
 	var fields struct {
-		Type json.RawMessage `json:"type"`
+		Type       json.RawMessage `json:"type"`
+		GroupColor json.RawMessage `json:"groupColor,omitempty"`
 	}
 	if err := json.Unmarshal(data, &fields); err != nil {
 		return err
@@ -44,6 +47,18 @@ func (o *GraphVisualizationGroup) validateStringEnumValues(data []byte) error {
 		}
 		if value != "group" {
 			return fmt.Errorf("invalid value %q for property %s", value, "type")
+		}
+	}
+	if raw := fields.GroupColor; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "groupColor")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "white" && value != "gray.100" && value != "amber.200" && value != "lime.200" && value != "emerald.200" && value != "cyan.200" && value != "blue.200" && value != "violet.200" && value != "fuchsia.200" && value != "pink.200" && value != "red.200" {
+			return fmt.Errorf("invalid value %q for property %s", value, "groupColor")
 		}
 	}
 	return nil
@@ -91,6 +106,38 @@ func (o *GraphVisualizationGroup) SetType(v string) {
 	o.Type = v
 }
 
+// GetGroupColor returns the GroupColor field value if set, zero value otherwise.
+func (o *GraphVisualizationGroup) GetGroupColor() string {
+	if o == nil || IsNil(o.GroupColor) {
+		var ret string
+		return ret
+	}
+	return *o.GroupColor
+}
+
+// GetGroupColorOk returns a tuple with the GroupColor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GraphVisualizationGroup) GetGroupColorOk() (*string, bool) {
+	if o == nil || IsNil(o.GroupColor) {
+		return nil, false
+	}
+	return o.GroupColor, true
+}
+
+// HasGroupColor returns a boolean if a field has been set.
+func (o *GraphVisualizationGroup) HasGroupColor() bool {
+	if o != nil && !IsNil(o.GroupColor) {
+		return true
+	}
+
+	return false
+}
+
+// SetGroupColor gets a reference to the given string and assigns it to the GroupColor field.
+func (o *GraphVisualizationGroup) SetGroupColor(v string) {
+	o.GroupColor = &v
+}
+
 func (o GraphVisualizationGroup) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -102,6 +149,9 @@ func (o GraphVisualizationGroup) MarshalJSON() ([]byte, error) {
 func (o GraphVisualizationGroup) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["type"] = o.Type
+	if !IsNil(o.GroupColor) {
+		toSerialize["groupColor"] = o.GroupColor
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -160,6 +210,7 @@ func (o *GraphVisualizationGroup) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "type")
+		delete(additionalProperties, "groupColor")
 		o.AdditionalProperties = additionalProperties
 	}
 

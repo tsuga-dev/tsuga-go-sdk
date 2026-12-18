@@ -6,11 +6,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** | Configuration kind. Set to &#x60;event&#x60; for SLOs that compute SLI from good and total query formulas over the rolling timeframe. | 
 **DataSource** | **string** | Telemetry source queried by this aggregation: &#x60;logs&#x60;, &#x60;metrics&#x60;, &#x60;traces&#x60;, or &#x60;rum&#x60;. | 
-**GoodQuery** | [**InputSloQueryFormula**](InputSloQueryFormula.md) |  | 
-**TotalQuery** | [**InputSloQueryFormula**](InputSloQueryFormula.md) |  | 
+**GoodQuery** | [**InputEventSloQueryFormula**](InputEventSloQueryFormula.md) |  | 
+**TotalQuery** | [**InputEventSloQueryFormula**](InputEventSloQueryFormula.md) |  | 
 **GroupByFields** | Pointer to [**[]InputAggregationGroupBy**](InputAggregationGroupBy.md) | Nested grouping levels applied to aggregation results, outermost first (e.g. group by service, then by level within each service). Each level splits results further, so the response contains one result per unique combination of group values instead of one aggregated total. Defaults to an empty array (one ungrouped result) when omitted. | [optional] 
 **NoDataBehavior** | **string** | How to treat time buckets with no data: good (count as meeting the SLO), bad (count as breaching it), or ignore (exclude from the error budget) | 
-**Query** | [**InputSloQueryFormula**](InputSloQueryFormula.md) |  | 
+**Query** | [**InputTimeSloQueryFormula**](InputTimeSloQueryFormula.md) |  | 
 **SliceSizeMinutes** | **int32** | Length of each time-SLO evaluation slice in minutes. Required for &#x60;type: time&#x60;. Valid input is 30 through 1440. | 
 **Threshold** | [**TimeSliceSloConfigurationThreshold**](TimeSliceSloConfigurationThreshold.md) |  | 
 **Normalizer** | Pointer to [**InputNormalizer**](InputNormalizer.md) |  | [optional] 
@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewUpdateSloRequestConfiguration
 
-`func NewUpdateSloRequestConfiguration(type_ string, dataSource string, goodQuery InputSloQueryFormula, totalQuery InputSloQueryFormula, noDataBehavior string, query InputSloQueryFormula, sliceSizeMinutes int32, threshold TimeSliceSloConfigurationThreshold, ) *UpdateSloRequestConfiguration`
+`func NewUpdateSloRequestConfiguration(type_ string, dataSource string, goodQuery InputEventSloQueryFormula, totalQuery InputEventSloQueryFormula, noDataBehavior string, query InputTimeSloQueryFormula, sliceSizeMinutes int32, threshold TimeSliceSloConfigurationThreshold, ) *UpdateSloRequestConfiguration`
 
 NewUpdateSloRequestConfiguration instantiates a new UpdateSloRequestConfiguration object
 This constructor will assign default values to properties that have it defined,
@@ -76,40 +76,40 @@ SetDataSource sets DataSource field to given value.
 
 ### GetGoodQuery
 
-`func (o *UpdateSloRequestConfiguration) GetGoodQuery() InputSloQueryFormula`
+`func (o *UpdateSloRequestConfiguration) GetGoodQuery() InputEventSloQueryFormula`
 
 GetGoodQuery returns the GoodQuery field if non-nil, zero value otherwise.
 
 ### GetGoodQueryOk
 
-`func (o *UpdateSloRequestConfiguration) GetGoodQueryOk() (*InputSloQueryFormula, bool)`
+`func (o *UpdateSloRequestConfiguration) GetGoodQueryOk() (*InputEventSloQueryFormula, bool)`
 
 GetGoodQueryOk returns a tuple with the GoodQuery field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetGoodQuery
 
-`func (o *UpdateSloRequestConfiguration) SetGoodQuery(v InputSloQueryFormula)`
+`func (o *UpdateSloRequestConfiguration) SetGoodQuery(v InputEventSloQueryFormula)`
 
 SetGoodQuery sets GoodQuery field to given value.
 
 
 ### GetTotalQuery
 
-`func (o *UpdateSloRequestConfiguration) GetTotalQuery() InputSloQueryFormula`
+`func (o *UpdateSloRequestConfiguration) GetTotalQuery() InputEventSloQueryFormula`
 
 GetTotalQuery returns the TotalQuery field if non-nil, zero value otherwise.
 
 ### GetTotalQueryOk
 
-`func (o *UpdateSloRequestConfiguration) GetTotalQueryOk() (*InputSloQueryFormula, bool)`
+`func (o *UpdateSloRequestConfiguration) GetTotalQueryOk() (*InputEventSloQueryFormula, bool)`
 
 GetTotalQueryOk returns a tuple with the TotalQuery field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalQuery
 
-`func (o *UpdateSloRequestConfiguration) SetTotalQuery(v InputSloQueryFormula)`
+`func (o *UpdateSloRequestConfiguration) SetTotalQuery(v InputEventSloQueryFormula)`
 
 SetTotalQuery sets TotalQuery field to given value.
 
@@ -161,20 +161,20 @@ SetNoDataBehavior sets NoDataBehavior field to given value.
 
 ### GetQuery
 
-`func (o *UpdateSloRequestConfiguration) GetQuery() InputSloQueryFormula`
+`func (o *UpdateSloRequestConfiguration) GetQuery() InputTimeSloQueryFormula`
 
 GetQuery returns the Query field if non-nil, zero value otherwise.
 
 ### GetQueryOk
 
-`func (o *UpdateSloRequestConfiguration) GetQueryOk() (*InputSloQueryFormula, bool)`
+`func (o *UpdateSloRequestConfiguration) GetQueryOk() (*InputTimeSloQueryFormula, bool)`
 
 GetQueryOk returns a tuple with the Query field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetQuery
 
-`func (o *UpdateSloRequestConfiguration) SetQuery(v InputSloQueryFormula)`
+`func (o *UpdateSloRequestConfiguration) SetQuery(v InputTimeSloQueryFormula)`
 
 SetQuery sets Query field to given value.
 

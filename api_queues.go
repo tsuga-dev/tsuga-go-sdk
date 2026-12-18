@@ -15,6 +15,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"reflect"
 )
 
 type QueuesAPI interface {
@@ -240,6 +241,7 @@ type QueuesAPIListQueuesRequest struct {
 	offset      *int32
 	clusterId   *string
 	env         *string
+	teams       *[]*string
 	statsWindow *string
 }
 
@@ -264,6 +266,12 @@ func (r QueuesAPIListQueuesRequest) ClusterId(clusterId string) QueuesAPIListQue
 // Environment used to restrict the queues.
 func (r QueuesAPIListQueuesRequest) Env(env string) QueuesAPIListQueuesRequest {
 	r.env = &env
+	return r
+}
+
+// Team names used to restrict the queues to those that services of these teams publish to or consume from, matched on the team attribute of the messaging spans. Rates then count only those spans. Omit to list the queues of every team.
+func (r QueuesAPIListQueuesRequest) Teams(teams []*string) QueuesAPIListQueuesRequest {
+	r.teams = &teams
 	return r
 }
 
@@ -329,6 +337,17 @@ func (a *QueuesAPIService) ListQueuesExecute(r QueuesAPIListQueuesRequest) (*Lis
 	}
 	if r.env != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "env", r.env, "form", "")
+	}
+	if r.teams != nil {
+		t := *r.teams
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "teams", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "teams", t, "form", "multi")
+		}
 	}
 	if r.statsWindow != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "statsWindow", r.statsWindow, "form", "")

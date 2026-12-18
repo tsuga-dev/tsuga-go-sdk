@@ -46,6 +46,7 @@ Name | Type | Description | Notes
 **NoteColor** | Pointer to **string** | Background color used to render the note | [optional] 
 **NoteAlign** | Pointer to **string** | Flex alignment keyword used for widget layout | [optional] 
 **NoteJustifyContent** | Pointer to **string** | Flex alignment keyword used for widget layout | [optional] 
+**GroupColor** | Pointer to **string** | Background color of the group, from the note palette. Omit it for the default gray. | [optional] 
 **Layout** | Pointer to **string** | Layout used to render log patterns | [optional] 
 **SloId** | Pointer to **string** | Id of the SLO to display. Omit it to cover every SLO that matches &#x60;filters&#x60;. | [optional] 
 **Filters** | Pointer to [**GraphVisualizationSloFilters**](GraphVisualizationSloFilters.md) |  | [optional] 
@@ -1085,6 +1086,31 @@ SetNoteJustifyContent sets NoteJustifyContent field to given value.
 `func (o *GraphVisualization) HasNoteJustifyContent() bool`
 
 HasNoteJustifyContent returns a boolean if a field has been set.
+
+### GetGroupColor
+
+`func (o *GraphVisualization) GetGroupColor() string`
+
+GetGroupColor returns the GroupColor field if non-nil, zero value otherwise.
+
+### GetGroupColorOk
+
+`func (o *GraphVisualization) GetGroupColorOk() (*string, bool)`
+
+GetGroupColorOk returns a tuple with the GroupColor field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGroupColor
+
+`func (o *GraphVisualization) SetGroupColor(v string)`
+
+SetGroupColor sets GroupColor field to given value.
+
+### HasGroupColor
+
+`func (o *GraphVisualization) HasGroupColor() bool`
+
+HasGroupColor returns a boolean if a field has been set.
 
 ### GetLayout
 

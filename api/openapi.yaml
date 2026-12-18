@@ -8,7 +8,7 @@ info:
     \ and retrieve documentation or API-reference content. Public API requests authenticate\
     \ with Bearer tokens such as operation keys. See [API reference](/documentation/api)."
   title: Tsuga Public API
-  version: 20261216.59.0+7bae037
+  version: 20261218.3.0+ae52f9a
 servers:
 - url: https://api.tsuga.com
 security:
@@ -4489,6 +4489,26 @@ paths:
           nullable: true
           type: string
         style: form
+      - description: "Team names used to restrict the queues to those that services\
+          \ of these teams publish to or consume from, matched on the team attribute\
+          \ of the messaging spans. Rates then count only those spans. Omit to list\
+          \ the queues of every team."
+        explode: true
+        in: query
+        name: teams
+        required: false
+        schema:
+          items:
+            description: "Folder filter for dashboard query results. Optional; pass\
+              \ a folder ID to return dashboards in that folder, or null to return\
+              \ only dashboards that are not in any folder."
+            maxLength: 250
+            minLength: 1
+            nullable: true
+            type: string
+          type: array
+          default: null
+        style: form
       - description: Lookback over messaging spans used to list the queues and compute
           their rates. Defaults to `1h`.
         explode: true
@@ -5620,6 +5640,7 @@ paths:
           - memoryUtilization
           - memoryRequestUtilization
           - createdAt
+          - lastSeen
           type: string
         style: form
       - description: "Sort direction: ascending or descending."
@@ -5952,6 +5973,8 @@ paths:
           enum:
           - node
           - cluster
+          - teams
+          - envs
           - status
           - instanceType
           - pods
@@ -15380,12 +15403,8 @@ paths:
         required: false
         schema:
           items:
-            description: "Folder filter for dashboard query results. Optional; pass\
-              \ a folder ID to return dashboards in that folder, or null to return\
-              \ only dashboards that are not in any folder."
             maxLength: 250
             minLength: 1
-            nullable: true
             type: string
           type: array
           default: null
@@ -34039,6 +34058,22 @@ components:
           enum:
           - group
           type: string
+        groupColor:
+          description: "Background color of the group, from the note palette. Omit\
+            \ it for the default gray."
+          enum:
+          - white
+          - gray.100
+          - amber.200
+          - lime.200
+          - emerald.200
+          - cyan.200
+          - blue.200
+          - violet.200
+          - fuchsia.200
+          - pink.200
+          - red.200
+          type: string
       required:
       - type
       title: Group
@@ -37635,9 +37670,9 @@ components:
           - rum
           type: string
         goodQuery:
-          $ref: "#/components/schemas/SloQueryFormula"
+          $ref: "#/components/schemas/EventSloQueryFormula"
         totalQuery:
-          $ref: "#/components/schemas/SloQueryFormula"
+          $ref: "#/components/schemas/EventSloQueryFormula"
         groupByFields:
           description: "Nested grouping levels applied to the results, outermost first\
             \ (e.g. group by service, then by level within each service). Each level\
@@ -37679,7 +37714,7 @@ components:
           - rum
           type: string
         query:
-          $ref: "#/components/schemas/SloQueryFormula"
+          $ref: "#/components/schemas/TimeSloQueryFormula"
         sliceSizeMinutes:
           description: "Length of each time-SLO evaluation slice in minutes. Required\
             \ for `type: time`."
@@ -37732,9 +37767,9 @@ components:
           - rum
           type: string
         goodQuery:
-          $ref: "#/components/schemas/InputSloQueryFormula"
+          $ref: "#/components/schemas/InputEventSloQueryFormula"
         totalQuery:
-          $ref: "#/components/schemas/InputSloQueryFormula"
+          $ref: "#/components/schemas/InputEventSloQueryFormula"
         groupByFields:
           description: "Nested grouping levels applied to aggregation results, outermost\
             \ first (e.g. group by service, then by level within each service). Each\
@@ -37778,7 +37813,7 @@ components:
           - rum
           type: string
         query:
-          $ref: "#/components/schemas/InputSloQueryFormula"
+          $ref: "#/components/schemas/InputTimeSloQueryFormula"
         sliceSizeMinutes:
           description: "Length of each time-SLO evaluation slice in minutes. Required\
             \ for `type: time`. Valid input is 30 through 1440."
@@ -40814,12 +40849,89 @@ components:
       - endTime
       - startTime
       title: SilenceTimeRange
-    SloQueryFormula:
-      description: "Aggregation queries combined by a formula to produce the SLO signal.\
-        \ Tsuga evaluates this query formula during SLO evaluation and returns it\
-        \ as part of the saved SLO configuration. Returned queries include Tsuga-derived\
-        \ missing-point fill: event SLO queries use zero fill, and time SLO queries\
-        \ keep missing points null."
+    EventSloAggregate:
+      description: "Aggregation operation for this query. An event SLO compares a\
+        \ number of good events to a number of total events, so each query yields\
+        \ a count or a sum. `field` is required by all aggregate types except `count`,\
+        \ which needs it only when `dataSource` is `metrics`."
+      discriminator:
+        mapping:
+          count: "#/components/schemas/AggregateCount"
+          unique-count: "#/components/schemas/AggregateUniqueCount"
+          sum: "#/components/schemas/AggregateSum"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/AggregateCount"
+      - $ref: "#/components/schemas/AggregateUniqueCount"
+      - $ref: "#/components/schemas/AggregateSum"
+      required:
+      - type
+      title: EventSloAggregate
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: count, unique-count,\
+          \ sum"
+    EventSloAggregationQuery:
+      description: Single aggregation query evaluated by an event SLO.
+      example:
+        aggregate:
+          type: count
+          field: field
+        functions:
+        - type: per-second
+        - type: per-second
+        fill:
+          mode:
+            type: zero
+        timeAggregate: avg
+        metricKind: gauge
+        filter: filter
+      properties:
+        aggregate:
+          $ref: "#/components/schemas/EventSloAggregate"
+        functions:
+          description: Post-processing functions applied to aggregation results
+          items:
+            $ref: "#/components/schemas/Function"
+          type: array
+          default: null
+        fill:
+          $ref: "#/components/schemas/AggregationQuery_fill"
+        timeAggregate:
+          description: "Per-series rollup applied within each time bucket before the\
+            \ cross-series aggregate. Use it on metric queries when `aggregate.type`\
+            \ is `sum` and no `rate`, `increase`, or `last` function is present. When\
+            \ omitted, Tsuga derives the rollup from the metric type."
+          enum:
+          - avg
+          - sum
+          - min
+          - max
+          - last
+          type: string
+        metricKind:
+          description: "Variant of the metric in `aggregate.field` to query, for metric\
+            \ names reported under several kinds (for instance both cumulative and\
+            \ delta). When omitted, Tsuga picks one variant by type and temporality\
+            \ precedence."
+          enum:
+          - gauge
+          - cumulative-counter
+          - delta-counter
+          - cumulative-histogram
+          - delta-histogram
+          - summary
+          type: string
+        filter:
+          description: Filter to apply to the aggregation
+          type: string
+      required:
+      - aggregate
+      - filter
+      title: EventSloAggregationQuery
+    EventSloQueryFormula:
+      description: Aggregation queries combined by a formula to produce the good or
+        total event count of the SLO. Returned queries include the zero fill Tsuga
+        derives for missing points.
       example:
         queries:
         - aggregate:
@@ -40849,6 +40961,26 @@ components:
         formula: formula
       properties:
         queries:
+          description: "Aggregation queries used by event SLO evaluation. Each query\
+            \ is referenced from formulas as q1, q2, and so on."
+          items:
+            $ref: "#/components/schemas/EventSloAggregationQuery"
+          type: array
+          default: null
+        formula:
+          description: "Formula referencing submitted query outputs, such as `q1 +\
+            \ q2`. References must be within `q1` through `qN` for the submitted queries."
+          type: string
+      required:
+      - formula
+      - queries
+      title: EventSloQueryFormula
+    TimeSloQueryFormula:
+      description: "Aggregation queries combined by a formula to produce the signal\
+        \ compared to the threshold in each time slice. Returned queries include their\
+        \ missing-point fill, which is null when the caller omitted it."
+      properties:
+        queries:
           description: "Aggregation queries used by alerting and SLO evaluation. Each\
             \ query is referenced from formulas as q1, q2, and so on."
           items:
@@ -40862,12 +40994,33 @@ components:
       required:
       - formula
       - queries
-      title: SloQueryFormula
-    InputSloAggregationQuery:
-      description: Single aggregation query evaluated by an SLO.
+      title: TimeSloQueryFormula
+    InputEventSloAggregate:
+      description: "Aggregation operation for this query. An event SLO compares a\
+        \ number of good events to a number of total events, so each query yields\
+        \ a count or a sum. `field` is required by all aggregate types except `count`,\
+        \ which needs it only when `dataSource` is `metrics`."
+      discriminator:
+        mapping:
+          count: "#/components/schemas/InputAggregateCount"
+          unique-count: "#/components/schemas/InputAggregateUniqueCount"
+          sum: "#/components/schemas/InputAggregateSum"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/InputAggregateCount"
+      - $ref: "#/components/schemas/InputAggregateUniqueCount"
+      - $ref: "#/components/schemas/InputAggregateSum"
+      required:
+      - type
+      title: InputEventSloAggregate
+      errorMessage:
+        discriminator: "value of tag \"type\" must be one of: count, unique-count,\
+          \ sum"
+    InputEventSloAggregationQuery:
+      description: Single aggregation query evaluated by an event SLO.
       properties:
         aggregate:
-          $ref: "#/components/schemas/InputAggregate"
+          $ref: "#/components/schemas/InputEventSloAggregate"
         functions:
           description: Post-processing functions applied to aggregation results. Defaults
             to an empty array when omitted.
@@ -40912,17 +41065,17 @@ components:
       required:
       - aggregate
       - filter
-      title: InputSloAggregationQuery
-    InputSloQueryFormula:
-      description: "Aggregation queries combined by a formula to produce the SLO signal.\
-        \ Formulas reference queries as q1, q2, and so on. Do not send per-query fill;\
-        \ Tsuga derives the fill behavior from the SLO type."
+      title: InputEventSloAggregationQuery
+    InputEventSloQueryFormula:
+      description: "Aggregation queries combined by a formula to produce the good\
+        \ or total event count of the SLO. Formulas reference queries as q1, q2, and\
+        \ so on. Do not send per-query fill; Tsuga fills missing points with zero."
       properties:
         queries:
           description: "Aggregation queries used by SLO evaluation. Each query is\
             \ referenced from formulas as q1, q2, and so on."
           items:
-            $ref: "#/components/schemas/InputSloAggregationQuery"
+            $ref: "#/components/schemas/InputEventSloAggregationQuery"
           maxItems: 15
           minItems: 1
           type: array
@@ -40944,7 +41097,91 @@ components:
       required:
       - formula
       - queries
-      title: InputSloQueryFormula
+      title: InputEventSloQueryFormula
+    InputTimeSloAggregationQuery:
+      description: Single aggregation query evaluated by a time SLO.
+      properties:
+        aggregate:
+          $ref: "#/components/schemas/InputAggregate"
+        functions:
+          description: Post-processing functions applied to aggregation results. Defaults
+            to an empty array when omitted.
+          items:
+            $ref: "#/components/schemas/InputFunction"
+          maxItems: 10
+          type: array
+          default: null
+        fill:
+          $ref: "#/components/schemas/InputTimeSloAggregationQuery_fill"
+        timeAggregate:
+          description: "Per-series rollup applied within each time bucket before the\
+            \ cross-series aggregate. Use it on metric queries when `aggregate.type`\
+            \ is `sum` and no `rate`, `increase`, or `last` function is present. When\
+            \ omitted, Tsuga derives the rollup from the metric type."
+          enum:
+          - avg
+          - sum
+          - min
+          - max
+          - last
+          type: string
+        metricKind:
+          description: "Variant of the metric in `aggregate.field` to query, for metric\
+            \ names reported under several kinds (for instance both cumulative and\
+            \ delta). When omitted, Tsuga picks one variant by type and temporality\
+            \ precedence."
+          enum:
+          - gauge
+          - cumulative-counter
+          - delta-counter
+          - cumulative-histogram
+          - delta-histogram
+          - summary
+          type: string
+        filter:
+          description: Tsuga query filter applied to this alerting or SLO aggregation
+            query. Required by the API; use the query language for the selected data
+            source.
+          format: tsuga-query
+          maxLength: 10000
+          minLength: 0
+          type: string
+      required:
+      - aggregate
+      - filter
+      title: InputTimeSloAggregationQuery
+    InputTimeSloQueryFormula:
+      description: "Aggregation queries combined by a formula to produce the signal\
+        \ compared to the threshold in each time slice. Formulas reference queries\
+        \ as q1, q2, and so on. Each query may set its own missing-point fill."
+      properties:
+        queries:
+          description: "Aggregation queries used by SLO evaluation. Each query is\
+            \ referenced from formulas as q1, q2, and so on."
+          items:
+            $ref: "#/components/schemas/InputTimeSloAggregationQuery"
+          maxItems: 15
+          minItems: 1
+          type: array
+          default: null
+        formula:
+          description: "Formula referencing query outputs, such as `q1 + q2`, to compute\
+            \ derived results. Defaults to `q1`. Formulas may reference only submitted\
+            \ queries (`q1` through `qN`); undefined query references return 400.\
+            \ Only `+`, `-`, `*`, `/` and parentheses over query references and numbers\
+            \ are supported, with no functions such as `max()`."
+          format: tsuga-formula
+          maxLength: 250
+          minLength: 0
+          type: string
+          errorMessage:
+            format: "Must be a simple mathematical formula, and all variables in it\
+              \ should refer to queries (q1, q2, etc.). The formula you provided is\
+              \ invalid: ${0}"
+      required:
+      - formula
+      - queries
+      title: InputTimeSloQueryFormula
     LogContrastSetValue:
       example:
         value: value
@@ -56281,6 +56518,15 @@ components:
       description: "Missing-point fill behavior for aggregation results. Optional;\
         \ when omitted, threshold monitors fill missing points with zero and anomaly\
         \ monitors keep them null."
+      properties:
+        mode:
+          $ref: "#/components/schemas/AggregationQuery_fill_mode"
+      required:
+      - mode
+    InputTimeSloAggregationQuery_fill:
+      description: "Value this query takes in a time slice where it returns no data.\
+        \ `zero` evaluates the formula with 0 for this query. `null` leaves the slice\
+        \ without data, so `noDataBehavior` applies. Defaults to `null` when omitted."
       properties:
         mode:
           $ref: "#/components/schemas/AggregationQuery_fill_mode"

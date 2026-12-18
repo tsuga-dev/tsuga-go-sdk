@@ -23,8 +23,8 @@ type InputTimeSliceSloConfiguration struct {
 	// Configuration kind. Set to `time` for SLOs that evaluate a query against a threshold in fixed-size time slices.
 	Type string `json:"type"`
 	// Telemetry source queried by this aggregation: `logs`, `metrics`, `traces`, or `rum`.
-	DataSource string               `json:"dataSource"`
-	Query      InputSloQueryFormula `json:"query"`
+	DataSource string                   `json:"dataSource"`
+	Query      InputTimeSloQueryFormula `json:"query"`
 	// Length of each time-SLO evaluation slice in minutes. Required for `type: time`. Valid input is 30 through 1440.
 	SliceSizeMinutes int32                              `json:"sliceSizeMinutes"`
 	Threshold        TimeSliceSloConfigurationThreshold `json:"threshold"`
@@ -90,7 +90,7 @@ func (o *InputTimeSliceSloConfiguration) validateStringEnumValues(data []byte) e
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInputTimeSliceSloConfiguration(type_ string, dataSource string, query InputSloQueryFormula, sliceSizeMinutes int32, threshold TimeSliceSloConfigurationThreshold, noDataBehavior string) *InputTimeSliceSloConfiguration {
+func NewInputTimeSliceSloConfiguration(type_ string, dataSource string, query InputTimeSloQueryFormula, sliceSizeMinutes int32, threshold TimeSliceSloConfigurationThreshold, noDataBehavior string) *InputTimeSliceSloConfiguration {
 	this := InputTimeSliceSloConfiguration{}
 	this.Type = type_
 	this.DataSource = dataSource
@@ -158,9 +158,9 @@ func (o *InputTimeSliceSloConfiguration) SetDataSource(v string) {
 }
 
 // GetQuery returns the Query field value
-func (o *InputTimeSliceSloConfiguration) GetQuery() InputSloQueryFormula {
+func (o *InputTimeSliceSloConfiguration) GetQuery() InputTimeSloQueryFormula {
 	if o == nil {
-		var ret InputSloQueryFormula
+		var ret InputTimeSloQueryFormula
 		return ret
 	}
 
@@ -169,7 +169,7 @@ func (o *InputTimeSliceSloConfiguration) GetQuery() InputSloQueryFormula {
 
 // GetQueryOk returns a tuple with the Query field value
 // and a boolean to check if the value has been set.
-func (o *InputTimeSliceSloConfiguration) GetQueryOk() (*InputSloQueryFormula, bool) {
+func (o *InputTimeSliceSloConfiguration) GetQueryOk() (*InputTimeSloQueryFormula, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -177,7 +177,7 @@ func (o *InputTimeSliceSloConfiguration) GetQueryOk() (*InputSloQueryFormula, bo
 }
 
 // SetQuery sets field value
-func (o *InputTimeSliceSloConfiguration) SetQuery(v InputSloQueryFormula) {
+func (o *InputTimeSliceSloConfiguration) SetQuery(v InputTimeSloQueryFormula) {
 	o.Query = v
 }
 

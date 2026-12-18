@@ -14,12 +14,12 @@ import (
 	"fmt"
 )
 
-// checks if the InputSloAggregationQuery type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &InputSloAggregationQuery{}
+// checks if the InputEventSloAggregationQuery type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &InputEventSloAggregationQuery{}
 
-// InputSloAggregationQuery Single aggregation query evaluated by an SLO.
-type InputSloAggregationQuery struct {
-	Aggregate InputAggregate `json:"aggregate"`
+// InputEventSloAggregationQuery Single aggregation query evaluated by an event SLO.
+type InputEventSloAggregationQuery struct {
+	Aggregate InputEventSloAggregate `json:"aggregate"`
 	// Post-processing functions applied to aggregation results. Defaults to an empty array when omitted.
 	Functions []InputFunction `json:"functions,omitempty"`
 	// Per-series rollup applied within each time bucket before the cross-series aggregate. Use it on metric queries when `aggregate.type` is `sum` and no `rate`, `increase`, or `last` function is present. When omitted, Tsuga derives the rollup from the metric type.
@@ -31,31 +31,31 @@ type InputSloAggregationQuery struct {
 	AdditionalProperties map[string]interface{}
 }
 
-type _InputSloAggregationQuery InputSloAggregationQuery
+type _InputEventSloAggregationQuery InputEventSloAggregationQuery
 
-// NewInputSloAggregationQuery instantiates a new InputSloAggregationQuery object
+// NewInputEventSloAggregationQuery instantiates a new InputEventSloAggregationQuery object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInputSloAggregationQuery(aggregate InputAggregate, filter string) *InputSloAggregationQuery {
-	this := InputSloAggregationQuery{}
+func NewInputEventSloAggregationQuery(aggregate InputEventSloAggregate, filter string) *InputEventSloAggregationQuery {
+	this := InputEventSloAggregationQuery{}
 	this.Aggregate = aggregate
 	this.Filter = filter
 	return &this
 }
 
-// NewInputSloAggregationQueryWithDefaults instantiates a new InputSloAggregationQuery object
+// NewInputEventSloAggregationQueryWithDefaults instantiates a new InputEventSloAggregationQuery object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewInputSloAggregationQueryWithDefaults() *InputSloAggregationQuery {
-	this := InputSloAggregationQuery{}
+func NewInputEventSloAggregationQueryWithDefaults() *InputEventSloAggregationQuery {
+	this := InputEventSloAggregationQuery{}
 	return &this
 }
 
 // GetAggregate returns the Aggregate field value
-func (o *InputSloAggregationQuery) GetAggregate() InputAggregate {
+func (o *InputEventSloAggregationQuery) GetAggregate() InputEventSloAggregate {
 	if o == nil {
-		var ret InputAggregate
+		var ret InputEventSloAggregate
 		return ret
 	}
 
@@ -64,7 +64,7 @@ func (o *InputSloAggregationQuery) GetAggregate() InputAggregate {
 
 // GetAggregateOk returns a tuple with the Aggregate field value
 // and a boolean to check if the value has been set.
-func (o *InputSloAggregationQuery) GetAggregateOk() (*InputAggregate, bool) {
+func (o *InputEventSloAggregationQuery) GetAggregateOk() (*InputEventSloAggregate, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -72,12 +72,12 @@ func (o *InputSloAggregationQuery) GetAggregateOk() (*InputAggregate, bool) {
 }
 
 // SetAggregate sets field value
-func (o *InputSloAggregationQuery) SetAggregate(v InputAggregate) {
+func (o *InputEventSloAggregationQuery) SetAggregate(v InputEventSloAggregate) {
 	o.Aggregate = v
 }
 
 // GetFunctions returns the Functions field value if set, zero value otherwise.
-func (o *InputSloAggregationQuery) GetFunctions() []InputFunction {
+func (o *InputEventSloAggregationQuery) GetFunctions() []InputFunction {
 	if o == nil || IsNil(o.Functions) {
 		var ret []InputFunction
 		return ret
@@ -87,7 +87,7 @@ func (o *InputSloAggregationQuery) GetFunctions() []InputFunction {
 
 // GetFunctionsOk returns a tuple with the Functions field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *InputSloAggregationQuery) GetFunctionsOk() ([]InputFunction, bool) {
+func (o *InputEventSloAggregationQuery) GetFunctionsOk() ([]InputFunction, bool) {
 	if o == nil || IsNil(o.Functions) {
 		return nil, false
 	}
@@ -95,7 +95,7 @@ func (o *InputSloAggregationQuery) GetFunctionsOk() ([]InputFunction, bool) {
 }
 
 // HasFunctions returns a boolean if a field has been set.
-func (o *InputSloAggregationQuery) HasFunctions() bool {
+func (o *InputEventSloAggregationQuery) HasFunctions() bool {
 	if o != nil && !IsNil(o.Functions) {
 		return true
 	}
@@ -104,12 +104,12 @@ func (o *InputSloAggregationQuery) HasFunctions() bool {
 }
 
 // SetFunctions gets a reference to the given []InputFunction and assigns it to the Functions field.
-func (o *InputSloAggregationQuery) SetFunctions(v []InputFunction) {
+func (o *InputEventSloAggregationQuery) SetFunctions(v []InputFunction) {
 	o.Functions = v
 }
 
 // GetTimeAggregate returns the TimeAggregate field value if set, zero value otherwise.
-func (o *InputSloAggregationQuery) GetTimeAggregate() string {
+func (o *InputEventSloAggregationQuery) GetTimeAggregate() string {
 	if o == nil || IsNil(o.TimeAggregate) {
 		var ret string
 		return ret
@@ -119,7 +119,7 @@ func (o *InputSloAggregationQuery) GetTimeAggregate() string {
 
 // GetTimeAggregateOk returns a tuple with the TimeAggregate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *InputSloAggregationQuery) GetTimeAggregateOk() (*string, bool) {
+func (o *InputEventSloAggregationQuery) GetTimeAggregateOk() (*string, bool) {
 	if o == nil || IsNil(o.TimeAggregate) {
 		return nil, false
 	}
@@ -127,7 +127,7 @@ func (o *InputSloAggregationQuery) GetTimeAggregateOk() (*string, bool) {
 }
 
 // HasTimeAggregate returns a boolean if a field has been set.
-func (o *InputSloAggregationQuery) HasTimeAggregate() bool {
+func (o *InputEventSloAggregationQuery) HasTimeAggregate() bool {
 	if o != nil && !IsNil(o.TimeAggregate) {
 		return true
 	}
@@ -136,12 +136,12 @@ func (o *InputSloAggregationQuery) HasTimeAggregate() bool {
 }
 
 // SetTimeAggregate gets a reference to the given string and assigns it to the TimeAggregate field.
-func (o *InputSloAggregationQuery) SetTimeAggregate(v string) {
+func (o *InputEventSloAggregationQuery) SetTimeAggregate(v string) {
 	o.TimeAggregate = &v
 }
 
 // GetMetricKind returns the MetricKind field value if set, zero value otherwise.
-func (o *InputSloAggregationQuery) GetMetricKind() string {
+func (o *InputEventSloAggregationQuery) GetMetricKind() string {
 	if o == nil || IsNil(o.MetricKind) {
 		var ret string
 		return ret
@@ -151,7 +151,7 @@ func (o *InputSloAggregationQuery) GetMetricKind() string {
 
 // GetMetricKindOk returns a tuple with the MetricKind field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *InputSloAggregationQuery) GetMetricKindOk() (*string, bool) {
+func (o *InputEventSloAggregationQuery) GetMetricKindOk() (*string, bool) {
 	if o == nil || IsNil(o.MetricKind) {
 		return nil, false
 	}
@@ -159,7 +159,7 @@ func (o *InputSloAggregationQuery) GetMetricKindOk() (*string, bool) {
 }
 
 // HasMetricKind returns a boolean if a field has been set.
-func (o *InputSloAggregationQuery) HasMetricKind() bool {
+func (o *InputEventSloAggregationQuery) HasMetricKind() bool {
 	if o != nil && !IsNil(o.MetricKind) {
 		return true
 	}
@@ -168,12 +168,12 @@ func (o *InputSloAggregationQuery) HasMetricKind() bool {
 }
 
 // SetMetricKind gets a reference to the given string and assigns it to the MetricKind field.
-func (o *InputSloAggregationQuery) SetMetricKind(v string) {
+func (o *InputEventSloAggregationQuery) SetMetricKind(v string) {
 	o.MetricKind = &v
 }
 
 // GetFilter returns the Filter field value
-func (o *InputSloAggregationQuery) GetFilter() string {
+func (o *InputEventSloAggregationQuery) GetFilter() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -184,7 +184,7 @@ func (o *InputSloAggregationQuery) GetFilter() string {
 
 // GetFilterOk returns a tuple with the Filter field value
 // and a boolean to check if the value has been set.
-func (o *InputSloAggregationQuery) GetFilterOk() (*string, bool) {
+func (o *InputEventSloAggregationQuery) GetFilterOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -192,11 +192,11 @@ func (o *InputSloAggregationQuery) GetFilterOk() (*string, bool) {
 }
 
 // SetFilter sets field value
-func (o *InputSloAggregationQuery) SetFilter(v string) {
+func (o *InputEventSloAggregationQuery) SetFilter(v string) {
 	o.Filter = v
 }
 
-func (o InputSloAggregationQuery) MarshalJSON() ([]byte, error) {
+func (o InputEventSloAggregationQuery) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -204,7 +204,7 @@ func (o InputSloAggregationQuery) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o InputSloAggregationQuery) ToMap() (map[string]interface{}, error) {
+func (o InputEventSloAggregationQuery) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["aggregate"] = o.Aggregate
 	if !IsNil(o.Functions) {
@@ -225,7 +225,7 @@ func (o InputSloAggregationQuery) ToMap() (map[string]interface{}, error) {
 	return toSerialize, nil
 }
 
-func (o *InputSloAggregationQuery) UnmarshalJSON(data []byte) (err error) {
+func (o *InputEventSloAggregationQuery) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -248,15 +248,15 @@ func (o *InputSloAggregationQuery) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
-	varInputSloAggregationQuery := _InputSloAggregationQuery{}
+	varInputEventSloAggregationQuery := _InputEventSloAggregationQuery{}
 
-	err = json.Unmarshal(data, &varInputSloAggregationQuery)
+	err = json.Unmarshal(data, &varInputEventSloAggregationQuery)
 
 	if err != nil {
 		return err
 	}
 
-	*o = InputSloAggregationQuery(varInputSloAggregationQuery)
+	*o = InputEventSloAggregationQuery(varInputEventSloAggregationQuery)
 
 	additionalProperties := make(map[string]interface{})
 
@@ -272,38 +272,38 @@ func (o *InputSloAggregationQuery) UnmarshalJSON(data []byte) (err error) {
 	return err
 }
 
-type NullableInputSloAggregationQuery struct {
-	value *InputSloAggregationQuery
+type NullableInputEventSloAggregationQuery struct {
+	value *InputEventSloAggregationQuery
 	isSet bool
 }
 
-func (v NullableInputSloAggregationQuery) Get() *InputSloAggregationQuery {
+func (v NullableInputEventSloAggregationQuery) Get() *InputEventSloAggregationQuery {
 	return v.value
 }
 
-func (v *NullableInputSloAggregationQuery) Set(val *InputSloAggregationQuery) {
+func (v *NullableInputEventSloAggregationQuery) Set(val *InputEventSloAggregationQuery) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableInputSloAggregationQuery) IsSet() bool {
+func (v NullableInputEventSloAggregationQuery) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableInputSloAggregationQuery) Unset() {
+func (v *NullableInputEventSloAggregationQuery) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableInputSloAggregationQuery(val *InputSloAggregationQuery) *NullableInputSloAggregationQuery {
-	return &NullableInputSloAggregationQuery{value: val, isSet: true}
+func NewNullableInputEventSloAggregationQuery(val *InputEventSloAggregationQuery) *NullableInputEventSloAggregationQuery {
+	return &NullableInputEventSloAggregationQuery{value: val, isSet: true}
 }
 
-func (v NullableInputSloAggregationQuery) MarshalJSON() ([]byte, error) {
+func (v NullableInputEventSloAggregationQuery) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableInputSloAggregationQuery) UnmarshalJSON(src []byte) error {
+func (v *NullableInputEventSloAggregationQuery) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
