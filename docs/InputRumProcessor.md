@@ -9,13 +9,13 @@ Name | Type | Description | Notes
 **Tags** | Pointer to [**[]InputTag**](InputTag.md) | Key/value tags to apply to the resource. Tag policies may require specific keys or values. | [optional] 
 **UpdatedAt** | Pointer to **string** | Backend-maintained timestamp for this processor. Omit this field on create and update requests; Tsuga sets or preserves it based on processor changes. | [optional] 
 **Type** | **string** | Map processor. It moves, copies, or normalizes existing event attributes. | 
-**Params** | [**InputRumProcessorAnyOfParams**](InputRumProcessorAnyOfParams.md) |  | 
+**Params** | [**InputRumProcessorAnyOf2Params**](InputRumProcessorAnyOf2Params.md) |  | 
 
 ## Methods
 
 ### NewInputRumProcessor
 
-`func NewInputRumProcessor(id string, type_ string, params InputRumProcessorAnyOfParams, ) *InputRumProcessor`
+`func NewInputRumProcessor(id string, type_ string, params InputRumProcessorAnyOf2Params, ) *InputRumProcessor`
 
 NewInputRumProcessor instantiates a new InputRumProcessor object
 This constructor will assign default values to properties that have it defined,
@@ -147,20 +147,20 @@ SetType sets Type field to given value.
 
 ### GetParams
 
-`func (o *InputRumProcessor) GetParams() InputRumProcessorAnyOfParams`
+`func (o *InputRumProcessor) GetParams() InputRumProcessorAnyOf2Params`
 
 GetParams returns the Params field if non-nil, zero value otherwise.
 
 ### GetParamsOk
 
-`func (o *InputRumProcessor) GetParamsOk() (*InputRumProcessorAnyOfParams, bool)`
+`func (o *InputRumProcessor) GetParamsOk() (*InputRumProcessorAnyOf2Params, bool)`
 
 GetParamsOk returns a tuple with the Params field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetParams
 
-`func (o *InputRumProcessor) SetParams(v InputRumProcessorAnyOfParams)`
+`func (o *InputRumProcessor) SetParams(v InputRumProcessorAnyOf2Params)`
 
 SetParams sets Params field to given value.
 

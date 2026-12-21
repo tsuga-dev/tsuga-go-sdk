@@ -8,14 +8,14 @@ Name | Type | Description | Notes
 **Description** | Pointer to **string** | Optional processor note. | [optional] 
 **Tags** | Pointer to [**[]InputTag**](InputTag.md) | Key/value tags to apply to the resource. Tag policies may require specific keys or values. | [optional] 
 **UpdatedAt** | Pointer to **string** | Backend-maintained timestamp for this processor. Omit this field on create and update requests; Tsuga sets or preserves it based on processor changes. | [optional] 
+**Type** | **string** | Parse processor. It extracts structured fields from a text attribute. | 
 **Params** | [**InputRumProcessorAnyOfParams**](InputRumProcessorAnyOfParams.md) |  | 
-**Type** | **string** | Split processor. It sends each RUM event through the first matching conditional branch. | 
 
 ## Methods
 
 ### NewInputRumProcessorAnyOf
 
-`func NewInputRumProcessorAnyOf(id string, params InputRumProcessorAnyOfParams, type_ string, ) *InputRumProcessorAnyOf`
+`func NewInputRumProcessorAnyOf(id string, type_ string, params InputRumProcessorAnyOfParams, ) *InputRumProcessorAnyOf`
 
 NewInputRumProcessorAnyOf instantiates a new InputRumProcessorAnyOf object
 This constructor will assign default values to properties that have it defined,
@@ -125,26 +125,6 @@ SetUpdatedAt sets UpdatedAt field to given value.
 
 HasUpdatedAt returns a boolean if a field has been set.
 
-### GetParams
-
-`func (o *InputRumProcessorAnyOf) GetParams() InputRumProcessorAnyOfParams`
-
-GetParams returns the Params field if non-nil, zero value otherwise.
-
-### GetParamsOk
-
-`func (o *InputRumProcessorAnyOf) GetParamsOk() (*InputRumProcessorAnyOfParams, bool)`
-
-GetParamsOk returns a tuple with the Params field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetParams
-
-`func (o *InputRumProcessorAnyOf) SetParams(v InputRumProcessorAnyOfParams)`
-
-SetParams sets Params field to given value.
-
-
 ### GetType
 
 `func (o *InputRumProcessorAnyOf) GetType() string`
@@ -163,6 +143,26 @@ and a boolean to check if the value has been set.
 `func (o *InputRumProcessorAnyOf) SetType(v string)`
 
 SetType sets Type field to given value.
+
+
+### GetParams
+
+`func (o *InputRumProcessorAnyOf) GetParams() InputRumProcessorAnyOfParams`
+
+GetParams returns the Params field if non-nil, zero value otherwise.
+
+### GetParamsOk
+
+`func (o *InputRumProcessorAnyOf) GetParamsOk() (*InputRumProcessorAnyOfParams, bool)`
+
+GetParamsOk returns a tuple with the Params field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetParams
+
+`func (o *InputRumProcessorAnyOf) SetParams(v InputRumProcessorAnyOfParams)`
+
+SetParams sets Params field to given value.
 
 
 

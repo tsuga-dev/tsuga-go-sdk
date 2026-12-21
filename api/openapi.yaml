@@ -8,7 +8,7 @@ info:
     \ and retrieve documentation or API-reference content. Public API requests authenticate\
     \ with Bearer tokens such as operation keys. See [API reference](/documentation/api)."
   title: Tsuga Public API
-  version: 20261218.34.0+9da8341
+  version: 20261221.37.0+2e6c73f
 servers:
 - url: https://api.tsuga.com
 security:
@@ -28,8 +28,8 @@ tags:
     \ Use these endpoints to choose cluster scope for telemetry queries. See [Clusters](/documentation/account-and-settings/clusters)."
   name: clusters
 - description: "Operations for external datastore connections: the external databases,\
-    \ such as BigQuery, PostgreSQL, MySQL, or Databricks, that Tsuga queries with\
-    \ SQL. See [Connections](/documentation/account-and-settings/connections)."
+    \ such as BigQuery, PostgreSQL, MySQL, SQL Server, or Databricks, that Tsuga queries\
+    \ with SQL. See [Connections](/documentation/account-and-settings/connections)."
   name: external-datastore-connections
 - description: "Operations for custom global roles. Use these endpoints to define\
     \ which teams, telemetry signals, and resource types the holders of a role can\
@@ -175,14 +175,14 @@ tags:
 paths:
   /v1/alerts/ongoing/query:
     post:
-      description: "Lists the alerts currently open (firing) on the monitors and SLOs\
-        \ the user can read. Each monitor alert embeds the monitor configuration and\
-        \ the group-by values that triggered it, which together are enough to rebuild\
-        \ the aggregation or log query behind the alert. Alerts resolve on their own,\
-        \ so a transition ID that stops appearing has returned to OK. This operation\
-        \ requires an OAuth access token: alert visibility is resolved against the\
-        \ monitors and SLOs each user can read, and operation API keys carry no equivalent\
-        \ permission, so they are rejected with 403."
+      description: "Lists the alerts currently open (firing) on the monitors, SLOs\
+        \ and synthetic tests the caller can read. Each monitor alert embeds the monitor\
+        \ configuration and the group-by values that triggered it, which together\
+        \ are enough to rebuild the aggregation or log query behind the alert. Alerts\
+        \ resolve on their own, so a transition ID that stops appearing has returned\
+        \ to OK. An operation API key needs read access to monitors, sees only the\
+        \ monitors, SLOs and synthetic tests within its scope, and sees SLO or synthetic\
+        \ test alerts only when it also has read access to SLOs or synthetic tests."
       operationId: queryOngoingAlerts
       requestBody:
         content:
@@ -7325,6 +7325,22 @@ paths:
           maxLength: 250
           minLength: 1
           type: string
+        style: form
+      - description: "Dot paths of the log fields to return, such as `message` or\
+          \ `context.service.name`. A path through an array applies to each element.\
+          \ `timestamp` and `level` are always returned. Set it on wide searches to\
+          \ keep responses small; omit it to return whole logs."
+        explode: true
+        in: query
+        name: fields
+        required: false
+        schema:
+          items:
+            maxLength: 250
+            minLength: 1
+            type: string
+          type: array
+          default: null
         style: form
       - description: Start of the query window as a Unix timestamp in seconds
         example: 1704067200
@@ -15562,6 +15578,24 @@ paths:
           minLength: 1
           type: string
         style: form
+      - description: "Dot paths of the span fields to return, such as `span_attributes.http.method`\
+          \ or `context.service.name`. A path through an array applies to each element,\
+          \ except that a path into `events` returns whole events. `trace_id`, `span_id`,\
+          \ `parent_span_id`, the timings and `span` are always returned, and `resource_attributes`\
+          \ and `span_attributes` keep only the selected keys. Set it on wide searches\
+          \ to keep responses small; omit it to return whole spans."
+        explode: true
+        in: query
+        name: fields
+        required: false
+        schema:
+          items:
+            maxLength: 250
+            minLength: 1
+            type: string
+          type: array
+          default: null
+        style: form
       responses:
         "200":
           content:
@@ -15740,6 +15774,27 @@ paths:
         schema:
           default: true
           type: boolean
+        style: form
+      - description: "Dot paths of the span fields to return, such as `span_attributes.http.method`\
+          \ or `context.service.name`. A path through an array applies to each element,\
+          \ except that a path into `events` returns whole events. `trace_id`, `span_id`,\
+          \ `parent_span_id`, the timings and `span` are always returned, and `resource_attributes`\
+          \ and `span_attributes` keep only the selected keys. Set it on wide searches\
+          \ to keep responses small; omit it to return whole spans. `resources` keeps\
+          \ only the selected `context` fields other than `context.service` and `context.env`;\
+          \ `resource_id` selects the whole resource context. Summary spans always\
+          \ keep `span_attributes.aggregation.is_summary`, `span_count` and `duration_avg_ns`."
+        explode: true
+        in: query
+        name: fields
+        required: false
+        schema:
+          items:
+            maxLength: 250
+            minLength: 1
+            type: string
+          type: array
+          default: null
         style: form
       responses:
         "200":
@@ -16252,42 +16307,6 @@ paths:
       - widget-shares
 components:
   schemas:
-    InputProcessor:
-      anyOf:
-      - $ref: "#/components/schemas/InputProcessor_anyOf"
-      - $ref: "#/components/schemas/InputProcessor_anyOf_1"
-      - $ref: "#/components/schemas/InputProcessor_anyOf_2"
-      - $ref: "#/components/schemas/InputProcessor_anyOf_3"
-    OutputProcessor:
-      anyOf:
-      - $ref: "#/components/schemas/OutputProcessor_anyOf"
-      - $ref: "#/components/schemas/OutputProcessor_anyOf_1"
-      - $ref: "#/components/schemas/OutputProcessor_anyOf_2"
-      - $ref: "#/components/schemas/OutputProcessor_anyOf_3"
-    InputRumProcessor:
-      anyOf:
-      - $ref: "#/components/schemas/createMetricRoute_request_processors_inner_oneOf"
-      - $ref: "#/components/schemas/InputProcessor_anyOf_1"
-      - $ref: "#/components/schemas/InputProcessor_anyOf_2"
-      - $ref: "#/components/schemas/InputRumProcessor_anyOf"
-    OutputRumProcessor:
-      anyOf:
-      - $ref: "#/components/schemas/OutputRumProcessor_anyOf"
-      - $ref: "#/components/schemas/OutputProcessor_anyOf_1"
-      - $ref: "#/components/schemas/OutputProcessor_anyOf_2"
-      - $ref: "#/components/schemas/OutputRumProcessor_anyOf_1"
-    InputSpansProcessor:
-      anyOf:
-      - $ref: "#/components/schemas/createMetricRoute_request_processors_inner_oneOf"
-      - $ref: "#/components/schemas/InputProcessor_anyOf_1"
-      - $ref: "#/components/schemas/InputProcessor_anyOf_2"
-      - $ref: "#/components/schemas/InputSpansProcessor_anyOf"
-    OutputSpansProcessor:
-      anyOf:
-      - $ref: "#/components/schemas/OutputRumProcessor_anyOf"
-      - $ref: "#/components/schemas/OutputProcessor_anyOf_1"
-      - $ref: "#/components/schemas/OutputProcessor_anyOf_2"
-      - $ref: "#/components/schemas/OutputSpansProcessor_anyOf"
     ClientErrorResponse:
       description: Standard envelope for client (4XX) API errors
       example:
@@ -16331,6 +16350,7 @@ components:
           - CLUSTER_AGGREGATION_PROMQL
           - CLUSTER_AGGREGATION_STRUCTURE
           - CLUSTER_AGGREGATION_SYNTAX
+          - CLUSTER_AGGREGATION_TIMEOUT
           - CLUSTER_AGGREGATION_TOO_COSTLY
           - CLUSTER_AGGREGATION_UNKNOWN_METRIC
           - ABORT_ERROR
@@ -17983,8 +18003,8 @@ components:
       - requestId
     ExternalDatastoreConnection:
       description: "External database that Tsuga queries with SQL from a cluster,\
-        \ such as BigQuery, PostgreSQL, MySQL, or Databricks. Passwords and client\
-        \ secrets are never returned. See [Connections](/documentation/account-and-settings/connections)."
+        \ such as BigQuery, PostgreSQL, MySQL, SQL Server, or Databricks. Passwords\
+        \ and client secrets are never returned. See [Connections](/documentation/account-and-settings/connections)."
       example:
         id: id
         name: name
@@ -21017,6 +21037,16 @@ components:
       required:
       - data
       - requestId
+    TokenOutput:
+      anyOf:
+      - $ref: "#/components/schemas/TokenOutput_anyOf"
+      - $ref: "#/components/schemas/TokenOutput_anyOf_1"
+      - $ref: "#/components/schemas/TokenOutput_anyOf_2"
+      - $ref: "#/components/schemas/TokenOutput_anyOf_3"
+      - $ref: "#/components/schemas/TokenOutput_anyOf_4"
+      - $ref: "#/components/schemas/TokenOutput_anyOf_5"
+      - $ref: "#/components/schemas/TokenOutput_anyOf_6"
+      - $ref: "#/components/schemas/TokenOutput_anyOf_7"
     Issue:
       description: "Issue of error tracking: the exceptions of one team, environment\
         \ and service that share a stack trace, with their count over the requested\
@@ -21142,16 +21172,6 @@ components:
       - state
       - team
       - title
-    TokenOutput:
-      anyOf:
-      - $ref: "#/components/schemas/TokenOutput_anyOf"
-      - $ref: "#/components/schemas/TokenOutput_anyOf_1"
-      - $ref: "#/components/schemas/TokenOutput_anyOf_2"
-      - $ref: "#/components/schemas/TokenOutput_anyOf_3"
-      - $ref: "#/components/schemas/TokenOutput_anyOf_4"
-      - $ref: "#/components/schemas/TokenOutput_anyOf_5"
-      - $ref: "#/components/schemas/TokenOutput_anyOf_6"
-      - $ref: "#/components/schemas/TokenOutput_anyOf_7"
     QueryIssuesResponse:
       example:
         requestId: requestId
@@ -24879,6 +24899,12 @@ components:
       required:
       - data
       - requestId
+    OutputRumProcessor:
+      anyOf:
+      - $ref: "#/components/schemas/MetricRoute_processors_inner_oneOf"
+      - $ref: "#/components/schemas/OutputRumProcessor_anyOf"
+      - $ref: "#/components/schemas/OutputRumProcessor_anyOf_1"
+      - $ref: "#/components/schemas/OutputRumProcessor_anyOf_2"
     RumRoute:
       description: "Team-owned RUM events processing definition that selects newly\
         \ ingested RUM events with a query and applies ordered processors. See [Routes](/documentation/process/routes/index)."
@@ -25551,6 +25577,12 @@ components:
       required:
       - data
       - requestId
+    OutputProcessor:
+      anyOf:
+      - $ref: "#/components/schemas/OutputProcessor_anyOf"
+      - $ref: "#/components/schemas/OutputRumProcessor_anyOf"
+      - $ref: "#/components/schemas/OutputRumProcessor_anyOf_1"
+      - $ref: "#/components/schemas/OutputProcessor_anyOf_1"
     Route:
       description: "Team-owned log processing definition that selects newly ingested\
         \ logs and applies ordered processors. See [Routes](/documentation/process/routes/index)."
@@ -27956,6 +27988,12 @@ components:
       required:
       - data
       - requestId
+    OutputSpansProcessor:
+      anyOf:
+      - $ref: "#/components/schemas/MetricRoute_processors_inner_oneOf"
+      - $ref: "#/components/schemas/OutputRumProcessor_anyOf"
+      - $ref: "#/components/schemas/OutputRumProcessor_anyOf_1"
+      - $ref: "#/components/schemas/OutputSpansProcessor_anyOf"
     SpanRoute:
       description: "Team-owned spans processing definition that selects newly ingested\
         \ spans with a query and applies ordered processors. See [Routes](/documentation/process/routes/index)."
@@ -32807,9 +32845,9 @@ components:
           type: string
         unit:
           description: "Data size unit of the raw values. Byte units (B, KB, MB, ...)\
-            \ scale in steps of 1000. Bit units (bit, Kibit, Mibit, ...) are binary:\
-            \ values are converted to bytes and scale in steps of 1024 (KiB, MiB,\
-            \ GiB, ...)."
+            \ scale in steps of 1000 unless `base` is 1024. Bit units (bit, Kibit,\
+            \ Mibit, ...) are binary: values are converted to bytes and scale in steps\
+            \ of 1024 (KiB, MiB, GiB, ...)."
           enum:
           - B
           - KB
@@ -32824,6 +32862,13 @@ components:
           - Tibit
           - Pibit
           type: string
+        base:
+          description: "Display base for byte units. 1000 (default) shows B, KB, MB,\
+            \ ... and 1024 converts the value to bytes and shows it in B, KiB, MiB,\
+            \ ... Bit units ignore it: they always display in base 2."
+          enum:
+          - 1000
+          - 1024
       required:
       - type
       - unit
@@ -38968,6 +39013,57 @@ components:
       - transitionId
       - triggeredBy
       - type
+    OngoingSyntheticTestAlert:
+      description: "Synthetic test alert that is currently open. `triggeredBy` has\
+        \ one entry per failing location, under the `location` key. While `currentState`\
+        \ is `alert_no_data`, `currentStateSince` stays at the start of the alert."
+      properties:
+        type:
+          description: Discriminator identifying an alert raised by a synthetic test.
+          enum:
+          - synthetic-test
+          type: string
+        syntheticTest:
+          $ref: "#/components/schemas/OngoingSyntheticTestAlert_syntheticTest"
+        transitionId:
+          description: "ID of the state transition that opened this alert. It stays\
+            \ the same for as long as the alert remains open, so it identifies the\
+            \ alert across successive polls."
+          type: string
+        clusterId:
+          description: Cluster the alert was raised on. Omitted for alerts that are
+            not scoped to a cluster.
+          type: string
+        currentState:
+          description: Current alert state. `alert` means the condition is breached;
+            `alert_no_data` means evaluation stopped receiving data and the monitor
+            is configured to alert on that.
+          enum:
+          - alert
+          - alert_no_data
+          type: string
+        currentStateSince:
+          description: Time the alert entered `currentState`. Use it as the anchor
+            when building the time range of a query that investigates the alert.
+          type: string
+        triggeredBy:
+          description: "Group-by dimension values that triggered the alert, one entry\
+            \ per firing group. Empty when the monitor or SLO has no group-by. Combine\
+            \ these with the asset configuration to scope an investigation query to\
+            \ the firing group."
+          items:
+            additionalProperties:
+              $ref: "#/components/schemas/OngoingMonitorAlert_triggeredBy_inner_value"
+            type: object
+          type: array
+          default: null
+      required:
+      - currentState
+      - currentStateSince
+      - syntheticTest
+      - transitionId
+      - triggeredBy
+      - type
     WebhookAuthenticationBearer:
       properties:
         type:
@@ -39882,56 +39978,24 @@ components:
       required:
       - ids
       - type
-    InputTag:
-      properties:
-        key:
-          description: Tag key to attach to the resource.
-          maxLength: 128
-          type: string
-        value:
-          description: Tag value to attach to the resource. Leading or trailing whitespace
-            is rejected.
-          maxLength: 256
-          pattern: "^[^\\s\v\_  - \L\P  　﻿](.*[^\\s\v\_  - \L\P  　﻿])?$"
-          type: string
-      required:
-      - key
-      - value
-      title: InputTag
-    InputTags:
-      description: Key/value tags to apply to the resource. Tag policies may require
-        specific keys or values.
-      items:
-        $ref: "#/components/schemas/InputTag"
-      maxItems: 50
-      title: InputTags
-      type: array
-      default: null
-    Tag:
-      example:
-        key: key
-        value: value
-      properties:
-        key:
-          description: "Tag key attached to the resource. Consumers can use key/value\
-            \ tags for filtering, ownership context, and policy checks."
-          type: string
-        value:
-          description: Tag value attached to the resource for this key. Tsuga returns
-            the value exactly as stored.
-          type: string
-      required:
-      - key
-      - value
-      title: Tag
-    Tags:
-      description: Key/value tags applied to the resource. Use them to organize resources
-        and to satisfy tag policies.
-      items:
-        $ref: "#/components/schemas/Tag"
-      title: Tags
-      type: array
-      default: null
+    InputRumProcessor:
+      anyOf:
+      - $ref: "#/components/schemas/createMetricRoute_request_processors_inner_oneOf"
+      - $ref: "#/components/schemas/InputRumProcessor_anyOf"
+      - $ref: "#/components/schemas/InputRumProcessor_anyOf_1"
+      - $ref: "#/components/schemas/InputRumProcessor_anyOf_2"
+    InputProcessor:
+      anyOf:
+      - $ref: "#/components/schemas/InputProcessor_anyOf"
+      - $ref: "#/components/schemas/InputRumProcessor_anyOf"
+      - $ref: "#/components/schemas/InputRumProcessor_anyOf_1"
+      - $ref: "#/components/schemas/InputProcessor_anyOf_1"
+    InputSpansProcessor:
+      anyOf:
+      - $ref: "#/components/schemas/createMetricRoute_request_processors_inner_oneOf"
+      - $ref: "#/components/schemas/InputRumProcessor_anyOf"
+      - $ref: "#/components/schemas/InputRumProcessor_anyOf_1"
+      - $ref: "#/components/schemas/InputSpansProcessor_anyOf"
     SeriesV2:
       example:
         group:
@@ -39964,6 +40028,31 @@ components:
       - group
       - values
       title: SeriesV2
+    Tag:
+      example:
+        key: key
+        value: value
+      properties:
+        key:
+          description: "Tag key attached to the resource. Consumers can use key/value\
+            \ tags for filtering, ownership context, and policy checks."
+          type: string
+        value:
+          description: Tag value attached to the resource for this key. Tsuga returns
+            the value exactly as stored.
+          type: string
+      required:
+      - key
+      - value
+      title: Tag
+    Tags:
+      description: Key/value tags applied to the resource. Use them to organize resources
+        and to satisfy tag policies.
+      items:
+        $ref: "#/components/schemas/Tag"
+      title: Tags
+      type: array
+      default: null
     IngestionApiKeyCreated:
       example:
         id: 123-456-abc
@@ -41341,6 +41430,22 @@ components:
       - desc
       - id
       title: InputTableDefaultSorting
+    InputTag:
+      properties:
+        key:
+          description: Tag key to attach to the resource.
+          maxLength: 128
+          type: string
+        value:
+          description: Tag value to attach to the resource. Leading or trailing whitespace
+            is rejected.
+          maxLength: 256
+          pattern: "^[^\\s\v\_  - \L\P  　﻿](.*[^\\s\v\_  - \L\P  　﻿])?$"
+          type: string
+      required:
+      - key
+      - value
+      title: InputTag
     InputSloWidgetOrganizeBy:
       description: "Groups the results by SLO, by owning team, or by the value of\
         \ a tag key or group-by field. Omit it to list results ungrouped. Only the\
@@ -41453,6 +41558,15 @@ components:
       - endTime
       - startTime
       title: SilenceTimeRange
+    InputTags:
+      description: Key/value tags to apply to the resource. Tag policies may require
+        specific keys or values.
+      items:
+        $ref: "#/components/schemas/InputTag"
+      maxItems: 50
+      title: InputTags
+      type: array
+      default: null
     EventSloAggregate:
       description: "Aggregation operation for this query. An event SLO compares a\
         \ number of good events to a number of total events, so each query yields\
@@ -42126,8 +42240,8 @@ components:
       - to
       title: InputTimeRange
     queryOngoingAlerts_request_filters_owners:
-      description: "Restrict results to alerts whose monitor, or whose SLO for an\
-        \ SLO alert, is owned by any of these team IDs"
+      description: "Restrict results to alerts whose monitor, SLO or synthetic test\
+        \ is owned by any of these team IDs"
       properties:
         values:
           description: "Values compared by this filter. When `exclude` is omitted\
@@ -42152,8 +42266,8 @@ components:
         value:
           description: "Case-insensitive substring. A monitor alert matches on monitor\
             \ ID, monitor name, query filters, and aggregate fields; an SLO alert\
-            \ matches on SLO ID and SLO name only. Wildcard characters are treated\
-            \ literally."
+            \ matches on SLO ID and SLO name only, and a synthetic test alert on test\
+            \ ID and test name only. Wildcard characters are treated literally."
           maxLength: 250
           minLength: 1
           type: string
@@ -42166,7 +42280,8 @@ components:
     queryOngoingAlerts_request_filters_priorities:
       description: "Restrict results to alerts raised at one of these priorities.\
         \ A monitor alert takes its priority from the monitor, an SLO alert from the\
-        \ SLO alert that fired rather than from the SLO"
+        \ SLO alert that fired rather than from the SLO, and a synthetic test alert\
+        \ from the alert settings of its test"
       properties:
         values:
           description: "Values compared by this filter. When `exclude` is omitted\
@@ -42243,8 +42358,9 @@ components:
             enum:
             - monitor
             - slo
+            - synthetic-test
             type: string
-          maxItems: 2
+          maxItems: 3
           type: array
           default: null
         exclude:
@@ -43362,6 +43478,46 @@ components:
       properties:
         type:
           enum:
+          - sql-server
+          type: string
+        user:
+          description: Database user that Tsuga connects as. Grant it read-only access.
+          maxLength: 250
+          minLength: 0
+          type: string
+        password:
+          description: "Password of the database user. Write-only: Tsuga stores it\
+            \ encrypted and never returns it."
+          maxLength: 250
+          minLength: 0
+          type: string
+        host:
+          description: "Host name or IP address of the database server, reachable\
+            \ from the cluster."
+          maxLength: 250
+          minLength: 0
+          type: string
+        port:
+          description: TCP port of the database server.
+          maximum: 65535
+          minimum: 1
+          type: integer
+        dbName:
+          description: Name of the database to query.
+          maxLength: 250
+          minLength: 0
+          type: string
+      required:
+      - dbName
+      - host
+      - password
+      - port
+      - type
+      - user
+    createExternalDatastoreConnection_request_connectionParams_oneOf_4:
+      properties:
+        type:
+          enum:
           - databricks
           type: string
         host:
@@ -43412,11 +43568,12 @@ components:
       - $ref: "#/components/schemas/createExternalDatastoreConnection_request_connectionParams_oneOf_1"
       - $ref: "#/components/schemas/createExternalDatastoreConnection_request_connectionParams_oneOf_2"
       - $ref: "#/components/schemas/createExternalDatastoreConnection_request_connectionParams_oneOf_3"
+      - $ref: "#/components/schemas/createExternalDatastoreConnection_request_connectionParams_oneOf_4"
       required:
       - type
       errorMessage:
         discriminator: "value of tag \"type\" must be one of: big-query, postgres,\
-          \ my-sql, databricks"
+          \ my-sql, sql-server, databricks"
     createExternalDatastoreConnection_request:
       description: "Connection create request. Provide the database settings, including\
         \ its password or client secret, the cluster that queries it, and the owning\
@@ -43540,6 +43697,45 @@ components:
       properties:
         type:
           enum:
+          - sql-server
+          type: string
+        user:
+          description: Database user that Tsuga connects as. Grant it read-only access.
+          maxLength: 250
+          minLength: 0
+          type: string
+        password:
+          description: "Password of the database user. Write-only: Tsuga stores it\
+            \ encrypted and never returns it."
+          maxLength: 250
+          minLength: 0
+          type: string
+        host:
+          description: "Host name or IP address of the database server, reachable\
+            \ from the cluster."
+          maxLength: 250
+          minLength: 0
+          type: string
+        port:
+          description: TCP port of the database server.
+          maximum: 65535
+          minimum: 1
+          type: integer
+        dbName:
+          description: Name of the database to query.
+          maxLength: 250
+          minLength: 0
+          type: string
+      required:
+      - dbName
+      - host
+      - port
+      - type
+      - user
+    updateExternalDatastoreConnection_request_connectionParams_oneOf_3:
+      properties:
+        type:
+          enum:
           - databricks
           type: string
         host:
@@ -43590,11 +43786,12 @@ components:
       - $ref: "#/components/schemas/updateExternalDatastoreConnection_request_connectionParams_oneOf"
       - $ref: "#/components/schemas/updateExternalDatastoreConnection_request_connectionParams_oneOf_1"
       - $ref: "#/components/schemas/updateExternalDatastoreConnection_request_connectionParams_oneOf_2"
+      - $ref: "#/components/schemas/updateExternalDatastoreConnection_request_connectionParams_oneOf_3"
       required:
       - type
       errorMessage:
         discriminator: "value of tag \"type\" must be one of: big-query, postgres,\
-          \ my-sql, databricks"
+          \ my-sql, sql-server, databricks"
     updateExternalDatastoreConnection_request:
       description: "Connection update request. Send every field except `connectionParams`,\
         \ which you can omit to keep the stored database settings. In `connectionParams`,\
@@ -49033,853 +49230,6 @@ components:
       required:
       - role
       - selection
-    InputProcessor_anyOf_params:
-      description: "Map processor configuration. The `subtype` discriminator selects\
-        \ whether existing attributes are copied or moved to new names, or used to\
-        \ set the log level or timestamp."
-      discriminator:
-        mapping:
-          map-attributes: "#/components/schemas/InputProcessorParamsMapperMapAttributes"
-          map-level: "#/components/schemas/InputProcessorParamsMapperMapLevel"
-          map-timestamp: "#/components/schemas/InputProcessorParamsMapperMapTimestamp"
-        propertyName: subtype
-      oneOf:
-      - $ref: "#/components/schemas/InputProcessorParamsMapperMapAttributes"
-      - $ref: "#/components/schemas/InputProcessorParamsMapperMapLevel"
-      - $ref: "#/components/schemas/InputProcessorParamsMapperMapTimestamp"
-      required:
-      - subtype
-      errorMessage:
-        discriminator: "value of tag \"subtype\" must be one of: map-attributes, map-level,\
-          \ map-timestamp"
-    InputProcessor_anyOf:
-      properties:
-        id:
-          description: Unique identifier of the processor within the route. Preserve
-            it across updates for existing processors.
-          maxLength: 250
-          minLength: 1
-          type: string
-        description:
-          description: Optional processor note.
-          maxLength: 50000
-          minLength: 0
-          type: string
-        tags:
-          description: Key/value tags to apply to the resource. Tag policies may require
-            specific keys or values.
-          items:
-            $ref: "#/components/schemas/InputTag"
-          maxItems: 50
-          title: InputTags
-          type: array
-          default: null
-        updatedAt:
-          description: Backend-maintained timestamp for this processor. Omit this
-            field on create and update requests; Tsuga sets or preserves it based
-            on processor changes.
-          type: string
-        type:
-          description: "Map processor. It moves, copies, or normalizes existing event\
-            \ attributes."
-          enum:
-          - mapper
-          type: string
-        params:
-          $ref: "#/components/schemas/InputProcessor_anyOf_params"
-      required:
-      - id
-      - params
-      - type
-    InputProcessor_anyOf_1_params:
-      description: Parse processor configuration. The `subtype` discriminator selects
-        which parser reads the source text attribute and which fields it extracts.
-      discriminator:
-        mapping:
-          grok: "#/components/schemas/InputProcessorParseGrok"
-          url: "#/components/schemas/InputProcessorParseUrl"
-          user-agent: "#/components/schemas/InputProcessorParseUserAgent"
-          geo-ip: "#/components/schemas/InputProcessorParseGeoIp"
-          key-value: "#/components/schemas/InputProcessorParseKeyValue"
-        propertyName: subtype
-      oneOf:
-      - $ref: "#/components/schemas/InputProcessorParseGrok"
-      - $ref: "#/components/schemas/InputProcessorParseUrl"
-      - $ref: "#/components/schemas/InputProcessorParseUserAgent"
-      - $ref: "#/components/schemas/InputProcessorParseGeoIp"
-      - $ref: "#/components/schemas/InputProcessorParseKeyValue"
-      required:
-      - subtype
-      errorMessage:
-        discriminator: "value of tag \"subtype\" must be one of: grok, url, user-agent,\
-          \ geo-ip, key-value"
-    InputProcessor_anyOf_1:
-      properties:
-        id:
-          description: Unique identifier of the processor within the route. Preserve
-            it across updates for existing processors.
-          maxLength: 250
-          minLength: 1
-          type: string
-        description:
-          description: Optional processor note.
-          maxLength: 50000
-          minLength: 0
-          type: string
-        tags:
-          description: Key/value tags to apply to the resource. Tag policies may require
-            specific keys or values.
-          items:
-            $ref: "#/components/schemas/InputTag"
-          maxItems: 50
-          title: InputTags
-          type: array
-          default: null
-        updatedAt:
-          description: Backend-maintained timestamp for this processor. Omit this
-            field on create and update requests; Tsuga sets or preserves it based
-            on processor changes.
-          type: string
-        type:
-          description: Parse processor. It extracts structured fields from a text
-            attribute.
-          enum:
-          - parse-attribute
-          type: string
-        params:
-          $ref: "#/components/schemas/InputProcessor_anyOf_1_params"
-      required:
-      - id
-      - params
-      - type
-    InputProcessor_anyOf_2_params:
-      description: Create processor configuration. The `subtype` discriminator selects
-        how the value written to `targetAttribute` is built and which fields are required.
-      discriminator:
-        mapping:
-          format-string: "#/components/schemas/InputProcessorParamsCreatorFormatString"
-          math-formula: "#/components/schemas/InputProcessorParamsCreatorMathFormula"
-          category: "#/components/schemas/InputProcessorParamsCreatorCategory"
-        propertyName: subtype
-      oneOf:
-      - $ref: "#/components/schemas/InputProcessorParamsCreatorFormatString"
-      - $ref: "#/components/schemas/InputProcessorParamsCreatorMathFormula"
-      - $ref: "#/components/schemas/InputProcessorParamsCreatorCategory"
-      required:
-      - subtype
-      errorMessage:
-        discriminator: "value of tag \"subtype\" must be one of: format-string, math-formula,\
-          \ category"
-    InputProcessor_anyOf_2:
-      properties:
-        id:
-          description: Unique identifier of the processor within the route. Preserve
-            it across updates for existing processors.
-          maxLength: 250
-          minLength: 1
-          type: string
-        description:
-          description: Optional processor note.
-          maxLength: 50000
-          minLength: 0
-          type: string
-        tags:
-          description: Key/value tags to apply to the resource. Tag policies may require
-            specific keys or values.
-          items:
-            $ref: "#/components/schemas/InputTag"
-          maxItems: 50
-          title: InputTags
-          type: array
-          default: null
-        updatedAt:
-          description: Backend-maintained timestamp for this processor. Omit this
-            field on create and update requests; Tsuga sets or preserves it based
-            on processor changes.
-          type: string
-        type:
-          description: "Create processor. It writes a new attribute from a format\
-            \ string, formula, or category rule."
-          enum:
-          - creator
-          type: string
-        params:
-          $ref: "#/components/schemas/InputProcessor_anyOf_2_params"
-      required:
-      - id
-      - params
-      - type
-    InputProcessor_anyOf_3_params_items_inner:
-      properties:
-        query:
-          description: Query that determines whether logs enter this branch
-          format: tsuga-query
-          maxLength: 10000
-          minLength: 0
-          type: string
-        processors:
-          description: Processors executed when the branch query matches
-          items:
-            $ref: "#/components/schemas/InputProcessor"
-          maxItems: 50
-          type: array
-          default: null
-      required:
-      - processors
-      - query
-    InputProcessor_anyOf_3_params:
-      description: Split configuration containing the ordered conditional branches.
-      properties:
-        items:
-          description: "Branches evaluated in order; only the first matching branch\
-            \ runs. A final branch with an empty query matches all remaining events.\
-            \ If no branch matches, the event is unchanged."
-          items:
-            $ref: "#/components/schemas/InputProcessor_anyOf_3_params_items_inner"
-          maxItems: 11
-          minItems: 2
-          type: array
-          default: null
-      required:
-      - items
-    InputProcessor_anyOf_3:
-      properties:
-        id:
-          description: Unique identifier of the processor within the route. Preserve
-            it across updates for existing processors.
-          maxLength: 250
-          minLength: 1
-          type: string
-        description:
-          description: Optional processor note.
-          maxLength: 50000
-          minLength: 0
-          type: string
-        tags:
-          description: Key/value tags to apply to the resource. Tag policies may require
-            specific keys or values.
-          items:
-            $ref: "#/components/schemas/InputTag"
-          maxItems: 50
-          title: InputTags
-          type: array
-          default: null
-        updatedAt:
-          description: Backend-maintained timestamp for this processor. Omit this
-            field on create and update requests; Tsuga sets or preserves it based
-            on processor changes.
-          type: string
-        params:
-          $ref: "#/components/schemas/InputProcessor_anyOf_3_params"
-        type:
-          description: Split processor. It sends each log through the first matching
-            conditional branch.
-          enum:
-          - split
-          type: string
-      required:
-      - id
-      - params
-      - type
-    OutputProcessor_anyOf_params:
-      description: "Map processor configuration. The `subtype` discriminator selects\
-        \ whether existing attributes are copied or moved to new names, or used to\
-        \ set the log level or timestamp."
-      discriminator:
-        mapping:
-          map-attributes: "#/components/schemas/ProcessorParamsMapperMapAttributes"
-          map-level: "#/components/schemas/ProcessorParamsMapperMapLevel"
-          map-timestamp: "#/components/schemas/ProcessorParamsMapperMapTimestamp"
-        propertyName: subtype
-      oneOf:
-      - $ref: "#/components/schemas/ProcessorParamsMapperMapAttributes"
-      - $ref: "#/components/schemas/ProcessorParamsMapperMapLevel"
-      - $ref: "#/components/schemas/ProcessorParamsMapperMapTimestamp"
-      required:
-      - subtype
-      errorMessage:
-        discriminator: "value of tag \"subtype\" must be one of: map-attributes, map-level,\
-          \ map-timestamp"
-    OutputProcessor_anyOf:
-      example:
-        id: id
-        description: description
-        tags:
-        - key: key
-          value: value
-        - key: key
-          value: value
-        updatedAt: updatedAt
-        type: mapper
-        params:
-          attributes:
-          - originAttribute: originAttribute
-            keepOrigin: true
-            overrideTarget: true
-            targetAttribute: targetAttribute
-          - originAttribute: originAttribute
-            keepOrigin: true
-            overrideTarget: true
-            targetAttribute: targetAttribute
-          subtype: map-attributes
-      properties:
-        id:
-          description: Unique identifier of the processor within the route. Used to
-            preserve processor identity during updates.
-          type: string
-        description:
-          description: Optional user-provided processor note.
-          type: string
-        tags:
-          description: Key/value tags applied to the resource. Use them to organize
-            resources and to satisfy tag policies.
-          items:
-            $ref: "#/components/schemas/Tag"
-          title: Tags
-          type: array
-          default: null
-        updatedAt:
-          description: Timestamp when Tsuga last updated the processor.
-          type: string
-        type:
-          description: "Map processor. It moves, copies, or normalizes existing event\
-            \ attributes."
-          enum:
-          - mapper
-          type: string
-        params:
-          $ref: "#/components/schemas/OutputProcessor_anyOf_params"
-      required:
-      - id
-      - params
-      - type
-    OutputProcessor_anyOf_1_params:
-      description: Parse processor configuration. The `subtype` discriminator selects
-        which parser reads the source text attribute and which fields it extracts.
-      discriminator:
-        mapping:
-          grok: "#/components/schemas/ProcessorParseGrok"
-          url: "#/components/schemas/ProcessorParseUrl"
-          user-agent: "#/components/schemas/ProcessorParseUserAgent"
-          geo-ip: "#/components/schemas/ProcessorParseGeoIp"
-          key-value: "#/components/schemas/ProcessorParseKeyValue"
-        propertyName: subtype
-      oneOf:
-      - $ref: "#/components/schemas/ProcessorParseGrok"
-      - $ref: "#/components/schemas/ProcessorParseUrl"
-      - $ref: "#/components/schemas/ProcessorParseUserAgent"
-      - $ref: "#/components/schemas/ProcessorParseGeoIp"
-      - $ref: "#/components/schemas/ProcessorParseKeyValue"
-      required:
-      - subtype
-      errorMessage:
-        discriminator: "value of tag \"subtype\" must be one of: grok, url, user-agent,\
-          \ geo-ip, key-value"
-    OutputProcessor_anyOf_1:
-      properties:
-        id:
-          description: Unique identifier of the processor within the route. Used to
-            preserve processor identity during updates.
-          type: string
-        description:
-          description: Optional user-provided processor note.
-          type: string
-        tags:
-          description: Key/value tags applied to the resource. Use them to organize
-            resources and to satisfy tag policies.
-          items:
-            $ref: "#/components/schemas/Tag"
-          title: Tags
-          type: array
-          default: null
-        updatedAt:
-          description: Timestamp when Tsuga last updated the processor.
-          type: string
-        type:
-          description: Parse processor. It extracts structured fields from a text
-            attribute.
-          enum:
-          - parse-attribute
-          type: string
-        params:
-          $ref: "#/components/schemas/OutputProcessor_anyOf_1_params"
-      required:
-      - id
-      - params
-      - type
-    OutputProcessor_anyOf_2_params:
-      description: Create processor configuration. The `subtype` discriminator selects
-        how the value written to `targetAttribute` is built and which fields are required.
-      discriminator:
-        mapping:
-          format-string: "#/components/schemas/ProcessorParamsCreatorFormatString"
-          math-formula: "#/components/schemas/ProcessorParamsCreatorMathFormula"
-          category: "#/components/schemas/ProcessorParamsCreatorCategory"
-        propertyName: subtype
-      oneOf:
-      - $ref: "#/components/schemas/ProcessorParamsCreatorFormatString"
-      - $ref: "#/components/schemas/ProcessorParamsCreatorMathFormula"
-      - $ref: "#/components/schemas/ProcessorParamsCreatorCategory"
-      required:
-      - subtype
-      errorMessage:
-        discriminator: "value of tag \"subtype\" must be one of: format-string, math-formula,\
-          \ category"
-    OutputProcessor_anyOf_2:
-      properties:
-        id:
-          description: Unique identifier of the processor within the route. Used to
-            preserve processor identity during updates.
-          type: string
-        description:
-          description: Optional user-provided processor note.
-          type: string
-        tags:
-          description: Key/value tags applied to the resource. Use them to organize
-            resources and to satisfy tag policies.
-          items:
-            $ref: "#/components/schemas/Tag"
-          title: Tags
-          type: array
-          default: null
-        updatedAt:
-          description: Timestamp when Tsuga last updated the processor.
-          type: string
-        type:
-          description: "Create processor. It writes a new attribute from a format\
-            \ string, formula, or category rule."
-          enum:
-          - creator
-          type: string
-        params:
-          $ref: "#/components/schemas/OutputProcessor_anyOf_2_params"
-      required:
-      - id
-      - params
-      - type
-    OutputProcessor_anyOf_3_params_items_inner:
-      properties:
-        query:
-          description: Query that determines whether logs enter this branch
-          type: string
-        processors:
-          description: Processors executed when the branch query matches
-          items:
-            $ref: "#/components/schemas/OutputProcessor"
-          type: array
-          default: null
-      required:
-      - processors
-      - query
-    OutputProcessor_anyOf_3_params:
-      description: Split configuration containing the ordered conditional branches.
-      properties:
-        items:
-          description: "Branches evaluated in order; only the first matching branch\
-            \ runs. A final branch with an empty query matches all remaining events.\
-            \ If no branch matches, the event is unchanged."
-          items:
-            $ref: "#/components/schemas/OutputProcessor_anyOf_3_params_items_inner"
-          type: array
-          default: null
-      required:
-      - items
-    OutputProcessor_anyOf_3:
-      properties:
-        id:
-          description: Unique identifier of the processor within the route. Used to
-            preserve processor identity during updates.
-          type: string
-        description:
-          description: Optional user-provided processor note.
-          type: string
-        tags:
-          description: Key/value tags applied to the resource. Use them to organize
-            resources and to satisfy tag policies.
-          items:
-            $ref: "#/components/schemas/Tag"
-          title: Tags
-          type: array
-          default: null
-        updatedAt:
-          description: Timestamp when Tsuga last updated the processor.
-          type: string
-        params:
-          $ref: "#/components/schemas/OutputProcessor_anyOf_3_params"
-        type:
-          description: Split processor. It sends each log through the first matching
-            conditional branch.
-          enum:
-          - split
-          type: string
-      required:
-      - id
-      - params
-      - type
-    InputRumProcessor_anyOf_params_items_inner:
-      properties:
-        query:
-          description: Query that determines whether RUM events enter this branch
-          format: tsuga-query
-          maxLength: 10000
-          minLength: 0
-          type: string
-        processors:
-          description: Processors executed when the branch query matches
-          items:
-            $ref: "#/components/schemas/InputRumProcessor"
-          maxItems: 50
-          type: array
-          default: null
-      required:
-      - processors
-      - query
-    InputRumProcessor_anyOf_params:
-      description: Split configuration containing the ordered conditional branches.
-      properties:
-        items:
-          description: "Branches evaluated in order; only the first matching branch\
-            \ runs. A final branch with an empty query matches all remaining events.\
-            \ If no branch matches, the event is unchanged."
-          items:
-            $ref: "#/components/schemas/InputRumProcessor_anyOf_params_items_inner"
-          maxItems: 11
-          minItems: 2
-          type: array
-          default: null
-      required:
-      - items
-    InputRumProcessor_anyOf:
-      properties:
-        id:
-          description: Unique identifier of the processor within the route. Preserve
-            it across updates for existing processors.
-          maxLength: 250
-          minLength: 1
-          type: string
-        description:
-          description: Optional processor note.
-          maxLength: 50000
-          minLength: 0
-          type: string
-        tags:
-          description: Key/value tags to apply to the resource. Tag policies may require
-            specific keys or values.
-          items:
-            $ref: "#/components/schemas/InputTag"
-          maxItems: 50
-          title: InputTags
-          type: array
-          default: null
-        updatedAt:
-          description: Backend-maintained timestamp for this processor. Omit this
-            field on create and update requests; Tsuga sets or preserves it based
-            on processor changes.
-          type: string
-        params:
-          $ref: "#/components/schemas/InputRumProcessor_anyOf_params"
-        type:
-          description: Split processor. It sends each RUM event through the first
-            matching conditional branch.
-          enum:
-          - split
-          type: string
-      required:
-      - id
-      - params
-      - type
-    OutputRumProcessor_anyOf_params_attributes_inner:
-      example:
-        originAttribute: originAttribute
-        keepOrigin: true
-        overrideTarget: true
-        targetAttribute: targetAttribute
-      properties:
-        originAttribute:
-          description: Attribute name to map to the target attribute
-          type: string
-        keepOrigin:
-          description: Whether the source attribute is preserved after mapping.
-          type: boolean
-        overrideTarget:
-          description: Whether to overwrite the target attribute when it already exists.
-          type: boolean
-        targetAttribute:
-          description: Attribute name that will receive the mapped value
-          type: string
-      required:
-      - originAttribute
-      - targetAttribute
-    OutputRumProcessor_anyOf_params:
-      example:
-        attributes:
-        - originAttribute: originAttribute
-          keepOrigin: true
-          overrideTarget: true
-          targetAttribute: targetAttribute
-        - originAttribute: originAttribute
-          keepOrigin: true
-          overrideTarget: true
-          targetAttribute: targetAttribute
-        subtype: map-attributes
-      properties:
-        attributes:
-          description: Mappings that map individual attributes to new targets
-          items:
-            $ref: "#/components/schemas/OutputRumProcessor_anyOf_params_attributes_inner"
-          type: array
-          default: null
-        subtype:
-          description: Copies or moves one or more source attributes to target attributes.
-          enum:
-          - map-attributes
-          type: string
-      required:
-      - attributes
-      - subtype
-    OutputRumProcessor_anyOf:
-      example:
-        id: id
-        description: description
-        tags:
-        - key: key
-          value: value
-        - key: key
-          value: value
-        updatedAt: updatedAt
-        type: mapper
-        params:
-          attributes:
-          - originAttribute: originAttribute
-            keepOrigin: true
-            overrideTarget: true
-            targetAttribute: targetAttribute
-          - originAttribute: originAttribute
-            keepOrigin: true
-            overrideTarget: true
-            targetAttribute: targetAttribute
-          subtype: map-attributes
-      properties:
-        id:
-          description: Unique identifier of the processor within the route. Used to
-            preserve processor identity during updates.
-          type: string
-        description:
-          description: Optional user-provided processor note.
-          type: string
-        tags:
-          description: Key/value tags applied to the resource. Use them to organize
-            resources and to satisfy tag policies.
-          items:
-            $ref: "#/components/schemas/Tag"
-          title: Tags
-          type: array
-          default: null
-        updatedAt:
-          description: Timestamp when Tsuga last updated the processor.
-          type: string
-        type:
-          description: "Map processor. It moves, copies, or normalizes existing event\
-            \ attributes."
-          enum:
-          - mapper
-          type: string
-        params:
-          $ref: "#/components/schemas/OutputRumProcessor_anyOf_params"
-      required:
-      - id
-      - params
-      - type
-    OutputRumProcessor_anyOf_1_params_items_inner:
-      properties:
-        query:
-          description: Query that determines whether RUM events enter this branch
-          type: string
-        processors:
-          description: Processors executed when the branch query matches
-          items:
-            $ref: "#/components/schemas/OutputRumProcessor"
-          type: array
-          default: null
-      required:
-      - processors
-      - query
-    OutputRumProcessor_anyOf_1_params:
-      description: Split configuration containing the ordered conditional branches.
-      properties:
-        items:
-          description: "Branches evaluated in order; only the first matching branch\
-            \ runs. A final branch with an empty query matches all remaining events.\
-            \ If no branch matches, the event is unchanged."
-          items:
-            $ref: "#/components/schemas/OutputRumProcessor_anyOf_1_params_items_inner"
-          type: array
-          default: null
-      required:
-      - items
-    OutputRumProcessor_anyOf_1:
-      properties:
-        id:
-          description: Unique identifier of the processor within the route. Used to
-            preserve processor identity during updates.
-          type: string
-        description:
-          description: Optional user-provided processor note.
-          type: string
-        tags:
-          description: Key/value tags applied to the resource. Use them to organize
-            resources and to satisfy tag policies.
-          items:
-            $ref: "#/components/schemas/Tag"
-          title: Tags
-          type: array
-          default: null
-        updatedAt:
-          description: Timestamp when Tsuga last updated the processor.
-          type: string
-        params:
-          $ref: "#/components/schemas/OutputRumProcessor_anyOf_1_params"
-        type:
-          description: Split processor. It sends each RUM event through the first
-            matching conditional branch.
-          enum:
-          - split
-          type: string
-      required:
-      - id
-      - params
-      - type
-    InputSpansProcessor_anyOf_params_items_inner:
-      properties:
-        query:
-          description: Query that determines whether spans enter this branch
-          format: tsuga-query
-          maxLength: 10000
-          minLength: 0
-          type: string
-        processors:
-          description: Processors executed when the branch query matches
-          items:
-            $ref: "#/components/schemas/InputSpansProcessor"
-          maxItems: 50
-          type: array
-          default: null
-      required:
-      - processors
-      - query
-    InputSpansProcessor_anyOf_params:
-      description: Split configuration containing the ordered conditional branches.
-      properties:
-        items:
-          description: "Branches evaluated in order; only the first matching branch\
-            \ runs. A final branch with an empty query matches all remaining events.\
-            \ If no branch matches, the event is unchanged."
-          items:
-            $ref: "#/components/schemas/InputSpansProcessor_anyOf_params_items_inner"
-          maxItems: 11
-          minItems: 2
-          type: array
-          default: null
-      required:
-      - items
-    InputSpansProcessor_anyOf:
-      properties:
-        id:
-          description: Unique identifier of the processor within the route. Preserve
-            it across updates for existing processors.
-          maxLength: 250
-          minLength: 1
-          type: string
-        description:
-          description: Optional processor note.
-          maxLength: 50000
-          minLength: 0
-          type: string
-        tags:
-          description: Key/value tags to apply to the resource. Tag policies may require
-            specific keys or values.
-          items:
-            $ref: "#/components/schemas/InputTag"
-          maxItems: 50
-          title: InputTags
-          type: array
-          default: null
-        updatedAt:
-          description: Backend-maintained timestamp for this processor. Omit this
-            field on create and update requests; Tsuga sets or preserves it based
-            on processor changes.
-          type: string
-        params:
-          $ref: "#/components/schemas/InputSpansProcessor_anyOf_params"
-        type:
-          description: Split processor. It sends each span through the first matching
-            conditional branch.
-          enum:
-          - split
-          type: string
-      required:
-      - id
-      - params
-      - type
-    OutputSpansProcessor_anyOf_params_items_inner:
-      properties:
-        query:
-          description: Query that determines whether spans enter this branch
-          type: string
-        processors:
-          description: Processors executed when the branch query matches
-          items:
-            $ref: "#/components/schemas/OutputSpansProcessor"
-          type: array
-          default: null
-      required:
-      - processors
-      - query
-    OutputSpansProcessor_anyOf_params:
-      description: Split configuration containing the ordered conditional branches.
-      properties:
-        items:
-          description: "Branches evaluated in order; only the first matching branch\
-            \ runs. A final branch with an empty query matches all remaining events.\
-            \ If no branch matches, the event is unchanged."
-          items:
-            $ref: "#/components/schemas/OutputSpansProcessor_anyOf_params_items_inner"
-          type: array
-          default: null
-      required:
-      - items
-    OutputSpansProcessor_anyOf:
-      properties:
-        id:
-          description: Unique identifier of the processor within the route. Used to
-            preserve processor identity during updates.
-          type: string
-        description:
-          description: Optional user-provided processor note.
-          type: string
-        tags:
-          description: Key/value tags applied to the resource. Use them to organize
-            resources and to satisfy tag policies.
-          items:
-            $ref: "#/components/schemas/Tag"
-          title: Tags
-          type: array
-          default: null
-        updatedAt:
-          description: Timestamp when Tsuga last updated the processor.
-          type: string
-        params:
-          $ref: "#/components/schemas/OutputSpansProcessor_anyOf_params"
-        type:
-          description: Split processor. It sends each span through the first matching
-            conditional branch.
-          enum:
-          - split
-          type: string
-      required:
-      - id
-      - params
-      - type
     ClientErrorResponse_details:
       description: "Structured details for a client error. Set by Tsuga only for error\
         \ types with machine-readable remediation data, and omitted for every other\
@@ -49921,14 +49271,16 @@ components:
         mapping:
           monitor: "#/components/schemas/OngoingMonitorAlert"
           slo: "#/components/schemas/OngoingSloAlert"
+          synthetic-test: "#/components/schemas/OngoingSyntheticTestAlert"
         propertyName: type
       oneOf:
       - $ref: "#/components/schemas/OngoingMonitorAlert"
       - $ref: "#/components/schemas/OngoingSloAlert"
+      - $ref: "#/components/schemas/OngoingSyntheticTestAlert"
       required:
       - type
       errorMessage:
-        discriminator: "value of tag \"type\" must be one of: monitor, slo"
+        discriminator: "value of tag \"type\" must be one of: monitor, slo, synthetic-test"
     QueryOngoingAlertsResponse_data:
       description: Ongoing alert query response. The requested page is under `alertsPage`;
         `metadata.pagination` describes the full result set it was taken from.
@@ -50405,6 +49757,31 @@ components:
       properties:
         type:
           enum:
+          - sql-server
+          type: string
+        user:
+          description: Database user that Tsuga connects as. Grant it read-only access.
+          type: string
+        host:
+          description: "Host name or IP address of the database server, reachable\
+            \ from the cluster."
+          type: string
+        port:
+          description: TCP port of the database server.
+          type: integer
+        dbName:
+          description: Name of the database to query.
+          type: string
+      required:
+      - dbName
+      - host
+      - port
+      - type
+      - user
+    ExternalDatastoreConnection_connectionParams_oneOf_4:
+      properties:
+        type:
+          enum:
           - databricks
           type: string
         host:
@@ -50438,11 +49815,12 @@ components:
       - $ref: "#/components/schemas/ExternalDatastoreConnection_connectionParams_oneOf_1"
       - $ref: "#/components/schemas/ExternalDatastoreConnection_connectionParams_oneOf_2"
       - $ref: "#/components/schemas/ExternalDatastoreConnection_connectionParams_oneOf_3"
+      - $ref: "#/components/schemas/ExternalDatastoreConnection_connectionParams_oneOf_4"
       required:
       - type
       errorMessage:
         discriminator: "value of tag \"type\" must be one of: big-query, postgres,\
-          \ my-sql, databricks"
+          \ my-sql, sql-server, databricks"
     CustomRole_teamScope:
       description: "Teams the role grants its asset permissions on. `all` covers every\
         \ team, `public` covers public teams only, `specific` covers the listed teams,\
@@ -52142,89 +51520,6 @@ components:
           value: value
         - key: key
           value: value
-    Issue_groupingInformation_exceptions_inner_frames_inner:
-      example:
-        module: module
-        function: function
-      properties:
-        module:
-          description: "The frame's file by its last path parts, or its package or\
-            \ class in languages that name one"
-          type: string
-        function:
-          description: Absent when the stack does not name it
-          type: string
-      required:
-      - module
-    Issue_groupingInformation_exceptions_inner:
-      example:
-        type: type
-        frames:
-        - module: module
-          function: function
-        - module: module
-          function: function
-      properties:
-        type:
-          description: "Exception type, such as `ValueError`. Absent when the stack\
-            \ does not name it"
-          type: string
-        frames:
-          description: "App frames in call order, a frame or cycle of frames repeated\
-            \ in a row kept once"
-          items:
-            $ref: "#/components/schemas/Issue_groupingInformation_exceptions_inner_frames_inner"
-          type: array
-          default: null
-      required:
-      - frames
-    Issue_groupingInformation_locatedAt:
-      description: "Only when no exception has an app frame: the deepest library frame\
-        \ outside the standard library, else the frame that raised"
-      example:
-        module: module
-        function: function
-      properties:
-        module:
-          description: "The frame's file by its last path parts, or its package or\
-            \ class in languages that name one"
-          type: string
-        function:
-          description: Absent when the stack does not name it
-          type: string
-      required:
-      - module
-    Issue_groupingInformation:
-      description: "Exception types and frames that the issue is grouped by, absent\
-        \ when it could not be stored or read"
-      example:
-        exceptions:
-        - type: type
-          frames:
-          - module: module
-            function: function
-          - module: module
-            function: function
-        - type: type
-          frames:
-          - module: module
-            function: function
-          - module: module
-            function: function
-        locatedAt:
-          module: module
-          function: function
-      properties:
-        exceptions:
-          description: Root cause first
-          items:
-            $ref: "#/components/schemas/Issue_groupingInformation_exceptions_inner"
-          type: array
-          default: null
-        locatedAt:
-          $ref: "#/components/schemas/Issue_groupingInformation_locatedAt"
-      required:
-      - exceptions
     TokenOutput_anyOf:
       description: A position where the messages differ among a few values
       example:
@@ -52353,6 +51648,89 @@ components:
       - key
       - type
       - value
+    Issue_groupingInformation_exceptions_inner_frames_inner:
+      example:
+        module: module
+        function: function
+      properties:
+        module:
+          description: "The frame's file by its last path parts, or its package or\
+            \ class in languages that name one"
+          type: string
+        function:
+          description: Absent when the stack does not name it
+          type: string
+      required:
+      - module
+    Issue_groupingInformation_exceptions_inner:
+      example:
+        type: type
+        frames:
+        - module: module
+          function: function
+        - module: module
+          function: function
+      properties:
+        type:
+          description: "Exception type, such as `ValueError`. Absent when the stack\
+            \ does not name it"
+          type: string
+        frames:
+          description: "App frames in call order, a frame or cycle of frames repeated\
+            \ in a row kept once"
+          items:
+            $ref: "#/components/schemas/Issue_groupingInformation_exceptions_inner_frames_inner"
+          type: array
+          default: null
+      required:
+      - frames
+    Issue_groupingInformation_locatedAt:
+      description: "Only when no exception has an app frame: the deepest library frame\
+        \ outside the standard library, else the frame that raised"
+      example:
+        module: module
+        function: function
+      properties:
+        module:
+          description: "The frame's file by its last path parts, or its package or\
+            \ class in languages that name one"
+          type: string
+        function:
+          description: Absent when the stack does not name it
+          type: string
+      required:
+      - module
+    Issue_groupingInformation:
+      description: "Exception types and frames that the issue is grouped by, absent\
+        \ when it could not be stored or read"
+      example:
+        exceptions:
+        - type: type
+          frames:
+          - module: module
+            function: function
+          - module: module
+            function: function
+        - type: type
+          frames:
+          - module: module
+            function: function
+          - module: module
+            function: function
+        locatedAt:
+          module: module
+          function: function
+      properties:
+        exceptions:
+          description: Root cause first
+          items:
+            $ref: "#/components/schemas/Issue_groupingInformation_exceptions_inner"
+          type: array
+          default: null
+        locatedAt:
+          $ref: "#/components/schemas/Issue_groupingInformation_locatedAt"
+      required:
+      - exceptions
     GetIssueResponse_data_issueFingerprints:
       description: "The issue's fingerprints per source, including those with no exception\
         \ in the period"
@@ -54062,9 +53440,9 @@ components:
           - none
           type: string
         capabilities:
-          description: "Aggregate function types (such as `max`, `min`, `sum`) supported\
-            \ when querying or graphing this metric. An empty or omitted array means\
-            \ all aggregate types are supported."
+          description: "Aggregation functions this metric supports, as engine names:\
+            \ `avg` is `average` in `aggregate.type` and `count` also covers `unique-count`.\
+            \ An empty or omitted array means all are supported."
           items:
             type: string
           type: array
@@ -54131,9 +53509,9 @@ components:
           - none
           type: string
         capabilities:
-          description: "Aggregate function types (such as `max`, `min`, `sum`) supported\
-            \ when querying or graphing this metric. An empty or omitted array means\
-            \ all aggregate types are supported."
+          description: "Aggregation functions this metric supports, as engine names:\
+            \ `avg` is `average` in `aggregate.type` and `count` also covers `unique-count`.\
+            \ An empty or omitted array means all are supported."
           items:
             type: string
           type: array
@@ -54160,6 +53538,108 @@ components:
       required:
       - name
       - type
+    MetricRoute_processors_inner_oneOf_params_attributes_inner:
+      example:
+        originAttribute: originAttribute
+        keepOrigin: true
+        overrideTarget: true
+        targetAttribute: targetAttribute
+      properties:
+        originAttribute:
+          description: Attribute name to map to the target attribute
+          type: string
+        keepOrigin:
+          description: Whether the source attribute is preserved after mapping.
+          type: boolean
+        overrideTarget:
+          description: Whether to overwrite the target attribute when it already exists.
+          type: boolean
+        targetAttribute:
+          description: Attribute name that will receive the mapped value
+          type: string
+      required:
+      - originAttribute
+      - targetAttribute
+    MetricRoute_processors_inner_oneOf_params:
+      example:
+        attributes:
+        - originAttribute: originAttribute
+          keepOrigin: true
+          overrideTarget: true
+          targetAttribute: targetAttribute
+        - originAttribute: originAttribute
+          keepOrigin: true
+          overrideTarget: true
+          targetAttribute: targetAttribute
+        subtype: map-attributes
+      properties:
+        attributes:
+          description: Mappings that map individual attributes to new targets
+          items:
+            $ref: "#/components/schemas/MetricRoute_processors_inner_oneOf_params_attributes_inner"
+          type: array
+          default: null
+        subtype:
+          description: Copies or moves one or more source attributes to target attributes.
+          enum:
+          - map-attributes
+          type: string
+      required:
+      - attributes
+      - subtype
+    MetricRoute_processors_inner_oneOf:
+      example:
+        id: id
+        description: description
+        tags:
+        - key: key
+          value: value
+        - key: key
+          value: value
+        updatedAt: updatedAt
+        type: mapper
+        params:
+          attributes:
+          - originAttribute: originAttribute
+            keepOrigin: true
+            overrideTarget: true
+            targetAttribute: targetAttribute
+          - originAttribute: originAttribute
+            keepOrigin: true
+            overrideTarget: true
+            targetAttribute: targetAttribute
+          subtype: map-attributes
+      properties:
+        id:
+          description: Unique identifier of the processor within the route. Used to
+            preserve processor identity during updates.
+          type: string
+        description:
+          description: Optional user-provided processor note.
+          type: string
+        tags:
+          description: Key/value tags applied to the resource. Use them to organize
+            resources and to satisfy tag policies.
+          items:
+            $ref: "#/components/schemas/Tag"
+          title: Tags
+          type: array
+          default: null
+        updatedAt:
+          description: Timestamp when Tsuga last updated the processor.
+          type: string
+        type:
+          description: "Map processor. It moves, copies, or normalizes existing event\
+            \ attributes."
+          enum:
+          - mapper
+          type: string
+        params:
+          $ref: "#/components/schemas/MetricRoute_processors_inner_oneOf_params"
+      required:
+      - id
+      - params
+      - type
     MetricRoute_processors_inner:
       discriminator:
         mapping:
@@ -54167,7 +53647,7 @@ components:
           creator: "#/components/schemas/MetricsCreateProcessor"
         propertyName: type
       oneOf:
-      - $ref: "#/components/schemas/OutputRumProcessor_anyOf"
+      - $ref: "#/components/schemas/MetricRoute_processors_inner_oneOf"
       - $ref: "#/components/schemas/MetricsParseAttributeProcessor"
       - $ref: "#/components/schemas/MetricsCreateProcessor"
       required:
@@ -54446,6 +53926,300 @@ components:
           default: null
       required:
       - examples
+    OutputRumProcessor_anyOf_params:
+      description: Parse processor configuration. The `subtype` discriminator selects
+        which parser reads the source text attribute and which fields it extracts.
+      discriminator:
+        mapping:
+          grok: "#/components/schemas/ProcessorParseGrok"
+          url: "#/components/schemas/ProcessorParseUrl"
+          user-agent: "#/components/schemas/ProcessorParseUserAgent"
+          geo-ip: "#/components/schemas/ProcessorParseGeoIp"
+          key-value: "#/components/schemas/ProcessorParseKeyValue"
+        propertyName: subtype
+      oneOf:
+      - $ref: "#/components/schemas/ProcessorParseGrok"
+      - $ref: "#/components/schemas/ProcessorParseUrl"
+      - $ref: "#/components/schemas/ProcessorParseUserAgent"
+      - $ref: "#/components/schemas/ProcessorParseGeoIp"
+      - $ref: "#/components/schemas/ProcessorParseKeyValue"
+      required:
+      - subtype
+      errorMessage:
+        discriminator: "value of tag \"subtype\" must be one of: grok, url, user-agent,\
+          \ geo-ip, key-value"
+    OutputRumProcessor_anyOf:
+      properties:
+        id:
+          description: Unique identifier of the processor within the route. Used to
+            preserve processor identity during updates.
+          type: string
+        description:
+          description: Optional user-provided processor note.
+          type: string
+        tags:
+          description: Key/value tags applied to the resource. Use them to organize
+            resources and to satisfy tag policies.
+          items:
+            $ref: "#/components/schemas/Tag"
+          title: Tags
+          type: array
+          default: null
+        updatedAt:
+          description: Timestamp when Tsuga last updated the processor.
+          type: string
+        type:
+          description: Parse processor. It extracts structured fields from a text
+            attribute.
+          enum:
+          - parse-attribute
+          type: string
+        params:
+          $ref: "#/components/schemas/OutputRumProcessor_anyOf_params"
+      required:
+      - id
+      - params
+      - type
+    OutputRumProcessor_anyOf_1_params:
+      description: Create processor configuration. The `subtype` discriminator selects
+        how the value written to `targetAttribute` is built and which fields are required.
+      discriminator:
+        mapping:
+          format-string: "#/components/schemas/ProcessorParamsCreatorFormatString"
+          math-formula: "#/components/schemas/ProcessorParamsCreatorMathFormula"
+          category: "#/components/schemas/ProcessorParamsCreatorCategory"
+        propertyName: subtype
+      oneOf:
+      - $ref: "#/components/schemas/ProcessorParamsCreatorFormatString"
+      - $ref: "#/components/schemas/ProcessorParamsCreatorMathFormula"
+      - $ref: "#/components/schemas/ProcessorParamsCreatorCategory"
+      required:
+      - subtype
+      errorMessage:
+        discriminator: "value of tag \"subtype\" must be one of: format-string, math-formula,\
+          \ category"
+    OutputRumProcessor_anyOf_1:
+      properties:
+        id:
+          description: Unique identifier of the processor within the route. Used to
+            preserve processor identity during updates.
+          type: string
+        description:
+          description: Optional user-provided processor note.
+          type: string
+        tags:
+          description: Key/value tags applied to the resource. Use them to organize
+            resources and to satisfy tag policies.
+          items:
+            $ref: "#/components/schemas/Tag"
+          title: Tags
+          type: array
+          default: null
+        updatedAt:
+          description: Timestamp when Tsuga last updated the processor.
+          type: string
+        type:
+          description: "Create processor. It writes a new attribute from a format\
+            \ string, formula, or category rule."
+          enum:
+          - creator
+          type: string
+        params:
+          $ref: "#/components/schemas/OutputRumProcessor_anyOf_1_params"
+      required:
+      - id
+      - params
+      - type
+    OutputRumProcessor_anyOf_2_params_items_inner:
+      properties:
+        query:
+          description: Query that determines whether RUM events enter this branch
+          type: string
+        processors:
+          description: Processors executed when the branch query matches
+          items:
+            $ref: "#/components/schemas/OutputRumProcessor"
+          type: array
+          default: null
+      required:
+      - processors
+      - query
+    OutputRumProcessor_anyOf_2_params:
+      description: Split configuration containing the ordered conditional branches.
+      properties:
+        items:
+          description: "Branches evaluated in order; only the first matching branch\
+            \ runs. A final branch with an empty query matches all remaining events.\
+            \ If no branch matches, the event is unchanged."
+          items:
+            $ref: "#/components/schemas/OutputRumProcessor_anyOf_2_params_items_inner"
+          type: array
+          default: null
+      required:
+      - items
+    OutputRumProcessor_anyOf_2:
+      properties:
+        id:
+          description: Unique identifier of the processor within the route. Used to
+            preserve processor identity during updates.
+          type: string
+        description:
+          description: Optional user-provided processor note.
+          type: string
+        tags:
+          description: Key/value tags applied to the resource. Use them to organize
+            resources and to satisfy tag policies.
+          items:
+            $ref: "#/components/schemas/Tag"
+          title: Tags
+          type: array
+          default: null
+        updatedAt:
+          description: Timestamp when Tsuga last updated the processor.
+          type: string
+        params:
+          $ref: "#/components/schemas/OutputRumProcessor_anyOf_2_params"
+        type:
+          description: Split processor. It sends each RUM event through the first
+            matching conditional branch.
+          enum:
+          - split
+          type: string
+      required:
+      - id
+      - params
+      - type
+    OutputProcessor_anyOf_params:
+      description: "Map processor configuration. The `subtype` discriminator selects\
+        \ whether existing attributes are copied or moved to new names, or used to\
+        \ set the log level or timestamp."
+      discriminator:
+        mapping:
+          map-attributes: "#/components/schemas/ProcessorParamsMapperMapAttributes"
+          map-level: "#/components/schemas/ProcessorParamsMapperMapLevel"
+          map-timestamp: "#/components/schemas/ProcessorParamsMapperMapTimestamp"
+        propertyName: subtype
+      oneOf:
+      - $ref: "#/components/schemas/ProcessorParamsMapperMapAttributes"
+      - $ref: "#/components/schemas/ProcessorParamsMapperMapLevel"
+      - $ref: "#/components/schemas/ProcessorParamsMapperMapTimestamp"
+      required:
+      - subtype
+      errorMessage:
+        discriminator: "value of tag \"subtype\" must be one of: map-attributes, map-level,\
+          \ map-timestamp"
+    OutputProcessor_anyOf:
+      example:
+        id: id
+        description: description
+        tags:
+        - key: key
+          value: value
+        - key: key
+          value: value
+        updatedAt: updatedAt
+        type: mapper
+        params:
+          attributes:
+          - originAttribute: originAttribute
+            keepOrigin: true
+            overrideTarget: true
+            targetAttribute: targetAttribute
+          - originAttribute: originAttribute
+            keepOrigin: true
+            overrideTarget: true
+            targetAttribute: targetAttribute
+          subtype: map-attributes
+      properties:
+        id:
+          description: Unique identifier of the processor within the route. Used to
+            preserve processor identity during updates.
+          type: string
+        description:
+          description: Optional user-provided processor note.
+          type: string
+        tags:
+          description: Key/value tags applied to the resource. Use them to organize
+            resources and to satisfy tag policies.
+          items:
+            $ref: "#/components/schemas/Tag"
+          title: Tags
+          type: array
+          default: null
+        updatedAt:
+          description: Timestamp when Tsuga last updated the processor.
+          type: string
+        type:
+          description: "Map processor. It moves, copies, or normalizes existing event\
+            \ attributes."
+          enum:
+          - mapper
+          type: string
+        params:
+          $ref: "#/components/schemas/OutputProcessor_anyOf_params"
+      required:
+      - id
+      - params
+      - type
+    OutputProcessor_anyOf_1_params_items_inner:
+      properties:
+        query:
+          description: Query that determines whether logs enter this branch
+          type: string
+        processors:
+          description: Processors executed when the branch query matches
+          items:
+            $ref: "#/components/schemas/OutputProcessor"
+          type: array
+          default: null
+      required:
+      - processors
+      - query
+    OutputProcessor_anyOf_1_params:
+      description: Split configuration containing the ordered conditional branches.
+      properties:
+        items:
+          description: "Branches evaluated in order; only the first matching branch\
+            \ runs. A final branch with an empty query matches all remaining events.\
+            \ If no branch matches, the event is unchanged."
+          items:
+            $ref: "#/components/schemas/OutputProcessor_anyOf_1_params_items_inner"
+          type: array
+          default: null
+      required:
+      - items
+    OutputProcessor_anyOf_1:
+      properties:
+        id:
+          description: Unique identifier of the processor within the route. Used to
+            preserve processor identity during updates.
+          type: string
+        description:
+          description: Optional user-provided processor note.
+          type: string
+        tags:
+          description: Key/value tags applied to the resource. Use them to organize
+            resources and to satisfy tag policies.
+          items:
+            $ref: "#/components/schemas/Tag"
+          title: Tags
+          type: array
+          default: null
+        updatedAt:
+          description: Timestamp when Tsuga last updated the processor.
+          type: string
+        params:
+          $ref: "#/components/schemas/OutputProcessor_anyOf_1_params"
+        type:
+          description: Split processor. It sends each log through the first matching
+            conditional branch.
+          enum:
+          - split
+          type: string
+      required:
+      - id
+      - params
+      - type
     ParseGrokResponse_data_results_inner:
       example:
         sample: sample
@@ -54950,6 +54724,65 @@ components:
       - id
       - priority
       - sloId
+    OutputSpansProcessor_anyOf_params_items_inner:
+      properties:
+        query:
+          description: Query that determines whether spans enter this branch
+          type: string
+        processors:
+          description: Processors executed when the branch query matches
+          items:
+            $ref: "#/components/schemas/OutputSpansProcessor"
+          type: array
+          default: null
+      required:
+      - processors
+      - query
+    OutputSpansProcessor_anyOf_params:
+      description: Split configuration containing the ordered conditional branches.
+      properties:
+        items:
+          description: "Branches evaluated in order; only the first matching branch\
+            \ runs. A final branch with an empty query matches all remaining events.\
+            \ If no branch matches, the event is unchanged."
+          items:
+            $ref: "#/components/schemas/OutputSpansProcessor_anyOf_params_items_inner"
+          type: array
+          default: null
+      required:
+      - items
+    OutputSpansProcessor_anyOf:
+      properties:
+        id:
+          description: Unique identifier of the processor within the route. Used to
+            preserve processor identity during updates.
+          type: string
+        description:
+          description: Optional user-provided processor note.
+          type: string
+        tags:
+          description: Key/value tags applied to the resource. Use them to organize
+            resources and to satisfy tag policies.
+          items:
+            $ref: "#/components/schemas/Tag"
+          title: Tags
+          type: array
+          default: null
+        updatedAt:
+          description: Timestamp when Tsuga last updated the processor.
+          type: string
+        params:
+          $ref: "#/components/schemas/OutputSpansProcessor_anyOf_params"
+        type:
+          description: Split processor. It sends each span through the first matching
+            conditional branch.
+          enum:
+          - split
+          type: string
+      required:
+      - id
+      - params
+      - type
     TagPolicy_teamScope:
       description: Team scope that limits where this policy applies. Omitted means
         the policy applies to all teams.
@@ -57428,6 +57261,69 @@ components:
       - configuration
       - id
       - priority
+    OngoingSyntheticTestAlert_syntheticTest_alert:
+      description: "When the test alerts, at which priority, and what its notifications\
+        \ say."
+      properties:
+        priority:
+          description: "Priority of the test's alerts, from 1 through 5, where 1 is\
+            \ highest priority."
+          enum:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          type: integer
+        minNumberOfFailingLocations:
+          description: The test alerts once at least this many of its locations are
+            failing.
+          type: number
+        numberOfConsecutiveFailures:
+          description: Number of consecutive failed runs after which a location counts
+            as failing.
+          type: number
+        message:
+          description: "Text added to the alert notifications as written: monitor\
+            \ template variables do not apply to it."
+          type: string
+      required:
+      - minNumberOfFailingLocations
+      - numberOfConsecutiveFailures
+      - priority
+    OngoingSyntheticTestAlert_syntheticTest:
+      description: The synthetic test that raised the alert.
+      properties:
+        id:
+          description: ID of the synthetic test.
+          type: string
+        name:
+          description: Name of the synthetic test.
+          type: string
+        tags:
+          description: Key/value tags applied to the resource. Use them to organize
+            resources and to satisfy tag policies.
+          items:
+            $ref: "#/components/schemas/Tag"
+          title: Tags
+          type: array
+          default: null
+        owner:
+          description: ID of the team that owns the synthetic test.
+          type: string
+        type:
+          description: "Kind of synthetic test: `api` for a test that sends HTTP requests."
+          enum:
+          - api
+          type: string
+        alert:
+          $ref: "#/components/schemas/OngoingSyntheticTestAlert_syntheticTest_alert"
+      required:
+      - alert
+      - id
+      - name
+      - owner
+      - type
     WebhookPayloadTemplateForm_value_value_anyOf_inner:
       anyOf:
       - type: string
@@ -57569,6 +57465,398 @@ components:
           maxLength: 250
           minLength: 1
           type: string
+    InputRumProcessor_anyOf_params:
+      description: Parse processor configuration. The `subtype` discriminator selects
+        which parser reads the source text attribute and which fields it extracts.
+      discriminator:
+        mapping:
+          grok: "#/components/schemas/InputProcessorParseGrok"
+          url: "#/components/schemas/InputProcessorParseUrl"
+          user-agent: "#/components/schemas/InputProcessorParseUserAgent"
+          geo-ip: "#/components/schemas/InputProcessorParseGeoIp"
+          key-value: "#/components/schemas/InputProcessorParseKeyValue"
+        propertyName: subtype
+      oneOf:
+      - $ref: "#/components/schemas/InputProcessorParseGrok"
+      - $ref: "#/components/schemas/InputProcessorParseUrl"
+      - $ref: "#/components/schemas/InputProcessorParseUserAgent"
+      - $ref: "#/components/schemas/InputProcessorParseGeoIp"
+      - $ref: "#/components/schemas/InputProcessorParseKeyValue"
+      required:
+      - subtype
+      errorMessage:
+        discriminator: "value of tag \"subtype\" must be one of: grok, url, user-agent,\
+          \ geo-ip, key-value"
+    InputRumProcessor_anyOf:
+      properties:
+        id:
+          description: Unique identifier of the processor within the route. Preserve
+            it across updates for existing processors.
+          maxLength: 250
+          minLength: 1
+          type: string
+        description:
+          description: Optional processor note.
+          maxLength: 50000
+          minLength: 0
+          type: string
+        tags:
+          description: Key/value tags to apply to the resource. Tag policies may require
+            specific keys or values.
+          items:
+            $ref: "#/components/schemas/InputTag"
+          maxItems: 50
+          title: InputTags
+          type: array
+          default: null
+        updatedAt:
+          description: Backend-maintained timestamp for this processor. Omit this
+            field on create and update requests; Tsuga sets or preserves it based
+            on processor changes.
+          type: string
+        type:
+          description: Parse processor. It extracts structured fields from a text
+            attribute.
+          enum:
+          - parse-attribute
+          type: string
+        params:
+          $ref: "#/components/schemas/InputRumProcessor_anyOf_params"
+      required:
+      - id
+      - params
+      - type
+    InputRumProcessor_anyOf_1_params:
+      description: Create processor configuration. The `subtype` discriminator selects
+        how the value written to `targetAttribute` is built and which fields are required.
+      discriminator:
+        mapping:
+          format-string: "#/components/schemas/InputProcessorParamsCreatorFormatString"
+          math-formula: "#/components/schemas/InputProcessorParamsCreatorMathFormula"
+          category: "#/components/schemas/InputProcessorParamsCreatorCategory"
+        propertyName: subtype
+      oneOf:
+      - $ref: "#/components/schemas/InputProcessorParamsCreatorFormatString"
+      - $ref: "#/components/schemas/InputProcessorParamsCreatorMathFormula"
+      - $ref: "#/components/schemas/InputProcessorParamsCreatorCategory"
+      required:
+      - subtype
+      errorMessage:
+        discriminator: "value of tag \"subtype\" must be one of: format-string, math-formula,\
+          \ category"
+    InputRumProcessor_anyOf_1:
+      properties:
+        id:
+          description: Unique identifier of the processor within the route. Preserve
+            it across updates for existing processors.
+          maxLength: 250
+          minLength: 1
+          type: string
+        description:
+          description: Optional processor note.
+          maxLength: 50000
+          minLength: 0
+          type: string
+        tags:
+          description: Key/value tags to apply to the resource. Tag policies may require
+            specific keys or values.
+          items:
+            $ref: "#/components/schemas/InputTag"
+          maxItems: 50
+          title: InputTags
+          type: array
+          default: null
+        updatedAt:
+          description: Backend-maintained timestamp for this processor. Omit this
+            field on create and update requests; Tsuga sets or preserves it based
+            on processor changes.
+          type: string
+        type:
+          description: "Create processor. It writes a new attribute from a format\
+            \ string, formula, or category rule."
+          enum:
+          - creator
+          type: string
+        params:
+          $ref: "#/components/schemas/InputRumProcessor_anyOf_1_params"
+      required:
+      - id
+      - params
+      - type
+    InputRumProcessor_anyOf_2_params_items_inner:
+      properties:
+        query:
+          description: Query that determines whether RUM events enter this branch
+          format: tsuga-query
+          maxLength: 10000
+          minLength: 0
+          type: string
+        processors:
+          description: Processors executed when the branch query matches
+          items:
+            $ref: "#/components/schemas/InputRumProcessor"
+          maxItems: 50
+          type: array
+          default: null
+      required:
+      - processors
+      - query
+    InputRumProcessor_anyOf_2_params:
+      description: Split configuration containing the ordered conditional branches.
+      properties:
+        items:
+          description: "Branches evaluated in order; only the first matching branch\
+            \ runs. A final branch with an empty query matches all remaining events.\
+            \ If no branch matches, the event is unchanged."
+          items:
+            $ref: "#/components/schemas/InputRumProcessor_anyOf_2_params_items_inner"
+          maxItems: 11
+          minItems: 2
+          type: array
+          default: null
+      required:
+      - items
+    InputRumProcessor_anyOf_2:
+      properties:
+        id:
+          description: Unique identifier of the processor within the route. Preserve
+            it across updates for existing processors.
+          maxLength: 250
+          minLength: 1
+          type: string
+        description:
+          description: Optional processor note.
+          maxLength: 50000
+          minLength: 0
+          type: string
+        tags:
+          description: Key/value tags to apply to the resource. Tag policies may require
+            specific keys or values.
+          items:
+            $ref: "#/components/schemas/InputTag"
+          maxItems: 50
+          title: InputTags
+          type: array
+          default: null
+        updatedAt:
+          description: Backend-maintained timestamp for this processor. Omit this
+            field on create and update requests; Tsuga sets or preserves it based
+            on processor changes.
+          type: string
+        params:
+          $ref: "#/components/schemas/InputRumProcessor_anyOf_2_params"
+        type:
+          description: Split processor. It sends each RUM event through the first
+            matching conditional branch.
+          enum:
+          - split
+          type: string
+      required:
+      - id
+      - params
+      - type
+    InputProcessor_anyOf_params:
+      description: "Map processor configuration. The `subtype` discriminator selects\
+        \ whether existing attributes are copied or moved to new names, or used to\
+        \ set the log level or timestamp."
+      discriminator:
+        mapping:
+          map-attributes: "#/components/schemas/InputProcessorParamsMapperMapAttributes"
+          map-level: "#/components/schemas/InputProcessorParamsMapperMapLevel"
+          map-timestamp: "#/components/schemas/InputProcessorParamsMapperMapTimestamp"
+        propertyName: subtype
+      oneOf:
+      - $ref: "#/components/schemas/InputProcessorParamsMapperMapAttributes"
+      - $ref: "#/components/schemas/InputProcessorParamsMapperMapLevel"
+      - $ref: "#/components/schemas/InputProcessorParamsMapperMapTimestamp"
+      required:
+      - subtype
+      errorMessage:
+        discriminator: "value of tag \"subtype\" must be one of: map-attributes, map-level,\
+          \ map-timestamp"
+    InputProcessor_anyOf:
+      properties:
+        id:
+          description: Unique identifier of the processor within the route. Preserve
+            it across updates for existing processors.
+          maxLength: 250
+          minLength: 1
+          type: string
+        description:
+          description: Optional processor note.
+          maxLength: 50000
+          minLength: 0
+          type: string
+        tags:
+          description: Key/value tags to apply to the resource. Tag policies may require
+            specific keys or values.
+          items:
+            $ref: "#/components/schemas/InputTag"
+          maxItems: 50
+          title: InputTags
+          type: array
+          default: null
+        updatedAt:
+          description: Backend-maintained timestamp for this processor. Omit this
+            field on create and update requests; Tsuga sets or preserves it based
+            on processor changes.
+          type: string
+        type:
+          description: "Map processor. It moves, copies, or normalizes existing event\
+            \ attributes."
+          enum:
+          - mapper
+          type: string
+        params:
+          $ref: "#/components/schemas/InputProcessor_anyOf_params"
+      required:
+      - id
+      - params
+      - type
+    InputProcessor_anyOf_1_params_items_inner:
+      properties:
+        query:
+          description: Query that determines whether logs enter this branch
+          format: tsuga-query
+          maxLength: 10000
+          minLength: 0
+          type: string
+        processors:
+          description: Processors executed when the branch query matches
+          items:
+            $ref: "#/components/schemas/InputProcessor"
+          maxItems: 50
+          type: array
+          default: null
+      required:
+      - processors
+      - query
+    InputProcessor_anyOf_1_params:
+      description: Split configuration containing the ordered conditional branches.
+      properties:
+        items:
+          description: "Branches evaluated in order; only the first matching branch\
+            \ runs. A final branch with an empty query matches all remaining events.\
+            \ If no branch matches, the event is unchanged."
+          items:
+            $ref: "#/components/schemas/InputProcessor_anyOf_1_params_items_inner"
+          maxItems: 11
+          minItems: 2
+          type: array
+          default: null
+      required:
+      - items
+    InputProcessor_anyOf_1:
+      properties:
+        id:
+          description: Unique identifier of the processor within the route. Preserve
+            it across updates for existing processors.
+          maxLength: 250
+          minLength: 1
+          type: string
+        description:
+          description: Optional processor note.
+          maxLength: 50000
+          minLength: 0
+          type: string
+        tags:
+          description: Key/value tags to apply to the resource. Tag policies may require
+            specific keys or values.
+          items:
+            $ref: "#/components/schemas/InputTag"
+          maxItems: 50
+          title: InputTags
+          type: array
+          default: null
+        updatedAt:
+          description: Backend-maintained timestamp for this processor. Omit this
+            field on create and update requests; Tsuga sets or preserves it based
+            on processor changes.
+          type: string
+        params:
+          $ref: "#/components/schemas/InputProcessor_anyOf_1_params"
+        type:
+          description: Split processor. It sends each log through the first matching
+            conditional branch.
+          enum:
+          - split
+          type: string
+      required:
+      - id
+      - params
+      - type
+    InputSpansProcessor_anyOf_params_items_inner:
+      properties:
+        query:
+          description: Query that determines whether spans enter this branch
+          format: tsuga-query
+          maxLength: 10000
+          minLength: 0
+          type: string
+        processors:
+          description: Processors executed when the branch query matches
+          items:
+            $ref: "#/components/schemas/InputSpansProcessor"
+          maxItems: 50
+          type: array
+          default: null
+      required:
+      - processors
+      - query
+    InputSpansProcessor_anyOf_params:
+      description: Split configuration containing the ordered conditional branches.
+      properties:
+        items:
+          description: "Branches evaluated in order; only the first matching branch\
+            \ runs. A final branch with an empty query matches all remaining events.\
+            \ If no branch matches, the event is unchanged."
+          items:
+            $ref: "#/components/schemas/InputSpansProcessor_anyOf_params_items_inner"
+          maxItems: 11
+          minItems: 2
+          type: array
+          default: null
+      required:
+      - items
+    InputSpansProcessor_anyOf:
+      properties:
+        id:
+          description: Unique identifier of the processor within the route. Preserve
+            it across updates for existing processors.
+          maxLength: 250
+          minLength: 1
+          type: string
+        description:
+          description: Optional processor note.
+          maxLength: 50000
+          minLength: 0
+          type: string
+        tags:
+          description: Key/value tags to apply to the resource. Tag policies may require
+            specific keys or values.
+          items:
+            $ref: "#/components/schemas/InputTag"
+          maxItems: 50
+          title: InputTags
+          type: array
+          default: null
+        updatedAt:
+          description: Backend-maintained timestamp for this processor. Omit this
+            field on create and update requests; Tsuga sets or preserves it based
+            on processor changes.
+          type: string
+        params:
+          $ref: "#/components/schemas/InputSpansProcessor_anyOf_params"
+        type:
+          description: Split processor. It sends each span through the first matching
+            conditional branch.
+          enum:
+          - split
+          type: string
+      required:
+      - id
+      - params
+      - type
     SeriesV2_group_value:
       anyOf:
       - type: string

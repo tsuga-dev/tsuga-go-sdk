@@ -15,6 +15,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"reflect"
 )
 
 type LogsAPI interface {
@@ -1002,6 +1003,7 @@ type LogsAPISearchLogsRequest struct {
 	query      *string
 	maxResults *int32
 	clusterId  *string
+	fields     *[]string
 }
 
 // Start of the query window as a Unix timestamp in seconds
@@ -1031,6 +1033,12 @@ func (r LogsAPISearchLogsRequest) MaxResults(maxResults int32) LogsAPISearchLogs
 // Telemetry cluster to target. Required when the organization has multiple clusters; omit only for single-cluster organizations.
 func (r LogsAPISearchLogsRequest) ClusterId(clusterId string) LogsAPISearchLogsRequest {
 	r.clusterId = &clusterId
+	return r
+}
+
+// Dot paths of the log fields to return, such as &#x60;message&#x60; or &#x60;context.service.name&#x60;. A path through an array applies to each element. &#x60;timestamp&#x60; and &#x60;level&#x60; are always returned. Set it on wide searches to keep responses small; omit it to return whole logs.
+func (r LogsAPISearchLogsRequest) Fields(fields []string) LogsAPISearchLogsRequest {
+	r.fields = &fields
 	return r
 }
 
@@ -1109,6 +1117,17 @@ func (a *LogsAPIService) SearchLogsExecute(r LogsAPISearchLogsRequest) (*SearchL
 	}
 	if r.clusterId != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "clusterId", r.clusterId, "form", "")
+	}
+	if r.fields != nil {
+		t := *r.fields
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "fields", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "fields", t, "form", "multi")
+		}
 	}
 	parameterAddToHeaderOrQuery(localVarQueryParams, "from", r.from, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "to", r.to, "form", "")

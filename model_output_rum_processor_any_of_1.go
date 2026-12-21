@@ -26,10 +26,10 @@ type OutputRumProcessorAnyOf1 struct {
 	// Key/value tags applied to the resource. Use them to organize resources and to satisfy tag policies.
 	Tags []Tag `json:"tags,omitempty"`
 	// Timestamp when Tsuga last updated the processor.
-	UpdatedAt *string                        `json:"updatedAt,omitempty"`
-	Params    OutputRumProcessorAnyOf1Params `json:"params"`
-	// Split processor. It sends each RUM event through the first matching conditional branch.
-	Type                 string `json:"type"`
+	UpdatedAt *string `json:"updatedAt,omitempty"`
+	// Create processor. It writes a new attribute from a format string, formula, or category rule.
+	Type                 string                         `json:"type"`
+	Params               OutputRumProcessorAnyOf1Params `json:"params"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -39,11 +39,11 @@ type _OutputRumProcessorAnyOf1 OutputRumProcessorAnyOf1
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOutputRumProcessorAnyOf1(id string, params OutputRumProcessorAnyOf1Params, type_ string) *OutputRumProcessorAnyOf1 {
+func NewOutputRumProcessorAnyOf1(id string, type_ string, params OutputRumProcessorAnyOf1Params) *OutputRumProcessorAnyOf1 {
 	this := OutputRumProcessorAnyOf1{}
 	this.Id = id
-	this.Params = params
 	this.Type = type_
+	this.Params = params
 	return &this
 }
 
@@ -175,30 +175,6 @@ func (o *OutputRumProcessorAnyOf1) SetUpdatedAt(v string) {
 	o.UpdatedAt = &v
 }
 
-// GetParams returns the Params field value
-func (o *OutputRumProcessorAnyOf1) GetParams() OutputRumProcessorAnyOf1Params {
-	if o == nil {
-		var ret OutputRumProcessorAnyOf1Params
-		return ret
-	}
-
-	return o.Params
-}
-
-// GetParamsOk returns a tuple with the Params field value
-// and a boolean to check if the value has been set.
-func (o *OutputRumProcessorAnyOf1) GetParamsOk() (*OutputRumProcessorAnyOf1Params, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Params, true
-}
-
-// SetParams sets field value
-func (o *OutputRumProcessorAnyOf1) SetParams(v OutputRumProcessorAnyOf1Params) {
-	o.Params = v
-}
-
 // GetType returns the Type field value
 func (o *OutputRumProcessorAnyOf1) GetType() string {
 	if o == nil {
@@ -223,6 +199,30 @@ func (o *OutputRumProcessorAnyOf1) SetType(v string) {
 	o.Type = v
 }
 
+// GetParams returns the Params field value
+func (o *OutputRumProcessorAnyOf1) GetParams() OutputRumProcessorAnyOf1Params {
+	if o == nil {
+		var ret OutputRumProcessorAnyOf1Params
+		return ret
+	}
+
+	return o.Params
+}
+
+// GetParamsOk returns a tuple with the Params field value
+// and a boolean to check if the value has been set.
+func (o *OutputRumProcessorAnyOf1) GetParamsOk() (*OutputRumProcessorAnyOf1Params, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Params, true
+}
+
+// SetParams sets field value
+func (o *OutputRumProcessorAnyOf1) SetParams(v OutputRumProcessorAnyOf1Params) {
+	o.Params = v
+}
+
 func (o OutputRumProcessorAnyOf1) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -243,8 +243,8 @@ func (o OutputRumProcessorAnyOf1) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.UpdatedAt) {
 		toSerialize["updatedAt"] = o.UpdatedAt
 	}
-	toSerialize["params"] = o.Params
 	toSerialize["type"] = o.Type
+	toSerialize["params"] = o.Params
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -259,8 +259,8 @@ func (o *OutputRumProcessorAnyOf1) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"id",
-		"params",
 		"type",
+		"params",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -294,8 +294,8 @@ func (o *OutputRumProcessorAnyOf1) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "tags")
 		delete(additionalProperties, "updatedAt")
-		delete(additionalProperties, "params")
 		delete(additionalProperties, "type")
+		delete(additionalProperties, "params")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -21,6 +21,7 @@ type UpdateExternalDatastoreConnectionRequestConnectionParams struct {
 	UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf  *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf
 	UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf1 *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf1
 	UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2 *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2
+	UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf3 *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf3
 }
 
 // CreateExternalDatastoreConnectionRequestConnectionParamsOneOfAsUpdateExternalDatastoreConnectionRequestConnectionParams is a convenience function that returns CreateExternalDatastoreConnectionRequestConnectionParamsOneOf wrapped in UpdateExternalDatastoreConnectionRequestConnectionParams
@@ -48,6 +49,13 @@ func UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf1AsUpdateExter
 func UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2AsUpdateExternalDatastoreConnectionRequestConnectionParams(v *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) UpdateExternalDatastoreConnectionRequestConnectionParams {
 	return UpdateExternalDatastoreConnectionRequestConnectionParams{
 		UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2: v,
+	}
+}
+
+// UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf3AsUpdateExternalDatastoreConnectionRequestConnectionParams is a convenience function that returns UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf3 wrapped in UpdateExternalDatastoreConnectionRequestConnectionParams
+func UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf3AsUpdateExternalDatastoreConnectionRequestConnectionParams(v *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf3) UpdateExternalDatastoreConnectionRequestConnectionParams {
+	return UpdateExternalDatastoreConnectionRequestConnectionParams{
+		UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf3: v,
 	}
 }
 
@@ -121,6 +129,21 @@ func (dst *UpdateExternalDatastoreConnectionRequestConnectionParams) UnmarshalJS
 		}
 	}
 
+	// check if the discriminator value is 'updateExternalDatastoreConnection_request_connectionParams_oneOf_3'
+	if jsonDict["type"] == "updateExternalDatastoreConnection_request_connectionParams_oneOf_3" {
+		// try to unmarshal JSON data into UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf3
+		err = json.Unmarshal(data, &dst.UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf3)
+		if err == nil {
+			err = validator.Validate(dst.UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf3)
+		}
+		if err == nil {
+			return nil // data stored in dst.UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf3, return on the first match
+		} else {
+			dst.UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf3 = nil
+			return fmt.Errorf("failed to unmarshal UpdateExternalDatastoreConnectionRequestConnectionParams as UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf3: %s", err.Error())
+		}
+	}
+
 	return nil
 }
 
@@ -140,6 +163,10 @@ func (src UpdateExternalDatastoreConnectionRequestConnectionParams) MarshalJSON(
 
 	if src.UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2 != nil {
 		return json.Marshal(&src.UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2)
+	}
+
+	if src.UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf3 != nil {
+		return json.Marshal(&src.UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf3)
 	}
 
 	return nil, nil // no data in oneOf schemas
@@ -166,6 +193,10 @@ func (obj *UpdateExternalDatastoreConnectionRequestConnectionParams) GetActualIn
 		return obj.UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2
 	}
 
+	if obj.UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf3 != nil {
+		return obj.UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf3
+	}
+
 	// all schemas are nil
 	return nil
 }
@@ -186,6 +217,10 @@ func (obj UpdateExternalDatastoreConnectionRequestConnectionParams) GetActualIns
 
 	if obj.UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2 != nil {
 		return *obj.UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2
+	}
+
+	if obj.UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf3 != nil {
+		return *obj.UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf3
 	}
 
 	// all schemas are nil

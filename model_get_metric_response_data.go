@@ -29,7 +29,7 @@ type GetMetricResponseData struct {
 	Unit *string `json:"unit,omitempty"`
 	// Metric temporality. `delta` reports changes per collection interval, `cumulative` reports running totals, and `none` means temporality is not applicable or unknown.
 	Temporality *string `json:"temporality,omitempty"`
-	// Aggregate function types (such as `max`, `min`, `sum`) supported when querying or graphing this metric. An empty or omitted array means all aggregate types are supported.
+	// Aggregation functions this metric supports, as engine names: `avg` is `average` in `aggregate.type` and `count` also covers `unique-count`. An empty or omitted array means all are supported.
 	Capabilities []string `json:"capabilities,omitempty"`
 	// Metric attribute names available as dimensions for filtering or grouping.
 	Attributes []string `json:"attributes,omitempty"`

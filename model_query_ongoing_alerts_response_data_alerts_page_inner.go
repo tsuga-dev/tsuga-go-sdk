@@ -17,8 +17,9 @@ import (
 
 // QueryOngoingAlertsResponseDataAlertsPageInner - Alert that is currently open, discriminated on `type` by the kind of asset that raised it.
 type QueryOngoingAlertsResponseDataAlertsPageInner struct {
-	OngoingMonitorAlert *OngoingMonitorAlert
-	OngoingSloAlert     *OngoingSloAlert
+	OngoingMonitorAlert       *OngoingMonitorAlert
+	OngoingSloAlert           *OngoingSloAlert
+	OngoingSyntheticTestAlert *OngoingSyntheticTestAlert
 }
 
 // OngoingMonitorAlertAsQueryOngoingAlertsResponseDataAlertsPageInner is a convenience function that returns OngoingMonitorAlert wrapped in QueryOngoingAlertsResponseDataAlertsPageInner
@@ -32,6 +33,13 @@ func OngoingMonitorAlertAsQueryOngoingAlertsResponseDataAlertsPageInner(v *Ongoi
 func OngoingSloAlertAsQueryOngoingAlertsResponseDataAlertsPageInner(v *OngoingSloAlert) QueryOngoingAlertsResponseDataAlertsPageInner {
 	return QueryOngoingAlertsResponseDataAlertsPageInner{
 		OngoingSloAlert: v,
+	}
+}
+
+// OngoingSyntheticTestAlertAsQueryOngoingAlertsResponseDataAlertsPageInner is a convenience function that returns OngoingSyntheticTestAlert wrapped in QueryOngoingAlertsResponseDataAlertsPageInner
+func OngoingSyntheticTestAlertAsQueryOngoingAlertsResponseDataAlertsPageInner(v *OngoingSyntheticTestAlert) QueryOngoingAlertsResponseDataAlertsPageInner {
+	return QueryOngoingAlertsResponseDataAlertsPageInner{
+		OngoingSyntheticTestAlert: v,
 	}
 }
 
@@ -75,6 +83,21 @@ func (dst *QueryOngoingAlertsResponseDataAlertsPageInner) UnmarshalJSON(data []b
 		}
 	}
 
+	// check if the discriminator value is 'synthetic-test'
+	if jsonDict["type"] == "synthetic-test" {
+		// try to unmarshal JSON data into OngoingSyntheticTestAlert
+		err = json.Unmarshal(data, &dst.OngoingSyntheticTestAlert)
+		if err == nil {
+			err = validator.Validate(dst.OngoingSyntheticTestAlert)
+		}
+		if err == nil {
+			return nil // data stored in dst.OngoingSyntheticTestAlert, return on the first match
+		} else {
+			dst.OngoingSyntheticTestAlert = nil
+			return fmt.Errorf("failed to unmarshal QueryOngoingAlertsResponseDataAlertsPageInner as OngoingSyntheticTestAlert: %s", err.Error())
+		}
+	}
+
 	return nil
 }
 
@@ -86,6 +109,10 @@ func (src QueryOngoingAlertsResponseDataAlertsPageInner) MarshalJSON() ([]byte, 
 
 	if src.OngoingSloAlert != nil {
 		return json.Marshal(&src.OngoingSloAlert)
+	}
+
+	if src.OngoingSyntheticTestAlert != nil {
+		return json.Marshal(&src.OngoingSyntheticTestAlert)
 	}
 
 	return nil, nil // no data in oneOf schemas
@@ -104,6 +131,10 @@ func (obj *QueryOngoingAlertsResponseDataAlertsPageInner) GetActualInstance() in
 		return obj.OngoingSloAlert
 	}
 
+	if obj.OngoingSyntheticTestAlert != nil {
+		return obj.OngoingSyntheticTestAlert
+	}
+
 	// all schemas are nil
 	return nil
 }
@@ -116,6 +147,10 @@ func (obj QueryOngoingAlertsResponseDataAlertsPageInner) GetActualInstanceValue(
 
 	if obj.OngoingSloAlert != nil {
 		return *obj.OngoingSloAlert
+	}
+
+	if obj.OngoingSyntheticTestAlert != nil {
+		return *obj.OngoingSyntheticTestAlert
 	}
 
 	// all schemas are nil

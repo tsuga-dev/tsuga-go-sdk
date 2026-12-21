@@ -9,13 +9,13 @@ Name | Type | Description | Notes
 **Tags** | Pointer to [**[]Tag**](Tag.md) | Key/value tags applied to the resource. Use them to organize resources and to satisfy tag policies. | [optional] 
 **UpdatedAt** | Pointer to **string** | Timestamp when Tsuga last updated the processor. | [optional] 
 **Type** | **string** | Map processor. It moves, copies, or normalizes existing event attributes. | 
-**Params** | [**OutputProcessorAnyOf3Params**](OutputProcessorAnyOf3Params.md) |  | 
+**Params** | [**OutputProcessorAnyOf1Params**](OutputProcessorAnyOf1Params.md) |  | 
 
 ## Methods
 
 ### NewOutputProcessor
 
-`func NewOutputProcessor(id string, type_ string, params OutputProcessorAnyOf3Params, ) *OutputProcessor`
+`func NewOutputProcessor(id string, type_ string, params OutputProcessorAnyOf1Params, ) *OutputProcessor`
 
 NewOutputProcessor instantiates a new OutputProcessor object
 This constructor will assign default values to properties that have it defined,
@@ -147,20 +147,20 @@ SetType sets Type field to given value.
 
 ### GetParams
 
-`func (o *OutputProcessor) GetParams() OutputProcessorAnyOf3Params`
+`func (o *OutputProcessor) GetParams() OutputProcessorAnyOf1Params`
 
 GetParams returns the Params field if non-nil, zero value otherwise.
 
 ### GetParamsOk
 
-`func (o *OutputProcessor) GetParamsOk() (*OutputProcessorAnyOf3Params, bool)`
+`func (o *OutputProcessor) GetParamsOk() (*OutputProcessorAnyOf1Params, bool)`
 
 GetParamsOk returns a tuple with the Params field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetParams
 
-`func (o *OutputProcessor) SetParams(v OutputProcessorAnyOf3Params)`
+`func (o *OutputProcessor) SetParams(v OutputProcessorAnyOf1Params)`
 
 SetParams sets Params field to given value.
 

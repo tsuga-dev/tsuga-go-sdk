@@ -1,67 +1,67 @@
-# InputRumProcessorAnyOfParamsItemsInner
+# OutputRumProcessorAnyOf2ParamsItemsInner
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Query** | **string** | Query that determines whether RUM events enter this branch | 
-**Processors** | [**[]InputRumProcessor**](InputRumProcessor.md) | Processors executed when the branch query matches | 
+**Processors** | [**[]OutputRumProcessor**](OutputRumProcessor.md) | Processors executed when the branch query matches | 
 
 ## Methods
 
-### NewInputRumProcessorAnyOfParamsItemsInner
+### NewOutputRumProcessorAnyOf2ParamsItemsInner
 
-`func NewInputRumProcessorAnyOfParamsItemsInner(query string, processors []InputRumProcessor, ) *InputRumProcessorAnyOfParamsItemsInner`
+`func NewOutputRumProcessorAnyOf2ParamsItemsInner(query string, processors []OutputRumProcessor, ) *OutputRumProcessorAnyOf2ParamsItemsInner`
 
-NewInputRumProcessorAnyOfParamsItemsInner instantiates a new InputRumProcessorAnyOfParamsItemsInner object
+NewOutputRumProcessorAnyOf2ParamsItemsInner instantiates a new OutputRumProcessorAnyOf2ParamsItemsInner object
 This constructor will assign default values to properties that have it defined,
 and makes sure properties required by API are set, but the set of arguments
 will change when the set of required properties is changed
 
-### NewInputRumProcessorAnyOfParamsItemsInnerWithDefaults
+### NewOutputRumProcessorAnyOf2ParamsItemsInnerWithDefaults
 
-`func NewInputRumProcessorAnyOfParamsItemsInnerWithDefaults() *InputRumProcessorAnyOfParamsItemsInner`
+`func NewOutputRumProcessorAnyOf2ParamsItemsInnerWithDefaults() *OutputRumProcessorAnyOf2ParamsItemsInner`
 
-NewInputRumProcessorAnyOfParamsItemsInnerWithDefaults instantiates a new InputRumProcessorAnyOfParamsItemsInner object
+NewOutputRumProcessorAnyOf2ParamsItemsInnerWithDefaults instantiates a new OutputRumProcessorAnyOf2ParamsItemsInner object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
 ### GetQuery
 
-`func (o *InputRumProcessorAnyOfParamsItemsInner) GetQuery() string`
+`func (o *OutputRumProcessorAnyOf2ParamsItemsInner) GetQuery() string`
 
 GetQuery returns the Query field if non-nil, zero value otherwise.
 
 ### GetQueryOk
 
-`func (o *InputRumProcessorAnyOfParamsItemsInner) GetQueryOk() (*string, bool)`
+`func (o *OutputRumProcessorAnyOf2ParamsItemsInner) GetQueryOk() (*string, bool)`
 
 GetQueryOk returns a tuple with the Query field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetQuery
 
-`func (o *InputRumProcessorAnyOfParamsItemsInner) SetQuery(v string)`
+`func (o *OutputRumProcessorAnyOf2ParamsItemsInner) SetQuery(v string)`
 
 SetQuery sets Query field to given value.
 
 
 ### GetProcessors
 
-`func (o *InputRumProcessorAnyOfParamsItemsInner) GetProcessors() []InputRumProcessor`
+`func (o *OutputRumProcessorAnyOf2ParamsItemsInner) GetProcessors() []OutputRumProcessor`
 
 GetProcessors returns the Processors field if non-nil, zero value otherwise.
 
 ### GetProcessorsOk
 
-`func (o *InputRumProcessorAnyOfParamsItemsInner) GetProcessorsOk() (*[]InputRumProcessor, bool)`
+`func (o *OutputRumProcessorAnyOf2ParamsItemsInner) GetProcessorsOk() (*[]OutputRumProcessor, bool)`
 
 GetProcessorsOk returns a tuple with the Processors field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProcessors
 
-`func (o *InputRumProcessorAnyOfParamsItemsInner) SetProcessors(v []InputRumProcessor)`
+`func (o *OutputRumProcessorAnyOf2ParamsItemsInner) SetProcessors(v []OutputRumProcessor)`
 
 SetProcessors sets Processors field to given value.
 

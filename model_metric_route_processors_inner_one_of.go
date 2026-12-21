@@ -12,13 +12,14 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 )
 
-// checks if the OutputProcessorAnyOf2 type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &OutputProcessorAnyOf2{}
+// checks if the MetricRouteProcessorsInnerOneOf type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &MetricRouteProcessorsInnerOneOf{}
 
-// OutputProcessorAnyOf2 struct for OutputProcessorAnyOf2
-type OutputProcessorAnyOf2 struct {
+// MetricRouteProcessorsInnerOneOf struct for MetricRouteProcessorsInnerOneOf
+type MetricRouteProcessorsInnerOneOf struct {
 	// Unique identifier of the processor within the route. Used to preserve processor identity during updates.
 	Id string `json:"id"`
 	// Optional user-provided processor note.
@@ -27,36 +28,58 @@ type OutputProcessorAnyOf2 struct {
 	Tags []Tag `json:"tags,omitempty"`
 	// Timestamp when Tsuga last updated the processor.
 	UpdatedAt *string `json:"updatedAt,omitempty"`
-	// Create processor. It writes a new attribute from a format string, formula, or category rule.
-	Type                 string                      `json:"type"`
-	Params               OutputProcessorAnyOf2Params `json:"params"`
+	// Map processor. It moves, copies, or normalizes existing event attributes.
+	Type                 string                                `json:"type"`
+	Params               MetricRouteProcessorsInnerOneOfParams `json:"params"`
 	AdditionalProperties map[string]interface{}
 }
 
-type _OutputProcessorAnyOf2 OutputProcessorAnyOf2
+type _MetricRouteProcessorsInnerOneOf MetricRouteProcessorsInnerOneOf
 
-// NewOutputProcessorAnyOf2 instantiates a new OutputProcessorAnyOf2 object
+func (o *MetricRouteProcessorsInnerOneOf) validateStringEnumValues(data []byte) error {
+	var fields struct {
+		Type json.RawMessage `json:"type"`
+	}
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if raw := fields.Type; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "type")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "mapper" {
+			return fmt.Errorf("invalid value %q for property %s", value, "type")
+		}
+	}
+	return nil
+}
+
+// NewMetricRouteProcessorsInnerOneOf instantiates a new MetricRouteProcessorsInnerOneOf object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOutputProcessorAnyOf2(id string, type_ string, params OutputProcessorAnyOf2Params) *OutputProcessorAnyOf2 {
-	this := OutputProcessorAnyOf2{}
+func NewMetricRouteProcessorsInnerOneOf(id string, type_ string, params MetricRouteProcessorsInnerOneOfParams) *MetricRouteProcessorsInnerOneOf {
+	this := MetricRouteProcessorsInnerOneOf{}
 	this.Id = id
 	this.Type = type_
 	this.Params = params
 	return &this
 }
 
-// NewOutputProcessorAnyOf2WithDefaults instantiates a new OutputProcessorAnyOf2 object
+// NewMetricRouteProcessorsInnerOneOfWithDefaults instantiates a new MetricRouteProcessorsInnerOneOf object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewOutputProcessorAnyOf2WithDefaults() *OutputProcessorAnyOf2 {
-	this := OutputProcessorAnyOf2{}
+func NewMetricRouteProcessorsInnerOneOfWithDefaults() *MetricRouteProcessorsInnerOneOf {
+	this := MetricRouteProcessorsInnerOneOf{}
 	return &this
 }
 
 // GetId returns the Id field value
-func (o *OutputProcessorAnyOf2) GetId() string {
+func (o *MetricRouteProcessorsInnerOneOf) GetId() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -67,7 +90,7 @@ func (o *OutputProcessorAnyOf2) GetId() string {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *OutputProcessorAnyOf2) GetIdOk() (*string, bool) {
+func (o *MetricRouteProcessorsInnerOneOf) GetIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -75,12 +98,12 @@ func (o *OutputProcessorAnyOf2) GetIdOk() (*string, bool) {
 }
 
 // SetId sets field value
-func (o *OutputProcessorAnyOf2) SetId(v string) {
+func (o *MetricRouteProcessorsInnerOneOf) SetId(v string) {
 	o.Id = v
 }
 
 // GetDescription returns the Description field value if set, zero value otherwise.
-func (o *OutputProcessorAnyOf2) GetDescription() string {
+func (o *MetricRouteProcessorsInnerOneOf) GetDescription() string {
 	if o == nil || IsNil(o.Description) {
 		var ret string
 		return ret
@@ -90,7 +113,7 @@ func (o *OutputProcessorAnyOf2) GetDescription() string {
 
 // GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OutputProcessorAnyOf2) GetDescriptionOk() (*string, bool) {
+func (o *MetricRouteProcessorsInnerOneOf) GetDescriptionOk() (*string, bool) {
 	if o == nil || IsNil(o.Description) {
 		return nil, false
 	}
@@ -98,7 +121,7 @@ func (o *OutputProcessorAnyOf2) GetDescriptionOk() (*string, bool) {
 }
 
 // HasDescription returns a boolean if a field has been set.
-func (o *OutputProcessorAnyOf2) HasDescription() bool {
+func (o *MetricRouteProcessorsInnerOneOf) HasDescription() bool {
 	if o != nil && !IsNil(o.Description) {
 		return true
 	}
@@ -107,12 +130,12 @@ func (o *OutputProcessorAnyOf2) HasDescription() bool {
 }
 
 // SetDescription gets a reference to the given string and assigns it to the Description field.
-func (o *OutputProcessorAnyOf2) SetDescription(v string) {
+func (o *MetricRouteProcessorsInnerOneOf) SetDescription(v string) {
 	o.Description = &v
 }
 
 // GetTags returns the Tags field value if set, zero value otherwise.
-func (o *OutputProcessorAnyOf2) GetTags() []Tag {
+func (o *MetricRouteProcessorsInnerOneOf) GetTags() []Tag {
 	if o == nil || IsNil(o.Tags) {
 		var ret []Tag
 		return ret
@@ -122,7 +145,7 @@ func (o *OutputProcessorAnyOf2) GetTags() []Tag {
 
 // GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OutputProcessorAnyOf2) GetTagsOk() ([]Tag, bool) {
+func (o *MetricRouteProcessorsInnerOneOf) GetTagsOk() ([]Tag, bool) {
 	if o == nil || IsNil(o.Tags) {
 		return nil, false
 	}
@@ -130,7 +153,7 @@ func (o *OutputProcessorAnyOf2) GetTagsOk() ([]Tag, bool) {
 }
 
 // HasTags returns a boolean if a field has been set.
-func (o *OutputProcessorAnyOf2) HasTags() bool {
+func (o *MetricRouteProcessorsInnerOneOf) HasTags() bool {
 	if o != nil && !IsNil(o.Tags) {
 		return true
 	}
@@ -139,12 +162,12 @@ func (o *OutputProcessorAnyOf2) HasTags() bool {
 }
 
 // SetTags gets a reference to the given []Tag and assigns it to the Tags field.
-func (o *OutputProcessorAnyOf2) SetTags(v []Tag) {
+func (o *MetricRouteProcessorsInnerOneOf) SetTags(v []Tag) {
 	o.Tags = v
 }
 
 // GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise.
-func (o *OutputProcessorAnyOf2) GetUpdatedAt() string {
+func (o *MetricRouteProcessorsInnerOneOf) GetUpdatedAt() string {
 	if o == nil || IsNil(o.UpdatedAt) {
 		var ret string
 		return ret
@@ -154,7 +177,7 @@ func (o *OutputProcessorAnyOf2) GetUpdatedAt() string {
 
 // GetUpdatedAtOk returns a tuple with the UpdatedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OutputProcessorAnyOf2) GetUpdatedAtOk() (*string, bool) {
+func (o *MetricRouteProcessorsInnerOneOf) GetUpdatedAtOk() (*string, bool) {
 	if o == nil || IsNil(o.UpdatedAt) {
 		return nil, false
 	}
@@ -162,7 +185,7 @@ func (o *OutputProcessorAnyOf2) GetUpdatedAtOk() (*string, bool) {
 }
 
 // HasUpdatedAt returns a boolean if a field has been set.
-func (o *OutputProcessorAnyOf2) HasUpdatedAt() bool {
+func (o *MetricRouteProcessorsInnerOneOf) HasUpdatedAt() bool {
 	if o != nil && !IsNil(o.UpdatedAt) {
 		return true
 	}
@@ -171,12 +194,12 @@ func (o *OutputProcessorAnyOf2) HasUpdatedAt() bool {
 }
 
 // SetUpdatedAt gets a reference to the given string and assigns it to the UpdatedAt field.
-func (o *OutputProcessorAnyOf2) SetUpdatedAt(v string) {
+func (o *MetricRouteProcessorsInnerOneOf) SetUpdatedAt(v string) {
 	o.UpdatedAt = &v
 }
 
 // GetType returns the Type field value
-func (o *OutputProcessorAnyOf2) GetType() string {
+func (o *MetricRouteProcessorsInnerOneOf) GetType() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -187,7 +210,7 @@ func (o *OutputProcessorAnyOf2) GetType() string {
 
 // GetTypeOk returns a tuple with the Type field value
 // and a boolean to check if the value has been set.
-func (o *OutputProcessorAnyOf2) GetTypeOk() (*string, bool) {
+func (o *MetricRouteProcessorsInnerOneOf) GetTypeOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -195,14 +218,14 @@ func (o *OutputProcessorAnyOf2) GetTypeOk() (*string, bool) {
 }
 
 // SetType sets field value
-func (o *OutputProcessorAnyOf2) SetType(v string) {
+func (o *MetricRouteProcessorsInnerOneOf) SetType(v string) {
 	o.Type = v
 }
 
 // GetParams returns the Params field value
-func (o *OutputProcessorAnyOf2) GetParams() OutputProcessorAnyOf2Params {
+func (o *MetricRouteProcessorsInnerOneOf) GetParams() MetricRouteProcessorsInnerOneOfParams {
 	if o == nil {
-		var ret OutputProcessorAnyOf2Params
+		var ret MetricRouteProcessorsInnerOneOfParams
 		return ret
 	}
 
@@ -211,7 +234,7 @@ func (o *OutputProcessorAnyOf2) GetParams() OutputProcessorAnyOf2Params {
 
 // GetParamsOk returns a tuple with the Params field value
 // and a boolean to check if the value has been set.
-func (o *OutputProcessorAnyOf2) GetParamsOk() (*OutputProcessorAnyOf2Params, bool) {
+func (o *MetricRouteProcessorsInnerOneOf) GetParamsOk() (*MetricRouteProcessorsInnerOneOfParams, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -219,11 +242,11 @@ func (o *OutputProcessorAnyOf2) GetParamsOk() (*OutputProcessorAnyOf2Params, boo
 }
 
 // SetParams sets field value
-func (o *OutputProcessorAnyOf2) SetParams(v OutputProcessorAnyOf2Params) {
+func (o *MetricRouteProcessorsInnerOneOf) SetParams(v MetricRouteProcessorsInnerOneOfParams) {
 	o.Params = v
 }
 
-func (o OutputProcessorAnyOf2) MarshalJSON() ([]byte, error) {
+func (o MetricRouteProcessorsInnerOneOf) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -231,7 +254,7 @@ func (o OutputProcessorAnyOf2) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o OutputProcessorAnyOf2) ToMap() (map[string]interface{}, error) {
+func (o MetricRouteProcessorsInnerOneOf) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	if !IsNil(o.Description) {
@@ -253,7 +276,10 @@ func (o OutputProcessorAnyOf2) ToMap() (map[string]interface{}, error) {
 	return toSerialize, nil
 }
 
-func (o *OutputProcessorAnyOf2) UnmarshalJSON(data []byte) (err error) {
+func (o *MetricRouteProcessorsInnerOneOf) UnmarshalJSON(data []byte) (err error) {
+	if err := o.validateStringEnumValues(data); err != nil {
+		return err
+	}
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -271,21 +297,32 @@ func (o *OutputProcessorAnyOf2) UnmarshalJSON(data []byte) (err error) {
 		return err
 	}
 
+	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
+		if value, exists := allProperties[requiredProperty]; exists {
+			return value, requiredProperty, true
+		}
+		for name, value := range allProperties {
+			if strings.EqualFold(name, requiredProperty) {
+				return value, name, true
+			}
+		}
+		return nil, "", false
+	}
 	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
+		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
 	}
 
-	varOutputProcessorAnyOf2 := _OutputProcessorAnyOf2{}
+	varMetricRouteProcessorsInnerOneOf := _MetricRouteProcessorsInnerOneOf{}
 
-	err = json.Unmarshal(data, &varOutputProcessorAnyOf2)
+	err = json.Unmarshal(data, &varMetricRouteProcessorsInnerOneOf)
 
 	if err != nil {
 		return err
 	}
 
-	*o = OutputProcessorAnyOf2(varOutputProcessorAnyOf2)
+	*o = MetricRouteProcessorsInnerOneOf(varMetricRouteProcessorsInnerOneOf)
 
 	additionalProperties := make(map[string]interface{})
 
@@ -302,38 +339,38 @@ func (o *OutputProcessorAnyOf2) UnmarshalJSON(data []byte) (err error) {
 	return err
 }
 
-type NullableOutputProcessorAnyOf2 struct {
-	value *OutputProcessorAnyOf2
+type NullableMetricRouteProcessorsInnerOneOf struct {
+	value *MetricRouteProcessorsInnerOneOf
 	isSet bool
 }
 
-func (v NullableOutputProcessorAnyOf2) Get() *OutputProcessorAnyOf2 {
+func (v NullableMetricRouteProcessorsInnerOneOf) Get() *MetricRouteProcessorsInnerOneOf {
 	return v.value
 }
 
-func (v *NullableOutputProcessorAnyOf2) Set(val *OutputProcessorAnyOf2) {
+func (v *NullableMetricRouteProcessorsInnerOneOf) Set(val *MetricRouteProcessorsInnerOneOf) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableOutputProcessorAnyOf2) IsSet() bool {
+func (v NullableMetricRouteProcessorsInnerOneOf) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableOutputProcessorAnyOf2) Unset() {
+func (v *NullableMetricRouteProcessorsInnerOneOf) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableOutputProcessorAnyOf2(val *OutputProcessorAnyOf2) *NullableOutputProcessorAnyOf2 {
-	return &NullableOutputProcessorAnyOf2{value: val, isSet: true}
+func NewNullableMetricRouteProcessorsInnerOneOf(val *MetricRouteProcessorsInnerOneOf) *NullableMetricRouteProcessorsInnerOneOf {
+	return &NullableMetricRouteProcessorsInnerOneOf{value: val, isSet: true}
 }
 
-func (v NullableOutputProcessorAnyOf2) MarshalJSON() ([]byte, error) {
+func (v NullableMetricRouteProcessorsInnerOneOf) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableOutputProcessorAnyOf2) UnmarshalJSON(src []byte) error {
+func (v *NullableMetricRouteProcessorsInnerOneOf) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

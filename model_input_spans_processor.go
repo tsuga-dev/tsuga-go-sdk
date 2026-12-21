@@ -17,8 +17,8 @@ import (
 // InputSpansProcessor struct for InputSpansProcessor
 type InputSpansProcessor struct {
 	CreateMetricRouteRequestProcessorsInnerOneOf *CreateMetricRouteRequestProcessorsInnerOneOf
-	InputProcessorAnyOf1                         *InputProcessorAnyOf1
-	InputProcessorAnyOf2                         *InputProcessorAnyOf2
+	InputRumProcessorAnyOf                       *InputRumProcessorAnyOf
+	InputRumProcessorAnyOf1                      *InputRumProcessorAnyOf1
 	InputSpansProcessorAnyOf                     *InputSpansProcessorAnyOf
 }
 
@@ -38,30 +38,30 @@ func (dst *InputSpansProcessor) UnmarshalJSON(data []byte) error {
 		dst.CreateMetricRouteRequestProcessorsInnerOneOf = nil
 	}
 
-	// try to unmarshal JSON data into InputProcessorAnyOf1
-	err = json.Unmarshal(data, &dst.InputProcessorAnyOf1)
+	// try to unmarshal JSON data into InputRumProcessorAnyOf
+	err = json.Unmarshal(data, &dst.InputRumProcessorAnyOf)
 	if err == nil {
-		jsonInputProcessorAnyOf1, _ := json.Marshal(dst.InputProcessorAnyOf1)
-		if string(jsonInputProcessorAnyOf1) == "{}" { // empty struct
-			dst.InputProcessorAnyOf1 = nil
+		jsonInputRumProcessorAnyOf, _ := json.Marshal(dst.InputRumProcessorAnyOf)
+		if string(jsonInputRumProcessorAnyOf) == "{}" { // empty struct
+			dst.InputRumProcessorAnyOf = nil
 		} else {
-			return nil // data stored in dst.InputProcessorAnyOf1, return on the first match
+			return nil // data stored in dst.InputRumProcessorAnyOf, return on the first match
 		}
 	} else {
-		dst.InputProcessorAnyOf1 = nil
+		dst.InputRumProcessorAnyOf = nil
 	}
 
-	// try to unmarshal JSON data into InputProcessorAnyOf2
-	err = json.Unmarshal(data, &dst.InputProcessorAnyOf2)
+	// try to unmarshal JSON data into InputRumProcessorAnyOf1
+	err = json.Unmarshal(data, &dst.InputRumProcessorAnyOf1)
 	if err == nil {
-		jsonInputProcessorAnyOf2, _ := json.Marshal(dst.InputProcessorAnyOf2)
-		if string(jsonInputProcessorAnyOf2) == "{}" { // empty struct
-			dst.InputProcessorAnyOf2 = nil
+		jsonInputRumProcessorAnyOf1, _ := json.Marshal(dst.InputRumProcessorAnyOf1)
+		if string(jsonInputRumProcessorAnyOf1) == "{}" { // empty struct
+			dst.InputRumProcessorAnyOf1 = nil
 		} else {
-			return nil // data stored in dst.InputProcessorAnyOf2, return on the first match
+			return nil // data stored in dst.InputRumProcessorAnyOf1, return on the first match
 		}
 	} else {
-		dst.InputProcessorAnyOf2 = nil
+		dst.InputRumProcessorAnyOf1 = nil
 	}
 
 	// try to unmarshal JSON data into InputSpansProcessorAnyOf
@@ -86,12 +86,12 @@ func (src InputSpansProcessor) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.CreateMetricRouteRequestProcessorsInnerOneOf)
 	}
 
-	if src.InputProcessorAnyOf1 != nil {
-		return json.Marshal(&src.InputProcessorAnyOf1)
+	if src.InputRumProcessorAnyOf != nil {
+		return json.Marshal(&src.InputRumProcessorAnyOf)
 	}
 
-	if src.InputProcessorAnyOf2 != nil {
-		return json.Marshal(&src.InputProcessorAnyOf2)
+	if src.InputRumProcessorAnyOf1 != nil {
+		return json.Marshal(&src.InputRumProcessorAnyOf1)
 	}
 
 	if src.InputSpansProcessorAnyOf != nil {

@@ -16,10 +16,10 @@ import (
 
 // InputProcessor struct for InputProcessor
 type InputProcessor struct {
-	InputProcessorAnyOf  *InputProcessorAnyOf
-	InputProcessorAnyOf1 *InputProcessorAnyOf1
-	InputProcessorAnyOf2 *InputProcessorAnyOf2
-	InputProcessorAnyOf3 *InputProcessorAnyOf3
+	InputProcessorAnyOf     *InputProcessorAnyOf
+	InputProcessorAnyOf1    *InputProcessorAnyOf1
+	InputRumProcessorAnyOf  *InputRumProcessorAnyOf
+	InputRumProcessorAnyOf1 *InputRumProcessorAnyOf1
 }
 
 // Unmarshal JSON data into any of the pointers in the struct
@@ -51,30 +51,30 @@ func (dst *InputProcessor) UnmarshalJSON(data []byte) error {
 		dst.InputProcessorAnyOf1 = nil
 	}
 
-	// try to unmarshal JSON data into InputProcessorAnyOf2
-	err = json.Unmarshal(data, &dst.InputProcessorAnyOf2)
+	// try to unmarshal JSON data into InputRumProcessorAnyOf
+	err = json.Unmarshal(data, &dst.InputRumProcessorAnyOf)
 	if err == nil {
-		jsonInputProcessorAnyOf2, _ := json.Marshal(dst.InputProcessorAnyOf2)
-		if string(jsonInputProcessorAnyOf2) == "{}" { // empty struct
-			dst.InputProcessorAnyOf2 = nil
+		jsonInputRumProcessorAnyOf, _ := json.Marshal(dst.InputRumProcessorAnyOf)
+		if string(jsonInputRumProcessorAnyOf) == "{}" { // empty struct
+			dst.InputRumProcessorAnyOf = nil
 		} else {
-			return nil // data stored in dst.InputProcessorAnyOf2, return on the first match
+			return nil // data stored in dst.InputRumProcessorAnyOf, return on the first match
 		}
 	} else {
-		dst.InputProcessorAnyOf2 = nil
+		dst.InputRumProcessorAnyOf = nil
 	}
 
-	// try to unmarshal JSON data into InputProcessorAnyOf3
-	err = json.Unmarshal(data, &dst.InputProcessorAnyOf3)
+	// try to unmarshal JSON data into InputRumProcessorAnyOf1
+	err = json.Unmarshal(data, &dst.InputRumProcessorAnyOf1)
 	if err == nil {
-		jsonInputProcessorAnyOf3, _ := json.Marshal(dst.InputProcessorAnyOf3)
-		if string(jsonInputProcessorAnyOf3) == "{}" { // empty struct
-			dst.InputProcessorAnyOf3 = nil
+		jsonInputRumProcessorAnyOf1, _ := json.Marshal(dst.InputRumProcessorAnyOf1)
+		if string(jsonInputRumProcessorAnyOf1) == "{}" { // empty struct
+			dst.InputRumProcessorAnyOf1 = nil
 		} else {
-			return nil // data stored in dst.InputProcessorAnyOf3, return on the first match
+			return nil // data stored in dst.InputRumProcessorAnyOf1, return on the first match
 		}
 	} else {
-		dst.InputProcessorAnyOf3 = nil
+		dst.InputRumProcessorAnyOf1 = nil
 	}
 
 	return fmt.Errorf("data failed to match schemas in anyOf(InputProcessor)")
@@ -90,12 +90,12 @@ func (src InputProcessor) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.InputProcessorAnyOf1)
 	}
 
-	if src.InputProcessorAnyOf2 != nil {
-		return json.Marshal(&src.InputProcessorAnyOf2)
+	if src.InputRumProcessorAnyOf != nil {
+		return json.Marshal(&src.InputRumProcessorAnyOf)
 	}
 
-	if src.InputProcessorAnyOf3 != nil {
-		return json.Marshal(&src.InputProcessorAnyOf3)
+	if src.InputRumProcessorAnyOf1 != nil {
+		return json.Marshal(&src.InputRumProcessorAnyOf1)
 	}
 
 	return nil, nil // no data in anyOf schemas

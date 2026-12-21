@@ -14,11 +14,11 @@ import (
 	"fmt"
 )
 
-// checks if the OutputRumProcessorAnyOfParamsAttributesInner type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &OutputRumProcessorAnyOfParamsAttributesInner{}
+// checks if the MetricRouteProcessorsInnerOneOfParamsAttributesInner type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &MetricRouteProcessorsInnerOneOfParamsAttributesInner{}
 
-// OutputRumProcessorAnyOfParamsAttributesInner struct for OutputRumProcessorAnyOfParamsAttributesInner
-type OutputRumProcessorAnyOfParamsAttributesInner struct {
+// MetricRouteProcessorsInnerOneOfParamsAttributesInner struct for MetricRouteProcessorsInnerOneOfParamsAttributesInner
+type MetricRouteProcessorsInnerOneOfParamsAttributesInner struct {
 	// Attribute name to map to the target attribute
 	OriginAttribute string `json:"originAttribute"`
 	// Whether the source attribute is preserved after mapping.
@@ -30,29 +30,29 @@ type OutputRumProcessorAnyOfParamsAttributesInner struct {
 	AdditionalProperties map[string]interface{}
 }
 
-type _OutputRumProcessorAnyOfParamsAttributesInner OutputRumProcessorAnyOfParamsAttributesInner
+type _MetricRouteProcessorsInnerOneOfParamsAttributesInner MetricRouteProcessorsInnerOneOfParamsAttributesInner
 
-// NewOutputRumProcessorAnyOfParamsAttributesInner instantiates a new OutputRumProcessorAnyOfParamsAttributesInner object
+// NewMetricRouteProcessorsInnerOneOfParamsAttributesInner instantiates a new MetricRouteProcessorsInnerOneOfParamsAttributesInner object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOutputRumProcessorAnyOfParamsAttributesInner(originAttribute string, targetAttribute string) *OutputRumProcessorAnyOfParamsAttributesInner {
-	this := OutputRumProcessorAnyOfParamsAttributesInner{}
+func NewMetricRouteProcessorsInnerOneOfParamsAttributesInner(originAttribute string, targetAttribute string) *MetricRouteProcessorsInnerOneOfParamsAttributesInner {
+	this := MetricRouteProcessorsInnerOneOfParamsAttributesInner{}
 	this.OriginAttribute = originAttribute
 	this.TargetAttribute = targetAttribute
 	return &this
 }
 
-// NewOutputRumProcessorAnyOfParamsAttributesInnerWithDefaults instantiates a new OutputRumProcessorAnyOfParamsAttributesInner object
+// NewMetricRouteProcessorsInnerOneOfParamsAttributesInnerWithDefaults instantiates a new MetricRouteProcessorsInnerOneOfParamsAttributesInner object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewOutputRumProcessorAnyOfParamsAttributesInnerWithDefaults() *OutputRumProcessorAnyOfParamsAttributesInner {
-	this := OutputRumProcessorAnyOfParamsAttributesInner{}
+func NewMetricRouteProcessorsInnerOneOfParamsAttributesInnerWithDefaults() *MetricRouteProcessorsInnerOneOfParamsAttributesInner {
+	this := MetricRouteProcessorsInnerOneOfParamsAttributesInner{}
 	return &this
 }
 
 // GetOriginAttribute returns the OriginAttribute field value
-func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetOriginAttribute() string {
+func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) GetOriginAttribute() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -63,7 +63,7 @@ func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetOriginAttribute() stri
 
 // GetOriginAttributeOk returns a tuple with the OriginAttribute field value
 // and a boolean to check if the value has been set.
-func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetOriginAttributeOk() (*string, bool) {
+func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) GetOriginAttributeOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -71,12 +71,12 @@ func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetOriginAttributeOk() (*
 }
 
 // SetOriginAttribute sets field value
-func (o *OutputRumProcessorAnyOfParamsAttributesInner) SetOriginAttribute(v string) {
+func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) SetOriginAttribute(v string) {
 	o.OriginAttribute = v
 }
 
 // GetKeepOrigin returns the KeepOrigin field value if set, zero value otherwise.
-func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetKeepOrigin() bool {
+func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) GetKeepOrigin() bool {
 	if o == nil || IsNil(o.KeepOrigin) {
 		var ret bool
 		return ret
@@ -86,7 +86,7 @@ func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetKeepOrigin() bool {
 
 // GetKeepOriginOk returns a tuple with the KeepOrigin field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetKeepOriginOk() (*bool, bool) {
+func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) GetKeepOriginOk() (*bool, bool) {
 	if o == nil || IsNil(o.KeepOrigin) {
 		return nil, false
 	}
@@ -94,7 +94,7 @@ func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetKeepOriginOk() (*bool,
 }
 
 // HasKeepOrigin returns a boolean if a field has been set.
-func (o *OutputRumProcessorAnyOfParamsAttributesInner) HasKeepOrigin() bool {
+func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) HasKeepOrigin() bool {
 	if o != nil && !IsNil(o.KeepOrigin) {
 		return true
 	}
@@ -103,12 +103,12 @@ func (o *OutputRumProcessorAnyOfParamsAttributesInner) HasKeepOrigin() bool {
 }
 
 // SetKeepOrigin gets a reference to the given bool and assigns it to the KeepOrigin field.
-func (o *OutputRumProcessorAnyOfParamsAttributesInner) SetKeepOrigin(v bool) {
+func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) SetKeepOrigin(v bool) {
 	o.KeepOrigin = &v
 }
 
 // GetOverrideTarget returns the OverrideTarget field value if set, zero value otherwise.
-func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetOverrideTarget() bool {
+func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) GetOverrideTarget() bool {
 	if o == nil || IsNil(o.OverrideTarget) {
 		var ret bool
 		return ret
@@ -118,7 +118,7 @@ func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetOverrideTarget() bool 
 
 // GetOverrideTargetOk returns a tuple with the OverrideTarget field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetOverrideTargetOk() (*bool, bool) {
+func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) GetOverrideTargetOk() (*bool, bool) {
 	if o == nil || IsNil(o.OverrideTarget) {
 		return nil, false
 	}
@@ -126,7 +126,7 @@ func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetOverrideTargetOk() (*b
 }
 
 // HasOverrideTarget returns a boolean if a field has been set.
-func (o *OutputRumProcessorAnyOfParamsAttributesInner) HasOverrideTarget() bool {
+func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) HasOverrideTarget() bool {
 	if o != nil && !IsNil(o.OverrideTarget) {
 		return true
 	}
@@ -135,12 +135,12 @@ func (o *OutputRumProcessorAnyOfParamsAttributesInner) HasOverrideTarget() bool 
 }
 
 // SetOverrideTarget gets a reference to the given bool and assigns it to the OverrideTarget field.
-func (o *OutputRumProcessorAnyOfParamsAttributesInner) SetOverrideTarget(v bool) {
+func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) SetOverrideTarget(v bool) {
 	o.OverrideTarget = &v
 }
 
 // GetTargetAttribute returns the TargetAttribute field value
-func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetTargetAttribute() string {
+func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) GetTargetAttribute() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -151,7 +151,7 @@ func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetTargetAttribute() stri
 
 // GetTargetAttributeOk returns a tuple with the TargetAttribute field value
 // and a boolean to check if the value has been set.
-func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetTargetAttributeOk() (*string, bool) {
+func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) GetTargetAttributeOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -159,11 +159,11 @@ func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetTargetAttributeOk() (*
 }
 
 // SetTargetAttribute sets field value
-func (o *OutputRumProcessorAnyOfParamsAttributesInner) SetTargetAttribute(v string) {
+func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) SetTargetAttribute(v string) {
 	o.TargetAttribute = v
 }
 
-func (o OutputRumProcessorAnyOfParamsAttributesInner) MarshalJSON() ([]byte, error) {
+func (o MetricRouteProcessorsInnerOneOfParamsAttributesInner) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -171,7 +171,7 @@ func (o OutputRumProcessorAnyOfParamsAttributesInner) MarshalJSON() ([]byte, err
 	return json.Marshal(toSerialize)
 }
 
-func (o OutputRumProcessorAnyOfParamsAttributesInner) ToMap() (map[string]interface{}, error) {
+func (o MetricRouteProcessorsInnerOneOfParamsAttributesInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["originAttribute"] = o.OriginAttribute
 	if !IsNil(o.KeepOrigin) {
@@ -189,7 +189,7 @@ func (o OutputRumProcessorAnyOfParamsAttributesInner) ToMap() (map[string]interf
 	return toSerialize, nil
 }
 
-func (o *OutputRumProcessorAnyOfParamsAttributesInner) UnmarshalJSON(data []byte) (err error) {
+func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -212,15 +212,15 @@ func (o *OutputRumProcessorAnyOfParamsAttributesInner) UnmarshalJSON(data []byte
 		}
 	}
 
-	varOutputRumProcessorAnyOfParamsAttributesInner := _OutputRumProcessorAnyOfParamsAttributesInner{}
+	varMetricRouteProcessorsInnerOneOfParamsAttributesInner := _MetricRouteProcessorsInnerOneOfParamsAttributesInner{}
 
-	err = json.Unmarshal(data, &varOutputRumProcessorAnyOfParamsAttributesInner)
+	err = json.Unmarshal(data, &varMetricRouteProcessorsInnerOneOfParamsAttributesInner)
 
 	if err != nil {
 		return err
 	}
 
-	*o = OutputRumProcessorAnyOfParamsAttributesInner(varOutputRumProcessorAnyOfParamsAttributesInner)
+	*o = MetricRouteProcessorsInnerOneOfParamsAttributesInner(varMetricRouteProcessorsInnerOneOfParamsAttributesInner)
 
 	additionalProperties := make(map[string]interface{})
 
@@ -235,38 +235,38 @@ func (o *OutputRumProcessorAnyOfParamsAttributesInner) UnmarshalJSON(data []byte
 	return err
 }
 
-type NullableOutputRumProcessorAnyOfParamsAttributesInner struct {
-	value *OutputRumProcessorAnyOfParamsAttributesInner
+type NullableMetricRouteProcessorsInnerOneOfParamsAttributesInner struct {
+	value *MetricRouteProcessorsInnerOneOfParamsAttributesInner
 	isSet bool
 }
 
-func (v NullableOutputRumProcessorAnyOfParamsAttributesInner) Get() *OutputRumProcessorAnyOfParamsAttributesInner {
+func (v NullableMetricRouteProcessorsInnerOneOfParamsAttributesInner) Get() *MetricRouteProcessorsInnerOneOfParamsAttributesInner {
 	return v.value
 }
 
-func (v *NullableOutputRumProcessorAnyOfParamsAttributesInner) Set(val *OutputRumProcessorAnyOfParamsAttributesInner) {
+func (v *NullableMetricRouteProcessorsInnerOneOfParamsAttributesInner) Set(val *MetricRouteProcessorsInnerOneOfParamsAttributesInner) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableOutputRumProcessorAnyOfParamsAttributesInner) IsSet() bool {
+func (v NullableMetricRouteProcessorsInnerOneOfParamsAttributesInner) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableOutputRumProcessorAnyOfParamsAttributesInner) Unset() {
+func (v *NullableMetricRouteProcessorsInnerOneOfParamsAttributesInner) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableOutputRumProcessorAnyOfParamsAttributesInner(val *OutputRumProcessorAnyOfParamsAttributesInner) *NullableOutputRumProcessorAnyOfParamsAttributesInner {
-	return &NullableOutputRumProcessorAnyOfParamsAttributesInner{value: val, isSet: true}
+func NewNullableMetricRouteProcessorsInnerOneOfParamsAttributesInner(val *MetricRouteProcessorsInnerOneOfParamsAttributesInner) *NullableMetricRouteProcessorsInnerOneOfParamsAttributesInner {
+	return &NullableMetricRouteProcessorsInnerOneOfParamsAttributesInner{value: val, isSet: true}
 }
 
-func (v NullableOutputRumProcessorAnyOfParamsAttributesInner) MarshalJSON() ([]byte, error) {
+func (v NullableMetricRouteProcessorsInnerOneOfParamsAttributesInner) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableOutputRumProcessorAnyOfParamsAttributesInner) UnmarshalJSON(src []byte) error {
+func (v *NullableMetricRouteProcessorsInnerOneOfParamsAttributesInner) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

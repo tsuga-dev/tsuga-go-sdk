@@ -5,18 +5,17 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
-**Host** | **string** | Host name of the Databricks workspace, such as &#x60;dbc-1234abcd-5678.cloud.databricks.com&#x60;, without scheme. | 
-**WarehouseId** | **string** | ID of the Databricks SQL warehouse that runs the queries. | 
-**ClientId** | **string** | OAuth client ID of the Databricks service principal. | 
-**ClientSecret** | **string** | OAuth secret of the Databricks service principal. Write-only: Tsuga stores it encrypted and never returns it. | 
-**Catalog** | Pointer to **string** | Default Unity Catalog catalog of the queries. | [optional] 
-**Schema** | Pointer to **string** | Default schema of the queries. | [optional] 
+**User** | **string** | Database user that Tsuga connects as. Grant it read-only access. | 
+**Password** | **string** | Password of the database user. Write-only: Tsuga stores it encrypted and never returns it. | 
+**Host** | **string** | Host name or IP address of the database server, reachable from the cluster. | 
+**Port** | **int32** | TCP port of the database server. | 
+**DbName** | **string** | Name of the database to query. | 
 
 ## Methods
 
 ### NewCreateExternalDatastoreConnectionRequestConnectionParamsOneOf3
 
-`func NewCreateExternalDatastoreConnectionRequestConnectionParamsOneOf3(type_ string, host string, warehouseId string, clientId string, clientSecret string, ) *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3`
+`func NewCreateExternalDatastoreConnectionRequestConnectionParamsOneOf3(type_ string, user string, password string, host string, port int32, dbName string, ) *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3`
 
 NewCreateExternalDatastoreConnectionRequestConnectionParamsOneOf3 instantiates a new CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3 object
 This constructor will assign default values to properties that have it defined,
@@ -51,6 +50,46 @@ and a boolean to check if the value has been set.
 SetType sets Type field to given value.
 
 
+### GetUser
+
+`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) GetUser() string`
+
+GetUser returns the User field if non-nil, zero value otherwise.
+
+### GetUserOk
+
+`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) GetUserOk() (*string, bool)`
+
+GetUserOk returns a tuple with the User field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUser
+
+`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) SetUser(v string)`
+
+SetUser sets User field to given value.
+
+
+### GetPassword
+
+`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) GetPassword() string`
+
+GetPassword returns the Password field if non-nil, zero value otherwise.
+
+### GetPasswordOk
+
+`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) GetPasswordOk() (*string, bool)`
+
+GetPasswordOk returns a tuple with the Password field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPassword
+
+`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) SetPassword(v string)`
+
+SetPassword sets Password field to given value.
+
+
 ### GetHost
 
 `func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) GetHost() string`
@@ -71,115 +110,45 @@ and a boolean to check if the value has been set.
 SetHost sets Host field to given value.
 
 
-### GetWarehouseId
+### GetPort
 
-`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) GetWarehouseId() string`
+`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) GetPort() int32`
 
-GetWarehouseId returns the WarehouseId field if non-nil, zero value otherwise.
+GetPort returns the Port field if non-nil, zero value otherwise.
 
-### GetWarehouseIdOk
+### GetPortOk
 
-`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) GetWarehouseIdOk() (*string, bool)`
+`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) GetPortOk() (*int32, bool)`
 
-GetWarehouseIdOk returns a tuple with the WarehouseId field if it's non-nil, zero value otherwise
+GetPortOk returns a tuple with the Port field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetWarehouseId
+### SetPort
 
-`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) SetWarehouseId(v string)`
+`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) SetPort(v int32)`
 
-SetWarehouseId sets WarehouseId field to given value.
+SetPort sets Port field to given value.
 
 
-### GetClientId
+### GetDbName
 
-`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) GetClientId() string`
+`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) GetDbName() string`
 
-GetClientId returns the ClientId field if non-nil, zero value otherwise.
+GetDbName returns the DbName field if non-nil, zero value otherwise.
 
-### GetClientIdOk
+### GetDbNameOk
 
-`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) GetClientIdOk() (*string, bool)`
+`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) GetDbNameOk() (*string, bool)`
 
-GetClientIdOk returns a tuple with the ClientId field if it's non-nil, zero value otherwise
+GetDbNameOk returns a tuple with the DbName field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetClientId
+### SetDbName
 
-`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) SetClientId(v string)`
+`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) SetDbName(v string)`
 
-SetClientId sets ClientId field to given value.
+SetDbName sets DbName field to given value.
 
-
-### GetClientSecret
-
-`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) GetClientSecret() string`
-
-GetClientSecret returns the ClientSecret field if non-nil, zero value otherwise.
-
-### GetClientSecretOk
-
-`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) GetClientSecretOk() (*string, bool)`
-
-GetClientSecretOk returns a tuple with the ClientSecret field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetClientSecret
-
-`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) SetClientSecret(v string)`
-
-SetClientSecret sets ClientSecret field to given value.
-
-
-### GetCatalog
-
-`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) GetCatalog() string`
-
-GetCatalog returns the Catalog field if non-nil, zero value otherwise.
-
-### GetCatalogOk
-
-`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) GetCatalogOk() (*string, bool)`
-
-GetCatalogOk returns a tuple with the Catalog field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCatalog
-
-`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) SetCatalog(v string)`
-
-SetCatalog sets Catalog field to given value.
-
-### HasCatalog
-
-`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) HasCatalog() bool`
-
-HasCatalog returns a boolean if a field has been set.
-
-### GetSchema
-
-`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) GetSchema() string`
-
-GetSchema returns the Schema field if non-nil, zero value otherwise.
-
-### GetSchemaOk
-
-`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) GetSchemaOk() (*string, bool)`
-
-GetSchemaOk returns a tuple with the Schema field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSchema
-
-`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) SetSchema(v string)`
-
-SetSchema sets Schema field to given value.
-
-### HasSchema
-
-`func (o *CreateExternalDatastoreConnectionRequestConnectionParamsOneOf3) HasSchema() bool`
-
-HasSchema returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

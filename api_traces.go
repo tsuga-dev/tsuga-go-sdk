@@ -437,6 +437,7 @@ type TracesAPISearchSpansRequest struct {
 	query      *string
 	maxResults *int32
 	clusterId  *string
+	fields     *[]string
 }
 
 // Start of the query window as a Unix timestamp in seconds
@@ -466,6 +467,12 @@ func (r TracesAPISearchSpansRequest) MaxResults(maxResults int32) TracesAPISearc
 // Telemetry cluster to target. Required when the organization has multiple clusters; omit only for single-cluster organizations.
 func (r TracesAPISearchSpansRequest) ClusterId(clusterId string) TracesAPISearchSpansRequest {
 	r.clusterId = &clusterId
+	return r
+}
+
+// Dot paths of the span fields to return, such as &#x60;span_attributes.http.method&#x60; or &#x60;context.service.name&#x60;. A path through an array applies to each element, except that a path into &#x60;events&#x60; returns whole events. &#x60;trace_id&#x60;, &#x60;span_id&#x60;, &#x60;parent_span_id&#x60;, the timings and &#x60;span&#x60; are always returned, and &#x60;resource_attributes&#x60; and &#x60;span_attributes&#x60; keep only the selected keys. Set it on wide searches to keep responses small; omit it to return whole spans.
+func (r TracesAPISearchSpansRequest) Fields(fields []string) TracesAPISearchSpansRequest {
+	r.fields = &fields
 	return r
 }
 
@@ -546,6 +553,17 @@ func (a *TracesAPIService) SearchSpansExecute(r TracesAPISearchSpansRequest) (*S
 	}
 	if r.clusterId != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "clusterId", r.clusterId, "form", "")
+	}
+	if r.fields != nil {
+		t := *r.fields
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "fields", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "fields", t, "form", "multi")
+		}
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -634,6 +652,7 @@ type TracesAPISummarizeTraceRequest struct {
 	maxParentDepth                     *int32
 	aggregationHistogramBucketsSeconds *[]float32
 	sortSpans                          *bool
+	fields                             *[]string
 }
 
 // Start of the query window as a Unix timestamp in seconds
@@ -687,6 +706,12 @@ func (r TracesAPISummarizeTraceRequest) AggregationHistogramBucketsSeconds(aggre
 // Whether Tsuga sorts returned spans by start time, using span ID as the tie-breaker for identical start times. Defaults to &#x60;true&#x60;; set to &#x60;false&#x60; only when reconstructing the trace tree yourself, in which case summary spans are appended after surviving spans.
 func (r TracesAPISummarizeTraceRequest) SortSpans(sortSpans bool) TracesAPISummarizeTraceRequest {
 	r.sortSpans = &sortSpans
+	return r
+}
+
+// Dot paths of the span fields to return, such as &#x60;span_attributes.http.method&#x60; or &#x60;context.service.name&#x60;. A path through an array applies to each element, except that a path into &#x60;events&#x60; returns whole events. &#x60;trace_id&#x60;, &#x60;span_id&#x60;, &#x60;parent_span_id&#x60;, the timings and &#x60;span&#x60; are always returned, and &#x60;resource_attributes&#x60; and &#x60;span_attributes&#x60; keep only the selected keys. Set it on wide searches to keep responses small; omit it to return whole spans. &#x60;resources&#x60; keeps only the selected &#x60;context&#x60; fields other than &#x60;context.service&#x60; and &#x60;context.env&#x60;; &#x60;resource_id&#x60; selects the whole resource context. Summary spans always keep &#x60;span_attributes.aggregation.is_summary&#x60;, &#x60;span_count&#x60; and &#x60;duration_avg_ns&#x60;.
+func (r TracesAPISummarizeTraceRequest) Fields(fields []string) TracesAPISummarizeTraceRequest {
+	r.fields = &fields
 	return r
 }
 
@@ -806,6 +831,17 @@ func (a *TracesAPIService) SummarizeTraceExecute(r TracesAPISummarizeTraceReques
 		var defaultValue bool = true
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortSpans", defaultValue, "form", "")
 		r.sortSpans = &defaultValue
+	}
+	if r.fields != nil {
+		t := *r.fields
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "fields", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "fields", t, "form", "multi")
+		}
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

@@ -8,14 +8,14 @@ Name | Type | Description | Notes
 **Description** | Pointer to **string** | Optional processor note. | [optional] 
 **Tags** | Pointer to [**[]InputTag**](InputTag.md) | Key/value tags to apply to the resource. Tag policies may require specific keys or values. | [optional] 
 **UpdatedAt** | Pointer to **string** | Backend-maintained timestamp for this processor. Omit this field on create and update requests; Tsuga sets or preserves it based on processor changes. | [optional] 
-**Type** | **string** | Parse processor. It extracts structured fields from a text attribute. | 
 **Params** | [**InputProcessorAnyOf1Params**](InputProcessorAnyOf1Params.md) |  | 
+**Type** | **string** | Split processor. It sends each log through the first matching conditional branch. | 
 
 ## Methods
 
 ### NewInputProcessorAnyOf1
 
-`func NewInputProcessorAnyOf1(id string, type_ string, params InputProcessorAnyOf1Params, ) *InputProcessorAnyOf1`
+`func NewInputProcessorAnyOf1(id string, params InputProcessorAnyOf1Params, type_ string, ) *InputProcessorAnyOf1`
 
 NewInputProcessorAnyOf1 instantiates a new InputProcessorAnyOf1 object
 This constructor will assign default values to properties that have it defined,
@@ -125,26 +125,6 @@ SetUpdatedAt sets UpdatedAt field to given value.
 
 HasUpdatedAt returns a boolean if a field has been set.
 
-### GetType
-
-`func (o *InputProcessorAnyOf1) GetType() string`
-
-GetType returns the Type field if non-nil, zero value otherwise.
-
-### GetTypeOk
-
-`func (o *InputProcessorAnyOf1) GetTypeOk() (*string, bool)`
-
-GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetType
-
-`func (o *InputProcessorAnyOf1) SetType(v string)`
-
-SetType sets Type field to given value.
-
-
 ### GetParams
 
 `func (o *InputProcessorAnyOf1) GetParams() InputProcessorAnyOf1Params`
@@ -163,6 +143,26 @@ and a boolean to check if the value has been set.
 `func (o *InputProcessorAnyOf1) SetParams(v InputProcessorAnyOf1Params)`
 
 SetParams sets Params field to given value.
+
+
+### GetType
+
+`func (o *InputProcessorAnyOf1) GetType() string`
+
+GetType returns the Type field if non-nil, zero value otherwise.
+
+### GetTypeOk
+
+`func (o *InputProcessorAnyOf1) GetTypeOk() (*string, bool)`
+
+GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetType
+
+`func (o *InputProcessorAnyOf1) SetType(v string)`
+
+SetType sets Type field to given value.
 
 
 

@@ -12,151 +12,219 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
-// checks if the OutputRumProcessorAnyOfParams type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &OutputRumProcessorAnyOfParams{}
-
-// OutputRumProcessorAnyOfParams struct for OutputRumProcessorAnyOfParams
+// OutputRumProcessorAnyOfParams - Parse processor configuration. The `subtype` discriminator selects which parser reads the source text attribute and which fields it extracts.
 type OutputRumProcessorAnyOfParams struct {
-	// Mappings that map individual attributes to new targets
-	Attributes []OutputRumProcessorAnyOfParamsAttributesInner `json:"attributes"`
-	// Copies or moves one or more source attributes to target attributes.
-	Subtype              string `json:"subtype"`
-	AdditionalProperties map[string]interface{}
+	ProcessorParseGeoIp     *ProcessorParseGeoIp
+	ProcessorParseGrok      *ProcessorParseGrok
+	ProcessorParseKeyValue  *ProcessorParseKeyValue
+	ProcessorParseUrl       *ProcessorParseUrl
+	ProcessorParseUserAgent *ProcessorParseUserAgent
 }
 
-type _OutputRumProcessorAnyOfParams OutputRumProcessorAnyOfParams
-
-// NewOutputRumProcessorAnyOfParams instantiates a new OutputRumProcessorAnyOfParams object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewOutputRumProcessorAnyOfParams(attributes []OutputRumProcessorAnyOfParamsAttributesInner, subtype string) *OutputRumProcessorAnyOfParams {
-	this := OutputRumProcessorAnyOfParams{}
-	this.Attributes = attributes
-	this.Subtype = subtype
-	return &this
-}
-
-// NewOutputRumProcessorAnyOfParamsWithDefaults instantiates a new OutputRumProcessorAnyOfParams object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewOutputRumProcessorAnyOfParamsWithDefaults() *OutputRumProcessorAnyOfParams {
-	this := OutputRumProcessorAnyOfParams{}
-	return &this
-}
-
-// GetAttributes returns the Attributes field value
-func (o *OutputRumProcessorAnyOfParams) GetAttributes() []OutputRumProcessorAnyOfParamsAttributesInner {
-	if o == nil {
-		var ret []OutputRumProcessorAnyOfParamsAttributesInner
-		return ret
+// ProcessorParseGeoIpAsOutputRumProcessorAnyOfParams is a convenience function that returns ProcessorParseGeoIp wrapped in OutputRumProcessorAnyOfParams
+func ProcessorParseGeoIpAsOutputRumProcessorAnyOfParams(v *ProcessorParseGeoIp) OutputRumProcessorAnyOfParams {
+	return OutputRumProcessorAnyOfParams{
+		ProcessorParseGeoIp: v,
 	}
-
-	return o.Attributes
 }
 
-// GetAttributesOk returns a tuple with the Attributes field value
-// and a boolean to check if the value has been set.
-func (o *OutputRumProcessorAnyOfParams) GetAttributesOk() ([]OutputRumProcessorAnyOfParamsAttributesInner, bool) {
-	if o == nil {
-		return nil, false
+// ProcessorParseGrokAsOutputRumProcessorAnyOfParams is a convenience function that returns ProcessorParseGrok wrapped in OutputRumProcessorAnyOfParams
+func ProcessorParseGrokAsOutputRumProcessorAnyOfParams(v *ProcessorParseGrok) OutputRumProcessorAnyOfParams {
+	return OutputRumProcessorAnyOfParams{
+		ProcessorParseGrok: v,
 	}
-	return o.Attributes, true
 }
 
-// SetAttributes sets field value
-func (o *OutputRumProcessorAnyOfParams) SetAttributes(v []OutputRumProcessorAnyOfParamsAttributesInner) {
-	o.Attributes = v
-}
-
-// GetSubtype returns the Subtype field value
-func (o *OutputRumProcessorAnyOfParams) GetSubtype() string {
-	if o == nil {
-		var ret string
-		return ret
+// ProcessorParseKeyValueAsOutputRumProcessorAnyOfParams is a convenience function that returns ProcessorParseKeyValue wrapped in OutputRumProcessorAnyOfParams
+func ProcessorParseKeyValueAsOutputRumProcessorAnyOfParams(v *ProcessorParseKeyValue) OutputRumProcessorAnyOfParams {
+	return OutputRumProcessorAnyOfParams{
+		ProcessorParseKeyValue: v,
 	}
-
-	return o.Subtype
 }
 
-// GetSubtypeOk returns a tuple with the Subtype field value
-// and a boolean to check if the value has been set.
-func (o *OutputRumProcessorAnyOfParams) GetSubtypeOk() (*string, bool) {
-	if o == nil {
-		return nil, false
+// ProcessorParseUrlAsOutputRumProcessorAnyOfParams is a convenience function that returns ProcessorParseUrl wrapped in OutputRumProcessorAnyOfParams
+func ProcessorParseUrlAsOutputRumProcessorAnyOfParams(v *ProcessorParseUrl) OutputRumProcessorAnyOfParams {
+	return OutputRumProcessorAnyOfParams{
+		ProcessorParseUrl: v,
 	}
-	return &o.Subtype, true
 }
 
-// SetSubtype sets field value
-func (o *OutputRumProcessorAnyOfParams) SetSubtype(v string) {
-	o.Subtype = v
+// ProcessorParseUserAgentAsOutputRumProcessorAnyOfParams is a convenience function that returns ProcessorParseUserAgent wrapped in OutputRumProcessorAnyOfParams
+func ProcessorParseUserAgentAsOutputRumProcessorAnyOfParams(v *ProcessorParseUserAgent) OutputRumProcessorAnyOfParams {
+	return OutputRumProcessorAnyOfParams{
+		ProcessorParseUserAgent: v,
+	}
 }
 
-func (o OutputRumProcessorAnyOfParams) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+// Unmarshal JSON data into one of the pointers in the struct
+func (dst *OutputRumProcessorAnyOfParams) UnmarshalJSON(data []byte) error {
+	var err error
+	// use discriminator value to speed up the lookup
+	var jsonDict map[string]interface{}
+	err = newStrictDecoder(data).Decode(&jsonDict)
 	if err != nil {
-		return []byte{}, err
-	}
-	return json.Marshal(toSerialize)
-}
-
-func (o OutputRumProcessorAnyOfParams) ToMap() (map[string]interface{}, error) {
-	toSerialize := map[string]interface{}{}
-	toSerialize["attributes"] = o.Attributes
-	toSerialize["subtype"] = o.Subtype
-
-	for key, value := range o.AdditionalProperties {
-		toSerialize[key] = value
+		return fmt.Errorf("failed to unmarshal JSON into map for the discriminator lookup")
 	}
 
-	return toSerialize, nil
-}
-
-func (o *OutputRumProcessorAnyOfParams) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"attributes",
-		"subtype",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err
-	}
-
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
+	// check if the discriminator value is 'geo-ip'
+	if jsonDict["subtype"] == "geo-ip" {
+		// try to unmarshal JSON data into ProcessorParseGeoIp
+		err = json.Unmarshal(data, &dst.ProcessorParseGeoIp)
+		if err == nil {
+			err = validator.Validate(dst.ProcessorParseGeoIp)
+		}
+		if err == nil {
+			return nil // data stored in dst.ProcessorParseGeoIp, return on the first match
+		} else {
+			dst.ProcessorParseGeoIp = nil
+			return fmt.Errorf("failed to unmarshal OutputRumProcessorAnyOfParams as ProcessorParseGeoIp: %s", err.Error())
 		}
 	}
 
-	varOutputRumProcessorAnyOfParams := _OutputRumProcessorAnyOfParams{}
-
-	err = json.Unmarshal(data, &varOutputRumProcessorAnyOfParams)
-
-	if err != nil {
-		return err
+	// check if the discriminator value is 'grok'
+	if jsonDict["subtype"] == "grok" {
+		// try to unmarshal JSON data into ProcessorParseGrok
+		err = json.Unmarshal(data, &dst.ProcessorParseGrok)
+		if err == nil {
+			err = validator.Validate(dst.ProcessorParseGrok)
+		}
+		if err == nil {
+			return nil // data stored in dst.ProcessorParseGrok, return on the first match
+		} else {
+			dst.ProcessorParseGrok = nil
+			return fmt.Errorf("failed to unmarshal OutputRumProcessorAnyOfParams as ProcessorParseGrok: %s", err.Error())
+		}
 	}
 
-	*o = OutputRumProcessorAnyOfParams(varOutputRumProcessorAnyOfParams)
-
-	additionalProperties := make(map[string]interface{})
-
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "attributes")
-		delete(additionalProperties, "subtype")
-		o.AdditionalProperties = additionalProperties
+	// check if the discriminator value is 'key-value'
+	if jsonDict["subtype"] == "key-value" {
+		// try to unmarshal JSON data into ProcessorParseKeyValue
+		err = json.Unmarshal(data, &dst.ProcessorParseKeyValue)
+		if err == nil {
+			err = validator.Validate(dst.ProcessorParseKeyValue)
+		}
+		if err == nil {
+			return nil // data stored in dst.ProcessorParseKeyValue, return on the first match
+		} else {
+			dst.ProcessorParseKeyValue = nil
+			return fmt.Errorf("failed to unmarshal OutputRumProcessorAnyOfParams as ProcessorParseKeyValue: %s", err.Error())
+		}
 	}
 
-	return err
+	// check if the discriminator value is 'url'
+	if jsonDict["subtype"] == "url" {
+		// try to unmarshal JSON data into ProcessorParseUrl
+		err = json.Unmarshal(data, &dst.ProcessorParseUrl)
+		if err == nil {
+			err = validator.Validate(dst.ProcessorParseUrl)
+		}
+		if err == nil {
+			return nil // data stored in dst.ProcessorParseUrl, return on the first match
+		} else {
+			dst.ProcessorParseUrl = nil
+			return fmt.Errorf("failed to unmarshal OutputRumProcessorAnyOfParams as ProcessorParseUrl: %s", err.Error())
+		}
+	}
+
+	// check if the discriminator value is 'user-agent'
+	if jsonDict["subtype"] == "user-agent" {
+		// try to unmarshal JSON data into ProcessorParseUserAgent
+		err = json.Unmarshal(data, &dst.ProcessorParseUserAgent)
+		if err == nil {
+			err = validator.Validate(dst.ProcessorParseUserAgent)
+		}
+		if err == nil {
+			return nil // data stored in dst.ProcessorParseUserAgent, return on the first match
+		} else {
+			dst.ProcessorParseUserAgent = nil
+			return fmt.Errorf("failed to unmarshal OutputRumProcessorAnyOfParams as ProcessorParseUserAgent: %s", err.Error())
+		}
+	}
+
+	return nil
+}
+
+// Marshal data from the first non-nil pointers in the struct to JSON
+func (src OutputRumProcessorAnyOfParams) MarshalJSON() ([]byte, error) {
+	if src.ProcessorParseGeoIp != nil {
+		return json.Marshal(&src.ProcessorParseGeoIp)
+	}
+
+	if src.ProcessorParseGrok != nil {
+		return json.Marshal(&src.ProcessorParseGrok)
+	}
+
+	if src.ProcessorParseKeyValue != nil {
+		return json.Marshal(&src.ProcessorParseKeyValue)
+	}
+
+	if src.ProcessorParseUrl != nil {
+		return json.Marshal(&src.ProcessorParseUrl)
+	}
+
+	if src.ProcessorParseUserAgent != nil {
+		return json.Marshal(&src.ProcessorParseUserAgent)
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// Get the actual instance
+func (obj *OutputRumProcessorAnyOfParams) GetActualInstance() interface{} {
+	if obj == nil {
+		return nil
+	}
+	if obj.ProcessorParseGeoIp != nil {
+		return obj.ProcessorParseGeoIp
+	}
+
+	if obj.ProcessorParseGrok != nil {
+		return obj.ProcessorParseGrok
+	}
+
+	if obj.ProcessorParseKeyValue != nil {
+		return obj.ProcessorParseKeyValue
+	}
+
+	if obj.ProcessorParseUrl != nil {
+		return obj.ProcessorParseUrl
+	}
+
+	if obj.ProcessorParseUserAgent != nil {
+		return obj.ProcessorParseUserAgent
+	}
+
+	// all schemas are nil
+	return nil
+}
+
+// Get the actual instance value
+func (obj OutputRumProcessorAnyOfParams) GetActualInstanceValue() interface{} {
+	if obj.ProcessorParseGeoIp != nil {
+		return *obj.ProcessorParseGeoIp
+	}
+
+	if obj.ProcessorParseGrok != nil {
+		return *obj.ProcessorParseGrok
+	}
+
+	if obj.ProcessorParseKeyValue != nil {
+		return *obj.ProcessorParseKeyValue
+	}
+
+	if obj.ProcessorParseUrl != nil {
+		return *obj.ProcessorParseUrl
+	}
+
+	if obj.ProcessorParseUserAgent != nil {
+		return *obj.ProcessorParseUserAgent
+	}
+
+	// all schemas are nil
+	return nil
 }
 
 type NullableOutputRumProcessorAnyOfParams struct {

@@ -377,7 +377,7 @@ Name | Type | Description  | Notes
 
 ## SearchLogs
 
-> SearchLogsResponse SearchLogs(ctx).From(from).To(to).Query(query).MaxResults(maxResults).ClusterId(clusterId).Execute()
+> SearchLogsResponse SearchLogs(ctx).From(from).To(to).Query(query).MaxResults(maxResults).ClusterId(clusterId).Fields(fields).Execute()
 
 
 
@@ -401,10 +401,11 @@ func main() {
 	query := "query_example" // string | Tsuga query selecting logs to return. Omit to search all logs with `*`. (optional) (default to "*")
 	maxResults := int32(56) // int32 | Maximum number of logs to return. Defaults to 100. Valid values are 1 through 1000. (optional) (default to 100)
 	clusterId := "clusterId_example" // string | Telemetry cluster to target. Required when the organization has multiple clusters; omit only for single-cluster organizations. (optional)
+	fields := []string{"Inner_example"} // []string | Dot paths of the log fields to return, such as `message` or `context.service.name`. A path through an array applies to each element. `timestamp` and `level` are always returned. Set it on wide searches to keep responses small; omit it to return whole logs. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LogsAPI.SearchLogs(context.Background()).From(from).To(to).Query(query).MaxResults(maxResults).ClusterId(clusterId).Execute()
+	resp, r, err := apiClient.LogsAPI.SearchLogs(context.Background()).From(from).To(to).Query(query).MaxResults(maxResults).ClusterId(clusterId).Fields(fields).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `LogsAPI.SearchLogs``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -430,6 +431,7 @@ Name | Type | Description  | Notes
  **query** | **string** | Tsuga query selecting logs to return. Omit to search all logs with &#x60;*&#x60;. | [default to &quot;*&quot;]
  **maxResults** | **int32** | Maximum number of logs to return. Defaults to 100. Valid values are 1 through 1000. | [default to 100]
  **clusterId** | **string** | Telemetry cluster to target. Required when the organization has multiple clusters; omit only for single-cluster organizations. | 
+ **fields** | **[]string** | Dot paths of the log fields to return, such as &#x60;message&#x60; or &#x60;context.service.name&#x60;. A path through an array applies to each element. &#x60;timestamp&#x60; and &#x60;level&#x60; are always returned. Set it on wide searches to keep responses small; omit it to return whole logs. | 
 
 ### Return type
 

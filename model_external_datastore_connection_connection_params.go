@@ -21,6 +21,7 @@ type ExternalDatastoreConnectionConnectionParams struct {
 	ExternalDatastoreConnectionConnectionParamsOneOf1 *ExternalDatastoreConnectionConnectionParamsOneOf1
 	ExternalDatastoreConnectionConnectionParamsOneOf2 *ExternalDatastoreConnectionConnectionParamsOneOf2
 	ExternalDatastoreConnectionConnectionParamsOneOf3 *ExternalDatastoreConnectionConnectionParamsOneOf3
+	ExternalDatastoreConnectionConnectionParamsOneOf4 *ExternalDatastoreConnectionConnectionParamsOneOf4
 }
 
 // ExternalDatastoreConnectionConnectionParamsOneOfAsExternalDatastoreConnectionConnectionParams is a convenience function that returns ExternalDatastoreConnectionConnectionParamsOneOf wrapped in ExternalDatastoreConnectionConnectionParams
@@ -48,6 +49,13 @@ func ExternalDatastoreConnectionConnectionParamsOneOf2AsExternalDatastoreConnect
 func ExternalDatastoreConnectionConnectionParamsOneOf3AsExternalDatastoreConnectionConnectionParams(v *ExternalDatastoreConnectionConnectionParamsOneOf3) ExternalDatastoreConnectionConnectionParams {
 	return ExternalDatastoreConnectionConnectionParams{
 		ExternalDatastoreConnectionConnectionParamsOneOf3: v,
+	}
+}
+
+// ExternalDatastoreConnectionConnectionParamsOneOf4AsExternalDatastoreConnectionConnectionParams is a convenience function that returns ExternalDatastoreConnectionConnectionParamsOneOf4 wrapped in ExternalDatastoreConnectionConnectionParams
+func ExternalDatastoreConnectionConnectionParamsOneOf4AsExternalDatastoreConnectionConnectionParams(v *ExternalDatastoreConnectionConnectionParamsOneOf4) ExternalDatastoreConnectionConnectionParams {
+	return ExternalDatastoreConnectionConnectionParams{
+		ExternalDatastoreConnectionConnectionParamsOneOf4: v,
 	}
 }
 
@@ -121,6 +129,21 @@ func (dst *ExternalDatastoreConnectionConnectionParams) UnmarshalJSON(data []byt
 		}
 	}
 
+	// check if the discriminator value is 'ExternalDatastoreConnection_connectionParams_oneOf_4'
+	if jsonDict["type"] == "ExternalDatastoreConnection_connectionParams_oneOf_4" {
+		// try to unmarshal JSON data into ExternalDatastoreConnectionConnectionParamsOneOf4
+		err = json.Unmarshal(data, &dst.ExternalDatastoreConnectionConnectionParamsOneOf4)
+		if err == nil {
+			err = validator.Validate(dst.ExternalDatastoreConnectionConnectionParamsOneOf4)
+		}
+		if err == nil {
+			return nil // data stored in dst.ExternalDatastoreConnectionConnectionParamsOneOf4, return on the first match
+		} else {
+			dst.ExternalDatastoreConnectionConnectionParamsOneOf4 = nil
+			return fmt.Errorf("failed to unmarshal ExternalDatastoreConnectionConnectionParams as ExternalDatastoreConnectionConnectionParamsOneOf4: %s", err.Error())
+		}
+	}
+
 	return nil
 }
 
@@ -140,6 +163,10 @@ func (src ExternalDatastoreConnectionConnectionParams) MarshalJSON() ([]byte, er
 
 	if src.ExternalDatastoreConnectionConnectionParamsOneOf3 != nil {
 		return json.Marshal(&src.ExternalDatastoreConnectionConnectionParamsOneOf3)
+	}
+
+	if src.ExternalDatastoreConnectionConnectionParamsOneOf4 != nil {
+		return json.Marshal(&src.ExternalDatastoreConnectionConnectionParamsOneOf4)
 	}
 
 	return nil, nil // no data in oneOf schemas
@@ -166,6 +193,10 @@ func (obj *ExternalDatastoreConnectionConnectionParams) GetActualInstance() inte
 		return obj.ExternalDatastoreConnectionConnectionParamsOneOf3
 	}
 
+	if obj.ExternalDatastoreConnectionConnectionParamsOneOf4 != nil {
+		return obj.ExternalDatastoreConnectionConnectionParamsOneOf4
+	}
+
 	// all schemas are nil
 	return nil
 }
@@ -186,6 +217,10 @@ func (obj ExternalDatastoreConnectionConnectionParams) GetActualInstanceValue() 
 
 	if obj.ExternalDatastoreConnectionConnectionParamsOneOf3 != nil {
 		return *obj.ExternalDatastoreConnectionConnectionParamsOneOf3
+	}
+
+	if obj.ExternalDatastoreConnectionConnectionParamsOneOf4 != nil {
+		return *obj.ExternalDatastoreConnectionConnectionParamsOneOf4
 	}
 
 	// all schemas are nil

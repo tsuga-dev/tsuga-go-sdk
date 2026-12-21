@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Value** | **string** | Case-insensitive substring. A monitor alert matches on monitor ID, monitor name, query filters, and aggregate fields; an SLO alert matches on SLO ID and SLO name only. Wildcard characters are treated literally. | 
+**Value** | **string** | Case-insensitive substring. A monitor alert matches on monitor ID, monitor name, query filters, and aggregate fields; an SLO alert matches on SLO ID and SLO name only, and a synthetic test alert on test ID and test name only. Wildcard characters are treated literally. | 
 **Exclude** | Pointer to **bool** | If true, exclude rows matching this value instead of including them | [optional] 
 
 ## Methods

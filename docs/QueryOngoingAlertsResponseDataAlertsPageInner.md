@@ -14,12 +14,13 @@ Name | Type | Description | Notes
 **TriggeredBy** | [**[]map[string]OngoingMonitorAlertTriggeredByInnerValue**](map[string]OngoingMonitorAlertTriggeredByInnerValue.md) | Group-by dimension values that triggered the alert, one entry per firing group. Empty when the monitor or SLO has no group-by. Combine these with the asset configuration to scope an investigation query to the firing group. | 
 **Slo** | [**Slo**](Slo.md) |  | 
 **SloAlert** | [**OngoingSloAlertSloAlert**](OngoingSloAlertSloAlert.md) |  | 
+**SyntheticTest** | [**OngoingSyntheticTestAlertSyntheticTest**](OngoingSyntheticTestAlertSyntheticTest.md) |  | 
 
 ## Methods
 
 ### NewQueryOngoingAlertsResponseDataAlertsPageInner
 
-`func NewQueryOngoingAlertsResponseDataAlertsPageInner(type_ string, monitor OngoingMonitorAlertMonitor, transitionId string, currentState string, currentStateSince string, triggeredBy []map[string]OngoingMonitorAlertTriggeredByInnerValue, slo Slo, sloAlert OngoingSloAlertSloAlert, ) *QueryOngoingAlertsResponseDataAlertsPageInner`
+`func NewQueryOngoingAlertsResponseDataAlertsPageInner(type_ string, monitor OngoingMonitorAlertMonitor, transitionId string, currentState string, currentStateSince string, triggeredBy []map[string]OngoingMonitorAlertTriggeredByInnerValue, slo Slo, sloAlert OngoingSloAlertSloAlert, syntheticTest OngoingSyntheticTestAlertSyntheticTest, ) *QueryOngoingAlertsResponseDataAlertsPageInner`
 
 NewQueryOngoingAlertsResponseDataAlertsPageInner instantiates a new QueryOngoingAlertsResponseDataAlertsPageInner object
 This constructor will assign default values to properties that have it defined,
@@ -242,6 +243,26 @@ and a boolean to check if the value has been set.
 `func (o *QueryOngoingAlertsResponseDataAlertsPageInner) SetSloAlert(v OngoingSloAlertSloAlert)`
 
 SetSloAlert sets SloAlert field to given value.
+
+
+### GetSyntheticTest
+
+`func (o *QueryOngoingAlertsResponseDataAlertsPageInner) GetSyntheticTest() OngoingSyntheticTestAlertSyntheticTest`
+
+GetSyntheticTest returns the SyntheticTest field if non-nil, zero value otherwise.
+
+### GetSyntheticTestOk
+
+`func (o *QueryOngoingAlertsResponseDataAlertsPageInner) GetSyntheticTestOk() (*OngoingSyntheticTestAlertSyntheticTest, bool)`
+
+GetSyntheticTestOk returns a tuple with the SyntheticTest field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSyntheticTest
+
+`func (o *QueryOngoingAlertsResponseDataAlertsPageInner) SetSyntheticTest(v OngoingSyntheticTestAlertSyntheticTest)`
+
+SetSyntheticTest sets SyntheticTest field to given value.
 
 
 

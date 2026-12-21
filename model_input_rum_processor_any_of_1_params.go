@@ -15,36 +15,36 @@ import (
 	"gopkg.in/validator.v2"
 )
 
-// InputProcessorAnyOf2Params - Create processor configuration. The `subtype` discriminator selects how the value written to `targetAttribute` is built and which fields are required.
-type InputProcessorAnyOf2Params struct {
+// InputRumProcessorAnyOf1Params - Create processor configuration. The `subtype` discriminator selects how the value written to `targetAttribute` is built and which fields are required.
+type InputRumProcessorAnyOf1Params struct {
 	InputProcessorParamsCreatorCategory     *InputProcessorParamsCreatorCategory
 	InputProcessorParamsCreatorFormatString *InputProcessorParamsCreatorFormatString
 	InputProcessorParamsCreatorMathFormula  *InputProcessorParamsCreatorMathFormula
 }
 
-// InputProcessorParamsCreatorCategoryAsInputProcessorAnyOf2Params is a convenience function that returns InputProcessorParamsCreatorCategory wrapped in InputProcessorAnyOf2Params
-func InputProcessorParamsCreatorCategoryAsInputProcessorAnyOf2Params(v *InputProcessorParamsCreatorCategory) InputProcessorAnyOf2Params {
-	return InputProcessorAnyOf2Params{
+// InputProcessorParamsCreatorCategoryAsInputRumProcessorAnyOf1Params is a convenience function that returns InputProcessorParamsCreatorCategory wrapped in InputRumProcessorAnyOf1Params
+func InputProcessorParamsCreatorCategoryAsInputRumProcessorAnyOf1Params(v *InputProcessorParamsCreatorCategory) InputRumProcessorAnyOf1Params {
+	return InputRumProcessorAnyOf1Params{
 		InputProcessorParamsCreatorCategory: v,
 	}
 }
 
-// InputProcessorParamsCreatorFormatStringAsInputProcessorAnyOf2Params is a convenience function that returns InputProcessorParamsCreatorFormatString wrapped in InputProcessorAnyOf2Params
-func InputProcessorParamsCreatorFormatStringAsInputProcessorAnyOf2Params(v *InputProcessorParamsCreatorFormatString) InputProcessorAnyOf2Params {
-	return InputProcessorAnyOf2Params{
+// InputProcessorParamsCreatorFormatStringAsInputRumProcessorAnyOf1Params is a convenience function that returns InputProcessorParamsCreatorFormatString wrapped in InputRumProcessorAnyOf1Params
+func InputProcessorParamsCreatorFormatStringAsInputRumProcessorAnyOf1Params(v *InputProcessorParamsCreatorFormatString) InputRumProcessorAnyOf1Params {
+	return InputRumProcessorAnyOf1Params{
 		InputProcessorParamsCreatorFormatString: v,
 	}
 }
 
-// InputProcessorParamsCreatorMathFormulaAsInputProcessorAnyOf2Params is a convenience function that returns InputProcessorParamsCreatorMathFormula wrapped in InputProcessorAnyOf2Params
-func InputProcessorParamsCreatorMathFormulaAsInputProcessorAnyOf2Params(v *InputProcessorParamsCreatorMathFormula) InputProcessorAnyOf2Params {
-	return InputProcessorAnyOf2Params{
+// InputProcessorParamsCreatorMathFormulaAsInputRumProcessorAnyOf1Params is a convenience function that returns InputProcessorParamsCreatorMathFormula wrapped in InputRumProcessorAnyOf1Params
+func InputProcessorParamsCreatorMathFormulaAsInputRumProcessorAnyOf1Params(v *InputProcessorParamsCreatorMathFormula) InputRumProcessorAnyOf1Params {
+	return InputRumProcessorAnyOf1Params{
 		InputProcessorParamsCreatorMathFormula: v,
 	}
 }
 
 // Unmarshal JSON data into one of the pointers in the struct
-func (dst *InputProcessorAnyOf2Params) UnmarshalJSON(data []byte) error {
+func (dst *InputRumProcessorAnyOf1Params) UnmarshalJSON(data []byte) error {
 	var err error
 	// use discriminator value to speed up the lookup
 	var jsonDict map[string]interface{}
@@ -64,7 +64,7 @@ func (dst *InputProcessorAnyOf2Params) UnmarshalJSON(data []byte) error {
 			return nil // data stored in dst.InputProcessorParamsCreatorCategory, return on the first match
 		} else {
 			dst.InputProcessorParamsCreatorCategory = nil
-			return fmt.Errorf("failed to unmarshal InputProcessorAnyOf2Params as InputProcessorParamsCreatorCategory: %s", err.Error())
+			return fmt.Errorf("failed to unmarshal InputRumProcessorAnyOf1Params as InputProcessorParamsCreatorCategory: %s", err.Error())
 		}
 	}
 
@@ -79,7 +79,7 @@ func (dst *InputProcessorAnyOf2Params) UnmarshalJSON(data []byte) error {
 			return nil // data stored in dst.InputProcessorParamsCreatorFormatString, return on the first match
 		} else {
 			dst.InputProcessorParamsCreatorFormatString = nil
-			return fmt.Errorf("failed to unmarshal InputProcessorAnyOf2Params as InputProcessorParamsCreatorFormatString: %s", err.Error())
+			return fmt.Errorf("failed to unmarshal InputRumProcessorAnyOf1Params as InputProcessorParamsCreatorFormatString: %s", err.Error())
 		}
 	}
 
@@ -94,7 +94,7 @@ func (dst *InputProcessorAnyOf2Params) UnmarshalJSON(data []byte) error {
 			return nil // data stored in dst.InputProcessorParamsCreatorMathFormula, return on the first match
 		} else {
 			dst.InputProcessorParamsCreatorMathFormula = nil
-			return fmt.Errorf("failed to unmarshal InputProcessorAnyOf2Params as InputProcessorParamsCreatorMathFormula: %s", err.Error())
+			return fmt.Errorf("failed to unmarshal InputRumProcessorAnyOf1Params as InputProcessorParamsCreatorMathFormula: %s", err.Error())
 		}
 	}
 
@@ -102,7 +102,7 @@ func (dst *InputProcessorAnyOf2Params) UnmarshalJSON(data []byte) error {
 }
 
 // Marshal data from the first non-nil pointers in the struct to JSON
-func (src InputProcessorAnyOf2Params) MarshalJSON() ([]byte, error) {
+func (src InputRumProcessorAnyOf1Params) MarshalJSON() ([]byte, error) {
 	if src.InputProcessorParamsCreatorCategory != nil {
 		return json.Marshal(&src.InputProcessorParamsCreatorCategory)
 	}
@@ -119,7 +119,7 @@ func (src InputProcessorAnyOf2Params) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
-func (obj *InputProcessorAnyOf2Params) GetActualInstance() interface{} {
+func (obj *InputRumProcessorAnyOf1Params) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil
 	}
@@ -140,7 +140,7 @@ func (obj *InputProcessorAnyOf2Params) GetActualInstance() interface{} {
 }
 
 // Get the actual instance value
-func (obj InputProcessorAnyOf2Params) GetActualInstanceValue() interface{} {
+func (obj InputRumProcessorAnyOf1Params) GetActualInstanceValue() interface{} {
 	if obj.InputProcessorParamsCreatorCategory != nil {
 		return *obj.InputProcessorParamsCreatorCategory
 	}
@@ -157,38 +157,38 @@ func (obj InputProcessorAnyOf2Params) GetActualInstanceValue() interface{} {
 	return nil
 }
 
-type NullableInputProcessorAnyOf2Params struct {
-	value *InputProcessorAnyOf2Params
+type NullableInputRumProcessorAnyOf1Params struct {
+	value *InputRumProcessorAnyOf1Params
 	isSet bool
 }
 
-func (v NullableInputProcessorAnyOf2Params) Get() *InputProcessorAnyOf2Params {
+func (v NullableInputRumProcessorAnyOf1Params) Get() *InputRumProcessorAnyOf1Params {
 	return v.value
 }
 
-func (v *NullableInputProcessorAnyOf2Params) Set(val *InputProcessorAnyOf2Params) {
+func (v *NullableInputRumProcessorAnyOf1Params) Set(val *InputRumProcessorAnyOf1Params) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableInputProcessorAnyOf2Params) IsSet() bool {
+func (v NullableInputRumProcessorAnyOf1Params) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableInputProcessorAnyOf2Params) Unset() {
+func (v *NullableInputRumProcessorAnyOf1Params) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableInputProcessorAnyOf2Params(val *InputProcessorAnyOf2Params) *NullableInputProcessorAnyOf2Params {
-	return &NullableInputProcessorAnyOf2Params{value: val, isSet: true}
+func NewNullableInputRumProcessorAnyOf1Params(val *InputRumProcessorAnyOf1Params) *NullableInputRumProcessorAnyOf1Params {
+	return &NullableInputRumProcessorAnyOf1Params{value: val, isSet: true}
 }
 
-func (v NullableInputProcessorAnyOf2Params) MarshalJSON() ([]byte, error) {
+func (v NullableInputRumProcessorAnyOf1Params) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableInputProcessorAnyOf2Params) UnmarshalJSON(src []byte) error {
+func (v *NullableInputRumProcessorAnyOf1Params) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

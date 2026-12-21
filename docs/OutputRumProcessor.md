@@ -9,13 +9,13 @@ Name | Type | Description | Notes
 **Tags** | Pointer to [**[]Tag**](Tag.md) | Key/value tags applied to the resource. Use them to organize resources and to satisfy tag policies. | [optional] 
 **UpdatedAt** | Pointer to **string** | Timestamp when Tsuga last updated the processor. | [optional] 
 **Type** | **string** | Map processor. It moves, copies, or normalizes existing event attributes. | 
-**Params** | [**OutputRumProcessorAnyOf1Params**](OutputRumProcessorAnyOf1Params.md) |  | 
+**Params** | [**OutputRumProcessorAnyOf2Params**](OutputRumProcessorAnyOf2Params.md) |  | 
 
 ## Methods
 
 ### NewOutputRumProcessor
 
-`func NewOutputRumProcessor(id string, type_ string, params OutputRumProcessorAnyOf1Params, ) *OutputRumProcessor`
+`func NewOutputRumProcessor(id string, type_ string, params OutputRumProcessorAnyOf2Params, ) *OutputRumProcessor`
 
 NewOutputRumProcessor instantiates a new OutputRumProcessor object
 This constructor will assign default values to properties that have it defined,
@@ -147,20 +147,20 @@ SetType sets Type field to given value.
 
 ### GetParams
 
-`func (o *OutputRumProcessor) GetParams() OutputRumProcessorAnyOf1Params`
+`func (o *OutputRumProcessor) GetParams() OutputRumProcessorAnyOf2Params`
 
 GetParams returns the Params field if non-nil, zero value otherwise.
 
 ### GetParamsOk
 
-`func (o *OutputRumProcessor) GetParamsOk() (*OutputRumProcessorAnyOf1Params, bool)`
+`func (o *OutputRumProcessor) GetParamsOk() (*OutputRumProcessorAnyOf2Params, bool)`
 
 GetParamsOk returns a tuple with the Params field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetParams
 
-`func (o *OutputRumProcessor) SetParams(v OutputRumProcessorAnyOf1Params)`
+`func (o *OutputRumProcessor) SetParams(v OutputRumProcessorAnyOf2Params)`
 
 SetParams sets Params field to given value.
 

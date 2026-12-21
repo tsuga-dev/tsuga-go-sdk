@@ -26,10 +26,10 @@ type OutputProcessorAnyOf1 struct {
 	// Key/value tags applied to the resource. Use them to organize resources and to satisfy tag policies.
 	Tags []Tag `json:"tags,omitempty"`
 	// Timestamp when Tsuga last updated the processor.
-	UpdatedAt *string `json:"updatedAt,omitempty"`
-	// Parse processor. It extracts structured fields from a text attribute.
-	Type                 string                      `json:"type"`
-	Params               OutputProcessorAnyOf1Params `json:"params"`
+	UpdatedAt *string                     `json:"updatedAt,omitempty"`
+	Params    OutputProcessorAnyOf1Params `json:"params"`
+	// Split processor. It sends each log through the first matching conditional branch.
+	Type                 string `json:"type"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -39,11 +39,11 @@ type _OutputProcessorAnyOf1 OutputProcessorAnyOf1
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOutputProcessorAnyOf1(id string, type_ string, params OutputProcessorAnyOf1Params) *OutputProcessorAnyOf1 {
+func NewOutputProcessorAnyOf1(id string, params OutputProcessorAnyOf1Params, type_ string) *OutputProcessorAnyOf1 {
 	this := OutputProcessorAnyOf1{}
 	this.Id = id
-	this.Type = type_
 	this.Params = params
+	this.Type = type_
 	return &this
 }
 
@@ -175,30 +175,6 @@ func (o *OutputProcessorAnyOf1) SetUpdatedAt(v string) {
 	o.UpdatedAt = &v
 }
 
-// GetType returns the Type field value
-func (o *OutputProcessorAnyOf1) GetType() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Type
-}
-
-// GetTypeOk returns a tuple with the Type field value
-// and a boolean to check if the value has been set.
-func (o *OutputProcessorAnyOf1) GetTypeOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Type, true
-}
-
-// SetType sets field value
-func (o *OutputProcessorAnyOf1) SetType(v string) {
-	o.Type = v
-}
-
 // GetParams returns the Params field value
 func (o *OutputProcessorAnyOf1) GetParams() OutputProcessorAnyOf1Params {
 	if o == nil {
@@ -223,6 +199,30 @@ func (o *OutputProcessorAnyOf1) SetParams(v OutputProcessorAnyOf1Params) {
 	o.Params = v
 }
 
+// GetType returns the Type field value
+func (o *OutputProcessorAnyOf1) GetType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value
+// and a boolean to check if the value has been set.
+func (o *OutputProcessorAnyOf1) GetTypeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Type, true
+}
+
+// SetType sets field value
+func (o *OutputProcessorAnyOf1) SetType(v string) {
+	o.Type = v
+}
+
 func (o OutputProcessorAnyOf1) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -243,8 +243,8 @@ func (o OutputProcessorAnyOf1) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.UpdatedAt) {
 		toSerialize["updatedAt"] = o.UpdatedAt
 	}
-	toSerialize["type"] = o.Type
 	toSerialize["params"] = o.Params
+	toSerialize["type"] = o.Type
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -259,8 +259,8 @@ func (o *OutputProcessorAnyOf1) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"id",
-		"type",
 		"params",
+		"type",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -294,8 +294,8 @@ func (o *OutputProcessorAnyOf1) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "tags")
 		delete(additionalProperties, "updatedAt")
-		delete(additionalProperties, "type")
 		delete(additionalProperties, "params")
+		delete(additionalProperties, "type")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -12,121 +12,149 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
-// checks if the OutputRumProcessorAnyOf1Params type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &OutputRumProcessorAnyOf1Params{}
-
-// OutputRumProcessorAnyOf1Params Split configuration containing the ordered conditional branches.
+// OutputRumProcessorAnyOf1Params - Create processor configuration. The `subtype` discriminator selects how the value written to `targetAttribute` is built and which fields are required.
 type OutputRumProcessorAnyOf1Params struct {
-	// Branches evaluated in order; only the first matching branch runs. A final branch with an empty query matches all remaining events. If no branch matches, the event is unchanged.
-	Items                []OutputRumProcessorAnyOf1ParamsItemsInner `json:"items"`
-	AdditionalProperties map[string]interface{}
+	ProcessorParamsCreatorCategory     *ProcessorParamsCreatorCategory
+	ProcessorParamsCreatorFormatString *ProcessorParamsCreatorFormatString
+	ProcessorParamsCreatorMathFormula  *ProcessorParamsCreatorMathFormula
 }
 
-type _OutputRumProcessorAnyOf1Params OutputRumProcessorAnyOf1Params
-
-// NewOutputRumProcessorAnyOf1Params instantiates a new OutputRumProcessorAnyOf1Params object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewOutputRumProcessorAnyOf1Params(items []OutputRumProcessorAnyOf1ParamsItemsInner) *OutputRumProcessorAnyOf1Params {
-	this := OutputRumProcessorAnyOf1Params{}
-	this.Items = items
-	return &this
-}
-
-// NewOutputRumProcessorAnyOf1ParamsWithDefaults instantiates a new OutputRumProcessorAnyOf1Params object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewOutputRumProcessorAnyOf1ParamsWithDefaults() *OutputRumProcessorAnyOf1Params {
-	this := OutputRumProcessorAnyOf1Params{}
-	return &this
-}
-
-// GetItems returns the Items field value
-func (o *OutputRumProcessorAnyOf1Params) GetItems() []OutputRumProcessorAnyOf1ParamsItemsInner {
-	if o == nil {
-		var ret []OutputRumProcessorAnyOf1ParamsItemsInner
-		return ret
+// ProcessorParamsCreatorCategoryAsOutputRumProcessorAnyOf1Params is a convenience function that returns ProcessorParamsCreatorCategory wrapped in OutputRumProcessorAnyOf1Params
+func ProcessorParamsCreatorCategoryAsOutputRumProcessorAnyOf1Params(v *ProcessorParamsCreatorCategory) OutputRumProcessorAnyOf1Params {
+	return OutputRumProcessorAnyOf1Params{
+		ProcessorParamsCreatorCategory: v,
 	}
-
-	return o.Items
 }
 
-// GetItemsOk returns a tuple with the Items field value
-// and a boolean to check if the value has been set.
-func (o *OutputRumProcessorAnyOf1Params) GetItemsOk() ([]OutputRumProcessorAnyOf1ParamsItemsInner, bool) {
-	if o == nil {
-		return nil, false
+// ProcessorParamsCreatorFormatStringAsOutputRumProcessorAnyOf1Params is a convenience function that returns ProcessorParamsCreatorFormatString wrapped in OutputRumProcessorAnyOf1Params
+func ProcessorParamsCreatorFormatStringAsOutputRumProcessorAnyOf1Params(v *ProcessorParamsCreatorFormatString) OutputRumProcessorAnyOf1Params {
+	return OutputRumProcessorAnyOf1Params{
+		ProcessorParamsCreatorFormatString: v,
 	}
-	return o.Items, true
 }
 
-// SetItems sets field value
-func (o *OutputRumProcessorAnyOf1Params) SetItems(v []OutputRumProcessorAnyOf1ParamsItemsInner) {
-	o.Items = v
+// ProcessorParamsCreatorMathFormulaAsOutputRumProcessorAnyOf1Params is a convenience function that returns ProcessorParamsCreatorMathFormula wrapped in OutputRumProcessorAnyOf1Params
+func ProcessorParamsCreatorMathFormulaAsOutputRumProcessorAnyOf1Params(v *ProcessorParamsCreatorMathFormula) OutputRumProcessorAnyOf1Params {
+	return OutputRumProcessorAnyOf1Params{
+		ProcessorParamsCreatorMathFormula: v,
+	}
 }
 
-func (o OutputRumProcessorAnyOf1Params) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+// Unmarshal JSON data into one of the pointers in the struct
+func (dst *OutputRumProcessorAnyOf1Params) UnmarshalJSON(data []byte) error {
+	var err error
+	// use discriminator value to speed up the lookup
+	var jsonDict map[string]interface{}
+	err = newStrictDecoder(data).Decode(&jsonDict)
 	if err != nil {
-		return []byte{}, err
-	}
-	return json.Marshal(toSerialize)
-}
-
-func (o OutputRumProcessorAnyOf1Params) ToMap() (map[string]interface{}, error) {
-	toSerialize := map[string]interface{}{}
-	toSerialize["items"] = o.Items
-
-	for key, value := range o.AdditionalProperties {
-		toSerialize[key] = value
+		return fmt.Errorf("failed to unmarshal JSON into map for the discriminator lookup")
 	}
 
-	return toSerialize, nil
-}
-
-func (o *OutputRumProcessorAnyOf1Params) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"items",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err
-	}
-
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
+	// check if the discriminator value is 'category'
+	if jsonDict["subtype"] == "category" {
+		// try to unmarshal JSON data into ProcessorParamsCreatorCategory
+		err = json.Unmarshal(data, &dst.ProcessorParamsCreatorCategory)
+		if err == nil {
+			err = validator.Validate(dst.ProcessorParamsCreatorCategory)
+		}
+		if err == nil {
+			return nil // data stored in dst.ProcessorParamsCreatorCategory, return on the first match
+		} else {
+			dst.ProcessorParamsCreatorCategory = nil
+			return fmt.Errorf("failed to unmarshal OutputRumProcessorAnyOf1Params as ProcessorParamsCreatorCategory: %s", err.Error())
 		}
 	}
 
-	varOutputRumProcessorAnyOf1Params := _OutputRumProcessorAnyOf1Params{}
-
-	err = json.Unmarshal(data, &varOutputRumProcessorAnyOf1Params)
-
-	if err != nil {
-		return err
+	// check if the discriminator value is 'format-string'
+	if jsonDict["subtype"] == "format-string" {
+		// try to unmarshal JSON data into ProcessorParamsCreatorFormatString
+		err = json.Unmarshal(data, &dst.ProcessorParamsCreatorFormatString)
+		if err == nil {
+			err = validator.Validate(dst.ProcessorParamsCreatorFormatString)
+		}
+		if err == nil {
+			return nil // data stored in dst.ProcessorParamsCreatorFormatString, return on the first match
+		} else {
+			dst.ProcessorParamsCreatorFormatString = nil
+			return fmt.Errorf("failed to unmarshal OutputRumProcessorAnyOf1Params as ProcessorParamsCreatorFormatString: %s", err.Error())
+		}
 	}
 
-	*o = OutputRumProcessorAnyOf1Params(varOutputRumProcessorAnyOf1Params)
-
-	additionalProperties := make(map[string]interface{})
-
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "items")
-		o.AdditionalProperties = additionalProperties
+	// check if the discriminator value is 'math-formula'
+	if jsonDict["subtype"] == "math-formula" {
+		// try to unmarshal JSON data into ProcessorParamsCreatorMathFormula
+		err = json.Unmarshal(data, &dst.ProcessorParamsCreatorMathFormula)
+		if err == nil {
+			err = validator.Validate(dst.ProcessorParamsCreatorMathFormula)
+		}
+		if err == nil {
+			return nil // data stored in dst.ProcessorParamsCreatorMathFormula, return on the first match
+		} else {
+			dst.ProcessorParamsCreatorMathFormula = nil
+			return fmt.Errorf("failed to unmarshal OutputRumProcessorAnyOf1Params as ProcessorParamsCreatorMathFormula: %s", err.Error())
+		}
 	}
 
-	return err
+	return nil
+}
+
+// Marshal data from the first non-nil pointers in the struct to JSON
+func (src OutputRumProcessorAnyOf1Params) MarshalJSON() ([]byte, error) {
+	if src.ProcessorParamsCreatorCategory != nil {
+		return json.Marshal(&src.ProcessorParamsCreatorCategory)
+	}
+
+	if src.ProcessorParamsCreatorFormatString != nil {
+		return json.Marshal(&src.ProcessorParamsCreatorFormatString)
+	}
+
+	if src.ProcessorParamsCreatorMathFormula != nil {
+		return json.Marshal(&src.ProcessorParamsCreatorMathFormula)
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// Get the actual instance
+func (obj *OutputRumProcessorAnyOf1Params) GetActualInstance() interface{} {
+	if obj == nil {
+		return nil
+	}
+	if obj.ProcessorParamsCreatorCategory != nil {
+		return obj.ProcessorParamsCreatorCategory
+	}
+
+	if obj.ProcessorParamsCreatorFormatString != nil {
+		return obj.ProcessorParamsCreatorFormatString
+	}
+
+	if obj.ProcessorParamsCreatorMathFormula != nil {
+		return obj.ProcessorParamsCreatorMathFormula
+	}
+
+	// all schemas are nil
+	return nil
+}
+
+// Get the actual instance value
+func (obj OutputRumProcessorAnyOf1Params) GetActualInstanceValue() interface{} {
+	if obj.ProcessorParamsCreatorCategory != nil {
+		return *obj.ProcessorParamsCreatorCategory
+	}
+
+	if obj.ProcessorParamsCreatorFormatString != nil {
+		return *obj.ProcessorParamsCreatorFormatString
+	}
+
+	if obj.ProcessorParamsCreatorMathFormula != nil {
+		return *obj.ProcessorParamsCreatorMathFormula
+	}
+
+	// all schemas are nil
+	return nil
 }
 
 type NullableOutputRumProcessorAnyOf1Params struct {

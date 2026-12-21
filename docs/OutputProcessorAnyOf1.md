@@ -8,14 +8,14 @@ Name | Type | Description | Notes
 **Description** | Pointer to **string** | Optional user-provided processor note. | [optional] 
 **Tags** | Pointer to [**[]Tag**](Tag.md) | Key/value tags applied to the resource. Use them to organize resources and to satisfy tag policies. | [optional] 
 **UpdatedAt** | Pointer to **string** | Timestamp when Tsuga last updated the processor. | [optional] 
-**Type** | **string** | Parse processor. It extracts structured fields from a text attribute. | 
 **Params** | [**OutputProcessorAnyOf1Params**](OutputProcessorAnyOf1Params.md) |  | 
+**Type** | **string** | Split processor. It sends each log through the first matching conditional branch. | 
 
 ## Methods
 
 ### NewOutputProcessorAnyOf1
 
-`func NewOutputProcessorAnyOf1(id string, type_ string, params OutputProcessorAnyOf1Params, ) *OutputProcessorAnyOf1`
+`func NewOutputProcessorAnyOf1(id string, params OutputProcessorAnyOf1Params, type_ string, ) *OutputProcessorAnyOf1`
 
 NewOutputProcessorAnyOf1 instantiates a new OutputProcessorAnyOf1 object
 This constructor will assign default values to properties that have it defined,
@@ -125,26 +125,6 @@ SetUpdatedAt sets UpdatedAt field to given value.
 
 HasUpdatedAt returns a boolean if a field has been set.
 
-### GetType
-
-`func (o *OutputProcessorAnyOf1) GetType() string`
-
-GetType returns the Type field if non-nil, zero value otherwise.
-
-### GetTypeOk
-
-`func (o *OutputProcessorAnyOf1) GetTypeOk() (*string, bool)`
-
-GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetType
-
-`func (o *OutputProcessorAnyOf1) SetType(v string)`
-
-SetType sets Type field to given value.
-
-
 ### GetParams
 
 `func (o *OutputProcessorAnyOf1) GetParams() OutputProcessorAnyOf1Params`
@@ -163,6 +143,26 @@ and a boolean to check if the value has been set.
 `func (o *OutputProcessorAnyOf1) SetParams(v OutputProcessorAnyOf1Params)`
 
 SetParams sets Params field to given value.
+
+
+### GetType
+
+`func (o *OutputProcessorAnyOf1) GetType() string`
+
+GetType returns the Type field if non-nil, zero value otherwise.
+
+### GetTypeOk
+
+`func (o *OutputProcessorAnyOf1) GetTypeOk() (*string, bool)`
+
+GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetType
+
+`func (o *OutputProcessorAnyOf1) SetType(v string)`
+
+SetType sets Type field to given value.
 
 
 

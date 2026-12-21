@@ -14,11 +14,11 @@ import (
 	"fmt"
 )
 
-// checks if the OutputRumProcessorAnyOf1ParamsItemsInner type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &OutputRumProcessorAnyOf1ParamsItemsInner{}
+// checks if the OutputRumProcessorAnyOf2ParamsItemsInner type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &OutputRumProcessorAnyOf2ParamsItemsInner{}
 
-// OutputRumProcessorAnyOf1ParamsItemsInner struct for OutputRumProcessorAnyOf1ParamsItemsInner
-type OutputRumProcessorAnyOf1ParamsItemsInner struct {
+// OutputRumProcessorAnyOf2ParamsItemsInner struct for OutputRumProcessorAnyOf2ParamsItemsInner
+type OutputRumProcessorAnyOf2ParamsItemsInner struct {
 	// Query that determines whether RUM events enter this branch
 	Query string `json:"query"`
 	// Processors executed when the branch query matches
@@ -26,29 +26,29 @@ type OutputRumProcessorAnyOf1ParamsItemsInner struct {
 	AdditionalProperties map[string]interface{}
 }
 
-type _OutputRumProcessorAnyOf1ParamsItemsInner OutputRumProcessorAnyOf1ParamsItemsInner
+type _OutputRumProcessorAnyOf2ParamsItemsInner OutputRumProcessorAnyOf2ParamsItemsInner
 
-// NewOutputRumProcessorAnyOf1ParamsItemsInner instantiates a new OutputRumProcessorAnyOf1ParamsItemsInner object
+// NewOutputRumProcessorAnyOf2ParamsItemsInner instantiates a new OutputRumProcessorAnyOf2ParamsItemsInner object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOutputRumProcessorAnyOf1ParamsItemsInner(query string, processors []OutputRumProcessor) *OutputRumProcessorAnyOf1ParamsItemsInner {
-	this := OutputRumProcessorAnyOf1ParamsItemsInner{}
+func NewOutputRumProcessorAnyOf2ParamsItemsInner(query string, processors []OutputRumProcessor) *OutputRumProcessorAnyOf2ParamsItemsInner {
+	this := OutputRumProcessorAnyOf2ParamsItemsInner{}
 	this.Query = query
 	this.Processors = processors
 	return &this
 }
 
-// NewOutputRumProcessorAnyOf1ParamsItemsInnerWithDefaults instantiates a new OutputRumProcessorAnyOf1ParamsItemsInner object
+// NewOutputRumProcessorAnyOf2ParamsItemsInnerWithDefaults instantiates a new OutputRumProcessorAnyOf2ParamsItemsInner object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewOutputRumProcessorAnyOf1ParamsItemsInnerWithDefaults() *OutputRumProcessorAnyOf1ParamsItemsInner {
-	this := OutputRumProcessorAnyOf1ParamsItemsInner{}
+func NewOutputRumProcessorAnyOf2ParamsItemsInnerWithDefaults() *OutputRumProcessorAnyOf2ParamsItemsInner {
+	this := OutputRumProcessorAnyOf2ParamsItemsInner{}
 	return &this
 }
 
 // GetQuery returns the Query field value
-func (o *OutputRumProcessorAnyOf1ParamsItemsInner) GetQuery() string {
+func (o *OutputRumProcessorAnyOf2ParamsItemsInner) GetQuery() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -59,7 +59,7 @@ func (o *OutputRumProcessorAnyOf1ParamsItemsInner) GetQuery() string {
 
 // GetQueryOk returns a tuple with the Query field value
 // and a boolean to check if the value has been set.
-func (o *OutputRumProcessorAnyOf1ParamsItemsInner) GetQueryOk() (*string, bool) {
+func (o *OutputRumProcessorAnyOf2ParamsItemsInner) GetQueryOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -67,12 +67,12 @@ func (o *OutputRumProcessorAnyOf1ParamsItemsInner) GetQueryOk() (*string, bool) 
 }
 
 // SetQuery sets field value
-func (o *OutputRumProcessorAnyOf1ParamsItemsInner) SetQuery(v string) {
+func (o *OutputRumProcessorAnyOf2ParamsItemsInner) SetQuery(v string) {
 	o.Query = v
 }
 
 // GetProcessors returns the Processors field value
-func (o *OutputRumProcessorAnyOf1ParamsItemsInner) GetProcessors() []OutputRumProcessor {
+func (o *OutputRumProcessorAnyOf2ParamsItemsInner) GetProcessors() []OutputRumProcessor {
 	if o == nil {
 		var ret []OutputRumProcessor
 		return ret
@@ -83,7 +83,7 @@ func (o *OutputRumProcessorAnyOf1ParamsItemsInner) GetProcessors() []OutputRumPr
 
 // GetProcessorsOk returns a tuple with the Processors field value
 // and a boolean to check if the value has been set.
-func (o *OutputRumProcessorAnyOf1ParamsItemsInner) GetProcessorsOk() ([]OutputRumProcessor, bool) {
+func (o *OutputRumProcessorAnyOf2ParamsItemsInner) GetProcessorsOk() ([]OutputRumProcessor, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -91,11 +91,11 @@ func (o *OutputRumProcessorAnyOf1ParamsItemsInner) GetProcessorsOk() ([]OutputRu
 }
 
 // SetProcessors sets field value
-func (o *OutputRumProcessorAnyOf1ParamsItemsInner) SetProcessors(v []OutputRumProcessor) {
+func (o *OutputRumProcessorAnyOf2ParamsItemsInner) SetProcessors(v []OutputRumProcessor) {
 	o.Processors = v
 }
 
-func (o OutputRumProcessorAnyOf1ParamsItemsInner) MarshalJSON() ([]byte, error) {
+func (o OutputRumProcessorAnyOf2ParamsItemsInner) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -103,7 +103,7 @@ func (o OutputRumProcessorAnyOf1ParamsItemsInner) MarshalJSON() ([]byte, error) 
 	return json.Marshal(toSerialize)
 }
 
-func (o OutputRumProcessorAnyOf1ParamsItemsInner) ToMap() (map[string]interface{}, error) {
+func (o OutputRumProcessorAnyOf2ParamsItemsInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["query"] = o.Query
 	toSerialize["processors"] = o.Processors
@@ -115,7 +115,7 @@ func (o OutputRumProcessorAnyOf1ParamsItemsInner) ToMap() (map[string]interface{
 	return toSerialize, nil
 }
 
-func (o *OutputRumProcessorAnyOf1ParamsItemsInner) UnmarshalJSON(data []byte) (err error) {
+func (o *OutputRumProcessorAnyOf2ParamsItemsInner) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -138,15 +138,15 @@ func (o *OutputRumProcessorAnyOf1ParamsItemsInner) UnmarshalJSON(data []byte) (e
 		}
 	}
 
-	varOutputRumProcessorAnyOf1ParamsItemsInner := _OutputRumProcessorAnyOf1ParamsItemsInner{}
+	varOutputRumProcessorAnyOf2ParamsItemsInner := _OutputRumProcessorAnyOf2ParamsItemsInner{}
 
-	err = json.Unmarshal(data, &varOutputRumProcessorAnyOf1ParamsItemsInner)
+	err = json.Unmarshal(data, &varOutputRumProcessorAnyOf2ParamsItemsInner)
 
 	if err != nil {
 		return err
 	}
 
-	*o = OutputRumProcessorAnyOf1ParamsItemsInner(varOutputRumProcessorAnyOf1ParamsItemsInner)
+	*o = OutputRumProcessorAnyOf2ParamsItemsInner(varOutputRumProcessorAnyOf2ParamsItemsInner)
 
 	additionalProperties := make(map[string]interface{})
 
@@ -159,38 +159,38 @@ func (o *OutputRumProcessorAnyOf1ParamsItemsInner) UnmarshalJSON(data []byte) (e
 	return err
 }
 
-type NullableOutputRumProcessorAnyOf1ParamsItemsInner struct {
-	value *OutputRumProcessorAnyOf1ParamsItemsInner
+type NullableOutputRumProcessorAnyOf2ParamsItemsInner struct {
+	value *OutputRumProcessorAnyOf2ParamsItemsInner
 	isSet bool
 }
 
-func (v NullableOutputRumProcessorAnyOf1ParamsItemsInner) Get() *OutputRumProcessorAnyOf1ParamsItemsInner {
+func (v NullableOutputRumProcessorAnyOf2ParamsItemsInner) Get() *OutputRumProcessorAnyOf2ParamsItemsInner {
 	return v.value
 }
 
-func (v *NullableOutputRumProcessorAnyOf1ParamsItemsInner) Set(val *OutputRumProcessorAnyOf1ParamsItemsInner) {
+func (v *NullableOutputRumProcessorAnyOf2ParamsItemsInner) Set(val *OutputRumProcessorAnyOf2ParamsItemsInner) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableOutputRumProcessorAnyOf1ParamsItemsInner) IsSet() bool {
+func (v NullableOutputRumProcessorAnyOf2ParamsItemsInner) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableOutputRumProcessorAnyOf1ParamsItemsInner) Unset() {
+func (v *NullableOutputRumProcessorAnyOf2ParamsItemsInner) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableOutputRumProcessorAnyOf1ParamsItemsInner(val *OutputRumProcessorAnyOf1ParamsItemsInner) *NullableOutputRumProcessorAnyOf1ParamsItemsInner {
-	return &NullableOutputRumProcessorAnyOf1ParamsItemsInner{value: val, isSet: true}
+func NewNullableOutputRumProcessorAnyOf2ParamsItemsInner(val *OutputRumProcessorAnyOf2ParamsItemsInner) *NullableOutputRumProcessorAnyOf2ParamsItemsInner {
+	return &NullableOutputRumProcessorAnyOf2ParamsItemsInner{value: val, isSet: true}
 }
 
-func (v NullableOutputRumProcessorAnyOf1ParamsItemsInner) MarshalJSON() ([]byte, error) {
+func (v NullableOutputRumProcessorAnyOf2ParamsItemsInner) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableOutputRumProcessorAnyOf1ParamsItemsInner) UnmarshalJSON(src []byte) error {
+func (v *NullableOutputRumProcessorAnyOf2ParamsItemsInner) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

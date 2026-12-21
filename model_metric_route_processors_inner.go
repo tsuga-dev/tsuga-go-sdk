@@ -17,9 +17,16 @@ import (
 
 // MetricRouteProcessorsInner - struct for MetricRouteProcessorsInner
 type MetricRouteProcessorsInner struct {
-	MetricsCreateProcessor         *MetricsCreateProcessor
-	MetricsParseAttributeProcessor *MetricsParseAttributeProcessor
-	OutputRumProcessorAnyOf        *OutputRumProcessorAnyOf
+	MetricRouteProcessorsInnerOneOf *MetricRouteProcessorsInnerOneOf
+	MetricsCreateProcessor          *MetricsCreateProcessor
+	MetricsParseAttributeProcessor  *MetricsParseAttributeProcessor
+}
+
+// MetricRouteProcessorsInnerOneOfAsMetricRouteProcessorsInner is a convenience function that returns MetricRouteProcessorsInnerOneOf wrapped in MetricRouteProcessorsInner
+func MetricRouteProcessorsInnerOneOfAsMetricRouteProcessorsInner(v *MetricRouteProcessorsInnerOneOf) MetricRouteProcessorsInner {
+	return MetricRouteProcessorsInner{
+		MetricRouteProcessorsInnerOneOf: v,
+	}
 }
 
 // MetricsCreateProcessorAsMetricRouteProcessorsInner is a convenience function that returns MetricsCreateProcessor wrapped in MetricRouteProcessorsInner
@@ -33,13 +40,6 @@ func MetricsCreateProcessorAsMetricRouteProcessorsInner(v *MetricsCreateProcesso
 func MetricsParseAttributeProcessorAsMetricRouteProcessorsInner(v *MetricsParseAttributeProcessor) MetricRouteProcessorsInner {
 	return MetricRouteProcessorsInner{
 		MetricsParseAttributeProcessor: v,
-	}
-}
-
-// OutputRumProcessorAnyOfAsMetricRouteProcessorsInner is a convenience function that returns OutputRumProcessorAnyOf wrapped in MetricRouteProcessorsInner
-func OutputRumProcessorAnyOfAsMetricRouteProcessorsInner(v *OutputRumProcessorAnyOf) MetricRouteProcessorsInner {
-	return MetricRouteProcessorsInner{
-		OutputRumProcessorAnyOf: v,
 	}
 }
 
@@ -83,18 +83,18 @@ func (dst *MetricRouteProcessorsInner) UnmarshalJSON(data []byte) error {
 		}
 	}
 
-	// check if the discriminator value is 'OutputRumProcessor_anyOf'
-	if jsonDict["type"] == "OutputRumProcessor_anyOf" {
-		// try to unmarshal JSON data into OutputRumProcessorAnyOf
-		err = json.Unmarshal(data, &dst.OutputRumProcessorAnyOf)
+	// check if the discriminator value is 'MetricRoute_processors_inner_oneOf'
+	if jsonDict["type"] == "MetricRoute_processors_inner_oneOf" {
+		// try to unmarshal JSON data into MetricRouteProcessorsInnerOneOf
+		err = json.Unmarshal(data, &dst.MetricRouteProcessorsInnerOneOf)
 		if err == nil {
-			err = validator.Validate(dst.OutputRumProcessorAnyOf)
+			err = validator.Validate(dst.MetricRouteProcessorsInnerOneOf)
 		}
 		if err == nil {
-			return nil // data stored in dst.OutputRumProcessorAnyOf, return on the first match
+			return nil // data stored in dst.MetricRouteProcessorsInnerOneOf, return on the first match
 		} else {
-			dst.OutputRumProcessorAnyOf = nil
-			return fmt.Errorf("failed to unmarshal MetricRouteProcessorsInner as OutputRumProcessorAnyOf: %s", err.Error())
+			dst.MetricRouteProcessorsInnerOneOf = nil
+			return fmt.Errorf("failed to unmarshal MetricRouteProcessorsInner as MetricRouteProcessorsInnerOneOf: %s", err.Error())
 		}
 	}
 
@@ -103,16 +103,16 @@ func (dst *MetricRouteProcessorsInner) UnmarshalJSON(data []byte) error {
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src MetricRouteProcessorsInner) MarshalJSON() ([]byte, error) {
+	if src.MetricRouteProcessorsInnerOneOf != nil {
+		return json.Marshal(&src.MetricRouteProcessorsInnerOneOf)
+	}
+
 	if src.MetricsCreateProcessor != nil {
 		return json.Marshal(&src.MetricsCreateProcessor)
 	}
 
 	if src.MetricsParseAttributeProcessor != nil {
 		return json.Marshal(&src.MetricsParseAttributeProcessor)
-	}
-
-	if src.OutputRumProcessorAnyOf != nil {
-		return json.Marshal(&src.OutputRumProcessorAnyOf)
 	}
 
 	return nil, nil // no data in oneOf schemas
@@ -123,6 +123,10 @@ func (obj *MetricRouteProcessorsInner) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil
 	}
+	if obj.MetricRouteProcessorsInnerOneOf != nil {
+		return obj.MetricRouteProcessorsInnerOneOf
+	}
+
 	if obj.MetricsCreateProcessor != nil {
 		return obj.MetricsCreateProcessor
 	}
@@ -131,26 +135,22 @@ func (obj *MetricRouteProcessorsInner) GetActualInstance() interface{} {
 		return obj.MetricsParseAttributeProcessor
 	}
 
-	if obj.OutputRumProcessorAnyOf != nil {
-		return obj.OutputRumProcessorAnyOf
-	}
-
 	// all schemas are nil
 	return nil
 }
 
 // Get the actual instance value
 func (obj MetricRouteProcessorsInner) GetActualInstanceValue() interface{} {
+	if obj.MetricRouteProcessorsInnerOneOf != nil {
+		return *obj.MetricRouteProcessorsInnerOneOf
+	}
+
 	if obj.MetricsCreateProcessor != nil {
 		return *obj.MetricsCreateProcessor
 	}
 
 	if obj.MetricsParseAttributeProcessor != nil {
 		return *obj.MetricsParseAttributeProcessor
-	}
-
-	if obj.OutputRumProcessorAnyOf != nil {
-		return *obj.OutputRumProcessorAnyOf
 	}
 
 	// all schemas are nil

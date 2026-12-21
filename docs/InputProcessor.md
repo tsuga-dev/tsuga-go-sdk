@@ -9,13 +9,13 @@ Name | Type | Description | Notes
 **Tags** | Pointer to [**[]InputTag**](InputTag.md) | Key/value tags to apply to the resource. Tag policies may require specific keys or values. | [optional] 
 **UpdatedAt** | Pointer to **string** | Backend-maintained timestamp for this processor. Omit this field on create and update requests; Tsuga sets or preserves it based on processor changes. | [optional] 
 **Type** | **string** | Map processor. It moves, copies, or normalizes existing event attributes. | 
-**Params** | [**InputProcessorAnyOf3Params**](InputProcessorAnyOf3Params.md) |  | 
+**Params** | [**InputProcessorAnyOf1Params**](InputProcessorAnyOf1Params.md) |  | 
 
 ## Methods
 
 ### NewInputProcessor
 
-`func NewInputProcessor(id string, type_ string, params InputProcessorAnyOf3Params, ) *InputProcessor`
+`func NewInputProcessor(id string, type_ string, params InputProcessorAnyOf1Params, ) *InputProcessor`
 
 NewInputProcessor instantiates a new InputProcessor object
 This constructor will assign default values to properties that have it defined,
@@ -147,20 +147,20 @@ SetType sets Type field to given value.
 
 ### GetParams
 
-`func (o *InputProcessor) GetParams() InputProcessorAnyOf3Params`
+`func (o *InputProcessor) GetParams() InputProcessorAnyOf1Params`
 
 GetParams returns the Params field if non-nil, zero value otherwise.
 
 ### GetParamsOk
 
-`func (o *InputProcessor) GetParamsOk() (*InputProcessorAnyOf3Params, bool)`
+`func (o *InputProcessor) GetParamsOk() (*InputProcessorAnyOf1Params, bool)`
 
 GetParamsOk returns a tuple with the Params field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetParams
 
-`func (o *InputProcessor) SetParams(v InputProcessorAnyOf3Params)`
+`func (o *InputProcessor) SetParams(v InputProcessorAnyOf1Params)`
 
 SetParams sets Params field to given value.
 

@@ -14,49 +14,49 @@ import (
 	"fmt"
 )
 
-// checks if the InputProcessorAnyOf2 type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &InputProcessorAnyOf2{}
+// checks if the OutputRumProcessorAnyOf2 type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &OutputRumProcessorAnyOf2{}
 
-// InputProcessorAnyOf2 struct for InputProcessorAnyOf2
-type InputProcessorAnyOf2 struct {
-	// Unique identifier of the processor within the route. Preserve it across updates for existing processors.
+// OutputRumProcessorAnyOf2 struct for OutputRumProcessorAnyOf2
+type OutputRumProcessorAnyOf2 struct {
+	// Unique identifier of the processor within the route. Used to preserve processor identity during updates.
 	Id string `json:"id"`
-	// Optional processor note.
+	// Optional user-provided processor note.
 	Description *string `json:"description,omitempty"`
-	// Key/value tags to apply to the resource. Tag policies may require specific keys or values.
-	Tags []InputTag `json:"tags,omitempty"`
-	// Backend-maintained timestamp for this processor. Omit this field on create and update requests; Tsuga sets or preserves it based on processor changes.
-	UpdatedAt *string `json:"updatedAt,omitempty"`
-	// Create processor. It writes a new attribute from a format string, formula, or category rule.
-	Type                 string                     `json:"type"`
-	Params               InputProcessorAnyOf2Params `json:"params"`
+	// Key/value tags applied to the resource. Use them to organize resources and to satisfy tag policies.
+	Tags []Tag `json:"tags,omitempty"`
+	// Timestamp when Tsuga last updated the processor.
+	UpdatedAt *string                        `json:"updatedAt,omitempty"`
+	Params    OutputRumProcessorAnyOf2Params `json:"params"`
+	// Split processor. It sends each RUM event through the first matching conditional branch.
+	Type                 string `json:"type"`
 	AdditionalProperties map[string]interface{}
 }
 
-type _InputProcessorAnyOf2 InputProcessorAnyOf2
+type _OutputRumProcessorAnyOf2 OutputRumProcessorAnyOf2
 
-// NewInputProcessorAnyOf2 instantiates a new InputProcessorAnyOf2 object
+// NewOutputRumProcessorAnyOf2 instantiates a new OutputRumProcessorAnyOf2 object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInputProcessorAnyOf2(id string, type_ string, params InputProcessorAnyOf2Params) *InputProcessorAnyOf2 {
-	this := InputProcessorAnyOf2{}
+func NewOutputRumProcessorAnyOf2(id string, params OutputRumProcessorAnyOf2Params, type_ string) *OutputRumProcessorAnyOf2 {
+	this := OutputRumProcessorAnyOf2{}
 	this.Id = id
-	this.Type = type_
 	this.Params = params
+	this.Type = type_
 	return &this
 }
 
-// NewInputProcessorAnyOf2WithDefaults instantiates a new InputProcessorAnyOf2 object
+// NewOutputRumProcessorAnyOf2WithDefaults instantiates a new OutputRumProcessorAnyOf2 object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewInputProcessorAnyOf2WithDefaults() *InputProcessorAnyOf2 {
-	this := InputProcessorAnyOf2{}
+func NewOutputRumProcessorAnyOf2WithDefaults() *OutputRumProcessorAnyOf2 {
+	this := OutputRumProcessorAnyOf2{}
 	return &this
 }
 
 // GetId returns the Id field value
-func (o *InputProcessorAnyOf2) GetId() string {
+func (o *OutputRumProcessorAnyOf2) GetId() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -67,7 +67,7 @@ func (o *InputProcessorAnyOf2) GetId() string {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *InputProcessorAnyOf2) GetIdOk() (*string, bool) {
+func (o *OutputRumProcessorAnyOf2) GetIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -75,12 +75,12 @@ func (o *InputProcessorAnyOf2) GetIdOk() (*string, bool) {
 }
 
 // SetId sets field value
-func (o *InputProcessorAnyOf2) SetId(v string) {
+func (o *OutputRumProcessorAnyOf2) SetId(v string) {
 	o.Id = v
 }
 
 // GetDescription returns the Description field value if set, zero value otherwise.
-func (o *InputProcessorAnyOf2) GetDescription() string {
+func (o *OutputRumProcessorAnyOf2) GetDescription() string {
 	if o == nil || IsNil(o.Description) {
 		var ret string
 		return ret
@@ -90,7 +90,7 @@ func (o *InputProcessorAnyOf2) GetDescription() string {
 
 // GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *InputProcessorAnyOf2) GetDescriptionOk() (*string, bool) {
+func (o *OutputRumProcessorAnyOf2) GetDescriptionOk() (*string, bool) {
 	if o == nil || IsNil(o.Description) {
 		return nil, false
 	}
@@ -98,7 +98,7 @@ func (o *InputProcessorAnyOf2) GetDescriptionOk() (*string, bool) {
 }
 
 // HasDescription returns a boolean if a field has been set.
-func (o *InputProcessorAnyOf2) HasDescription() bool {
+func (o *OutputRumProcessorAnyOf2) HasDescription() bool {
 	if o != nil && !IsNil(o.Description) {
 		return true
 	}
@@ -107,14 +107,14 @@ func (o *InputProcessorAnyOf2) HasDescription() bool {
 }
 
 // SetDescription gets a reference to the given string and assigns it to the Description field.
-func (o *InputProcessorAnyOf2) SetDescription(v string) {
+func (o *OutputRumProcessorAnyOf2) SetDescription(v string) {
 	o.Description = &v
 }
 
 // GetTags returns the Tags field value if set, zero value otherwise.
-func (o *InputProcessorAnyOf2) GetTags() []InputTag {
+func (o *OutputRumProcessorAnyOf2) GetTags() []Tag {
 	if o == nil || IsNil(o.Tags) {
-		var ret []InputTag
+		var ret []Tag
 		return ret
 	}
 	return o.Tags
@@ -122,7 +122,7 @@ func (o *InputProcessorAnyOf2) GetTags() []InputTag {
 
 // GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *InputProcessorAnyOf2) GetTagsOk() ([]InputTag, bool) {
+func (o *OutputRumProcessorAnyOf2) GetTagsOk() ([]Tag, bool) {
 	if o == nil || IsNil(o.Tags) {
 		return nil, false
 	}
@@ -130,7 +130,7 @@ func (o *InputProcessorAnyOf2) GetTagsOk() ([]InputTag, bool) {
 }
 
 // HasTags returns a boolean if a field has been set.
-func (o *InputProcessorAnyOf2) HasTags() bool {
+func (o *OutputRumProcessorAnyOf2) HasTags() bool {
 	if o != nil && !IsNil(o.Tags) {
 		return true
 	}
@@ -138,13 +138,13 @@ func (o *InputProcessorAnyOf2) HasTags() bool {
 	return false
 }
 
-// SetTags gets a reference to the given []InputTag and assigns it to the Tags field.
-func (o *InputProcessorAnyOf2) SetTags(v []InputTag) {
+// SetTags gets a reference to the given []Tag and assigns it to the Tags field.
+func (o *OutputRumProcessorAnyOf2) SetTags(v []Tag) {
 	o.Tags = v
 }
 
 // GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise.
-func (o *InputProcessorAnyOf2) GetUpdatedAt() string {
+func (o *OutputRumProcessorAnyOf2) GetUpdatedAt() string {
 	if o == nil || IsNil(o.UpdatedAt) {
 		var ret string
 		return ret
@@ -154,7 +154,7 @@ func (o *InputProcessorAnyOf2) GetUpdatedAt() string {
 
 // GetUpdatedAtOk returns a tuple with the UpdatedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *InputProcessorAnyOf2) GetUpdatedAtOk() (*string, bool) {
+func (o *OutputRumProcessorAnyOf2) GetUpdatedAtOk() (*string, bool) {
 	if o == nil || IsNil(o.UpdatedAt) {
 		return nil, false
 	}
@@ -162,7 +162,7 @@ func (o *InputProcessorAnyOf2) GetUpdatedAtOk() (*string, bool) {
 }
 
 // HasUpdatedAt returns a boolean if a field has been set.
-func (o *InputProcessorAnyOf2) HasUpdatedAt() bool {
+func (o *OutputRumProcessorAnyOf2) HasUpdatedAt() bool {
 	if o != nil && !IsNil(o.UpdatedAt) {
 		return true
 	}
@@ -171,12 +171,36 @@ func (o *InputProcessorAnyOf2) HasUpdatedAt() bool {
 }
 
 // SetUpdatedAt gets a reference to the given string and assigns it to the UpdatedAt field.
-func (o *InputProcessorAnyOf2) SetUpdatedAt(v string) {
+func (o *OutputRumProcessorAnyOf2) SetUpdatedAt(v string) {
 	o.UpdatedAt = &v
 }
 
+// GetParams returns the Params field value
+func (o *OutputRumProcessorAnyOf2) GetParams() OutputRumProcessorAnyOf2Params {
+	if o == nil {
+		var ret OutputRumProcessorAnyOf2Params
+		return ret
+	}
+
+	return o.Params
+}
+
+// GetParamsOk returns a tuple with the Params field value
+// and a boolean to check if the value has been set.
+func (o *OutputRumProcessorAnyOf2) GetParamsOk() (*OutputRumProcessorAnyOf2Params, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Params, true
+}
+
+// SetParams sets field value
+func (o *OutputRumProcessorAnyOf2) SetParams(v OutputRumProcessorAnyOf2Params) {
+	o.Params = v
+}
+
 // GetType returns the Type field value
-func (o *InputProcessorAnyOf2) GetType() string {
+func (o *OutputRumProcessorAnyOf2) GetType() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -187,7 +211,7 @@ func (o *InputProcessorAnyOf2) GetType() string {
 
 // GetTypeOk returns a tuple with the Type field value
 // and a boolean to check if the value has been set.
-func (o *InputProcessorAnyOf2) GetTypeOk() (*string, bool) {
+func (o *OutputRumProcessorAnyOf2) GetTypeOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -195,35 +219,11 @@ func (o *InputProcessorAnyOf2) GetTypeOk() (*string, bool) {
 }
 
 // SetType sets field value
-func (o *InputProcessorAnyOf2) SetType(v string) {
+func (o *OutputRumProcessorAnyOf2) SetType(v string) {
 	o.Type = v
 }
 
-// GetParams returns the Params field value
-func (o *InputProcessorAnyOf2) GetParams() InputProcessorAnyOf2Params {
-	if o == nil {
-		var ret InputProcessorAnyOf2Params
-		return ret
-	}
-
-	return o.Params
-}
-
-// GetParamsOk returns a tuple with the Params field value
-// and a boolean to check if the value has been set.
-func (o *InputProcessorAnyOf2) GetParamsOk() (*InputProcessorAnyOf2Params, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Params, true
-}
-
-// SetParams sets field value
-func (o *InputProcessorAnyOf2) SetParams(v InputProcessorAnyOf2Params) {
-	o.Params = v
-}
-
-func (o InputProcessorAnyOf2) MarshalJSON() ([]byte, error) {
+func (o OutputRumProcessorAnyOf2) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -231,7 +231,7 @@ func (o InputProcessorAnyOf2) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o InputProcessorAnyOf2) ToMap() (map[string]interface{}, error) {
+func (o OutputRumProcessorAnyOf2) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	if !IsNil(o.Description) {
@@ -243,8 +243,8 @@ func (o InputProcessorAnyOf2) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.UpdatedAt) {
 		toSerialize["updatedAt"] = o.UpdatedAt
 	}
-	toSerialize["type"] = o.Type
 	toSerialize["params"] = o.Params
+	toSerialize["type"] = o.Type
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -253,14 +253,14 @@ func (o InputProcessorAnyOf2) ToMap() (map[string]interface{}, error) {
 	return toSerialize, nil
 }
 
-func (o *InputProcessorAnyOf2) UnmarshalJSON(data []byte) (err error) {
+func (o *OutputRumProcessorAnyOf2) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"id",
-		"type",
 		"params",
+		"type",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -277,15 +277,15 @@ func (o *InputProcessorAnyOf2) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
-	varInputProcessorAnyOf2 := _InputProcessorAnyOf2{}
+	varOutputRumProcessorAnyOf2 := _OutputRumProcessorAnyOf2{}
 
-	err = json.Unmarshal(data, &varInputProcessorAnyOf2)
+	err = json.Unmarshal(data, &varOutputRumProcessorAnyOf2)
 
 	if err != nil {
 		return err
 	}
 
-	*o = InputProcessorAnyOf2(varInputProcessorAnyOf2)
+	*o = OutputRumProcessorAnyOf2(varOutputRumProcessorAnyOf2)
 
 	additionalProperties := make(map[string]interface{})
 
@@ -294,46 +294,46 @@ func (o *InputProcessorAnyOf2) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "tags")
 		delete(additionalProperties, "updatedAt")
-		delete(additionalProperties, "type")
 		delete(additionalProperties, "params")
+		delete(additionalProperties, "type")
 		o.AdditionalProperties = additionalProperties
 	}
 
 	return err
 }
 
-type NullableInputProcessorAnyOf2 struct {
-	value *InputProcessorAnyOf2
+type NullableOutputRumProcessorAnyOf2 struct {
+	value *OutputRumProcessorAnyOf2
 	isSet bool
 }
 
-func (v NullableInputProcessorAnyOf2) Get() *InputProcessorAnyOf2 {
+func (v NullableOutputRumProcessorAnyOf2) Get() *OutputRumProcessorAnyOf2 {
 	return v.value
 }
 
-func (v *NullableInputProcessorAnyOf2) Set(val *InputProcessorAnyOf2) {
+func (v *NullableOutputRumProcessorAnyOf2) Set(val *OutputRumProcessorAnyOf2) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableInputProcessorAnyOf2) IsSet() bool {
+func (v NullableOutputRumProcessorAnyOf2) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableInputProcessorAnyOf2) Unset() {
+func (v *NullableOutputRumProcessorAnyOf2) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableInputProcessorAnyOf2(val *InputProcessorAnyOf2) *NullableInputProcessorAnyOf2 {
-	return &NullableInputProcessorAnyOf2{value: val, isSet: true}
+func NewNullableOutputRumProcessorAnyOf2(val *OutputRumProcessorAnyOf2) *NullableOutputRumProcessorAnyOf2 {
+	return &NullableOutputRumProcessorAnyOf2{value: val, isSet: true}
 }
 
-func (v NullableInputProcessorAnyOf2) MarshalJSON() ([]byte, error) {
+func (v NullableOutputRumProcessorAnyOf2) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableInputProcessorAnyOf2) UnmarshalJSON(src []byte) error {
+func (v *NullableOutputRumProcessorAnyOf2) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

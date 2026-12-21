@@ -16,39 +16,26 @@ import (
 
 // OutputRumProcessor struct for OutputRumProcessor
 type OutputRumProcessor struct {
-	OutputProcessorAnyOf1    *OutputProcessorAnyOf1
-	OutputProcessorAnyOf2    *OutputProcessorAnyOf2
-	OutputRumProcessorAnyOf  *OutputRumProcessorAnyOf
-	OutputRumProcessorAnyOf1 *OutputRumProcessorAnyOf1
+	MetricRouteProcessorsInnerOneOf *MetricRouteProcessorsInnerOneOf
+	OutputRumProcessorAnyOf         *OutputRumProcessorAnyOf
+	OutputRumProcessorAnyOf1        *OutputRumProcessorAnyOf1
+	OutputRumProcessorAnyOf2        *OutputRumProcessorAnyOf2
 }
 
 // Unmarshal JSON data into any of the pointers in the struct
 func (dst *OutputRumProcessor) UnmarshalJSON(data []byte) error {
 	var err error
-	// try to unmarshal JSON data into OutputProcessorAnyOf1
-	err = json.Unmarshal(data, &dst.OutputProcessorAnyOf1)
+	// try to unmarshal JSON data into MetricRouteProcessorsInnerOneOf
+	err = json.Unmarshal(data, &dst.MetricRouteProcessorsInnerOneOf)
 	if err == nil {
-		jsonOutputProcessorAnyOf1, _ := json.Marshal(dst.OutputProcessorAnyOf1)
-		if string(jsonOutputProcessorAnyOf1) == "{}" { // empty struct
-			dst.OutputProcessorAnyOf1 = nil
+		jsonMetricRouteProcessorsInnerOneOf, _ := json.Marshal(dst.MetricRouteProcessorsInnerOneOf)
+		if string(jsonMetricRouteProcessorsInnerOneOf) == "{}" { // empty struct
+			dst.MetricRouteProcessorsInnerOneOf = nil
 		} else {
-			return nil // data stored in dst.OutputProcessorAnyOf1, return on the first match
+			return nil // data stored in dst.MetricRouteProcessorsInnerOneOf, return on the first match
 		}
 	} else {
-		dst.OutputProcessorAnyOf1 = nil
-	}
-
-	// try to unmarshal JSON data into OutputProcessorAnyOf2
-	err = json.Unmarshal(data, &dst.OutputProcessorAnyOf2)
-	if err == nil {
-		jsonOutputProcessorAnyOf2, _ := json.Marshal(dst.OutputProcessorAnyOf2)
-		if string(jsonOutputProcessorAnyOf2) == "{}" { // empty struct
-			dst.OutputProcessorAnyOf2 = nil
-		} else {
-			return nil // data stored in dst.OutputProcessorAnyOf2, return on the first match
-		}
-	} else {
-		dst.OutputProcessorAnyOf2 = nil
+		dst.MetricRouteProcessorsInnerOneOf = nil
 	}
 
 	// try to unmarshal JSON data into OutputRumProcessorAnyOf
@@ -77,17 +64,26 @@ func (dst *OutputRumProcessor) UnmarshalJSON(data []byte) error {
 		dst.OutputRumProcessorAnyOf1 = nil
 	}
 
+	// try to unmarshal JSON data into OutputRumProcessorAnyOf2
+	err = json.Unmarshal(data, &dst.OutputRumProcessorAnyOf2)
+	if err == nil {
+		jsonOutputRumProcessorAnyOf2, _ := json.Marshal(dst.OutputRumProcessorAnyOf2)
+		if string(jsonOutputRumProcessorAnyOf2) == "{}" { // empty struct
+			dst.OutputRumProcessorAnyOf2 = nil
+		} else {
+			return nil // data stored in dst.OutputRumProcessorAnyOf2, return on the first match
+		}
+	} else {
+		dst.OutputRumProcessorAnyOf2 = nil
+	}
+
 	return fmt.Errorf("data failed to match schemas in anyOf(OutputRumProcessor)")
 }
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src OutputRumProcessor) MarshalJSON() ([]byte, error) {
-	if src.OutputProcessorAnyOf1 != nil {
-		return json.Marshal(&src.OutputProcessorAnyOf1)
-	}
-
-	if src.OutputProcessorAnyOf2 != nil {
-		return json.Marshal(&src.OutputProcessorAnyOf2)
+	if src.MetricRouteProcessorsInnerOneOf != nil {
+		return json.Marshal(&src.MetricRouteProcessorsInnerOneOf)
 	}
 
 	if src.OutputRumProcessorAnyOf != nil {
@@ -96,6 +92,10 @@ func (src OutputRumProcessor) MarshalJSON() ([]byte, error) {
 
 	if src.OutputRumProcessorAnyOf1 != nil {
 		return json.Marshal(&src.OutputRumProcessorAnyOf1)
+	}
+
+	if src.OutputRumProcessorAnyOf2 != nil {
+		return json.Marshal(&src.OutputRumProcessorAnyOf2)
 	}
 
 	return nil, nil // no data in anyOf schemas

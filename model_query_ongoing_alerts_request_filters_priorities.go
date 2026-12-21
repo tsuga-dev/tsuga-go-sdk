@@ -17,7 +17,7 @@ import (
 // checks if the QueryOngoingAlertsRequestFiltersPriorities type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &QueryOngoingAlertsRequestFiltersPriorities{}
 
-// QueryOngoingAlertsRequestFiltersPriorities Restrict results to alerts raised at one of these priorities. A monitor alert takes its priority from the monitor, an SLO alert from the SLO alert that fired rather than from the SLO
+// QueryOngoingAlertsRequestFiltersPriorities Restrict results to alerts raised at one of these priorities. A monitor alert takes its priority from the monitor, an SLO alert from the SLO alert that fired rather than from the SLO, and a synthetic test alert from the alert settings of its test
 type QueryOngoingAlertsRequestFiltersPriorities struct {
 	// Values compared by this filter. When `exclude` is omitted or false, rows matching any value are kept; when `exclude` is true, matching rows are removed.
 	Values []int32 `json:"values"`

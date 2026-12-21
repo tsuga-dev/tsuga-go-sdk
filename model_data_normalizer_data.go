@@ -22,8 +22,10 @@ var _ MappedNullable = &DataNormalizerData{}
 type DataNormalizerData struct {
 	// Normalizes values as data sizes using byte or bit units
 	Type string `json:"type"`
-	// Data size unit of the raw values. Byte units (B, KB, MB, ...) scale in steps of 1000. Bit units (bit, Kibit, Mibit, ...) are binary: values are converted to bytes and scale in steps of 1024 (KiB, MiB, GiB, ...).
-	Unit                 string `json:"unit"`
+	// Data size unit of the raw values. Byte units (B, KB, MB, ...) scale in steps of 1000 unless `base` is 1024. Bit units (bit, Kibit, Mibit, ...) are binary: values are converted to bytes and scale in steps of 1024 (KiB, MiB, GiB, ...).
+	Unit string `json:"unit"`
+	// Display base for byte units. 1000 (default) shows B, KB, MB, ... and 1024 converts the value to bytes and shows it in B, KiB, MiB, ... Bit units ignore it: they always display in base 2.
+	Base                 *float32 `json:"base,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -131,6 +133,38 @@ func (o *DataNormalizerData) SetUnit(v string) {
 	o.Unit = v
 }
 
+// GetBase returns the Base field value if set, zero value otherwise.
+func (o *DataNormalizerData) GetBase() float32 {
+	if o == nil || IsNil(o.Base) {
+		var ret float32
+		return ret
+	}
+	return *o.Base
+}
+
+// GetBaseOk returns a tuple with the Base field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DataNormalizerData) GetBaseOk() (*float32, bool) {
+	if o == nil || IsNil(o.Base) {
+		return nil, false
+	}
+	return o.Base, true
+}
+
+// HasBase returns a boolean if a field has been set.
+func (o *DataNormalizerData) HasBase() bool {
+	if o != nil && !IsNil(o.Base) {
+		return true
+	}
+
+	return false
+}
+
+// SetBase gets a reference to the given float32 and assigns it to the Base field.
+func (o *DataNormalizerData) SetBase(v float32) {
+	o.Base = &v
+}
+
 func (o DataNormalizerData) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -143,6 +177,9 @@ func (o DataNormalizerData) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["type"] = o.Type
 	toSerialize["unit"] = o.Unit
+	if !IsNil(o.Base) {
+		toSerialize["base"] = o.Base
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -203,6 +240,7 @@ func (o *DataNormalizerData) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "type")
 		delete(additionalProperties, "unit")
+		delete(additionalProperties, "base")
 		o.AdditionalProperties = additionalProperties
 	}
 

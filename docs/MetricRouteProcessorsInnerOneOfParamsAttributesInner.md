@@ -1,4 +1,4 @@
-# OutputRumProcessorAnyOfParamsAttributesInner
+# MetricRouteProcessorsInnerOneOfParamsAttributesInner
 
 ## Properties
 
@@ -11,109 +11,109 @@ Name | Type | Description | Notes
 
 ## Methods
 
-### NewOutputRumProcessorAnyOfParamsAttributesInner
+### NewMetricRouteProcessorsInnerOneOfParamsAttributesInner
 
-`func NewOutputRumProcessorAnyOfParamsAttributesInner(originAttribute string, targetAttribute string, ) *OutputRumProcessorAnyOfParamsAttributesInner`
+`func NewMetricRouteProcessorsInnerOneOfParamsAttributesInner(originAttribute string, targetAttribute string, ) *MetricRouteProcessorsInnerOneOfParamsAttributesInner`
 
-NewOutputRumProcessorAnyOfParamsAttributesInner instantiates a new OutputRumProcessorAnyOfParamsAttributesInner object
+NewMetricRouteProcessorsInnerOneOfParamsAttributesInner instantiates a new MetricRouteProcessorsInnerOneOfParamsAttributesInner object
 This constructor will assign default values to properties that have it defined,
 and makes sure properties required by API are set, but the set of arguments
 will change when the set of required properties is changed
 
-### NewOutputRumProcessorAnyOfParamsAttributesInnerWithDefaults
+### NewMetricRouteProcessorsInnerOneOfParamsAttributesInnerWithDefaults
 
-`func NewOutputRumProcessorAnyOfParamsAttributesInnerWithDefaults() *OutputRumProcessorAnyOfParamsAttributesInner`
+`func NewMetricRouteProcessorsInnerOneOfParamsAttributesInnerWithDefaults() *MetricRouteProcessorsInnerOneOfParamsAttributesInner`
 
-NewOutputRumProcessorAnyOfParamsAttributesInnerWithDefaults instantiates a new OutputRumProcessorAnyOfParamsAttributesInner object
+NewMetricRouteProcessorsInnerOneOfParamsAttributesInnerWithDefaults instantiates a new MetricRouteProcessorsInnerOneOfParamsAttributesInner object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
 ### GetOriginAttribute
 
-`func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetOriginAttribute() string`
+`func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) GetOriginAttribute() string`
 
 GetOriginAttribute returns the OriginAttribute field if non-nil, zero value otherwise.
 
 ### GetOriginAttributeOk
 
-`func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetOriginAttributeOk() (*string, bool)`
+`func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) GetOriginAttributeOk() (*string, bool)`
 
 GetOriginAttributeOk returns a tuple with the OriginAttribute field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOriginAttribute
 
-`func (o *OutputRumProcessorAnyOfParamsAttributesInner) SetOriginAttribute(v string)`
+`func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) SetOriginAttribute(v string)`
 
 SetOriginAttribute sets OriginAttribute field to given value.
 
 
 ### GetKeepOrigin
 
-`func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetKeepOrigin() bool`
+`func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) GetKeepOrigin() bool`
 
 GetKeepOrigin returns the KeepOrigin field if non-nil, zero value otherwise.
 
 ### GetKeepOriginOk
 
-`func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetKeepOriginOk() (*bool, bool)`
+`func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) GetKeepOriginOk() (*bool, bool)`
 
 GetKeepOriginOk returns a tuple with the KeepOrigin field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetKeepOrigin
 
-`func (o *OutputRumProcessorAnyOfParamsAttributesInner) SetKeepOrigin(v bool)`
+`func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) SetKeepOrigin(v bool)`
 
 SetKeepOrigin sets KeepOrigin field to given value.
 
 ### HasKeepOrigin
 
-`func (o *OutputRumProcessorAnyOfParamsAttributesInner) HasKeepOrigin() bool`
+`func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) HasKeepOrigin() bool`
 
 HasKeepOrigin returns a boolean if a field has been set.
 
 ### GetOverrideTarget
 
-`func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetOverrideTarget() bool`
+`func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) GetOverrideTarget() bool`
 
 GetOverrideTarget returns the OverrideTarget field if non-nil, zero value otherwise.
 
 ### GetOverrideTargetOk
 
-`func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetOverrideTargetOk() (*bool, bool)`
+`func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) GetOverrideTargetOk() (*bool, bool)`
 
 GetOverrideTargetOk returns a tuple with the OverrideTarget field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOverrideTarget
 
-`func (o *OutputRumProcessorAnyOfParamsAttributesInner) SetOverrideTarget(v bool)`
+`func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) SetOverrideTarget(v bool)`
 
 SetOverrideTarget sets OverrideTarget field to given value.
 
 ### HasOverrideTarget
 
-`func (o *OutputRumProcessorAnyOfParamsAttributesInner) HasOverrideTarget() bool`
+`func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) HasOverrideTarget() bool`
 
 HasOverrideTarget returns a boolean if a field has been set.
 
 ### GetTargetAttribute
 
-`func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetTargetAttribute() string`
+`func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) GetTargetAttribute() string`
 
 GetTargetAttribute returns the TargetAttribute field if non-nil, zero value otherwise.
 
 ### GetTargetAttributeOk
 
-`func (o *OutputRumProcessorAnyOfParamsAttributesInner) GetTargetAttributeOk() (*string, bool)`
+`func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) GetTargetAttributeOk() (*string, bool)`
 
 GetTargetAttributeOk returns a tuple with the TargetAttribute field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTargetAttribute
 
-`func (o *OutputRumProcessorAnyOfParamsAttributesInner) SetTargetAttribute(v string)`
+`func (o *MetricRouteProcessorsInnerOneOfParamsAttributesInner) SetTargetAttribute(v string)`
 
 SetTargetAttribute sets TargetAttribute field to given value.
 

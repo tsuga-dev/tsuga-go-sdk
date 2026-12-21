@@ -17,7 +17,7 @@ import (
 // checks if the QueryOngoingAlertsRequestFiltersOwners type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &QueryOngoingAlertsRequestFiltersOwners{}
 
-// QueryOngoingAlertsRequestFiltersOwners Restrict results to alerts whose monitor, or whose SLO for an SLO alert, is owned by any of these team IDs
+// QueryOngoingAlertsRequestFiltersOwners Restrict results to alerts whose monitor, SLO or synthetic test is owned by any of these team IDs
 type QueryOngoingAlertsRequestFiltersOwners struct {
 	// Values compared by this filter. When `exclude` is omitted or false, rows matching any value are kept; when `exclude` is true, matching rows are removed.
 	Values []string `json:"values"`

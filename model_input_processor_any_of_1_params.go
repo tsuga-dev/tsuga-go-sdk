@@ -12,219 +12,121 @@ package tsuga
 import (
 	"encoding/json"
 	"fmt"
-	"gopkg.in/validator.v2"
 )
 
-// InputProcessorAnyOf1Params - Parse processor configuration. The `subtype` discriminator selects which parser reads the source text attribute and which fields it extracts.
+// checks if the InputProcessorAnyOf1Params type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &InputProcessorAnyOf1Params{}
+
+// InputProcessorAnyOf1Params Split configuration containing the ordered conditional branches.
 type InputProcessorAnyOf1Params struct {
-	InputProcessorParseGeoIp     *InputProcessorParseGeoIp
-	InputProcessorParseGrok      *InputProcessorParseGrok
-	InputProcessorParseKeyValue  *InputProcessorParseKeyValue
-	InputProcessorParseUrl       *InputProcessorParseUrl
-	InputProcessorParseUserAgent *InputProcessorParseUserAgent
+	// Branches evaluated in order; only the first matching branch runs. A final branch with an empty query matches all remaining events. If no branch matches, the event is unchanged.
+	Items                []InputProcessorAnyOf1ParamsItemsInner `json:"items"`
+	AdditionalProperties map[string]interface{}
 }
 
-// InputProcessorParseGeoIpAsInputProcessorAnyOf1Params is a convenience function that returns InputProcessorParseGeoIp wrapped in InputProcessorAnyOf1Params
-func InputProcessorParseGeoIpAsInputProcessorAnyOf1Params(v *InputProcessorParseGeoIp) InputProcessorAnyOf1Params {
-	return InputProcessorAnyOf1Params{
-		InputProcessorParseGeoIp: v,
+type _InputProcessorAnyOf1Params InputProcessorAnyOf1Params
+
+// NewInputProcessorAnyOf1Params instantiates a new InputProcessorAnyOf1Params object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewInputProcessorAnyOf1Params(items []InputProcessorAnyOf1ParamsItemsInner) *InputProcessorAnyOf1Params {
+	this := InputProcessorAnyOf1Params{}
+	this.Items = items
+	return &this
+}
+
+// NewInputProcessorAnyOf1ParamsWithDefaults instantiates a new InputProcessorAnyOf1Params object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewInputProcessorAnyOf1ParamsWithDefaults() *InputProcessorAnyOf1Params {
+	this := InputProcessorAnyOf1Params{}
+	return &this
+}
+
+// GetItems returns the Items field value
+func (o *InputProcessorAnyOf1Params) GetItems() []InputProcessorAnyOf1ParamsItemsInner {
+	if o == nil {
+		var ret []InputProcessorAnyOf1ParamsItemsInner
+		return ret
 	}
+
+	return o.Items
 }
 
-// InputProcessorParseGrokAsInputProcessorAnyOf1Params is a convenience function that returns InputProcessorParseGrok wrapped in InputProcessorAnyOf1Params
-func InputProcessorParseGrokAsInputProcessorAnyOf1Params(v *InputProcessorParseGrok) InputProcessorAnyOf1Params {
-	return InputProcessorAnyOf1Params{
-		InputProcessorParseGrok: v,
+// GetItemsOk returns a tuple with the Items field value
+// and a boolean to check if the value has been set.
+func (o *InputProcessorAnyOf1Params) GetItemsOk() ([]InputProcessorAnyOf1ParamsItemsInner, bool) {
+	if o == nil {
+		return nil, false
 	}
+	return o.Items, true
 }
 
-// InputProcessorParseKeyValueAsInputProcessorAnyOf1Params is a convenience function that returns InputProcessorParseKeyValue wrapped in InputProcessorAnyOf1Params
-func InputProcessorParseKeyValueAsInputProcessorAnyOf1Params(v *InputProcessorParseKeyValue) InputProcessorAnyOf1Params {
-	return InputProcessorAnyOf1Params{
-		InputProcessorParseKeyValue: v,
-	}
+// SetItems sets field value
+func (o *InputProcessorAnyOf1Params) SetItems(v []InputProcessorAnyOf1ParamsItemsInner) {
+	o.Items = v
 }
 
-// InputProcessorParseUrlAsInputProcessorAnyOf1Params is a convenience function that returns InputProcessorParseUrl wrapped in InputProcessorAnyOf1Params
-func InputProcessorParseUrlAsInputProcessorAnyOf1Params(v *InputProcessorParseUrl) InputProcessorAnyOf1Params {
-	return InputProcessorAnyOf1Params{
-		InputProcessorParseUrl: v,
-	}
-}
-
-// InputProcessorParseUserAgentAsInputProcessorAnyOf1Params is a convenience function that returns InputProcessorParseUserAgent wrapped in InputProcessorAnyOf1Params
-func InputProcessorParseUserAgentAsInputProcessorAnyOf1Params(v *InputProcessorParseUserAgent) InputProcessorAnyOf1Params {
-	return InputProcessorAnyOf1Params{
-		InputProcessorParseUserAgent: v,
-	}
-}
-
-// Unmarshal JSON data into one of the pointers in the struct
-func (dst *InputProcessorAnyOf1Params) UnmarshalJSON(data []byte) error {
-	var err error
-	// use discriminator value to speed up the lookup
-	var jsonDict map[string]interface{}
-	err = newStrictDecoder(data).Decode(&jsonDict)
+func (o InputProcessorAnyOf1Params) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
 	if err != nil {
-		return fmt.Errorf("failed to unmarshal JSON into map for the discriminator lookup")
+		return []byte{}, err
 	}
-
-	// check if the discriminator value is 'geo-ip'
-	if jsonDict["subtype"] == "geo-ip" {
-		// try to unmarshal JSON data into InputProcessorParseGeoIp
-		err = json.Unmarshal(data, &dst.InputProcessorParseGeoIp)
-		if err == nil {
-			err = validator.Validate(dst.InputProcessorParseGeoIp)
-		}
-		if err == nil {
-			return nil // data stored in dst.InputProcessorParseGeoIp, return on the first match
-		} else {
-			dst.InputProcessorParseGeoIp = nil
-			return fmt.Errorf("failed to unmarshal InputProcessorAnyOf1Params as InputProcessorParseGeoIp: %s", err.Error())
-		}
-	}
-
-	// check if the discriminator value is 'grok'
-	if jsonDict["subtype"] == "grok" {
-		// try to unmarshal JSON data into InputProcessorParseGrok
-		err = json.Unmarshal(data, &dst.InputProcessorParseGrok)
-		if err == nil {
-			err = validator.Validate(dst.InputProcessorParseGrok)
-		}
-		if err == nil {
-			return nil // data stored in dst.InputProcessorParseGrok, return on the first match
-		} else {
-			dst.InputProcessorParseGrok = nil
-			return fmt.Errorf("failed to unmarshal InputProcessorAnyOf1Params as InputProcessorParseGrok: %s", err.Error())
-		}
-	}
-
-	// check if the discriminator value is 'key-value'
-	if jsonDict["subtype"] == "key-value" {
-		// try to unmarshal JSON data into InputProcessorParseKeyValue
-		err = json.Unmarshal(data, &dst.InputProcessorParseKeyValue)
-		if err == nil {
-			err = validator.Validate(dst.InputProcessorParseKeyValue)
-		}
-		if err == nil {
-			return nil // data stored in dst.InputProcessorParseKeyValue, return on the first match
-		} else {
-			dst.InputProcessorParseKeyValue = nil
-			return fmt.Errorf("failed to unmarshal InputProcessorAnyOf1Params as InputProcessorParseKeyValue: %s", err.Error())
-		}
-	}
-
-	// check if the discriminator value is 'url'
-	if jsonDict["subtype"] == "url" {
-		// try to unmarshal JSON data into InputProcessorParseUrl
-		err = json.Unmarshal(data, &dst.InputProcessorParseUrl)
-		if err == nil {
-			err = validator.Validate(dst.InputProcessorParseUrl)
-		}
-		if err == nil {
-			return nil // data stored in dst.InputProcessorParseUrl, return on the first match
-		} else {
-			dst.InputProcessorParseUrl = nil
-			return fmt.Errorf("failed to unmarshal InputProcessorAnyOf1Params as InputProcessorParseUrl: %s", err.Error())
-		}
-	}
-
-	// check if the discriminator value is 'user-agent'
-	if jsonDict["subtype"] == "user-agent" {
-		// try to unmarshal JSON data into InputProcessorParseUserAgent
-		err = json.Unmarshal(data, &dst.InputProcessorParseUserAgent)
-		if err == nil {
-			err = validator.Validate(dst.InputProcessorParseUserAgent)
-		}
-		if err == nil {
-			return nil // data stored in dst.InputProcessorParseUserAgent, return on the first match
-		} else {
-			dst.InputProcessorParseUserAgent = nil
-			return fmt.Errorf("failed to unmarshal InputProcessorAnyOf1Params as InputProcessorParseUserAgent: %s", err.Error())
-		}
-	}
-
-	return nil
+	return json.Marshal(toSerialize)
 }
 
-// Marshal data from the first non-nil pointers in the struct to JSON
-func (src InputProcessorAnyOf1Params) MarshalJSON() ([]byte, error) {
-	if src.InputProcessorParseGeoIp != nil {
-		return json.Marshal(&src.InputProcessorParseGeoIp)
+func (o InputProcessorAnyOf1Params) ToMap() (map[string]interface{}, error) {
+	toSerialize := map[string]interface{}{}
+	toSerialize["items"] = o.Items
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
 	}
 
-	if src.InputProcessorParseGrok != nil {
-		return json.Marshal(&src.InputProcessorParseGrok)
-	}
-
-	if src.InputProcessorParseKeyValue != nil {
-		return json.Marshal(&src.InputProcessorParseKeyValue)
-	}
-
-	if src.InputProcessorParseUrl != nil {
-		return json.Marshal(&src.InputProcessorParseUrl)
-	}
-
-	if src.InputProcessorParseUserAgent != nil {
-		return json.Marshal(&src.InputProcessorParseUserAgent)
-	}
-
-	return nil, nil // no data in oneOf schemas
+	return toSerialize, nil
 }
 
-// Get the actual instance
-func (obj *InputProcessorAnyOf1Params) GetActualInstance() interface{} {
-	if obj == nil {
-		return nil
-	}
-	if obj.InputProcessorParseGeoIp != nil {
-		return obj.InputProcessorParseGeoIp
-	}
-
-	if obj.InputProcessorParseGrok != nil {
-		return obj.InputProcessorParseGrok
+func (o *InputProcessorAnyOf1Params) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"items",
 	}
 
-	if obj.InputProcessorParseKeyValue != nil {
-		return obj.InputProcessorParseKeyValue
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err
 	}
 
-	if obj.InputProcessorParseUrl != nil {
-		return obj.InputProcessorParseUrl
+	for _, requiredProperty := range requiredProperties {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
 	}
 
-	if obj.InputProcessorParseUserAgent != nil {
-		return obj.InputProcessorParseUserAgent
+	varInputProcessorAnyOf1Params := _InputProcessorAnyOf1Params{}
+
+	err = json.Unmarshal(data, &varInputProcessorAnyOf1Params)
+
+	if err != nil {
+		return err
 	}
 
-	// all schemas are nil
-	return nil
-}
+	*o = InputProcessorAnyOf1Params(varInputProcessorAnyOf1Params)
 
-// Get the actual instance value
-func (obj InputProcessorAnyOf1Params) GetActualInstanceValue() interface{} {
-	if obj.InputProcessorParseGeoIp != nil {
-		return *obj.InputProcessorParseGeoIp
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "items")
+		o.AdditionalProperties = additionalProperties
 	}
 
-	if obj.InputProcessorParseGrok != nil {
-		return *obj.InputProcessorParseGrok
-	}
-
-	if obj.InputProcessorParseKeyValue != nil {
-		return *obj.InputProcessorParseKeyValue
-	}
-
-	if obj.InputProcessorParseUrl != nil {
-		return *obj.InputProcessorParseUrl
-	}
-
-	if obj.InputProcessorParseUserAgent != nil {
-		return *obj.InputProcessorParseUserAgent
-	}
-
-	// all schemas are nil
-	return nil
+	return err
 }
 
 type NullableInputProcessorAnyOf1Params struct {

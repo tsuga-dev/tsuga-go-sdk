@@ -21,18 +21,16 @@ var _ MappedNullable = &UpdateExternalDatastoreConnectionRequestConnectionParams
 // UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2 struct for UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2
 type UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2 struct {
 	Type string `json:"type"`
-	// Host name of the Databricks workspace, such as `dbc-1234abcd-5678.cloud.databricks.com`, without scheme.
+	// Database user that Tsuga connects as. Grant it read-only access.
+	User string `json:"user"`
+	// Password of the database user. Write-only: Tsuga stores it encrypted and never returns it.
+	Password *string `json:"password,omitempty"`
+	// Host name or IP address of the database server, reachable from the cluster.
 	Host string `json:"host"`
-	// ID of the Databricks SQL warehouse that runs the queries.
-	WarehouseId string `json:"warehouseId"`
-	// OAuth client ID of the Databricks service principal.
-	ClientId string `json:"clientId"`
-	// OAuth secret of the Databricks service principal. Write-only: Tsuga stores it encrypted and never returns it.
-	ClientSecret *string `json:"clientSecret,omitempty"`
-	// Default Unity Catalog catalog of the queries.
-	Catalog *string `json:"catalog,omitempty"`
-	// Default schema of the queries.
-	Schema               *string `json:"schema,omitempty"`
+	// TCP port of the database server.
+	Port int32 `json:"port"`
+	// Name of the database to query.
+	DbName               string `json:"dbName"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -53,7 +51,7 @@ func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) validat
 		if err := json.Unmarshal(raw, &value); err != nil {
 			return err
 		}
-		if value != "databricks" {
+		if value != "sql-server" {
 			return fmt.Errorf("invalid value %q for property %s", value, "type")
 		}
 	}
@@ -64,12 +62,13 @@ func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) validat
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2(type_ string, host string, warehouseId string, clientId string) *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2 {
+func NewUpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2(type_ string, user string, host string, port int32, dbName string) *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2 {
 	this := UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2{}
 	this.Type = type_
+	this.User = user
 	this.Host = host
-	this.WarehouseId = warehouseId
-	this.ClientId = clientId
+	this.Port = port
+	this.DbName = dbName
 	return &this
 }
 
@@ -105,6 +104,62 @@ func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) SetType
 	o.Type = v
 }
 
+// GetUser returns the User field value
+func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) GetUser() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.User
+}
+
+// GetUserOk returns a tuple with the User field value
+// and a boolean to check if the value has been set.
+func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) GetUserOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.User, true
+}
+
+// SetUser sets field value
+func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) SetUser(v string) {
+	o.User = v
+}
+
+// GetPassword returns the Password field value if set, zero value otherwise.
+func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) GetPassword() string {
+	if o == nil || IsNil(o.Password) {
+		var ret string
+		return ret
+	}
+	return *o.Password
+}
+
+// GetPasswordOk returns a tuple with the Password field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) GetPasswordOk() (*string, bool) {
+	if o == nil || IsNil(o.Password) {
+		return nil, false
+	}
+	return o.Password, true
+}
+
+// HasPassword returns a boolean if a field has been set.
+func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) HasPassword() bool {
+	if o != nil && !IsNil(o.Password) {
+		return true
+	}
+
+	return false
+}
+
+// SetPassword gets a reference to the given string and assigns it to the Password field.
+func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) SetPassword(v string) {
+	o.Password = &v
+}
+
 // GetHost returns the Host field value
 func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) GetHost() string {
 	if o == nil {
@@ -129,148 +184,52 @@ func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) SetHost
 	o.Host = v
 }
 
-// GetWarehouseId returns the WarehouseId field value
-func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) GetWarehouseId() string {
+// GetPort returns the Port field value
+func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) GetPort() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Port
+}
+
+// GetPortOk returns a tuple with the Port field value
+// and a boolean to check if the value has been set.
+func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) GetPortOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Port, true
+}
+
+// SetPort sets field value
+func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) SetPort(v int32) {
+	o.Port = v
+}
+
+// GetDbName returns the DbName field value
+func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) GetDbName() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.WarehouseId
+	return o.DbName
 }
 
-// GetWarehouseIdOk returns a tuple with the WarehouseId field value
+// GetDbNameOk returns a tuple with the DbName field value
 // and a boolean to check if the value has been set.
-func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) GetWarehouseIdOk() (*string, bool) {
+func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) GetDbNameOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.WarehouseId, true
+	return &o.DbName, true
 }
 
-// SetWarehouseId sets field value
-func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) SetWarehouseId(v string) {
-	o.WarehouseId = v
-}
-
-// GetClientId returns the ClientId field value
-func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) GetClientId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ClientId
-}
-
-// GetClientIdOk returns a tuple with the ClientId field value
-// and a boolean to check if the value has been set.
-func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) GetClientIdOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.ClientId, true
-}
-
-// SetClientId sets field value
-func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) SetClientId(v string) {
-	o.ClientId = v
-}
-
-// GetClientSecret returns the ClientSecret field value if set, zero value otherwise.
-func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) GetClientSecret() string {
-	if o == nil || IsNil(o.ClientSecret) {
-		var ret string
-		return ret
-	}
-	return *o.ClientSecret
-}
-
-// GetClientSecretOk returns a tuple with the ClientSecret field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) GetClientSecretOk() (*string, bool) {
-	if o == nil || IsNil(o.ClientSecret) {
-		return nil, false
-	}
-	return o.ClientSecret, true
-}
-
-// HasClientSecret returns a boolean if a field has been set.
-func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) HasClientSecret() bool {
-	if o != nil && !IsNil(o.ClientSecret) {
-		return true
-	}
-
-	return false
-}
-
-// SetClientSecret gets a reference to the given string and assigns it to the ClientSecret field.
-func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) SetClientSecret(v string) {
-	o.ClientSecret = &v
-}
-
-// GetCatalog returns the Catalog field value if set, zero value otherwise.
-func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) GetCatalog() string {
-	if o == nil || IsNil(o.Catalog) {
-		var ret string
-		return ret
-	}
-	return *o.Catalog
-}
-
-// GetCatalogOk returns a tuple with the Catalog field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) GetCatalogOk() (*string, bool) {
-	if o == nil || IsNil(o.Catalog) {
-		return nil, false
-	}
-	return o.Catalog, true
-}
-
-// HasCatalog returns a boolean if a field has been set.
-func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) HasCatalog() bool {
-	if o != nil && !IsNil(o.Catalog) {
-		return true
-	}
-
-	return false
-}
-
-// SetCatalog gets a reference to the given string and assigns it to the Catalog field.
-func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) SetCatalog(v string) {
-	o.Catalog = &v
-}
-
-// GetSchema returns the Schema field value if set, zero value otherwise.
-func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) GetSchema() string {
-	if o == nil || IsNil(o.Schema) {
-		var ret string
-		return ret
-	}
-	return *o.Schema
-}
-
-// GetSchemaOk returns a tuple with the Schema field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) GetSchemaOk() (*string, bool) {
-	if o == nil || IsNil(o.Schema) {
-		return nil, false
-	}
-	return o.Schema, true
-}
-
-// HasSchema returns a boolean if a field has been set.
-func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) HasSchema() bool {
-	if o != nil && !IsNil(o.Schema) {
-		return true
-	}
-
-	return false
-}
-
-// SetSchema gets a reference to the given string and assigns it to the Schema field.
-func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) SetSchema(v string) {
-	o.Schema = &v
+// SetDbName sets field value
+func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) SetDbName(v string) {
+	o.DbName = v
 }
 
 func (o UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) MarshalJSON() ([]byte, error) {
@@ -284,18 +243,13 @@ func (o UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) MarshalJ
 func (o UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["type"] = o.Type
+	toSerialize["user"] = o.User
+	if !IsNil(o.Password) {
+		toSerialize["password"] = o.Password
+	}
 	toSerialize["host"] = o.Host
-	toSerialize["warehouseId"] = o.WarehouseId
-	toSerialize["clientId"] = o.ClientId
-	if !IsNil(o.ClientSecret) {
-		toSerialize["clientSecret"] = o.ClientSecret
-	}
-	if !IsNil(o.Catalog) {
-		toSerialize["catalog"] = o.Catalog
-	}
-	if !IsNil(o.Schema) {
-		toSerialize["schema"] = o.Schema
-	}
+	toSerialize["port"] = o.Port
+	toSerialize["dbName"] = o.DbName
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -313,9 +267,10 @@ func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) Unmarsh
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"type",
+		"user",
 		"host",
-		"warehouseId",
-		"clientId",
+		"port",
+		"dbName",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -357,12 +312,11 @@ func (o *UpdateExternalDatastoreConnectionRequestConnectionParamsOneOf2) Unmarsh
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "type")
+		delete(additionalProperties, "user")
+		delete(additionalProperties, "password")
 		delete(additionalProperties, "host")
-		delete(additionalProperties, "warehouseId")
-		delete(additionalProperties, "clientId")
-		delete(additionalProperties, "clientSecret")
-		delete(additionalProperties, "catalog")
-		delete(additionalProperties, "schema")
+		delete(additionalProperties, "port")
+		delete(additionalProperties, "dbName")
 		o.AdditionalProperties = additionalProperties
 	}
 

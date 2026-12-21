@@ -5,7 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** | Normalizes values as data sizes using byte or bit units | 
-**Unit** | **string** | Data size unit of the raw values. Byte units (B, KB, MB, ...) scale in steps of 1000. Bit units (bit, Kibit, Mibit, ...) are binary: values are converted to bytes and scale in steps of 1024 (KiB, MiB, GiB, ...). | 
+**Unit** | **string** | Data size unit of the raw values. Byte units (B, KB, MB, ...) scale in steps of 1000 unless &#x60;base&#x60; is 1024. Bit units (bit, Kibit, Mibit, ...) are binary: values are converted to bytes and scale in steps of 1024 (KiB, MiB, GiB, ...). | 
+**Base** | Pointer to **float32** | Display base for byte units. 1000 (default) shows B, KB, MB, ... and 1024 converts the value to bytes and shows it in B, KiB, MiB, ... Bit units ignore it: they always display in base 2. | [optional] 
 
 ## Methods
 
@@ -65,6 +66,31 @@ and a boolean to check if the value has been set.
 
 SetUnit sets Unit field to given value.
 
+
+### GetBase
+
+`func (o *DataNormalizerData) GetBase() float32`
+
+GetBase returns the Base field if non-nil, zero value otherwise.
+
+### GetBaseOk
+
+`func (o *DataNormalizerData) GetBaseOk() (*float32, bool)`
+
+GetBaseOk returns a tuple with the Base field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBase
+
+`func (o *DataNormalizerData) SetBase(v float32)`
+
+SetBase sets Base field to given value.
+
+### HasBase
+
+`func (o *DataNormalizerData) HasBase() bool`
+
+HasBase returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
