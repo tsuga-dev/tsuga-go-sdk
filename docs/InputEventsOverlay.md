@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **Services** | Pointer to **[]string** | OpenTelemetry service names whose deployments are drawn. Nothing is drawn until at least one service is set. | [optional] 
 **Env** | Pointer to **string** | Environment whose deployments are drawn. Deployments from every environment are drawn when omitted. | [optional] 
 **Query** | Pointer to **string** | Case-insensitive substring matched against the alert, the same way the Ongoing alerts page matches its search box. An empty string matches every alert. Nothing is drawn unless &#x60;query&#x60; or at least one filter is set. | [optional] 
+**Attribute** | Pointer to **string** | Log attribute, such as &#x60;context.service.name&#x60;, whose value is shown with the log message when hovering a marker that holds a single log. Only the message is shown when omitted. | [optional] 
 **AlertTypes** | Pointer to **[]string** | Kinds of alert drawn over the chart. Both monitor and SLO alerts are drawn when omitted. On its own, it does not make the overlay draw: set &#x60;query&#x60; or a filter too. | [optional] 
 **Filters** | Pointer to [**InputWidgetOngoingAlertsOverlayFilters**](InputWidgetOngoingAlertsOverlayFilters.md) |  | [optional] 
 
@@ -150,6 +151,31 @@ SetQuery sets Query field to given value.
 `func (o *InputEventsOverlay) HasQuery() bool`
 
 HasQuery returns a boolean if a field has been set.
+
+### GetAttribute
+
+`func (o *InputEventsOverlay) GetAttribute() string`
+
+GetAttribute returns the Attribute field if non-nil, zero value otherwise.
+
+### GetAttributeOk
+
+`func (o *InputEventsOverlay) GetAttributeOk() (*string, bool)`
+
+GetAttributeOk returns a tuple with the Attribute field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAttribute
+
+`func (o *InputEventsOverlay) SetAttribute(v string)`
+
+SetAttribute sets Attribute field to given value.
+
+### HasAttribute
+
+`func (o *InputEventsOverlay) HasAttribute() bool`
+
+HasAttribute returns a boolean if a field has been set.
 
 ### GetAlertTypes
 

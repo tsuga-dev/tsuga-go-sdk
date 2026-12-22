@@ -23,7 +23,9 @@ type InputWidgetLogsOverlay struct {
 	// Draws log events over the chart
 	Type string `json:"type"`
 	// Tsuga query selecting the log events drawn over the chart. Nothing is drawn when omitted. An empty string draws every log event in the time range.
-	Query                *string `json:"query,omitempty"`
+	Query *string `json:"query,omitempty"`
+	// Log attribute, such as `context.service.name`, whose value is shown with the log message when hovering a marker that holds a single log. Only the message is shown when omitted.
+	Attribute            *string `json:"attribute,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -125,6 +127,38 @@ func (o *InputWidgetLogsOverlay) SetQuery(v string) {
 	o.Query = &v
 }
 
+// GetAttribute returns the Attribute field value if set, zero value otherwise.
+func (o *InputWidgetLogsOverlay) GetAttribute() string {
+	if o == nil || IsNil(o.Attribute) {
+		var ret string
+		return ret
+	}
+	return *o.Attribute
+}
+
+// GetAttributeOk returns a tuple with the Attribute field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *InputWidgetLogsOverlay) GetAttributeOk() (*string, bool) {
+	if o == nil || IsNil(o.Attribute) {
+		return nil, false
+	}
+	return o.Attribute, true
+}
+
+// HasAttribute returns a boolean if a field has been set.
+func (o *InputWidgetLogsOverlay) HasAttribute() bool {
+	if o != nil && !IsNil(o.Attribute) {
+		return true
+	}
+
+	return false
+}
+
+// SetAttribute gets a reference to the given string and assigns it to the Attribute field.
+func (o *InputWidgetLogsOverlay) SetAttribute(v string) {
+	o.Attribute = &v
+}
+
 func (o InputWidgetLogsOverlay) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -138,6 +172,9 @@ func (o InputWidgetLogsOverlay) ToMap() (map[string]interface{}, error) {
 	toSerialize["type"] = o.Type
 	if !IsNil(o.Query) {
 		toSerialize["query"] = o.Query
+	}
+	if !IsNil(o.Attribute) {
+		toSerialize["attribute"] = o.Attribute
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -198,6 +235,7 @@ func (o *InputWidgetLogsOverlay) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "type")
 		delete(additionalProperties, "query")
+		delete(additionalProperties, "attribute")
 		o.AdditionalProperties = additionalProperties
 	}
 
