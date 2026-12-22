@@ -1,5 +1,4 @@
 .gitignore
-api/openapi.yaml
 api_adaptive_notification_rules.go
 api_alerts.go
 api_authentication.go
