@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Upgraded `golangci/golangci-lint-action` from `v9` to `v10.0.0`.
+- Upgraded `golangci/golangci-lint-action` from `v9.3.0` to `v10.0.0`.
+
 ## [1.16.0] - 2026-12-16
 
 ### Added
