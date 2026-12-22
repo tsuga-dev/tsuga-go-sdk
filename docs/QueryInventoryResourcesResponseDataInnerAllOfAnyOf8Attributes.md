@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **MemoryMib** | Pointer to **float32** |  | [optional] 
 **VCpus** | Pointer to **float32** |  | [optional] 
 **VpcId** | Pointer to **string** |  | [optional] 
+**AvailabilityZone** | Pointer to **string** | Zone where the machine runs, for example &#x60;eu-central-1a&#x60; or &#x60;europe-west1-b&#x60;. Only present for AWS and GCP. | [optional] 
 **K8sClusterId** | Pointer to **string** | Fully qualified resource ID of the Kubernetes cluster that the machine is a node of. | [optional] 
 **PrivateDnsName** | Pointer to **string** | Private DNS name of the machine. On EKS, this is the default Kubernetes node name. EKS Auto Mode is an exception: there, the node name is the EC2 instance ID. | [optional] 
 
@@ -202,6 +203,31 @@ SetVpcId sets VpcId field to given value.
 `func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) HasVpcId() bool`
 
 HasVpcId returns a boolean if a field has been set.
+
+### GetAvailabilityZone
+
+`func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) GetAvailabilityZone() string`
+
+GetAvailabilityZone returns the AvailabilityZone field if non-nil, zero value otherwise.
+
+### GetAvailabilityZoneOk
+
+`func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) GetAvailabilityZoneOk() (*string, bool)`
+
+GetAvailabilityZoneOk returns a tuple with the AvailabilityZone field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAvailabilityZone
+
+`func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) SetAvailabilityZone(v string)`
+
+SetAvailabilityZone sets AvailabilityZone field to given value.
+
+### HasAvailabilityZone
+
+`func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) HasAvailabilityZone() bool`
+
+HasAvailabilityZone returns a boolean if a field has been set.
 
 ### GetK8sClusterId
 

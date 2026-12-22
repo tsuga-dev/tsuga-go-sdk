@@ -23,7 +23,7 @@ type CreateRetentionPolicyRequest struct {
 	Env NullableString `json:"env,omitempty"`
 	// Display name of the graph widget. Pass null to remove it.
 	TeamId NullableString `json:"teamId,omitempty"`
-	// Telemetry signal retained by this policy: logs, metrics, traces or rum.
+	// Telemetry signal retained by this policy: logs, metrics, traces, rum (RUM events) or rum-replay (session replays). Replays follow the most specific scope (team and env, then env, then default) that has an enabled rum-replay policy or a rum policy. At the same scope, rum-replay takes precedence over rum.
 	DataSource string `json:"dataSource"`
 	// Number of days Tsuga should retain matching telemetry. Valid values are 1 through 3650.
 	DurationDays int32 `json:"durationDays"`

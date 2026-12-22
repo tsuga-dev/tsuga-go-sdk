@@ -26,6 +26,8 @@ type QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes struct {
 	MemoryMib       *float32 `json:"memoryMib,omitempty"`
 	VCpus           *float32 `json:"vCpus,omitempty"`
 	VpcId           *string  `json:"vpcId,omitempty"`
+	// Zone where the machine runs, for example `eu-central-1a` or `europe-west1-b`. Only present for AWS and GCP.
+	AvailabilityZone *string `json:"availabilityZone,omitempty"`
 	// Fully qualified resource ID of the Kubernetes cluster that the machine is a node of.
 	K8sClusterId *string `json:"k8sClusterId,omitempty"`
 	// Private DNS name of the machine. On EKS, this is the default Kubernetes node name. EKS Auto Mode is an exception: there, the node name is the EC2 instance ID.
@@ -269,6 +271,38 @@ func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) SetVpcId
 	o.VpcId = &v
 }
 
+// GetAvailabilityZone returns the AvailabilityZone field value if set, zero value otherwise.
+func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) GetAvailabilityZone() string {
+	if o == nil || IsNil(o.AvailabilityZone) {
+		var ret string
+		return ret
+	}
+	return *o.AvailabilityZone
+}
+
+// GetAvailabilityZoneOk returns a tuple with the AvailabilityZone field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) GetAvailabilityZoneOk() (*string, bool) {
+	if o == nil || IsNil(o.AvailabilityZone) {
+		return nil, false
+	}
+	return o.AvailabilityZone, true
+}
+
+// HasAvailabilityZone returns a boolean if a field has been set.
+func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) HasAvailabilityZone() bool {
+	if o != nil && !IsNil(o.AvailabilityZone) {
+		return true
+	}
+
+	return false
+}
+
+// SetAvailabilityZone gets a reference to the given string and assigns it to the AvailabilityZone field.
+func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) SetAvailabilityZone(v string) {
+	o.AvailabilityZone = &v
+}
+
 // GetK8sClusterId returns the K8sClusterId field value if set, zero value otherwise.
 func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) GetK8sClusterId() string {
 	if o == nil || IsNil(o.K8sClusterId) {
@@ -362,6 +396,9 @@ func (o QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) ToMap() (
 	if !IsNil(o.VpcId) {
 		toSerialize["vpcId"] = o.VpcId
 	}
+	if !IsNil(o.AvailabilityZone) {
+		toSerialize["availabilityZone"] = o.AvailabilityZone
+	}
 	if !IsNil(o.K8sClusterId) {
 		toSerialize["k8sClusterId"] = o.K8sClusterId
 	}
@@ -418,6 +455,7 @@ func (o *QueryInventoryResourcesResponseDataInnerAllOfAnyOf8Attributes) Unmarsha
 		delete(additionalProperties, "memoryMib")
 		delete(additionalProperties, "vCpus")
 		delete(additionalProperties, "vpcId")
+		delete(additionalProperties, "availabilityZone")
 		delete(additionalProperties, "k8sClusterId")
 		delete(additionalProperties, "privateDnsName")
 		o.AdditionalProperties = additionalProperties

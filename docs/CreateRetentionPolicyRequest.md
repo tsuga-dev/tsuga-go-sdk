@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Env** | Pointer to **NullableString** | Display name of the graph widget. Pass null to remove it. | [optional] 
 **TeamId** | Pointer to **NullableString** | Display name of the graph widget. Pass null to remove it. | [optional] 
-**DataSource** | **string** | Telemetry signal retained by this policy: logs, metrics, traces or rum. | 
+**DataSource** | **string** | Telemetry signal retained by this policy: logs, metrics, traces, rum (RUM events) or rum-replay (session replays). Replays follow the most specific scope (team and env, then env, then default) that has an enabled rum-replay policy or a rum policy. At the same scope, rum-replay takes precedence over rum. | 
 **DurationDays** | **int32** | Number of days Tsuga should retain matching telemetry. Valid values are 1 through 3650. | 
 **IsEnabled** | **bool** | Set to true for the policy to participate in retention resolution. | 
 

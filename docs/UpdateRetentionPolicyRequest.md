@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Env** | Pointer to **NullableString** | Environment tag value this policy applies to. Omit for a policy that is not environment-specific. | [optional] 
 **TeamId** | Pointer to **NullableString** | Team ID this policy applies to. Omit for a policy that is not team-specific. When set, env is required: a team policy applies within one environment. | [optional] 
-**DataSource** | **string** | Telemetry signal retained by this policy: logs, metrics, traces or rum. | 
+**DataSource** | **string** | Telemetry signal retained by this policy: logs, metrics, traces, rum (RUM events) or rum-replay (session replays). Replays follow the most specific scope (team and env, then env, then default) that has an enabled rum-replay policy or a rum policy. At the same scope, rum-replay takes precedence over rum. | 
 **DurationDays** | **int32** | Number of days Tsuga should retain matching telemetry. Valid values are 1 through 3650. | 
 **IsEnabled** | **bool** | Set to true for the policy to participate in retention resolution. | 
 

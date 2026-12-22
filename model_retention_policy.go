@@ -25,7 +25,7 @@ type RetentionPolicy struct {
 	Env *string `json:"env,omitempty"`
 	// Team ID this policy applies to. Omitted policies apply globally unless a team-specific policy exists.
 	TeamId *string `json:"teamId,omitempty"`
-	// Telemetry signal retained by this policy: logs, metrics, traces or rum.
+	// Telemetry signal retained by this policy: logs, metrics, traces, rum (RUM events) or rum-replay (session replays). Replays follow the most specific scope (team and env, then env, then default) that has an enabled rum-replay policy or a rum policy. At the same scope, rum-replay takes precedence over rum.
 	DataSource string `json:"dataSource"`
 	// Number of days Tsuga retains matching telemetry.
 	DurationDays int32 `json:"durationDays"`
