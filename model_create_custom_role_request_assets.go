@@ -80,8 +80,6 @@ type CreateCustomRoleRequestAssets struct {
 	// Access granted on this resource type. `write` implies `read`.
 	Monitor *string `json:"monitor,omitempty"`
 	// Access granted on this resource type. `write` implies `read`.
-	Notebook *string `json:"notebook,omitempty"`
-	// Access granted on this resource type. `write` implies `read`.
 	NotificationIntegration *string `json:"notification-integration,omitempty"`
 	// Access granted on this resource type. `write` implies `read`.
 	NotificationRule *string `json:"notification-rule,omitempty"`
@@ -1090,38 +1088,6 @@ func (o *CreateCustomRoleRequestAssets) SetMonitor(v string) {
 	o.Monitor = &v
 }
 
-// GetNotebook returns the Notebook field value if set, zero value otherwise.
-func (o *CreateCustomRoleRequestAssets) GetNotebook() string {
-	if o == nil || IsNil(o.Notebook) {
-		var ret string
-		return ret
-	}
-	return *o.Notebook
-}
-
-// GetNotebookOk returns a tuple with the Notebook field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreateCustomRoleRequestAssets) GetNotebookOk() (*string, bool) {
-	if o == nil || IsNil(o.Notebook) {
-		return nil, false
-	}
-	return o.Notebook, true
-}
-
-// HasNotebook returns a boolean if a field has been set.
-func (o *CreateCustomRoleRequestAssets) HasNotebook() bool {
-	if o != nil && !IsNil(o.Notebook) {
-		return true
-	}
-
-	return false
-}
-
-// SetNotebook gets a reference to the given string and assigns it to the Notebook field.
-func (o *CreateCustomRoleRequestAssets) SetNotebook(v string) {
-	o.Notebook = &v
-}
-
 // GetNotificationIntegration returns the NotificationIntegration field value if set, zero value otherwise.
 func (o *CreateCustomRoleRequestAssets) GetNotificationIntegration() string {
 	if o == nil || IsNil(o.NotificationIntegration) {
@@ -1630,9 +1596,6 @@ func (o CreateCustomRoleRequestAssets) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Monitor) {
 		toSerialize["monitor"] = o.Monitor
 	}
-	if !IsNil(o.Notebook) {
-		toSerialize["notebook"] = o.Notebook
-	}
 	if !IsNil(o.NotificationIntegration) {
 		toSerialize["notification-integration"] = o.NotificationIntegration
 	}
@@ -1743,7 +1706,6 @@ func (o *CreateCustomRoleRequestAssets) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "rum-route")
 		delete(additionalProperties, "span-route")
 		delete(additionalProperties, "monitor")
-		delete(additionalProperties, "notebook")
 		delete(additionalProperties, "notification-integration")
 		delete(additionalProperties, "notification-rule")
 		delete(additionalProperties, "notification-silence")

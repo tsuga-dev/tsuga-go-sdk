@@ -34,7 +34,6 @@ Name | Type | Description | Notes
 **RumRoute** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
 **SpanRoute** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
 **Monitor** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
-**Notebook** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
 **NotificationIntegration** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
 **NotificationRule** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
 **NotificationSilence** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
@@ -817,31 +816,6 @@ SetMonitor sets Monitor field to given value.
 `func (o *CreateCustomRoleRequestAssets) HasMonitor() bool`
 
 HasMonitor returns a boolean if a field has been set.
-
-### GetNotebook
-
-`func (o *CreateCustomRoleRequestAssets) GetNotebook() string`
-
-GetNotebook returns the Notebook field if non-nil, zero value otherwise.
-
-### GetNotebookOk
-
-`func (o *CreateCustomRoleRequestAssets) GetNotebookOk() (*string, bool)`
-
-GetNotebookOk returns a tuple with the Notebook field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetNotebook
-
-`func (o *CreateCustomRoleRequestAssets) SetNotebook(v string)`
-
-SetNotebook sets Notebook field to given value.
-
-### HasNotebook
-
-`func (o *CreateCustomRoleRequestAssets) HasNotebook() bool`
-
-HasNotebook returns a boolean if a field has been set.
 
 ### GetNotificationIntegration
 
