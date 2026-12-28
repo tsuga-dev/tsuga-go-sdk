@@ -20,11 +20,11 @@ var _ MappedNullable = &BulkAddUsersToTeamRequestMembersInner{}
 // BulkAddUsersToTeamRequestMembersInner struct for BulkAddUsersToTeamRequestMembersInner
 type BulkAddUsersToTeamRequestMembersInner struct {
 	// Existing user ID to add to the team.
-	UserId *string
+	UserId *string `json:"userId,omitempty"`
 	// Existing user email to resolve and add to the team.
-	UserEmail *string
+	UserEmail *string `json:"userEmail,omitempty"`
 	// Role granted to the user inside this team. `admin` gives full team control, including managing assets, members, and settings. `editor` can view and update most team assets (dashboards, monitors, etc.) but cannot manage members or settings. `viewer` can view team data but cannot make changes.
-	RoleKey              string
+	RoleKey              string `json:"roleKey"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -36,6 +36,7 @@ type _BulkAddUsersToTeamRequestMembersInner BulkAddUsersToTeamRequestMembersInne
 // will change when the set of required properties is changed
 func NewBulkAddUsersToTeamRequestMembersInner(roleKey string) *BulkAddUsersToTeamRequestMembersInner {
 	this := BulkAddUsersToTeamRequestMembersInner{}
+	this.RoleKey = roleKey
 	return &this
 }
 

@@ -19,7 +19,6 @@ var _ MappedNullable = &BulkUpdateUserRolesRequest{}
 
 // BulkUpdateUserRolesRequest Organization role update request. Provide the users and the role they all get.
 type BulkUpdateUserRolesRequest struct {
-	// Users whose organization role changes, discriminated on `type`.
 	Selection            InputUsersSelectionIds          `json:"selection"`
 	Role                 InviteUsersRequestInnerUserRole `json:"role"`
 	AdditionalProperties map[string]interface{}

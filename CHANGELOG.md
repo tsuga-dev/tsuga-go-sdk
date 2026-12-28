@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Upgraded `openapitools/openapi-generator-cli` from `7.28.0` to `7.29.0`.
 - Upgraded `softprops/action-gh-release` from `v3.0.6` to `v3.1.0`.
 
 ## [1.16.2] - 2026-12-23

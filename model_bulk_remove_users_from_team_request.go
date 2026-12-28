@@ -20,11 +20,11 @@ var _ MappedNullable = &BulkRemoveUsersFromTeamRequest{}
 // BulkRemoveUsersFromTeamRequest Bulk team-membership removal request. Provide one target team and either `userIds` or `userEmails`, not both, with no duplicates.
 type BulkRemoveUsersFromTeamRequest struct {
 	// Team ID to remove the requested users from.
-	TeamId string
+	TeamId string `json:"teamId"`
 	// User IDs to remove from the team. Items are processed independently: a user who is not a member or cannot be resolved does not stop the other items from being removed.
-	UserIds []*string
+	UserIds []*string `json:"userIds,omitempty"`
 	// User emails to resolve and remove from the team.
-	UserEmails           []string
+	UserEmails           []string `json:"userEmails,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -36,6 +36,7 @@ type _BulkRemoveUsersFromTeamRequest BulkRemoveUsersFromTeamRequest
 // will change when the set of required properties is changed
 func NewBulkRemoveUsersFromTeamRequest(teamId string) *BulkRemoveUsersFromTeamRequest {
 	this := BulkRemoveUsersFromTeamRequest{}
+	this.TeamId = teamId
 	return &this
 }
 

@@ -20,11 +20,11 @@ var _ MappedNullable = &ThresholdRangeMarker{}
 
 // ThresholdRangeMarker struct for ThresholdRangeMarker
 type ThresholdRangeMarker struct {
-	Type                 string
-	Value                interface{}
-	Min                  interface{}
-	Max                  interface{}
-	Level                interface{}
+	Type                 string      `json:"type"`
+	Value                interface{} `json:"value,omitempty"`
+	Min                  interface{} `json:"min,omitempty"`
+	Max                  interface{} `json:"max,omitempty"`
+	Level                interface{} `json:"level,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -58,6 +58,7 @@ func (o *ThresholdRangeMarker) validateStringEnumValues(data []byte) error {
 // will change when the set of required properties is changed
 func NewThresholdRangeMarker(type_ string) *ThresholdRangeMarker {
 	this := ThresholdRangeMarker{}
+	this.Type = type_
 	return &this
 }
 

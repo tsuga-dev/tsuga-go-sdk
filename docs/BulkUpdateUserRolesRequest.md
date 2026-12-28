@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Selection** | [**InputUsersSelectionIds**](InputUsersSelectionIds.md) | Users whose organization role changes, discriminated on &#x60;type&#x60;. | 
+**Selection** | [**InputUsersSelectionIds**](InputUsersSelectionIds.md) |  | 
 **Role** | [**InviteUsersRequestInnerUserRole**](InviteUsersRequestInnerUserRole.md) |  | 
 
 ## Methods
