@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.17.0] - 2026-12-29
+
 ### Added
 
 - `SyntheticTestsAPI` and `SyntheticVariablesAPI`: new APIs for synthetic tests (`CreateSyntheticTest`, `GetSyntheticTest`, `QuerySyntheticTests`, `UpdateSyntheticTest`, `DeleteSyntheticTest`) and the variables they use (`CreateSyntheticVariable`, `GetSyntheticVariable`, `QuerySyntheticVariables`, `UpdateSyntheticVariable`, `DeleteSyntheticVariable`).
