@@ -14,11 +14,11 @@ import (
 	"fmt"
 )
 
-// checks if the OngoingSyntheticTestAlertSyntheticTestAlert type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &OngoingSyntheticTestAlertSyntheticTestAlert{}
+// checks if the SyntheticTestAlert type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &SyntheticTestAlert{}
 
-// OngoingSyntheticTestAlertSyntheticTestAlert When the test alerts, at which priority, and what its notifications say.
-type OngoingSyntheticTestAlertSyntheticTestAlert struct {
+// SyntheticTestAlert When the test alerts, at which priority, and what its notifications say.
+type SyntheticTestAlert struct {
 	// Priority of the test's alerts, from 1 through 5, where 1 is highest priority.
 	Priority int32 `json:"priority"`
 	// The test alerts once at least this many of its locations are failing.
@@ -30,30 +30,30 @@ type OngoingSyntheticTestAlertSyntheticTestAlert struct {
 	AdditionalProperties map[string]interface{}
 }
 
-type _OngoingSyntheticTestAlertSyntheticTestAlert OngoingSyntheticTestAlertSyntheticTestAlert
+type _SyntheticTestAlert SyntheticTestAlert
 
-// NewOngoingSyntheticTestAlertSyntheticTestAlert instantiates a new OngoingSyntheticTestAlertSyntheticTestAlert object
+// NewSyntheticTestAlert instantiates a new SyntheticTestAlert object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOngoingSyntheticTestAlertSyntheticTestAlert(priority int32, minNumberOfFailingLocations float32, numberOfConsecutiveFailures float32) *OngoingSyntheticTestAlertSyntheticTestAlert {
-	this := OngoingSyntheticTestAlertSyntheticTestAlert{}
+func NewSyntheticTestAlert(priority int32, minNumberOfFailingLocations float32, numberOfConsecutiveFailures float32) *SyntheticTestAlert {
+	this := SyntheticTestAlert{}
 	this.Priority = priority
 	this.MinNumberOfFailingLocations = minNumberOfFailingLocations
 	this.NumberOfConsecutiveFailures = numberOfConsecutiveFailures
 	return &this
 }
 
-// NewOngoingSyntheticTestAlertSyntheticTestAlertWithDefaults instantiates a new OngoingSyntheticTestAlertSyntheticTestAlert object
+// NewSyntheticTestAlertWithDefaults instantiates a new SyntheticTestAlert object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewOngoingSyntheticTestAlertSyntheticTestAlertWithDefaults() *OngoingSyntheticTestAlertSyntheticTestAlert {
-	this := OngoingSyntheticTestAlertSyntheticTestAlert{}
+func NewSyntheticTestAlertWithDefaults() *SyntheticTestAlert {
+	this := SyntheticTestAlert{}
 	return &this
 }
 
 // GetPriority returns the Priority field value
-func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetPriority() int32 {
+func (o *SyntheticTestAlert) GetPriority() int32 {
 	if o == nil {
 		var ret int32
 		return ret
@@ -64,7 +64,7 @@ func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetPriority() int32 {
 
 // GetPriorityOk returns a tuple with the Priority field value
 // and a boolean to check if the value has been set.
-func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetPriorityOk() (*int32, bool) {
+func (o *SyntheticTestAlert) GetPriorityOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -72,12 +72,12 @@ func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetPriorityOk() (*int32, b
 }
 
 // SetPriority sets field value
-func (o *OngoingSyntheticTestAlertSyntheticTestAlert) SetPriority(v int32) {
+func (o *SyntheticTestAlert) SetPriority(v int32) {
 	o.Priority = v
 }
 
 // GetMinNumberOfFailingLocations returns the MinNumberOfFailingLocations field value
-func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetMinNumberOfFailingLocations() float32 {
+func (o *SyntheticTestAlert) GetMinNumberOfFailingLocations() float32 {
 	if o == nil {
 		var ret float32
 		return ret
@@ -88,7 +88,7 @@ func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetMinNumberOfFailingLocat
 
 // GetMinNumberOfFailingLocationsOk returns a tuple with the MinNumberOfFailingLocations field value
 // and a boolean to check if the value has been set.
-func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetMinNumberOfFailingLocationsOk() (*float32, bool) {
+func (o *SyntheticTestAlert) GetMinNumberOfFailingLocationsOk() (*float32, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -96,12 +96,12 @@ func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetMinNumberOfFailingLocat
 }
 
 // SetMinNumberOfFailingLocations sets field value
-func (o *OngoingSyntheticTestAlertSyntheticTestAlert) SetMinNumberOfFailingLocations(v float32) {
+func (o *SyntheticTestAlert) SetMinNumberOfFailingLocations(v float32) {
 	o.MinNumberOfFailingLocations = v
 }
 
 // GetNumberOfConsecutiveFailures returns the NumberOfConsecutiveFailures field value
-func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetNumberOfConsecutiveFailures() float32 {
+func (o *SyntheticTestAlert) GetNumberOfConsecutiveFailures() float32 {
 	if o == nil {
 		var ret float32
 		return ret
@@ -112,7 +112,7 @@ func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetNumberOfConsecutiveFail
 
 // GetNumberOfConsecutiveFailuresOk returns a tuple with the NumberOfConsecutiveFailures field value
 // and a boolean to check if the value has been set.
-func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetNumberOfConsecutiveFailuresOk() (*float32, bool) {
+func (o *SyntheticTestAlert) GetNumberOfConsecutiveFailuresOk() (*float32, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -120,12 +120,12 @@ func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetNumberOfConsecutiveFail
 }
 
 // SetNumberOfConsecutiveFailures sets field value
-func (o *OngoingSyntheticTestAlertSyntheticTestAlert) SetNumberOfConsecutiveFailures(v float32) {
+func (o *SyntheticTestAlert) SetNumberOfConsecutiveFailures(v float32) {
 	o.NumberOfConsecutiveFailures = v
 }
 
 // GetMessage returns the Message field value if set, zero value otherwise.
-func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetMessage() string {
+func (o *SyntheticTestAlert) GetMessage() string {
 	if o == nil || IsNil(o.Message) {
 		var ret string
 		return ret
@@ -135,7 +135,7 @@ func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetMessage() string {
 
 // GetMessageOk returns a tuple with the Message field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetMessageOk() (*string, bool) {
+func (o *SyntheticTestAlert) GetMessageOk() (*string, bool) {
 	if o == nil || IsNil(o.Message) {
 		return nil, false
 	}
@@ -143,7 +143,7 @@ func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetMessageOk() (*string, b
 }
 
 // HasMessage returns a boolean if a field has been set.
-func (o *OngoingSyntheticTestAlertSyntheticTestAlert) HasMessage() bool {
+func (o *SyntheticTestAlert) HasMessage() bool {
 	if o != nil && !IsNil(o.Message) {
 		return true
 	}
@@ -152,11 +152,11 @@ func (o *OngoingSyntheticTestAlertSyntheticTestAlert) HasMessage() bool {
 }
 
 // SetMessage gets a reference to the given string and assigns it to the Message field.
-func (o *OngoingSyntheticTestAlertSyntheticTestAlert) SetMessage(v string) {
+func (o *SyntheticTestAlert) SetMessage(v string) {
 	o.Message = &v
 }
 
-func (o OngoingSyntheticTestAlertSyntheticTestAlert) MarshalJSON() ([]byte, error) {
+func (o SyntheticTestAlert) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -164,7 +164,7 @@ func (o OngoingSyntheticTestAlertSyntheticTestAlert) MarshalJSON() ([]byte, erro
 	return json.Marshal(toSerialize)
 }
 
-func (o OngoingSyntheticTestAlertSyntheticTestAlert) ToMap() (map[string]interface{}, error) {
+func (o SyntheticTestAlert) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["priority"] = o.Priority
 	toSerialize["minNumberOfFailingLocations"] = o.MinNumberOfFailingLocations
@@ -180,7 +180,7 @@ func (o OngoingSyntheticTestAlertSyntheticTestAlert) ToMap() (map[string]interfa
 	return toSerialize, nil
 }
 
-func (o *OngoingSyntheticTestAlertSyntheticTestAlert) UnmarshalJSON(data []byte) (err error) {
+func (o *SyntheticTestAlert) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -204,15 +204,15 @@ func (o *OngoingSyntheticTestAlertSyntheticTestAlert) UnmarshalJSON(data []byte)
 		}
 	}
 
-	varOngoingSyntheticTestAlertSyntheticTestAlert := _OngoingSyntheticTestAlertSyntheticTestAlert{}
+	varSyntheticTestAlert := _SyntheticTestAlert{}
 
-	err = json.Unmarshal(data, &varOngoingSyntheticTestAlertSyntheticTestAlert)
+	err = json.Unmarshal(data, &varSyntheticTestAlert)
 
 	if err != nil {
 		return err
 	}
 
-	*o = OngoingSyntheticTestAlertSyntheticTestAlert(varOngoingSyntheticTestAlertSyntheticTestAlert)
+	*o = SyntheticTestAlert(varSyntheticTestAlert)
 
 	additionalProperties := make(map[string]interface{})
 
@@ -227,38 +227,38 @@ func (o *OngoingSyntheticTestAlertSyntheticTestAlert) UnmarshalJSON(data []byte)
 	return err
 }
 
-type NullableOngoingSyntheticTestAlertSyntheticTestAlert struct {
-	value *OngoingSyntheticTestAlertSyntheticTestAlert
+type NullableSyntheticTestAlert struct {
+	value *SyntheticTestAlert
 	isSet bool
 }
 
-func (v NullableOngoingSyntheticTestAlertSyntheticTestAlert) Get() *OngoingSyntheticTestAlertSyntheticTestAlert {
+func (v NullableSyntheticTestAlert) Get() *SyntheticTestAlert {
 	return v.value
 }
 
-func (v *NullableOngoingSyntheticTestAlertSyntheticTestAlert) Set(val *OngoingSyntheticTestAlertSyntheticTestAlert) {
+func (v *NullableSyntheticTestAlert) Set(val *SyntheticTestAlert) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableOngoingSyntheticTestAlertSyntheticTestAlert) IsSet() bool {
+func (v NullableSyntheticTestAlert) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableOngoingSyntheticTestAlertSyntheticTestAlert) Unset() {
+func (v *NullableSyntheticTestAlert) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableOngoingSyntheticTestAlertSyntheticTestAlert(val *OngoingSyntheticTestAlertSyntheticTestAlert) *NullableOngoingSyntheticTestAlertSyntheticTestAlert {
-	return &NullableOngoingSyntheticTestAlertSyntheticTestAlert{value: val, isSet: true}
+func NewNullableSyntheticTestAlert(val *SyntheticTestAlert) *NullableSyntheticTestAlert {
+	return &NullableSyntheticTestAlert{value: val, isSet: true}
 }
 
-func (v NullableOngoingSyntheticTestAlertSyntheticTestAlert) MarshalJSON() ([]byte, error) {
+func (v NullableSyntheticTestAlert) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableOngoingSyntheticTestAlertSyntheticTestAlert) UnmarshalJSON(src []byte) error {
+func (v *NullableSyntheticTestAlert) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

@@ -9,13 +9,13 @@ Name | Type | Description | Notes
 **Tags** | Pointer to [**[]Tag**](Tag.md) | Key/value tags applied to the resource. Use them to organize resources and to satisfy tag policies. | [optional] 
 **Owner** | **string** | ID of the team that owns the synthetic test. | 
 **Type** | **string** | Kind of synthetic test: &#x60;api&#x60; for a test that sends HTTP requests. | 
-**Alert** | [**OngoingSyntheticTestAlertSyntheticTestAlert**](OngoingSyntheticTestAlertSyntheticTestAlert.md) |  | 
+**Alert** | [**SyntheticTestAlert**](SyntheticTestAlert.md) |  | 
 
 ## Methods
 
 ### NewOngoingSyntheticTestAlertSyntheticTest
 
-`func NewOngoingSyntheticTestAlertSyntheticTest(id string, name string, owner string, type_ string, alert OngoingSyntheticTestAlertSyntheticTestAlert, ) *OngoingSyntheticTestAlertSyntheticTest`
+`func NewOngoingSyntheticTestAlertSyntheticTest(id string, name string, owner string, type_ string, alert SyntheticTestAlert, ) *OngoingSyntheticTestAlertSyntheticTest`
 
 NewOngoingSyntheticTestAlertSyntheticTest instantiates a new OngoingSyntheticTestAlertSyntheticTest object
 This constructor will assign default values to properties that have it defined,
@@ -137,20 +137,20 @@ SetType sets Type field to given value.
 
 ### GetAlert
 
-`func (o *OngoingSyntheticTestAlertSyntheticTest) GetAlert() OngoingSyntheticTestAlertSyntheticTestAlert`
+`func (o *OngoingSyntheticTestAlertSyntheticTest) GetAlert() SyntheticTestAlert`
 
 GetAlert returns the Alert field if non-nil, zero value otherwise.
 
 ### GetAlertOk
 
-`func (o *OngoingSyntheticTestAlertSyntheticTest) GetAlertOk() (*OngoingSyntheticTestAlertSyntheticTestAlert, bool)`
+`func (o *OngoingSyntheticTestAlertSyntheticTest) GetAlertOk() (*SyntheticTestAlert, bool)`
 
 GetAlertOk returns a tuple with the Alert field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAlert
 
-`func (o *OngoingSyntheticTestAlertSyntheticTest) SetAlert(v OngoingSyntheticTestAlertSyntheticTestAlert)`
+`func (o *OngoingSyntheticTestAlertSyntheticTest) SetAlert(v SyntheticTestAlert)`
 
 SetAlert sets Alert field to given value.
 

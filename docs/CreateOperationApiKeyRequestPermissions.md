@@ -34,6 +34,8 @@ Name | Type | Description | Notes
 **Service** | Pointer to **string** | Services of the catalog, inferred from telemetry. | [optional] 
 **ServiceTarget** | Pointer to **string** | Notification targets attached to a service. | [optional] 
 **Slo** | Pointer to **string** | Service level objectives and the alerts attached to them. | [optional] 
+**SyntheticTest** | Pointer to **string** | Synthetic tests, which send HTTP requests to an endpoint on a schedule from Tsuga locations and alert when it fails. | [optional] 
+**SyntheticVariable** | Pointer to **string** | Synthetic variables: values, secret or not, that the synthetic tests of their team can use. Secret values are never returned. | [optional] 
 **NotificationRule** | Pointer to **string** | Notification rules, which route alert transitions to notification targets. | [optional] 
 **AdaptiveNotificationRule** | Pointer to **string** | Adaptive notification rules, which page the owners of the failing service when one of their monitors or SLOs fires. | [optional] 
 **NotificationIntegration** | Pointer to **string** | Notification integrations, containing the credentials Tsuga uses when sending notifications. | [optional] 
@@ -818,6 +820,56 @@ SetSlo sets Slo field to given value.
 `func (o *CreateOperationApiKeyRequestPermissions) HasSlo() bool`
 
 HasSlo returns a boolean if a field has been set.
+
+### GetSyntheticTest
+
+`func (o *CreateOperationApiKeyRequestPermissions) GetSyntheticTest() string`
+
+GetSyntheticTest returns the SyntheticTest field if non-nil, zero value otherwise.
+
+### GetSyntheticTestOk
+
+`func (o *CreateOperationApiKeyRequestPermissions) GetSyntheticTestOk() (*string, bool)`
+
+GetSyntheticTestOk returns a tuple with the SyntheticTest field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSyntheticTest
+
+`func (o *CreateOperationApiKeyRequestPermissions) SetSyntheticTest(v string)`
+
+SetSyntheticTest sets SyntheticTest field to given value.
+
+### HasSyntheticTest
+
+`func (o *CreateOperationApiKeyRequestPermissions) HasSyntheticTest() bool`
+
+HasSyntheticTest returns a boolean if a field has been set.
+
+### GetSyntheticVariable
+
+`func (o *CreateOperationApiKeyRequestPermissions) GetSyntheticVariable() string`
+
+GetSyntheticVariable returns the SyntheticVariable field if non-nil, zero value otherwise.
+
+### GetSyntheticVariableOk
+
+`func (o *CreateOperationApiKeyRequestPermissions) GetSyntheticVariableOk() (*string, bool)`
+
+GetSyntheticVariableOk returns a tuple with the SyntheticVariable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSyntheticVariable
+
+`func (o *CreateOperationApiKeyRequestPermissions) SetSyntheticVariable(v string)`
+
+SetSyntheticVariable sets SyntheticVariable field to given value.
+
+### HasSyntheticVariable
+
+`func (o *CreateOperationApiKeyRequestPermissions) HasSyntheticVariable() bool`
+
+HasSyntheticVariable returns a boolean if a field has been set.
 
 ### GetNotificationRule
 

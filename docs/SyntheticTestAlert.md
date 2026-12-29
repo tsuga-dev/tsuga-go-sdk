@@ -1,4 +1,4 @@
-# OngoingSyntheticTestAlertSyntheticTestAlert
+# SyntheticTestAlert
 
 ## Properties
 
@@ -11,105 +11,105 @@ Name | Type | Description | Notes
 
 ## Methods
 
-### NewOngoingSyntheticTestAlertSyntheticTestAlert
+### NewSyntheticTestAlert
 
-`func NewOngoingSyntheticTestAlertSyntheticTestAlert(priority int32, minNumberOfFailingLocations float32, numberOfConsecutiveFailures float32, ) *OngoingSyntheticTestAlertSyntheticTestAlert`
+`func NewSyntheticTestAlert(priority int32, minNumberOfFailingLocations float32, numberOfConsecutiveFailures float32, ) *SyntheticTestAlert`
 
-NewOngoingSyntheticTestAlertSyntheticTestAlert instantiates a new OngoingSyntheticTestAlertSyntheticTestAlert object
+NewSyntheticTestAlert instantiates a new SyntheticTestAlert object
 This constructor will assign default values to properties that have it defined,
 and makes sure properties required by API are set, but the set of arguments
 will change when the set of required properties is changed
 
-### NewOngoingSyntheticTestAlertSyntheticTestAlertWithDefaults
+### NewSyntheticTestAlertWithDefaults
 
-`func NewOngoingSyntheticTestAlertSyntheticTestAlertWithDefaults() *OngoingSyntheticTestAlertSyntheticTestAlert`
+`func NewSyntheticTestAlertWithDefaults() *SyntheticTestAlert`
 
-NewOngoingSyntheticTestAlertSyntheticTestAlertWithDefaults instantiates a new OngoingSyntheticTestAlertSyntheticTestAlert object
+NewSyntheticTestAlertWithDefaults instantiates a new SyntheticTestAlert object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
 ### GetPriority
 
-`func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetPriority() int32`
+`func (o *SyntheticTestAlert) GetPriority() int32`
 
 GetPriority returns the Priority field if non-nil, zero value otherwise.
 
 ### GetPriorityOk
 
-`func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetPriorityOk() (*int32, bool)`
+`func (o *SyntheticTestAlert) GetPriorityOk() (*int32, bool)`
 
 GetPriorityOk returns a tuple with the Priority field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPriority
 
-`func (o *OngoingSyntheticTestAlertSyntheticTestAlert) SetPriority(v int32)`
+`func (o *SyntheticTestAlert) SetPriority(v int32)`
 
 SetPriority sets Priority field to given value.
 
 
 ### GetMinNumberOfFailingLocations
 
-`func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetMinNumberOfFailingLocations() float32`
+`func (o *SyntheticTestAlert) GetMinNumberOfFailingLocations() float32`
 
 GetMinNumberOfFailingLocations returns the MinNumberOfFailingLocations field if non-nil, zero value otherwise.
 
 ### GetMinNumberOfFailingLocationsOk
 
-`func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetMinNumberOfFailingLocationsOk() (*float32, bool)`
+`func (o *SyntheticTestAlert) GetMinNumberOfFailingLocationsOk() (*float32, bool)`
 
 GetMinNumberOfFailingLocationsOk returns a tuple with the MinNumberOfFailingLocations field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMinNumberOfFailingLocations
 
-`func (o *OngoingSyntheticTestAlertSyntheticTestAlert) SetMinNumberOfFailingLocations(v float32)`
+`func (o *SyntheticTestAlert) SetMinNumberOfFailingLocations(v float32)`
 
 SetMinNumberOfFailingLocations sets MinNumberOfFailingLocations field to given value.
 
 
 ### GetNumberOfConsecutiveFailures
 
-`func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetNumberOfConsecutiveFailures() float32`
+`func (o *SyntheticTestAlert) GetNumberOfConsecutiveFailures() float32`
 
 GetNumberOfConsecutiveFailures returns the NumberOfConsecutiveFailures field if non-nil, zero value otherwise.
 
 ### GetNumberOfConsecutiveFailuresOk
 
-`func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetNumberOfConsecutiveFailuresOk() (*float32, bool)`
+`func (o *SyntheticTestAlert) GetNumberOfConsecutiveFailuresOk() (*float32, bool)`
 
 GetNumberOfConsecutiveFailuresOk returns a tuple with the NumberOfConsecutiveFailures field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNumberOfConsecutiveFailures
 
-`func (o *OngoingSyntheticTestAlertSyntheticTestAlert) SetNumberOfConsecutiveFailures(v float32)`
+`func (o *SyntheticTestAlert) SetNumberOfConsecutiveFailures(v float32)`
 
 SetNumberOfConsecutiveFailures sets NumberOfConsecutiveFailures field to given value.
 
 
 ### GetMessage
 
-`func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetMessage() string`
+`func (o *SyntheticTestAlert) GetMessage() string`
 
 GetMessage returns the Message field if non-nil, zero value otherwise.
 
 ### GetMessageOk
 
-`func (o *OngoingSyntheticTestAlertSyntheticTestAlert) GetMessageOk() (*string, bool)`
+`func (o *SyntheticTestAlert) GetMessageOk() (*string, bool)`
 
 GetMessageOk returns a tuple with the Message field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMessage
 
-`func (o *OngoingSyntheticTestAlertSyntheticTestAlert) SetMessage(v string)`
+`func (o *SyntheticTestAlert) SetMessage(v string)`
 
 SetMessage sets Message field to given value.
 
 ### HasMessage
 
-`func (o *OngoingSyntheticTestAlertSyntheticTestAlert) HasMessage() bool`
+`func (o *SyntheticTestAlert) HasMessage() bool`
 
 HasMessage returns a boolean if a field has been set.
 

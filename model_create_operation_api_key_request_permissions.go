@@ -78,6 +78,10 @@ type CreateOperationApiKeyRequestPermissions struct {
 	ServiceTarget *string `json:"service-target,omitempty"`
 	// Service level objectives and the alerts attached to them.
 	Slo *string `json:"slo,omitempty"`
+	// Synthetic tests, which send HTTP requests to an endpoint on a schedule from Tsuga locations and alert when it fails.
+	SyntheticTest *string `json:"synthetic-test,omitempty"`
+	// Synthetic variables: values, secret or not, that the synthetic tests of their team can use. Secret values are never returned.
+	SyntheticVariable *string `json:"synthetic-variable,omitempty"`
 	// Notification rules, which route alert transitions to notification targets.
 	NotificationRule *string `json:"notification-rule,omitempty"`
 	// Adaptive notification rules, which page the owners of the failing service when one of their monitors or SLOs fires.
@@ -1090,6 +1094,70 @@ func (o *CreateOperationApiKeyRequestPermissions) SetSlo(v string) {
 	o.Slo = &v
 }
 
+// GetSyntheticTest returns the SyntheticTest field value if set, zero value otherwise.
+func (o *CreateOperationApiKeyRequestPermissions) GetSyntheticTest() string {
+	if o == nil || IsNil(o.SyntheticTest) {
+		var ret string
+		return ret
+	}
+	return *o.SyntheticTest
+}
+
+// GetSyntheticTestOk returns a tuple with the SyntheticTest field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateOperationApiKeyRequestPermissions) GetSyntheticTestOk() (*string, bool) {
+	if o == nil || IsNil(o.SyntheticTest) {
+		return nil, false
+	}
+	return o.SyntheticTest, true
+}
+
+// HasSyntheticTest returns a boolean if a field has been set.
+func (o *CreateOperationApiKeyRequestPermissions) HasSyntheticTest() bool {
+	if o != nil && !IsNil(o.SyntheticTest) {
+		return true
+	}
+
+	return false
+}
+
+// SetSyntheticTest gets a reference to the given string and assigns it to the SyntheticTest field.
+func (o *CreateOperationApiKeyRequestPermissions) SetSyntheticTest(v string) {
+	o.SyntheticTest = &v
+}
+
+// GetSyntheticVariable returns the SyntheticVariable field value if set, zero value otherwise.
+func (o *CreateOperationApiKeyRequestPermissions) GetSyntheticVariable() string {
+	if o == nil || IsNil(o.SyntheticVariable) {
+		var ret string
+		return ret
+	}
+	return *o.SyntheticVariable
+}
+
+// GetSyntheticVariableOk returns a tuple with the SyntheticVariable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateOperationApiKeyRequestPermissions) GetSyntheticVariableOk() (*string, bool) {
+	if o == nil || IsNil(o.SyntheticVariable) {
+		return nil, false
+	}
+	return o.SyntheticVariable, true
+}
+
+// HasSyntheticVariable returns a boolean if a field has been set.
+func (o *CreateOperationApiKeyRequestPermissions) HasSyntheticVariable() bool {
+	if o != nil && !IsNil(o.SyntheticVariable) {
+		return true
+	}
+
+	return false
+}
+
+// SetSyntheticVariable gets a reference to the given string and assigns it to the SyntheticVariable field.
+func (o *CreateOperationApiKeyRequestPermissions) SetSyntheticVariable(v string) {
+	o.SyntheticVariable = &v
+}
+
 // GetNotificationRule returns the NotificationRule field value if set, zero value otherwise.
 func (o *CreateOperationApiKeyRequestPermissions) GetNotificationRule() string {
 	if o == nil || IsNil(o.NotificationRule) {
@@ -1670,6 +1738,12 @@ func (o CreateOperationApiKeyRequestPermissions) ToMap() (map[string]interface{}
 	if !IsNil(o.Slo) {
 		toSerialize["slo"] = o.Slo
 	}
+	if !IsNil(o.SyntheticTest) {
+		toSerialize["synthetic-test"] = o.SyntheticTest
+	}
+	if !IsNil(o.SyntheticVariable) {
+		toSerialize["synthetic-variable"] = o.SyntheticVariable
+	}
 	if !IsNil(o.NotificationRule) {
 		toSerialize["notification-rule"] = o.NotificationRule
 	}
@@ -1767,6 +1841,8 @@ func (o *CreateOperationApiKeyRequestPermissions) UnmarshalJSON(data []byte) (er
 		delete(additionalProperties, "service")
 		delete(additionalProperties, "service-target")
 		delete(additionalProperties, "slo")
+		delete(additionalProperties, "synthetic-test")
+		delete(additionalProperties, "synthetic-variable")
 		delete(additionalProperties, "notification-rule")
 		delete(additionalProperties, "adaptive-notification-rule")
 		delete(additionalProperties, "notification-integration")

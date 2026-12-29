@@ -28,8 +28,8 @@ type OngoingSyntheticTestAlertSyntheticTest struct {
 	// ID of the team that owns the synthetic test.
 	Owner string `json:"owner"`
 	// Kind of synthetic test: `api` for a test that sends HTTP requests.
-	Type                 string                                      `json:"type"`
-	Alert                OngoingSyntheticTestAlertSyntheticTestAlert `json:"alert"`
+	Type                 string             `json:"type"`
+	Alert                SyntheticTestAlert `json:"alert"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -39,7 +39,7 @@ type _OngoingSyntheticTestAlertSyntheticTest OngoingSyntheticTestAlertSyntheticT
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOngoingSyntheticTestAlertSyntheticTest(id string, name string, owner string, type_ string, alert OngoingSyntheticTestAlertSyntheticTestAlert) *OngoingSyntheticTestAlertSyntheticTest {
+func NewOngoingSyntheticTestAlertSyntheticTest(id string, name string, owner string, type_ string, alert SyntheticTestAlert) *OngoingSyntheticTestAlertSyntheticTest {
 	this := OngoingSyntheticTestAlertSyntheticTest{}
 	this.Id = id
 	this.Name = name
@@ -186,9 +186,9 @@ func (o *OngoingSyntheticTestAlertSyntheticTest) SetType(v string) {
 }
 
 // GetAlert returns the Alert field value
-func (o *OngoingSyntheticTestAlertSyntheticTest) GetAlert() OngoingSyntheticTestAlertSyntheticTestAlert {
+func (o *OngoingSyntheticTestAlertSyntheticTest) GetAlert() SyntheticTestAlert {
 	if o == nil {
-		var ret OngoingSyntheticTestAlertSyntheticTestAlert
+		var ret SyntheticTestAlert
 		return ret
 	}
 
@@ -197,7 +197,7 @@ func (o *OngoingSyntheticTestAlertSyntheticTest) GetAlert() OngoingSyntheticTest
 
 // GetAlertOk returns a tuple with the Alert field value
 // and a boolean to check if the value has been set.
-func (o *OngoingSyntheticTestAlertSyntheticTest) GetAlertOk() (*OngoingSyntheticTestAlertSyntheticTestAlert, bool) {
+func (o *OngoingSyntheticTestAlertSyntheticTest) GetAlertOk() (*SyntheticTestAlert, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -205,7 +205,7 @@ func (o *OngoingSyntheticTestAlertSyntheticTest) GetAlertOk() (*OngoingSynthetic
 }
 
 // SetAlert sets field value
-func (o *OngoingSyntheticTestAlertSyntheticTest) SetAlert(v OngoingSyntheticTestAlertSyntheticTestAlert) {
+func (o *OngoingSyntheticTestAlertSyntheticTest) SetAlert(v SyntheticTestAlert) {
 	o.Alert = v
 }
 
