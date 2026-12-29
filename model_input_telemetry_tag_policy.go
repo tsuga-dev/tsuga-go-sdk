@@ -24,7 +24,7 @@ type InputTelemetryTagPolicy struct {
 	Type string `json:"type"`
 	// Telemetry signals covered by the policy. An empty array means logs, metrics, traces, and RUM events.
 	AssetTypes []string `json:"assetTypes"`
-	// When true, Tsuga annotates non-compliant telemetry with tag policy warnings instead of only measuring violations.
+	// When true, Tsuga also adds a warning under `context.tag_policy_warnings` to non-compliant telemetry.
 	ShouldInsertWarning bool `json:"shouldInsertWarning"`
 	// Percentage of non-compliant telemetry datapoints to drop.
 	DropSample           *int32 `json:"dropSample,omitempty"`

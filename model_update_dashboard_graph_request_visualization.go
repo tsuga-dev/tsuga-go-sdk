@@ -25,6 +25,7 @@ type UpdateDashboardGraphRequestVisualization struct {
 	InputGraphVisualizationDistributionPromql   *InputGraphVisualizationDistributionPromql
 	InputGraphVisualizationGauge                *InputGraphVisualizationGauge
 	InputGraphVisualizationGaugePromql          *InputGraphVisualizationGaugePromql
+	InputGraphVisualizationGeomap               *InputGraphVisualizationGeomap
 	InputGraphVisualizationHeatmap              *InputGraphVisualizationHeatmap
 	InputGraphVisualizationHeatmapPromql        *InputGraphVisualizationHeatmapPromql
 	InputGraphVisualizationList                 *InputGraphVisualizationList
@@ -103,6 +104,13 @@ func InputGraphVisualizationGaugeAsUpdateDashboardGraphRequestVisualization(v *I
 func InputGraphVisualizationGaugePromqlAsUpdateDashboardGraphRequestVisualization(v *InputGraphVisualizationGaugePromql) UpdateDashboardGraphRequestVisualization {
 	return UpdateDashboardGraphRequestVisualization{
 		InputGraphVisualizationGaugePromql: v,
+	}
+}
+
+// InputGraphVisualizationGeomapAsUpdateDashboardGraphRequestVisualization is a convenience function that returns InputGraphVisualizationGeomap wrapped in UpdateDashboardGraphRequestVisualization
+func InputGraphVisualizationGeomapAsUpdateDashboardGraphRequestVisualization(v *InputGraphVisualizationGeomap) UpdateDashboardGraphRequestVisualization {
+	return UpdateDashboardGraphRequestVisualization{
+		InputGraphVisualizationGeomap: v,
 	}
 }
 
@@ -379,6 +387,21 @@ func (dst *UpdateDashboardGraphRequestVisualization) UnmarshalJSON(data []byte) 
 		} else {
 			dst.InputGraphVisualizationGaugePromql = nil
 			return fmt.Errorf("failed to unmarshal UpdateDashboardGraphRequestVisualization as InputGraphVisualizationGaugePromql: %s", err.Error())
+		}
+	}
+
+	// check if the discriminator value is 'geomap'
+	if jsonDict["type"] == "geomap" {
+		// try to unmarshal JSON data into InputGraphVisualizationGeomap
+		err = json.Unmarshal(data, &dst.InputGraphVisualizationGeomap)
+		if err == nil {
+			err = validator.Validate(dst.InputGraphVisualizationGeomap)
+		}
+		if err == nil {
+			return nil // data stored in dst.InputGraphVisualizationGeomap, return on the first match
+		} else {
+			dst.InputGraphVisualizationGeomap = nil
+			return fmt.Errorf("failed to unmarshal UpdateDashboardGraphRequestVisualization as InputGraphVisualizationGeomap: %s", err.Error())
 		}
 	}
 
@@ -779,6 +802,10 @@ func (src UpdateDashboardGraphRequestVisualization) MarshalJSON() ([]byte, error
 		return json.Marshal(&src.InputGraphVisualizationGaugePromql)
 	}
 
+	if src.InputGraphVisualizationGeomap != nil {
+		return json.Marshal(&src.InputGraphVisualizationGeomap)
+	}
+
 	if src.InputGraphVisualizationHeatmap != nil {
 		return json.Marshal(&src.InputGraphVisualizationHeatmap)
 	}
@@ -911,6 +938,10 @@ func (obj *UpdateDashboardGraphRequestVisualization) GetActualInstance() interfa
 		return obj.InputGraphVisualizationGaugePromql
 	}
 
+	if obj.InputGraphVisualizationGeomap != nil {
+		return obj.InputGraphVisualizationGeomap
+	}
+
 	if obj.InputGraphVisualizationHeatmap != nil {
 		return obj.InputGraphVisualizationHeatmap
 	}
@@ -1039,6 +1070,10 @@ func (obj UpdateDashboardGraphRequestVisualization) GetActualInstanceValue() int
 
 	if obj.InputGraphVisualizationGaugePromql != nil {
 		return *obj.InputGraphVisualizationGaugePromql
+	}
+
+	if obj.InputGraphVisualizationGeomap != nil {
+		return *obj.InputGraphVisualizationGeomap
 	}
 
 	if obj.InputGraphVisualizationHeatmap != nil {

@@ -15,9 +15,25 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"strings"
 )
 
 type AlertsAPI interface {
+
+	/*
+		GetAlert Method for GetAlert
+
+		Retrieves one monitor alert by ID
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param alertId The `alertId` of a monitor alert
+		@return AlertsAPIGetAlertRequest
+	*/
+	GetAlert(ctx context.Context, alertId string) AlertsAPIGetAlertRequest
+
+	// GetAlertExecute executes the request
+	//  @return GetAlertResponse
+	GetAlertExecute(r AlertsAPIGetAlertRequest) (*GetAlertResponse, *http.Response, error)
 
 	/*
 		QueryOngoingAlerts Method for QueryOngoingAlerts
@@ -36,6 +52,137 @@ type AlertsAPI interface {
 
 // AlertsAPIService AlertsAPI service
 type AlertsAPIService service
+
+type AlertsAPIGetAlertRequest struct {
+	ctx        context.Context
+	ApiService AlertsAPI
+	alertId    string
+}
+
+func (r AlertsAPIGetAlertRequest) Execute() (*GetAlertResponse, *http.Response, error) {
+	return r.ApiService.GetAlertExecute(r)
+}
+
+/*
+GetAlert Method for GetAlert
+
+Retrieves one monitor alert by ID
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param alertId The `alertId` of a monitor alert
+	@return AlertsAPIGetAlertRequest
+*/
+func (a *AlertsAPIService) GetAlert(ctx context.Context, alertId string) AlertsAPIGetAlertRequest {
+	return AlertsAPIGetAlertRequest{
+		ApiService: a,
+		ctx:        ctx,
+		alertId:    alertId,
+	}
+}
+
+// Execute executes the request
+//
+//	@return GetAlertResponse
+func (a *AlertsAPIService) GetAlertExecute(r AlertsAPIGetAlertRequest) (*GetAlertResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetAlertResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AlertsAPIService.GetAlert")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/alerts/{alertId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"alertId"+"}", url.PathEscape(parameterValueToString(r.alertId, "alertId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if strlen(r.alertId) < 1 {
+		return localVarReturnValue, nil, reportError("alertId must have at least 1 elements")
+	}
+	if strlen(r.alertId) > 250 {
+		return localVarReturnValue, nil, reportError("alertId must have less than 250 elements")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
+			var v ClientErrorEnvelope
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode >= 500 {
+			var v ServerErrorEnvelope
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type AlertsAPIQueryOngoingAlertsRequest struct {
 	ctx                       context.Context

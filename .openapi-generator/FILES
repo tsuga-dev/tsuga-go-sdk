@@ -67,6 +67,8 @@ docs/AggregationGroupBy.md
 docs/AggregationQuery.md
 docs/AggregationQueryFill.md
 docs/AggregationQueryFillMode.md
+docs/Alert.md
+docs/AlertTriggeredByInnerValue.md
 docs/AlertsAPI.md
 docs/AllowedDomains.md
 docs/AuthenticationAPI.md
@@ -314,7 +316,9 @@ docs/FunctionSqrt.md
 docs/FunctionTimeOffset.md
 docs/GaugeColorThreshold.md
 docs/GcpConnectionSettings.md
+docs/GeomapColorThreshold.md
 docs/GetAdaptiveNotificationRuleResponse.md
+docs/GetAlertResponse.md
 docs/GetAllowedDomainsResponse.md
 docs/GetCloudAccountResponse.md
 docs/GetCustomRoleResponse.md
@@ -422,6 +426,7 @@ docs/GraphVisualizationDistribution.md
 docs/GraphVisualizationDistributionPromql.md
 docs/GraphVisualizationGauge.md
 docs/GraphVisualizationGaugePromql.md
+docs/GraphVisualizationGeomap.md
 docs/GraphVisualizationGroup.md
 docs/GraphVisualizationHeatmap.md
 docs/GraphVisualizationHeatmapPromql.md
@@ -507,6 +512,7 @@ docs/InputFunction.md
 docs/InputFunctionLog.md
 docs/InputFunctionTimeOffset.md
 docs/InputGaugeColorThreshold.md
+docs/InputGeomapColorThreshold.md
 docs/InputGraph.md
 docs/InputGraphVisualizationBar.md
 docs/InputGraphVisualizationBarConnection.md
@@ -515,6 +521,7 @@ docs/InputGraphVisualizationDistribution.md
 docs/InputGraphVisualizationDistributionPromql.md
 docs/InputGraphVisualizationGauge.md
 docs/InputGraphVisualizationGaugePromql.md
+docs/InputGraphVisualizationGeomap.md
 docs/InputGraphVisualizationHeatmap.md
 docs/InputGraphVisualizationHeatmapPromql.md
 docs/InputGraphVisualizationList.md
@@ -828,7 +835,6 @@ docs/ObservedServiceGraphNode.md
 docs/OngoingMonitorAlert.md
 docs/OngoingMonitorAlertMonitor.md
 docs/OngoingMonitorAlertMonitorConfiguration.md
-docs/OngoingMonitorAlertTriggeredByInnerValue.md
 docs/OngoingSloAlert.md
 docs/OngoingSloAlertSloAlert.md
 docs/OngoingSyntheticTestAlert.md
@@ -1037,6 +1043,7 @@ docs/QuerySlosRequestSort.md
 docs/QuerySlosResponse.md
 docs/QuerySyntheticTestsRequest.md
 docs/QuerySyntheticTestsRequestFilters.md
+docs/QuerySyntheticTestsRequestFiltersMonitorStatuses.md
 docs/QuerySyntheticTestsRequestFiltersOwners.md
 docs/QuerySyntheticTestsRequestFiltersPriorities.md
 docs/QuerySyntheticTestsRequestFiltersSearchQuery.md
@@ -1361,6 +1368,8 @@ model_aggregation_group_by.go
 model_aggregation_query.go
 model_aggregation_query_fill.go
 model_aggregation_query_fill_mode.go
+model_alert.go
+model_alert_triggered_by_inner_value.go
 model_allowed_domains.go
 model_aws_connection_settings.go
 model_axis_bound_auto.go
@@ -1596,7 +1605,9 @@ model_function_sqrt.go
 model_function_time_offset.go
 model_gauge_color_threshold.go
 model_gcp_connection_settings.go
+model_geomap_color_threshold.go
 model_get_adaptive_notification_rule_response.go
+model_get_alert_response.go
 model_get_allowed_domains_response.go
 model_get_cloud_account_response.go
 model_get_custom_role_response.go
@@ -1704,6 +1715,7 @@ model_graph_visualization_distribution.go
 model_graph_visualization_distribution_promql.go
 model_graph_visualization_gauge.go
 model_graph_visualization_gauge_promql.go
+model_graph_visualization_geomap.go
 model_graph_visualization_group.go
 model_graph_visualization_heatmap.go
 model_graph_visualization_heatmap_promql.go
@@ -1787,6 +1799,7 @@ model_input_function.go
 model_input_function_log.go
 model_input_function_time_offset.go
 model_input_gauge_color_threshold.go
+model_input_geomap_color_threshold.go
 model_input_graph.go
 model_input_graph_visualization_bar.go
 model_input_graph_visualization_bar_connection.go
@@ -1795,6 +1808,7 @@ model_input_graph_visualization_distribution.go
 model_input_graph_visualization_distribution_promql.go
 model_input_graph_visualization_gauge.go
 model_input_graph_visualization_gauge_promql.go
+model_input_graph_visualization_geomap.go
 model_input_graph_visualization_heatmap.go
 model_input_graph_visualization_heatmap_promql.go
 model_input_graph_visualization_list.go
@@ -2095,7 +2109,6 @@ model_observed_service_graph_node.go
 model_ongoing_monitor_alert.go
 model_ongoing_monitor_alert_monitor.go
 model_ongoing_monitor_alert_monitor_configuration.go
-model_ongoing_monitor_alert_triggered_by_inner_value.go
 model_ongoing_slo_alert.go
 model_ongoing_slo_alert_slo_alert.go
 model_ongoing_synthetic_test_alert.go
@@ -2299,6 +2312,7 @@ model_query_slos_request_sort.go
 model_query_slos_response.go
 model_query_synthetic_tests_request.go
 model_query_synthetic_tests_request_filters.go
+model_query_synthetic_tests_request_filters_monitor_statuses.go
 model_query_synthetic_tests_request_filters_owners.go
 model_query_synthetic_tests_request_filters_priorities.go
 model_query_synthetic_tests_request_filters_search_query.go

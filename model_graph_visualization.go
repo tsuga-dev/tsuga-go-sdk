@@ -24,6 +24,7 @@ type GraphVisualization struct {
 	GraphVisualizationDistributionPromql   *GraphVisualizationDistributionPromql
 	GraphVisualizationGauge                *GraphVisualizationGauge
 	GraphVisualizationGaugePromql          *GraphVisualizationGaugePromql
+	GraphVisualizationGeomap               *GraphVisualizationGeomap
 	GraphVisualizationGroup                *GraphVisualizationGroup
 	GraphVisualizationHeatmap              *GraphVisualizationHeatmap
 	GraphVisualizationHeatmapPromql        *GraphVisualizationHeatmapPromql
@@ -96,6 +97,13 @@ func GraphVisualizationGaugeAsGraphVisualization(v *GraphVisualizationGauge) Gra
 func GraphVisualizationGaugePromqlAsGraphVisualization(v *GraphVisualizationGaugePromql) GraphVisualization {
 	return GraphVisualization{
 		GraphVisualizationGaugePromql: v,
+	}
+}
+
+// GraphVisualizationGeomapAsGraphVisualization is a convenience function that returns GraphVisualizationGeomap wrapped in GraphVisualization
+func GraphVisualizationGeomapAsGraphVisualization(v *GraphVisualizationGeomap) GraphVisualization {
+	return GraphVisualization{
+		GraphVisualizationGeomap: v,
 	}
 }
 
@@ -379,6 +387,21 @@ func (dst *GraphVisualization) UnmarshalJSON(data []byte) error {
 		} else {
 			dst.GraphVisualizationGaugePromql = nil
 			return fmt.Errorf("failed to unmarshal GraphVisualization as GraphVisualizationGaugePromql: %s", err.Error())
+		}
+	}
+
+	// check if the discriminator value is 'geomap'
+	if jsonDict["type"] == "geomap" {
+		// try to unmarshal JSON data into GraphVisualizationGeomap
+		err = json.Unmarshal(data, &dst.GraphVisualizationGeomap)
+		if err == nil {
+			err = validator.Validate(dst.GraphVisualizationGeomap)
+		}
+		if err == nil {
+			return nil // data stored in dst.GraphVisualizationGeomap, return on the first match
+		} else {
+			dst.GraphVisualizationGeomap = nil
+			return fmt.Errorf("failed to unmarshal GraphVisualization as GraphVisualizationGeomap: %s", err.Error())
 		}
 	}
 
@@ -775,6 +798,10 @@ func (src GraphVisualization) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.GraphVisualizationGaugePromql)
 	}
 
+	if src.GraphVisualizationGeomap != nil {
+		return json.Marshal(&src.GraphVisualizationGeomap)
+	}
+
 	if src.GraphVisualizationGroup != nil {
 		return json.Marshal(&src.GraphVisualizationGroup)
 	}
@@ -907,6 +934,10 @@ func (obj *GraphVisualization) GetActualInstance() interface{} {
 		return obj.GraphVisualizationGaugePromql
 	}
 
+	if obj.GraphVisualizationGeomap != nil {
+		return obj.GraphVisualizationGeomap
+	}
+
 	if obj.GraphVisualizationGroup != nil {
 		return obj.GraphVisualizationGroup
 	}
@@ -1035,6 +1066,10 @@ func (obj GraphVisualization) GetActualInstanceValue() interface{} {
 
 	if obj.GraphVisualizationGaugePromql != nil {
 		return *obj.GraphVisualizationGaugePromql
+	}
+
+	if obj.GraphVisualizationGeomap != nil {
+		return *obj.GraphVisualizationGeomap
 	}
 
 	if obj.GraphVisualizationGroup != nil {

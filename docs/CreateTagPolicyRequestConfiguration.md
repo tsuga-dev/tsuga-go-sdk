@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** | Policy applies to telemetry data points during ingestion or evaluation. | 
 **AssetTypes** | **[]string** | Tsuga-managed asset types covered by the policy. An empty array means all supported asset types. | 
-**ShouldInsertWarning** | **bool** | When true, Tsuga annotates non-compliant telemetry with tag policy warnings instead of only measuring violations. | 
+**ShouldInsertWarning** | **bool** | When true, Tsuga also adds a warning under &#x60;context.tag_policy_warnings&#x60; to non-compliant telemetry. | 
 **DropSample** | Pointer to **int32** | Percentage of non-compliant telemetry datapoints to drop. | [optional] 
 
 ## Methods

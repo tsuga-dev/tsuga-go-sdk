@@ -33,7 +33,7 @@ type OngoingSloAlert struct {
 	// Time the alert entered `currentState`. Use it as the anchor when building the time range of a query that investigates the alert.
 	CurrentStateSince string `json:"currentStateSince"`
 	// Group-by dimension values that triggered the alert, one entry per firing group. Empty when the monitor or SLO has no group-by. Combine these with the asset configuration to scope an investigation query to the firing group.
-	TriggeredBy          []map[string]OngoingMonitorAlertTriggeredByInnerValue `json:"triggeredBy"`
+	TriggeredBy          []map[string]AlertTriggeredByInnerValue `json:"triggeredBy"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -78,7 +78,7 @@ func (o *OngoingSloAlert) validateStringEnumValues(data []byte) error {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOngoingSloAlert(type_ string, slo Slo, sloAlert OngoingSloAlertSloAlert, transitionId string, currentState string, currentStateSince string, triggeredBy []map[string]OngoingMonitorAlertTriggeredByInnerValue) *OngoingSloAlert {
+func NewOngoingSloAlert(type_ string, slo Slo, sloAlert OngoingSloAlertSloAlert, transitionId string, currentState string, currentStateSince string, triggeredBy []map[string]AlertTriggeredByInnerValue) *OngoingSloAlert {
 	this := OngoingSloAlert{}
 	this.Type = type_
 	this.Slo = slo
@@ -275,9 +275,9 @@ func (o *OngoingSloAlert) SetCurrentStateSince(v string) {
 }
 
 // GetTriggeredBy returns the TriggeredBy field value
-func (o *OngoingSloAlert) GetTriggeredBy() []map[string]OngoingMonitorAlertTriggeredByInnerValue {
+func (o *OngoingSloAlert) GetTriggeredBy() []map[string]AlertTriggeredByInnerValue {
 	if o == nil {
-		var ret []map[string]OngoingMonitorAlertTriggeredByInnerValue
+		var ret []map[string]AlertTriggeredByInnerValue
 		return ret
 	}
 
@@ -286,7 +286,7 @@ func (o *OngoingSloAlert) GetTriggeredBy() []map[string]OngoingMonitorAlertTrigg
 
 // GetTriggeredByOk returns a tuple with the TriggeredBy field value
 // and a boolean to check if the value has been set.
-func (o *OngoingSloAlert) GetTriggeredByOk() ([]map[string]OngoingMonitorAlertTriggeredByInnerValue, bool) {
+func (o *OngoingSloAlert) GetTriggeredByOk() ([]map[string]AlertTriggeredByInnerValue, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -294,7 +294,7 @@ func (o *OngoingSloAlert) GetTriggeredByOk() ([]map[string]OngoingMonitorAlertTr
 }
 
 // SetTriggeredBy sets field value
-func (o *OngoingSloAlert) SetTriggeredBy(v []map[string]OngoingMonitorAlertTriggeredByInnerValue) {
+func (o *OngoingSloAlert) SetTriggeredBy(v []map[string]AlertTriggeredByInnerValue) {
 	o.TriggeredBy = v
 }
 

@@ -1,4 +1,4 @@
-# OngoingMonitorAlertTriggeredByInnerValue
+# AlertTriggeredByInnerValue
 
 ## Properties
 
@@ -11,99 +11,99 @@ Name | Type | Description | Notes
 
 ## Methods
 
-### NewOngoingMonitorAlertTriggeredByInnerValue
+### NewAlertTriggeredByInnerValue
 
-`func NewOngoingMonitorAlertTriggeredByInnerValue(type_ string, number string, string_ string, timestamp string, ) *OngoingMonitorAlertTriggeredByInnerValue`
+`func NewAlertTriggeredByInnerValue(type_ string, number string, string_ string, timestamp string, ) *AlertTriggeredByInnerValue`
 
-NewOngoingMonitorAlertTriggeredByInnerValue instantiates a new OngoingMonitorAlertTriggeredByInnerValue object
+NewAlertTriggeredByInnerValue instantiates a new AlertTriggeredByInnerValue object
 This constructor will assign default values to properties that have it defined,
 and makes sure properties required by API are set, but the set of arguments
 will change when the set of required properties is changed
 
-### NewOngoingMonitorAlertTriggeredByInnerValueWithDefaults
+### NewAlertTriggeredByInnerValueWithDefaults
 
-`func NewOngoingMonitorAlertTriggeredByInnerValueWithDefaults() *OngoingMonitorAlertTriggeredByInnerValue`
+`func NewAlertTriggeredByInnerValueWithDefaults() *AlertTriggeredByInnerValue`
 
-NewOngoingMonitorAlertTriggeredByInnerValueWithDefaults instantiates a new OngoingMonitorAlertTriggeredByInnerValue object
+NewAlertTriggeredByInnerValueWithDefaults instantiates a new AlertTriggeredByInnerValue object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
 ### GetType
 
-`func (o *OngoingMonitorAlertTriggeredByInnerValue) GetType() string`
+`func (o *AlertTriggeredByInnerValue) GetType() string`
 
 GetType returns the Type field if non-nil, zero value otherwise.
 
 ### GetTypeOk
 
-`func (o *OngoingMonitorAlertTriggeredByInnerValue) GetTypeOk() (*string, bool)`
+`func (o *AlertTriggeredByInnerValue) GetTypeOk() (*string, bool)`
 
 GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetType
 
-`func (o *OngoingMonitorAlertTriggeredByInnerValue) SetType(v string)`
+`func (o *AlertTriggeredByInnerValue) SetType(v string)`
 
 SetType sets Type field to given value.
 
 
 ### GetNumber
 
-`func (o *OngoingMonitorAlertTriggeredByInnerValue) GetNumber() string`
+`func (o *AlertTriggeredByInnerValue) GetNumber() string`
 
 GetNumber returns the Number field if non-nil, zero value otherwise.
 
 ### GetNumberOk
 
-`func (o *OngoingMonitorAlertTriggeredByInnerValue) GetNumberOk() (*string, bool)`
+`func (o *AlertTriggeredByInnerValue) GetNumberOk() (*string, bool)`
 
 GetNumberOk returns a tuple with the Number field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNumber
 
-`func (o *OngoingMonitorAlertTriggeredByInnerValue) SetNumber(v string)`
+`func (o *AlertTriggeredByInnerValue) SetNumber(v string)`
 
 SetNumber sets Number field to given value.
 
 
 ### GetString
 
-`func (o *OngoingMonitorAlertTriggeredByInnerValue) GetString() string`
+`func (o *AlertTriggeredByInnerValue) GetString() string`
 
 GetString returns the String field if non-nil, zero value otherwise.
 
 ### GetStringOk
 
-`func (o *OngoingMonitorAlertTriggeredByInnerValue) GetStringOk() (*string, bool)`
+`func (o *AlertTriggeredByInnerValue) GetStringOk() (*string, bool)`
 
 GetStringOk returns a tuple with the String field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetString
 
-`func (o *OngoingMonitorAlertTriggeredByInnerValue) SetString(v string)`
+`func (o *AlertTriggeredByInnerValue) SetString(v string)`
 
 SetString sets String field to given value.
 
 
 ### GetTimestamp
 
-`func (o *OngoingMonitorAlertTriggeredByInnerValue) GetTimestamp() string`
+`func (o *AlertTriggeredByInnerValue) GetTimestamp() string`
 
 GetTimestamp returns the Timestamp field if non-nil, zero value otherwise.
 
 ### GetTimestampOk
 
-`func (o *OngoingMonitorAlertTriggeredByInnerValue) GetTimestampOk() (*string, bool)`
+`func (o *AlertTriggeredByInnerValue) GetTimestampOk() (*string, bool)`
 
 GetTimestampOk returns a tuple with the Timestamp field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTimestamp
 
-`func (o *OngoingMonitorAlertTriggeredByInnerValue) SetTimestamp(v string)`
+`func (o *AlertTriggeredByInnerValue) SetTimestamp(v string)`
 
 SetTimestamp sets Timestamp field to given value.
 

@@ -11,13 +11,13 @@ Name | Type | Description | Notes
 **ClusterId** | Pointer to **string** | Cluster the alert was raised on. Omitted for alerts that are not scoped to a cluster. | [optional] 
 **CurrentState** | **string** | Current alert state. &#x60;alert&#x60; means the condition is breached; &#x60;alert_no_data&#x60; means evaluation stopped receiving data and the monitor is configured to alert on that. | 
 **CurrentStateSince** | **string** | Time the alert entered &#x60;currentState&#x60;. Use it as the anchor when building the time range of a query that investigates the alert. | 
-**TriggeredBy** | [**[]map[string]OngoingMonitorAlertTriggeredByInnerValue**](map[string]OngoingMonitorAlertTriggeredByInnerValue.md) | Group-by dimension values that triggered the alert, one entry per firing group. Empty when the monitor or SLO has no group-by. Combine these with the asset configuration to scope an investigation query to the firing group. | 
+**TriggeredBy** | [**[]map[string]AlertTriggeredByInnerValue**](map[string]AlertTriggeredByInnerValue.md) | Group-by dimension values that triggered the alert, one entry per firing group. Empty when the monitor or SLO has no group-by. Combine these with the asset configuration to scope an investigation query to the firing group. | 
 
 ## Methods
 
 ### NewOngoingSloAlert
 
-`func NewOngoingSloAlert(type_ string, slo Slo, sloAlert OngoingSloAlertSloAlert, transitionId string, currentState string, currentStateSince string, triggeredBy []map[string]OngoingMonitorAlertTriggeredByInnerValue, ) *OngoingSloAlert`
+`func NewOngoingSloAlert(type_ string, slo Slo, sloAlert OngoingSloAlertSloAlert, transitionId string, currentState string, currentStateSince string, triggeredBy []map[string]AlertTriggeredByInnerValue, ) *OngoingSloAlert`
 
 NewOngoingSloAlert instantiates a new OngoingSloAlert object
 This constructor will assign default values to properties that have it defined,
@@ -179,20 +179,20 @@ SetCurrentStateSince sets CurrentStateSince field to given value.
 
 ### GetTriggeredBy
 
-`func (o *OngoingSloAlert) GetTriggeredBy() []map[string]OngoingMonitorAlertTriggeredByInnerValue`
+`func (o *OngoingSloAlert) GetTriggeredBy() []map[string]AlertTriggeredByInnerValue`
 
 GetTriggeredBy returns the TriggeredBy field if non-nil, zero value otherwise.
 
 ### GetTriggeredByOk
 
-`func (o *OngoingSloAlert) GetTriggeredByOk() (*[]map[string]OngoingMonitorAlertTriggeredByInnerValue, bool)`
+`func (o *OngoingSloAlert) GetTriggeredByOk() (*[]map[string]AlertTriggeredByInnerValue, bool)`
 
 GetTriggeredByOk returns a tuple with the TriggeredBy field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTriggeredBy
 
-`func (o *OngoingSloAlert) SetTriggeredBy(v []map[string]OngoingMonitorAlertTriggeredByInnerValue)`
+`func (o *OngoingSloAlert) SetTriggeredBy(v []map[string]AlertTriggeredByInnerValue)`
 
 SetTriggeredBy sets TriggeredBy field to given value.
 

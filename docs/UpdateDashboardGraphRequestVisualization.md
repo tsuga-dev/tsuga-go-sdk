@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 **TimeBucket** | Pointer to [**GraphVisualizationTimeseriesPromqlTimeBucket**](GraphVisualizationTimeseriesPromqlTimeBucket.md) |  | [optional] 
 **Smoothing** | Pointer to **bool** | Whether to apply automatic smoothing to the rendered timeseries | [optional] 
 **Max** | Pointer to **float32** | Gauge maximum value, on the raw query value before the unit is applied. Defaults to 100 when omitted. | [optional] 
-**ColorThresholds** | Pointer to [**[]InputGaugeColorThreshold**](InputGaugeColorThreshold.md) | Color thresholds inside the gauge range, on the raw query value before the unit is applied | [optional] 
+**ColorThresholds** | Pointer to [**[]InputGeomapColorThreshold**](InputGeomapColorThreshold.md) | Color bands of the diverging color scale, in any order | [optional] 
 **PercentileMarkers** | Pointer to **[]int32** | Percentile markers displayed on top of the distribution chart | [optional] 
 **Palette** | Pointer to **string** | Color palette used to render the heatmap intensity gradient | [optional] 
 **Source** | **string** | Telemetry source queried by this aggregation: &#x60;logs&#x60;, &#x60;metrics&#x60;, &#x60;traces&#x60;, or &#x60;rum&#x60;. | 
@@ -38,6 +38,13 @@ Name | Type | Description | Notes
 **IsStacked** | Pointer to **bool** | Requests stacked rendering for a top-list widget. Tsuga renders stacked rows only for one count or sum query with exactly two grouped fields, no formula, non-negative values, and a single-cluster context; otherwise the widget renders as a normal top list. | [optional] 
 **Sections** | [**[]InputTimelineSection**](InputTimelineSection.md) | Rules that assign each time bucket to a state. Among the sections whose condition the value matches, the one whose &#x60;value&#x60; is closest to it applies, so &#x60;&gt; 5&#x60; overrides &#x60;&gt; 0&#x60; above 5 regardless of order. &#x60;not_equal&#x60; sections apply only when nothing else matches, and ties go to the earlier section. Buckets that match no section are shown in a neutral color. | 
 **ShouldFillEmptyBuckets** | Pointer to **bool** | When true, shows each time bucket without a value in the state of the closest earlier bucket that has one, up to the end of the time range. Buckets before the first value stay empty. Defaults to &#x60;false&#x60;. While it is on, a source that stops reporting keeps showing its last state. | [optional] 
+**Location** | Pointer to **string** | &#x60;country&#x60; colors each country, from &#x60;geo.country.iso_code&#x60;. &#x60;coordinates&#x60; places each location, from &#x60;geo.location.lat&#x60; and &#x60;geo.location.lon&#x60;. Defaults to &#x60;country&#x60;. | [optional] 
+**Projection** | Pointer to **string** | Draws the countries on a flat map or on a globe. Defaults to &#x60;flat&#x60;. | [optional] 
+**InitialView** | Pointer to **string** | Area the map opens on: the whole world, the area of the data, or a continent. Defaults to &#x60;world&#x60;. | [optional] 
+**ColorMode** | Pointer to **string** | &#x60;sequential&#x60; colors the countries along &#x60;palette&#x60;, from the lowest value to the highest. &#x60;diverging&#x60; colors them by &#x60;colorThresholds&#x60;. Defaults to &#x60;sequential&#x60;. | [optional] 
+**ShouldShowCountryNames** | Pointer to **bool** | Shows the country names on the map. Defaults to true. | [optional] 
+**ShouldShowGrid** | Pointer to **bool** | Shows the graticule and the poles. Defaults to false. | [optional] 
+**HasInfiniteScroll** | Pointer to **bool** | Repeats the flat map horizontally, so it scrolls without end. Ignored on the globe. Defaults to false. | [optional] 
 **Group** | Pointer to **string** | Attribute that switches the count to \&quot;Groups\&quot; mode: records are grouped by this attribute, the aggregation produces one value per group, and the chart buckets those per-group values. When omitted, individual records are bucketed. | [optional] 
 **BoundsScale** | Pointer to **string** | Spacing of the bucket boundaries across the distribution range. &#x60;linear&#x60; splits the range into equal-width buckets; &#x60;log&#x60; widens each bucket logarithmically, giving finer resolution near the lower bound. | [optional] 
 **Columns** | [**[]InputTableColumn**](InputTableColumn.md) | Each column defines an independent aggregation displayed as a table column | 
@@ -604,20 +611,20 @@ HasMax returns a boolean if a field has been set.
 
 ### GetColorThresholds
 
-`func (o *UpdateDashboardGraphRequestVisualization) GetColorThresholds() []InputGaugeColorThreshold`
+`func (o *UpdateDashboardGraphRequestVisualization) GetColorThresholds() []InputGeomapColorThreshold`
 
 GetColorThresholds returns the ColorThresholds field if non-nil, zero value otherwise.
 
 ### GetColorThresholdsOk
 
-`func (o *UpdateDashboardGraphRequestVisualization) GetColorThresholdsOk() (*[]InputGaugeColorThreshold, bool)`
+`func (o *UpdateDashboardGraphRequestVisualization) GetColorThresholdsOk() (*[]InputGeomapColorThreshold, bool)`
 
 GetColorThresholdsOk returns a tuple with the ColorThresholds field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetColorThresholds
 
-`func (o *UpdateDashboardGraphRequestVisualization) SetColorThresholds(v []InputGaugeColorThreshold)`
+`func (o *UpdateDashboardGraphRequestVisualization) SetColorThresholds(v []InputGeomapColorThreshold)`
 
 SetColorThresholds sets ColorThresholds field to given value.
 
@@ -891,6 +898,181 @@ SetShouldFillEmptyBuckets sets ShouldFillEmptyBuckets field to given value.
 `func (o *UpdateDashboardGraphRequestVisualization) HasShouldFillEmptyBuckets() bool`
 
 HasShouldFillEmptyBuckets returns a boolean if a field has been set.
+
+### GetLocation
+
+`func (o *UpdateDashboardGraphRequestVisualization) GetLocation() string`
+
+GetLocation returns the Location field if non-nil, zero value otherwise.
+
+### GetLocationOk
+
+`func (o *UpdateDashboardGraphRequestVisualization) GetLocationOk() (*string, bool)`
+
+GetLocationOk returns a tuple with the Location field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocation
+
+`func (o *UpdateDashboardGraphRequestVisualization) SetLocation(v string)`
+
+SetLocation sets Location field to given value.
+
+### HasLocation
+
+`func (o *UpdateDashboardGraphRequestVisualization) HasLocation() bool`
+
+HasLocation returns a boolean if a field has been set.
+
+### GetProjection
+
+`func (o *UpdateDashboardGraphRequestVisualization) GetProjection() string`
+
+GetProjection returns the Projection field if non-nil, zero value otherwise.
+
+### GetProjectionOk
+
+`func (o *UpdateDashboardGraphRequestVisualization) GetProjectionOk() (*string, bool)`
+
+GetProjectionOk returns a tuple with the Projection field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProjection
+
+`func (o *UpdateDashboardGraphRequestVisualization) SetProjection(v string)`
+
+SetProjection sets Projection field to given value.
+
+### HasProjection
+
+`func (o *UpdateDashboardGraphRequestVisualization) HasProjection() bool`
+
+HasProjection returns a boolean if a field has been set.
+
+### GetInitialView
+
+`func (o *UpdateDashboardGraphRequestVisualization) GetInitialView() string`
+
+GetInitialView returns the InitialView field if non-nil, zero value otherwise.
+
+### GetInitialViewOk
+
+`func (o *UpdateDashboardGraphRequestVisualization) GetInitialViewOk() (*string, bool)`
+
+GetInitialViewOk returns a tuple with the InitialView field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInitialView
+
+`func (o *UpdateDashboardGraphRequestVisualization) SetInitialView(v string)`
+
+SetInitialView sets InitialView field to given value.
+
+### HasInitialView
+
+`func (o *UpdateDashboardGraphRequestVisualization) HasInitialView() bool`
+
+HasInitialView returns a boolean if a field has been set.
+
+### GetColorMode
+
+`func (o *UpdateDashboardGraphRequestVisualization) GetColorMode() string`
+
+GetColorMode returns the ColorMode field if non-nil, zero value otherwise.
+
+### GetColorModeOk
+
+`func (o *UpdateDashboardGraphRequestVisualization) GetColorModeOk() (*string, bool)`
+
+GetColorModeOk returns a tuple with the ColorMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetColorMode
+
+`func (o *UpdateDashboardGraphRequestVisualization) SetColorMode(v string)`
+
+SetColorMode sets ColorMode field to given value.
+
+### HasColorMode
+
+`func (o *UpdateDashboardGraphRequestVisualization) HasColorMode() bool`
+
+HasColorMode returns a boolean if a field has been set.
+
+### GetShouldShowCountryNames
+
+`func (o *UpdateDashboardGraphRequestVisualization) GetShouldShowCountryNames() bool`
+
+GetShouldShowCountryNames returns the ShouldShowCountryNames field if non-nil, zero value otherwise.
+
+### GetShouldShowCountryNamesOk
+
+`func (o *UpdateDashboardGraphRequestVisualization) GetShouldShowCountryNamesOk() (*bool, bool)`
+
+GetShouldShowCountryNamesOk returns a tuple with the ShouldShowCountryNames field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetShouldShowCountryNames
+
+`func (o *UpdateDashboardGraphRequestVisualization) SetShouldShowCountryNames(v bool)`
+
+SetShouldShowCountryNames sets ShouldShowCountryNames field to given value.
+
+### HasShouldShowCountryNames
+
+`func (o *UpdateDashboardGraphRequestVisualization) HasShouldShowCountryNames() bool`
+
+HasShouldShowCountryNames returns a boolean if a field has been set.
+
+### GetShouldShowGrid
+
+`func (o *UpdateDashboardGraphRequestVisualization) GetShouldShowGrid() bool`
+
+GetShouldShowGrid returns the ShouldShowGrid field if non-nil, zero value otherwise.
+
+### GetShouldShowGridOk
+
+`func (o *UpdateDashboardGraphRequestVisualization) GetShouldShowGridOk() (*bool, bool)`
+
+GetShouldShowGridOk returns a tuple with the ShouldShowGrid field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetShouldShowGrid
+
+`func (o *UpdateDashboardGraphRequestVisualization) SetShouldShowGrid(v bool)`
+
+SetShouldShowGrid sets ShouldShowGrid field to given value.
+
+### HasShouldShowGrid
+
+`func (o *UpdateDashboardGraphRequestVisualization) HasShouldShowGrid() bool`
+
+HasShouldShowGrid returns a boolean if a field has been set.
+
+### GetHasInfiniteScroll
+
+`func (o *UpdateDashboardGraphRequestVisualization) GetHasInfiniteScroll() bool`
+
+GetHasInfiniteScroll returns the HasInfiniteScroll field if non-nil, zero value otherwise.
+
+### GetHasInfiniteScrollOk
+
+`func (o *UpdateDashboardGraphRequestVisualization) GetHasInfiniteScrollOk() (*bool, bool)`
+
+GetHasInfiniteScrollOk returns a tuple with the HasInfiniteScroll field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHasInfiniteScroll
+
+`func (o *UpdateDashboardGraphRequestVisualization) SetHasInfiniteScroll(v bool)`
+
+SetHasInfiniteScroll sets HasInfiniteScroll field to given value.
+
+### HasHasInfiniteScroll
+
+`func (o *UpdateDashboardGraphRequestVisualization) HasHasInfiniteScroll() bool`
+
+HasHasInfiniteScroll returns a boolean if a field has been set.
 
 ### GetGroup
 

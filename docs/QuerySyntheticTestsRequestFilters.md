@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **SearchQuery** | Pointer to [**QuerySyntheticTestsRequestFiltersSearchQuery**](QuerySyntheticTestsRequestFiltersSearchQuery.md) |  | [optional] 
 **Tags** | Pointer to [**QuerySyntheticTestsRequestFiltersTags**](QuerySyntheticTestsRequestFiltersTags.md) |  | [optional] 
 **Priorities** | Pointer to [**QuerySyntheticTestsRequestFiltersPriorities**](QuerySyntheticTestsRequestFiltersPriorities.md) |  | [optional] 
+**MonitorStatuses** | Pointer to [**QuerySyntheticTestsRequestFiltersMonitorStatuses**](QuerySyntheticTestsRequestFiltersMonitorStatuses.md) |  | [optional] 
 
 ## Methods
 
@@ -127,6 +128,31 @@ SetPriorities sets Priorities field to given value.
 `func (o *QuerySyntheticTestsRequestFilters) HasPriorities() bool`
 
 HasPriorities returns a boolean if a field has been set.
+
+### GetMonitorStatuses
+
+`func (o *QuerySyntheticTestsRequestFilters) GetMonitorStatuses() QuerySyntheticTestsRequestFiltersMonitorStatuses`
+
+GetMonitorStatuses returns the MonitorStatuses field if non-nil, zero value otherwise.
+
+### GetMonitorStatusesOk
+
+`func (o *QuerySyntheticTestsRequestFilters) GetMonitorStatusesOk() (*QuerySyntheticTestsRequestFiltersMonitorStatuses, bool)`
+
+GetMonitorStatusesOk returns a tuple with the MonitorStatuses field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMonitorStatuses
+
+`func (o *QuerySyntheticTestsRequestFilters) SetMonitorStatuses(v QuerySyntheticTestsRequestFiltersMonitorStatuses)`
+
+SetMonitorStatuses sets MonitorStatuses field to given value.
+
+### HasMonitorStatuses
+
+`func (o *QuerySyntheticTestsRequestFilters) HasMonitorStatuses() bool`
+
+HasMonitorStatuses returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -18,10 +18,11 @@ var _ MappedNullable = &QuerySyntheticTestsRequestFilters{}
 
 // QuerySyntheticTestsRequestFilters struct for QuerySyntheticTestsRequestFilters
 type QuerySyntheticTestsRequestFilters struct {
-	Owners               *QuerySyntheticTestsRequestFiltersOwners      `json:"owners,omitempty"`
-	SearchQuery          *QuerySyntheticTestsRequestFiltersSearchQuery `json:"searchQuery,omitempty"`
-	Tags                 *QuerySyntheticTestsRequestFiltersTags        `json:"tags,omitempty"`
-	Priorities           *QuerySyntheticTestsRequestFiltersPriorities  `json:"priorities,omitempty"`
+	Owners               *QuerySyntheticTestsRequestFiltersOwners          `json:"owners,omitempty"`
+	SearchQuery          *QuerySyntheticTestsRequestFiltersSearchQuery     `json:"searchQuery,omitempty"`
+	Tags                 *QuerySyntheticTestsRequestFiltersTags            `json:"tags,omitempty"`
+	Priorities           *QuerySyntheticTestsRequestFiltersPriorities      `json:"priorities,omitempty"`
+	MonitorStatuses      *QuerySyntheticTestsRequestFiltersMonitorStatuses `json:"monitorStatuses,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -172,6 +173,38 @@ func (o *QuerySyntheticTestsRequestFilters) SetPriorities(v QuerySyntheticTestsR
 	o.Priorities = &v
 }
 
+// GetMonitorStatuses returns the MonitorStatuses field value if set, zero value otherwise.
+func (o *QuerySyntheticTestsRequestFilters) GetMonitorStatuses() QuerySyntheticTestsRequestFiltersMonitorStatuses {
+	if o == nil || IsNil(o.MonitorStatuses) {
+		var ret QuerySyntheticTestsRequestFiltersMonitorStatuses
+		return ret
+	}
+	return *o.MonitorStatuses
+}
+
+// GetMonitorStatusesOk returns a tuple with the MonitorStatuses field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *QuerySyntheticTestsRequestFilters) GetMonitorStatusesOk() (*QuerySyntheticTestsRequestFiltersMonitorStatuses, bool) {
+	if o == nil || IsNil(o.MonitorStatuses) {
+		return nil, false
+	}
+	return o.MonitorStatuses, true
+}
+
+// HasMonitorStatuses returns a boolean if a field has been set.
+func (o *QuerySyntheticTestsRequestFilters) HasMonitorStatuses() bool {
+	if o != nil && !IsNil(o.MonitorStatuses) {
+		return true
+	}
+
+	return false
+}
+
+// SetMonitorStatuses gets a reference to the given QuerySyntheticTestsRequestFiltersMonitorStatuses and assigns it to the MonitorStatuses field.
+func (o *QuerySyntheticTestsRequestFilters) SetMonitorStatuses(v QuerySyntheticTestsRequestFiltersMonitorStatuses) {
+	o.MonitorStatuses = &v
+}
+
 func (o QuerySyntheticTestsRequestFilters) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -193,6 +226,9 @@ func (o QuerySyntheticTestsRequestFilters) ToMap() (map[string]interface{}, erro
 	}
 	if !IsNil(o.Priorities) {
 		toSerialize["priorities"] = o.Priorities
+	}
+	if !IsNil(o.MonitorStatuses) {
+		toSerialize["monitorStatuses"] = o.MonitorStatuses
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -220,6 +256,7 @@ func (o *QuerySyntheticTestsRequestFilters) UnmarshalJSON(data []byte) (err erro
 		delete(additionalProperties, "searchQuery")
 		delete(additionalProperties, "tags")
 		delete(additionalProperties, "priorities")
+		delete(additionalProperties, "monitorStatuses")
 		o.AdditionalProperties = additionalProperties
 	}
 

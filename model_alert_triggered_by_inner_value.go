@@ -15,36 +15,36 @@ import (
 	"gopkg.in/validator.v2"
 )
 
-// OngoingMonitorAlertTriggeredByInnerValue - struct for OngoingMonitorAlertTriggeredByInnerValue
-type OngoingMonitorAlertTriggeredByInnerValue struct {
+// AlertTriggeredByInnerValue - struct for AlertTriggeredByInnerValue
+type AlertTriggeredByInnerValue struct {
 	GroupByNumber    *GroupByNumber
 	GroupByString    *GroupByString
 	GroupByTimestamp *GroupByTimestamp
 }
 
-// GroupByNumberAsOngoingMonitorAlertTriggeredByInnerValue is a convenience function that returns GroupByNumber wrapped in OngoingMonitorAlertTriggeredByInnerValue
-func GroupByNumberAsOngoingMonitorAlertTriggeredByInnerValue(v *GroupByNumber) OngoingMonitorAlertTriggeredByInnerValue {
-	return OngoingMonitorAlertTriggeredByInnerValue{
+// GroupByNumberAsAlertTriggeredByInnerValue is a convenience function that returns GroupByNumber wrapped in AlertTriggeredByInnerValue
+func GroupByNumberAsAlertTriggeredByInnerValue(v *GroupByNumber) AlertTriggeredByInnerValue {
+	return AlertTriggeredByInnerValue{
 		GroupByNumber: v,
 	}
 }
 
-// GroupByStringAsOngoingMonitorAlertTriggeredByInnerValue is a convenience function that returns GroupByString wrapped in OngoingMonitorAlertTriggeredByInnerValue
-func GroupByStringAsOngoingMonitorAlertTriggeredByInnerValue(v *GroupByString) OngoingMonitorAlertTriggeredByInnerValue {
-	return OngoingMonitorAlertTriggeredByInnerValue{
+// GroupByStringAsAlertTriggeredByInnerValue is a convenience function that returns GroupByString wrapped in AlertTriggeredByInnerValue
+func GroupByStringAsAlertTriggeredByInnerValue(v *GroupByString) AlertTriggeredByInnerValue {
+	return AlertTriggeredByInnerValue{
 		GroupByString: v,
 	}
 }
 
-// GroupByTimestampAsOngoingMonitorAlertTriggeredByInnerValue is a convenience function that returns GroupByTimestamp wrapped in OngoingMonitorAlertTriggeredByInnerValue
-func GroupByTimestampAsOngoingMonitorAlertTriggeredByInnerValue(v *GroupByTimestamp) OngoingMonitorAlertTriggeredByInnerValue {
-	return OngoingMonitorAlertTriggeredByInnerValue{
+// GroupByTimestampAsAlertTriggeredByInnerValue is a convenience function that returns GroupByTimestamp wrapped in AlertTriggeredByInnerValue
+func GroupByTimestampAsAlertTriggeredByInnerValue(v *GroupByTimestamp) AlertTriggeredByInnerValue {
+	return AlertTriggeredByInnerValue{
 		GroupByTimestamp: v,
 	}
 }
 
 // Unmarshal JSON data into one of the pointers in the struct
-func (dst *OngoingMonitorAlertTriggeredByInnerValue) UnmarshalJSON(data []byte) error {
+func (dst *AlertTriggeredByInnerValue) UnmarshalJSON(data []byte) error {
 	var err error
 	// use discriminator value to speed up the lookup
 	var jsonDict map[string]interface{}
@@ -64,7 +64,7 @@ func (dst *OngoingMonitorAlertTriggeredByInnerValue) UnmarshalJSON(data []byte) 
 			return nil // data stored in dst.GroupByNumber, return on the first match
 		} else {
 			dst.GroupByNumber = nil
-			return fmt.Errorf("failed to unmarshal OngoingMonitorAlertTriggeredByInnerValue as GroupByNumber: %s", err.Error())
+			return fmt.Errorf("failed to unmarshal AlertTriggeredByInnerValue as GroupByNumber: %s", err.Error())
 		}
 	}
 
@@ -79,7 +79,7 @@ func (dst *OngoingMonitorAlertTriggeredByInnerValue) UnmarshalJSON(data []byte) 
 			return nil // data stored in dst.GroupByString, return on the first match
 		} else {
 			dst.GroupByString = nil
-			return fmt.Errorf("failed to unmarshal OngoingMonitorAlertTriggeredByInnerValue as GroupByString: %s", err.Error())
+			return fmt.Errorf("failed to unmarshal AlertTriggeredByInnerValue as GroupByString: %s", err.Error())
 		}
 	}
 
@@ -94,7 +94,7 @@ func (dst *OngoingMonitorAlertTriggeredByInnerValue) UnmarshalJSON(data []byte) 
 			return nil // data stored in dst.GroupByTimestamp, return on the first match
 		} else {
 			dst.GroupByTimestamp = nil
-			return fmt.Errorf("failed to unmarshal OngoingMonitorAlertTriggeredByInnerValue as GroupByTimestamp: %s", err.Error())
+			return fmt.Errorf("failed to unmarshal AlertTriggeredByInnerValue as GroupByTimestamp: %s", err.Error())
 		}
 	}
 
@@ -102,7 +102,7 @@ func (dst *OngoingMonitorAlertTriggeredByInnerValue) UnmarshalJSON(data []byte) 
 }
 
 // Marshal data from the first non-nil pointers in the struct to JSON
-func (src OngoingMonitorAlertTriggeredByInnerValue) MarshalJSON() ([]byte, error) {
+func (src AlertTriggeredByInnerValue) MarshalJSON() ([]byte, error) {
 	if src.GroupByNumber != nil {
 		return json.Marshal(&src.GroupByNumber)
 	}
@@ -119,7 +119,7 @@ func (src OngoingMonitorAlertTriggeredByInnerValue) MarshalJSON() ([]byte, error
 }
 
 // Get the actual instance
-func (obj *OngoingMonitorAlertTriggeredByInnerValue) GetActualInstance() interface{} {
+func (obj *AlertTriggeredByInnerValue) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil
 	}
@@ -140,7 +140,7 @@ func (obj *OngoingMonitorAlertTriggeredByInnerValue) GetActualInstance() interfa
 }
 
 // Get the actual instance value
-func (obj OngoingMonitorAlertTriggeredByInnerValue) GetActualInstanceValue() interface{} {
+func (obj AlertTriggeredByInnerValue) GetActualInstanceValue() interface{} {
 	if obj.GroupByNumber != nil {
 		return *obj.GroupByNumber
 	}
@@ -157,38 +157,38 @@ func (obj OngoingMonitorAlertTriggeredByInnerValue) GetActualInstanceValue() int
 	return nil
 }
 
-type NullableOngoingMonitorAlertTriggeredByInnerValue struct {
-	value *OngoingMonitorAlertTriggeredByInnerValue
+type NullableAlertTriggeredByInnerValue struct {
+	value *AlertTriggeredByInnerValue
 	isSet bool
 }
 
-func (v NullableOngoingMonitorAlertTriggeredByInnerValue) Get() *OngoingMonitorAlertTriggeredByInnerValue {
+func (v NullableAlertTriggeredByInnerValue) Get() *AlertTriggeredByInnerValue {
 	return v.value
 }
 
-func (v *NullableOngoingMonitorAlertTriggeredByInnerValue) Set(val *OngoingMonitorAlertTriggeredByInnerValue) {
+func (v *NullableAlertTriggeredByInnerValue) Set(val *AlertTriggeredByInnerValue) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableOngoingMonitorAlertTriggeredByInnerValue) IsSet() bool {
+func (v NullableAlertTriggeredByInnerValue) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableOngoingMonitorAlertTriggeredByInnerValue) Unset() {
+func (v *NullableAlertTriggeredByInnerValue) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableOngoingMonitorAlertTriggeredByInnerValue(val *OngoingMonitorAlertTriggeredByInnerValue) *NullableOngoingMonitorAlertTriggeredByInnerValue {
-	return &NullableOngoingMonitorAlertTriggeredByInnerValue{value: val, isSet: true}
+func NewNullableAlertTriggeredByInnerValue(val *AlertTriggeredByInnerValue) *NullableAlertTriggeredByInnerValue {
+	return &NullableAlertTriggeredByInnerValue{value: val, isSet: true}
 }
 
-func (v NullableOngoingMonitorAlertTriggeredByInnerValue) MarshalJSON() ([]byte, error) {
+func (v NullableAlertTriggeredByInnerValue) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableOngoingMonitorAlertTriggeredByInnerValue) UnmarshalJSON(src []byte) error {
+func (v *NullableAlertTriggeredByInnerValue) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

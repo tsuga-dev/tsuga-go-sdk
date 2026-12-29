@@ -32,7 +32,7 @@ type OngoingSyntheticTestAlert struct {
 	// Time the alert entered `currentState`. Use it as the anchor when building the time range of a query that investigates the alert.
 	CurrentStateSince string `json:"currentStateSince"`
 	// Group-by dimension values that triggered the alert, one entry per firing group. Empty when the monitor or SLO has no group-by. Combine these with the asset configuration to scope an investigation query to the firing group.
-	TriggeredBy          []map[string]OngoingMonitorAlertTriggeredByInnerValue `json:"triggeredBy"`
+	TriggeredBy          []map[string]AlertTriggeredByInnerValue `json:"triggeredBy"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -77,7 +77,7 @@ func (o *OngoingSyntheticTestAlert) validateStringEnumValues(data []byte) error 
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOngoingSyntheticTestAlert(type_ string, syntheticTest OngoingSyntheticTestAlertSyntheticTest, transitionId string, currentState string, currentStateSince string, triggeredBy []map[string]OngoingMonitorAlertTriggeredByInnerValue) *OngoingSyntheticTestAlert {
+func NewOngoingSyntheticTestAlert(type_ string, syntheticTest OngoingSyntheticTestAlertSyntheticTest, transitionId string, currentState string, currentStateSince string, triggeredBy []map[string]AlertTriggeredByInnerValue) *OngoingSyntheticTestAlert {
 	this := OngoingSyntheticTestAlert{}
 	this.Type = type_
 	this.SyntheticTest = syntheticTest
@@ -249,9 +249,9 @@ func (o *OngoingSyntheticTestAlert) SetCurrentStateSince(v string) {
 }
 
 // GetTriggeredBy returns the TriggeredBy field value
-func (o *OngoingSyntheticTestAlert) GetTriggeredBy() []map[string]OngoingMonitorAlertTriggeredByInnerValue {
+func (o *OngoingSyntheticTestAlert) GetTriggeredBy() []map[string]AlertTriggeredByInnerValue {
 	if o == nil {
-		var ret []map[string]OngoingMonitorAlertTriggeredByInnerValue
+		var ret []map[string]AlertTriggeredByInnerValue
 		return ret
 	}
 
@@ -260,7 +260,7 @@ func (o *OngoingSyntheticTestAlert) GetTriggeredBy() []map[string]OngoingMonitor
 
 // GetTriggeredByOk returns a tuple with the TriggeredBy field value
 // and a boolean to check if the value has been set.
-func (o *OngoingSyntheticTestAlert) GetTriggeredByOk() ([]map[string]OngoingMonitorAlertTriggeredByInnerValue, bool) {
+func (o *OngoingSyntheticTestAlert) GetTriggeredByOk() ([]map[string]AlertTriggeredByInnerValue, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -268,7 +268,7 @@ func (o *OngoingSyntheticTestAlert) GetTriggeredByOk() ([]map[string]OngoingMoni
 }
 
 // SetTriggeredBy sets field value
-func (o *OngoingSyntheticTestAlert) SetTriggeredBy(v []map[string]OngoingMonitorAlertTriggeredByInnerValue) {
+func (o *OngoingSyntheticTestAlert) SetTriggeredBy(v []map[string]AlertTriggeredByInnerValue) {
 	o.TriggeredBy = v
 }
 
