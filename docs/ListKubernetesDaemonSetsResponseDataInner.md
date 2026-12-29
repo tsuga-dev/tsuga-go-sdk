@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DaemonSet** | **string** | Kubernetes DaemonSet name from workload telemetry. | 
+**Daemonset** | **string** | Kubernetes DaemonSet name from workload telemetry. | 
 **Namespace** | Pointer to **string** | Kubernetes namespace that contains the DaemonSet. Present when namespace telemetry is observed. | [optional] 
 **Cluster** | Pointer to **string** | Kubernetes cluster name that contains the DaemonSet. Present when cluster telemetry is observed. | [optional] 
 **Team** | Pointer to **string** | Team metadata associated with the DaemonSet. Present when a team label or mapping is observed. | [optional] 
@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 
 ### NewListKubernetesDaemonSetsResponseDataInner
 
-`func NewListKubernetesDaemonSetsResponseDataInner(daemonSet string, ) *ListKubernetesDaemonSetsResponseDataInner`
+`func NewListKubernetesDaemonSetsResponseDataInner(daemonset string, ) *ListKubernetesDaemonSetsResponseDataInner`
 
 NewListKubernetesDaemonSetsResponseDataInner instantiates a new ListKubernetesDaemonSetsResponseDataInner object
 This constructor will assign default values to properties that have it defined,
@@ -37,24 +37,24 @@ NewListKubernetesDaemonSetsResponseDataInnerWithDefaults instantiates a new List
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetDaemonSet
+### GetDaemonset
 
-`func (o *ListKubernetesDaemonSetsResponseDataInner) GetDaemonSet() string`
+`func (o *ListKubernetesDaemonSetsResponseDataInner) GetDaemonset() string`
 
-GetDaemonSet returns the DaemonSet field if non-nil, zero value otherwise.
+GetDaemonset returns the Daemonset field if non-nil, zero value otherwise.
 
-### GetDaemonSetOk
+### GetDaemonsetOk
 
-`func (o *ListKubernetesDaemonSetsResponseDataInner) GetDaemonSetOk() (*string, bool)`
+`func (o *ListKubernetesDaemonSetsResponseDataInner) GetDaemonsetOk() (*string, bool)`
 
-GetDaemonSetOk returns a tuple with the DaemonSet field if it's non-nil, zero value otherwise
+GetDaemonsetOk returns a tuple with the Daemonset field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetDaemonSet
+### SetDaemonset
 
-`func (o *ListKubernetesDaemonSetsResponseDataInner) SetDaemonSet(v string)`
+`func (o *ListKubernetesDaemonSetsResponseDataInner) SetDaemonset(v string)`
 
-SetDaemonSet sets DaemonSet field to given value.
+SetDaemonset sets Daemonset field to given value.
 
 
 ### GetNamespace

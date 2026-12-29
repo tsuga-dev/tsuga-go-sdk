@@ -40,6 +40,7 @@ Name | Type | Description | Notes
 **OperationApiKey** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
 **QualityReport** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
 **RumPublicToken** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
+**AiTask** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
 **SandboxConfiguration** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
 **Slo** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
 **SyntheticTest** | Pointer to **string** | Access granted on this resource type. &#x60;write&#x60; implies &#x60;read&#x60;. | [optional] 
@@ -966,6 +967,31 @@ SetRumPublicToken sets RumPublicToken field to given value.
 `func (o *CreateCustomRoleRequestAssets) HasRumPublicToken() bool`
 
 HasRumPublicToken returns a boolean if a field has been set.
+
+### GetAiTask
+
+`func (o *CreateCustomRoleRequestAssets) GetAiTask() string`
+
+GetAiTask returns the AiTask field if non-nil, zero value otherwise.
+
+### GetAiTaskOk
+
+`func (o *CreateCustomRoleRequestAssets) GetAiTaskOk() (*string, bool)`
+
+GetAiTaskOk returns a tuple with the AiTask field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAiTask
+
+`func (o *CreateCustomRoleRequestAssets) SetAiTask(v string)`
+
+SetAiTask sets AiTask field to given value.
+
+### HasAiTask
+
+`func (o *CreateCustomRoleRequestAssets) HasAiTask() bool`
+
+HasAiTask returns a boolean if a field has been set.
 
 ### GetSandboxConfiguration
 

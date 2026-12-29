@@ -20,7 +20,7 @@ var _ MappedNullable = &ListKubernetesStatefulSetsResponseDataInner{}
 // ListKubernetesStatefulSetsResponseDataInner A Kubernetes StatefulSet with replica counts, aggregate resource usage, and its latest revision.
 type ListKubernetesStatefulSetsResponseDataInner struct {
 	// Kubernetes StatefulSet name from workload telemetry.
-	StatefulSet string `json:"statefulSet"`
+	Statefulset string `json:"statefulset"`
 	// Kubernetes namespace that contains the StatefulSet. Present when namespace telemetry is observed.
 	Namespace *string `json:"namespace,omitempty"`
 	// Kubernetes cluster name that contains the StatefulSet. Present when cluster telemetry is observed.
@@ -50,9 +50,9 @@ type _ListKubernetesStatefulSetsResponseDataInner ListKubernetesStatefulSetsResp
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListKubernetesStatefulSetsResponseDataInner(statefulSet string) *ListKubernetesStatefulSetsResponseDataInner {
+func NewListKubernetesStatefulSetsResponseDataInner(statefulset string) *ListKubernetesStatefulSetsResponseDataInner {
 	this := ListKubernetesStatefulSetsResponseDataInner{}
-	this.StatefulSet = statefulSet
+	this.Statefulset = statefulset
 	return &this
 }
 
@@ -64,28 +64,28 @@ func NewListKubernetesStatefulSetsResponseDataInnerWithDefaults() *ListKubernete
 	return &this
 }
 
-// GetStatefulSet returns the StatefulSet field value
-func (o *ListKubernetesStatefulSetsResponseDataInner) GetStatefulSet() string {
+// GetStatefulset returns the Statefulset field value
+func (o *ListKubernetesStatefulSetsResponseDataInner) GetStatefulset() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.StatefulSet
+	return o.Statefulset
 }
 
-// GetStatefulSetOk returns a tuple with the StatefulSet field value
+// GetStatefulsetOk returns a tuple with the Statefulset field value
 // and a boolean to check if the value has been set.
-func (o *ListKubernetesStatefulSetsResponseDataInner) GetStatefulSetOk() (*string, bool) {
+func (o *ListKubernetesStatefulSetsResponseDataInner) GetStatefulsetOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.StatefulSet, true
+	return &o.Statefulset, true
 }
 
-// SetStatefulSet sets field value
-func (o *ListKubernetesStatefulSetsResponseDataInner) SetStatefulSet(v string) {
-	o.StatefulSet = v
+// SetStatefulset sets field value
+func (o *ListKubernetesStatefulSetsResponseDataInner) SetStatefulset(v string) {
+	o.Statefulset = v
 }
 
 // GetNamespace returns the Namespace field value if set, zero value otherwise.
@@ -418,7 +418,7 @@ func (o ListKubernetesStatefulSetsResponseDataInner) MarshalJSON() ([]byte, erro
 
 func (o ListKubernetesStatefulSetsResponseDataInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["statefulSet"] = o.StatefulSet
+	toSerialize["statefulset"] = o.Statefulset
 	if !IsNil(o.Namespace) {
 		toSerialize["namespace"] = o.Namespace
 	}
@@ -462,7 +462,7 @@ func (o *ListKubernetesStatefulSetsResponseDataInner) UnmarshalJSON(data []byte)
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"statefulSet",
+		"statefulset",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -492,7 +492,7 @@ func (o *ListKubernetesStatefulSetsResponseDataInner) UnmarshalJSON(data []byte)
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "statefulSet")
+		delete(additionalProperties, "statefulset")
 		delete(additionalProperties, "namespace")
 		delete(additionalProperties, "cluster")
 		delete(additionalProperties, "team")

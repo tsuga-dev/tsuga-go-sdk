@@ -20,7 +20,7 @@ var _ MappedNullable = &ListKubernetesDaemonSetsResponseDataInner{}
 // ListKubernetesDaemonSetsResponseDataInner A Kubernetes DaemonSet with eligible-node readiness, aggregate resource usage, and its latest revision.
 type ListKubernetesDaemonSetsResponseDataInner struct {
 	// Kubernetes DaemonSet name from workload telemetry.
-	DaemonSet string `json:"daemonSet"`
+	Daemonset string `json:"daemonset"`
 	// Kubernetes namespace that contains the DaemonSet. Present when namespace telemetry is observed.
 	Namespace *string `json:"namespace,omitempty"`
 	// Kubernetes cluster name that contains the DaemonSet. Present when cluster telemetry is observed.
@@ -54,9 +54,9 @@ type _ListKubernetesDaemonSetsResponseDataInner ListKubernetesDaemonSetsResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListKubernetesDaemonSetsResponseDataInner(daemonSet string) *ListKubernetesDaemonSetsResponseDataInner {
+func NewListKubernetesDaemonSetsResponseDataInner(daemonset string) *ListKubernetesDaemonSetsResponseDataInner {
 	this := ListKubernetesDaemonSetsResponseDataInner{}
-	this.DaemonSet = daemonSet
+	this.Daemonset = daemonset
 	return &this
 }
 
@@ -68,28 +68,28 @@ func NewListKubernetesDaemonSetsResponseDataInnerWithDefaults() *ListKubernetesD
 	return &this
 }
 
-// GetDaemonSet returns the DaemonSet field value
-func (o *ListKubernetesDaemonSetsResponseDataInner) GetDaemonSet() string {
+// GetDaemonset returns the Daemonset field value
+func (o *ListKubernetesDaemonSetsResponseDataInner) GetDaemonset() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.DaemonSet
+	return o.Daemonset
 }
 
-// GetDaemonSetOk returns a tuple with the DaemonSet field value
+// GetDaemonsetOk returns a tuple with the Daemonset field value
 // and a boolean to check if the value has been set.
-func (o *ListKubernetesDaemonSetsResponseDataInner) GetDaemonSetOk() (*string, bool) {
+func (o *ListKubernetesDaemonSetsResponseDataInner) GetDaemonsetOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.DaemonSet, true
+	return &o.Daemonset, true
 }
 
-// SetDaemonSet sets field value
-func (o *ListKubernetesDaemonSetsResponseDataInner) SetDaemonSet(v string) {
-	o.DaemonSet = v
+// SetDaemonset sets field value
+func (o *ListKubernetesDaemonSetsResponseDataInner) SetDaemonset(v string) {
+	o.Daemonset = v
 }
 
 // GetNamespace returns the Namespace field value if set, zero value otherwise.
@@ -486,7 +486,7 @@ func (o ListKubernetesDaemonSetsResponseDataInner) MarshalJSON() ([]byte, error)
 
 func (o ListKubernetesDaemonSetsResponseDataInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["daemonSet"] = o.DaemonSet
+	toSerialize["daemonset"] = o.Daemonset
 	if !IsNil(o.Namespace) {
 		toSerialize["namespace"] = o.Namespace
 	}
@@ -536,7 +536,7 @@ func (o *ListKubernetesDaemonSetsResponseDataInner) UnmarshalJSON(data []byte) (
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"daemonSet",
+		"daemonset",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -566,7 +566,7 @@ func (o *ListKubernetesDaemonSetsResponseDataInner) UnmarshalJSON(data []byte) (
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "daemonSet")
+		delete(additionalProperties, "daemonset")
 		delete(additionalProperties, "namespace")
 		delete(additionalProperties, "cluster")
 		delete(additionalProperties, "team")

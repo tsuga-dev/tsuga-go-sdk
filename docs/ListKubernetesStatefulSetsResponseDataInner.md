@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**StatefulSet** | **string** | Kubernetes StatefulSet name from workload telemetry. | 
+**Statefulset** | **string** | Kubernetes StatefulSet name from workload telemetry. | 
 **Namespace** | Pointer to **string** | Kubernetes namespace that contains the StatefulSet. Present when namespace telemetry is observed. | [optional] 
 **Cluster** | Pointer to **string** | Kubernetes cluster name that contains the StatefulSet. Present when cluster telemetry is observed. | [optional] 
 **Team** | Pointer to **string** | Team metadata associated with the StatefulSet. Present when a team label or mapping is observed. | [optional] 
@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 
 ### NewListKubernetesStatefulSetsResponseDataInner
 
-`func NewListKubernetesStatefulSetsResponseDataInner(statefulSet string, ) *ListKubernetesStatefulSetsResponseDataInner`
+`func NewListKubernetesStatefulSetsResponseDataInner(statefulset string, ) *ListKubernetesStatefulSetsResponseDataInner`
 
 NewListKubernetesStatefulSetsResponseDataInner instantiates a new ListKubernetesStatefulSetsResponseDataInner object
 This constructor will assign default values to properties that have it defined,
@@ -35,24 +35,24 @@ NewListKubernetesStatefulSetsResponseDataInnerWithDefaults instantiates a new Li
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetStatefulSet
+### GetStatefulset
 
-`func (o *ListKubernetesStatefulSetsResponseDataInner) GetStatefulSet() string`
+`func (o *ListKubernetesStatefulSetsResponseDataInner) GetStatefulset() string`
 
-GetStatefulSet returns the StatefulSet field if non-nil, zero value otherwise.
+GetStatefulset returns the Statefulset field if non-nil, zero value otherwise.
 
-### GetStatefulSetOk
+### GetStatefulsetOk
 
-`func (o *ListKubernetesStatefulSetsResponseDataInner) GetStatefulSetOk() (*string, bool)`
+`func (o *ListKubernetesStatefulSetsResponseDataInner) GetStatefulsetOk() (*string, bool)`
 
-GetStatefulSetOk returns a tuple with the StatefulSet field if it's non-nil, zero value otherwise
+GetStatefulsetOk returns a tuple with the Statefulset field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetStatefulSet
+### SetStatefulset
 
-`func (o *ListKubernetesStatefulSetsResponseDataInner) SetStatefulSet(v string)`
+`func (o *ListKubernetesStatefulSetsResponseDataInner) SetStatefulset(v string)`
 
-SetStatefulSet sets StatefulSet field to given value.
+SetStatefulset sets Statefulset field to given value.
 
 
 ### GetNamespace

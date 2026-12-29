@@ -92,6 +92,8 @@ type CreateCustomRoleRequestAssets struct {
 	// Access granted on this resource type. `write` implies `read`.
 	RumPublicToken *string `json:"rum-public-token,omitempty"`
 	// Access granted on this resource type. `write` implies `read`.
+	AiTask *string `json:"ai-task,omitempty"`
+	// Access granted on this resource type. `write` implies `read`.
 	SandboxConfiguration *string `json:"sandbox-configuration,omitempty"`
 	// Access granted on this resource type. `write` implies `read`.
 	Slo *string `json:"slo,omitempty"`
@@ -1280,6 +1282,38 @@ func (o *CreateCustomRoleRequestAssets) SetRumPublicToken(v string) {
 	o.RumPublicToken = &v
 }
 
+// GetAiTask returns the AiTask field value if set, zero value otherwise.
+func (o *CreateCustomRoleRequestAssets) GetAiTask() string {
+	if o == nil || IsNil(o.AiTask) {
+		var ret string
+		return ret
+	}
+	return *o.AiTask
+}
+
+// GetAiTaskOk returns a tuple with the AiTask field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateCustomRoleRequestAssets) GetAiTaskOk() (*string, bool) {
+	if o == nil || IsNil(o.AiTask) {
+		return nil, false
+	}
+	return o.AiTask, true
+}
+
+// HasAiTask returns a boolean if a field has been set.
+func (o *CreateCustomRoleRequestAssets) HasAiTask() bool {
+	if o != nil && !IsNil(o.AiTask) {
+		return true
+	}
+
+	return false
+}
+
+// SetAiTask gets a reference to the given string and assigns it to the AiTask field.
+func (o *CreateCustomRoleRequestAssets) SetAiTask(v string) {
+	o.AiTask = &v
+}
+
 // GetSandboxConfiguration returns the SandboxConfiguration field value if set, zero value otherwise.
 func (o *CreateCustomRoleRequestAssets) GetSandboxConfiguration() string {
 	if o == nil || IsNil(o.SandboxConfiguration) {
@@ -1614,6 +1648,9 @@ func (o CreateCustomRoleRequestAssets) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.RumPublicToken) {
 		toSerialize["rum-public-token"] = o.RumPublicToken
 	}
+	if !IsNil(o.AiTask) {
+		toSerialize["ai-task"] = o.AiTask
+	}
 	if !IsNil(o.SandboxConfiguration) {
 		toSerialize["sandbox-configuration"] = o.SandboxConfiguration
 	}
@@ -1712,6 +1749,7 @@ func (o *CreateCustomRoleRequestAssets) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "operation-api-key")
 		delete(additionalProperties, "quality-report")
 		delete(additionalProperties, "rum-public-token")
+		delete(additionalProperties, "ai-task")
 		delete(additionalProperties, "sandbox-configuration")
 		delete(additionalProperties, "slo")
 		delete(additionalProperties, "synthetic-test")
