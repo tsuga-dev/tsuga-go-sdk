@@ -43,6 +43,7 @@ Name | Type | Description | Notes
 **CustomUsageTag** | Pointer to **string** | Custom usage tags, the telemetry tag keys tracked as usage dimensions. | [optional] 
 **RetentionPolicy** | Pointer to **string** | Retention policies applied to logs, metrics, and traces. | [optional] 
 **ClusterSandbox** | Pointer to **string** | Cluster sandboxes created by the key&#39;s creator: opencode agents in the sandbox cluster. | [optional] 
+**AiTask** | Pointer to **string** | AI tasks of the key&#39;s teams. Write is required to run a task. | [optional] 
 **SandboxConfiguration** | Pointer to **string** | Sandbox agent configurations of the key&#39;s teams, and the sandbox agent runs launched with them. | [optional] 
 **TagPolicy** | Pointer to **string** | Tag policies, which enforce tag requirements on Tsuga-managed assets and telemetry data. | [optional] 
 **Team** | Pointer to **string** | Teams, their settings and their memberships. | [optional] 
@@ -1045,6 +1046,31 @@ SetClusterSandbox sets ClusterSandbox field to given value.
 `func (o *CreateOperationApiKeyRequestPermissions) HasClusterSandbox() bool`
 
 HasClusterSandbox returns a boolean if a field has been set.
+
+### GetAiTask
+
+`func (o *CreateOperationApiKeyRequestPermissions) GetAiTask() string`
+
+GetAiTask returns the AiTask field if non-nil, zero value otherwise.
+
+### GetAiTaskOk
+
+`func (o *CreateOperationApiKeyRequestPermissions) GetAiTaskOk() (*string, bool)`
+
+GetAiTaskOk returns a tuple with the AiTask field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAiTask
+
+`func (o *CreateOperationApiKeyRequestPermissions) SetAiTask(v string)`
+
+SetAiTask sets AiTask field to given value.
+
+### HasAiTask
+
+`func (o *CreateOperationApiKeyRequestPermissions) HasAiTask() bool`
+
+HasAiTask returns a boolean if a field has been set.
 
 ### GetSandboxConfiguration
 

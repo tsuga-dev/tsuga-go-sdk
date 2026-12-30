@@ -39,7 +39,7 @@ var (
 	queryDescape    = strings.NewReplacer("%5B", "[", "%5D", "]")
 )
 
-// APIClient manages communication with the Tsuga Public API API v20261229.44.0+061b7df
+// APIClient manages communication with the Tsuga Public API API v20261229.47.0+9a3aa6f
 // In most cases there should be only one, shared, APIClient.
 type APIClient struct {
 	cfg    *Configuration

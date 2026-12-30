@@ -96,6 +96,8 @@ type CreateOperationApiKeyRequestPermissions struct {
 	RetentionPolicy *string `json:"retention-policy,omitempty"`
 	// Cluster sandboxes created by the key's creator: opencode agents in the sandbox cluster.
 	ClusterSandbox *string `json:"cluster-sandbox,omitempty"`
+	// AI tasks of the key's teams. Write is required to run a task.
+	AiTask *string `json:"ai-task,omitempty"`
 	// Sandbox agent configurations of the key's teams, and the sandbox agent runs launched with them.
 	SandboxConfiguration *string `json:"sandbox-configuration,omitempty"`
 	// Tag policies, which enforce tag requirements on Tsuga-managed assets and telemetry data.
@@ -1382,6 +1384,38 @@ func (o *CreateOperationApiKeyRequestPermissions) SetClusterSandbox(v string) {
 	o.ClusterSandbox = &v
 }
 
+// GetAiTask returns the AiTask field value if set, zero value otherwise.
+func (o *CreateOperationApiKeyRequestPermissions) GetAiTask() string {
+	if o == nil || IsNil(o.AiTask) {
+		var ret string
+		return ret
+	}
+	return *o.AiTask
+}
+
+// GetAiTaskOk returns a tuple with the AiTask field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateOperationApiKeyRequestPermissions) GetAiTaskOk() (*string, bool) {
+	if o == nil || IsNil(o.AiTask) {
+		return nil, false
+	}
+	return o.AiTask, true
+}
+
+// HasAiTask returns a boolean if a field has been set.
+func (o *CreateOperationApiKeyRequestPermissions) HasAiTask() bool {
+	if o != nil && !IsNil(o.AiTask) {
+		return true
+	}
+
+	return false
+}
+
+// SetAiTask gets a reference to the given string and assigns it to the AiTask field.
+func (o *CreateOperationApiKeyRequestPermissions) SetAiTask(v string) {
+	o.AiTask = &v
+}
+
 // GetSandboxConfiguration returns the SandboxConfiguration field value if set, zero value otherwise.
 func (o *CreateOperationApiKeyRequestPermissions) GetSandboxConfiguration() string {
 	if o == nil || IsNil(o.SandboxConfiguration) {
@@ -1765,6 +1799,9 @@ func (o CreateOperationApiKeyRequestPermissions) ToMap() (map[string]interface{}
 	if !IsNil(o.ClusterSandbox) {
 		toSerialize["cluster-sandbox"] = o.ClusterSandbox
 	}
+	if !IsNil(o.AiTask) {
+		toSerialize["ai-task"] = o.AiTask
+	}
 	if !IsNil(o.SandboxConfiguration) {
 		toSerialize["sandbox-configuration"] = o.SandboxConfiguration
 	}
@@ -1850,6 +1887,7 @@ func (o *CreateOperationApiKeyRequestPermissions) UnmarshalJSON(data []byte) (er
 		delete(additionalProperties, "custom-usage-tag")
 		delete(additionalProperties, "retention-policy")
 		delete(additionalProperties, "cluster-sandbox")
+		delete(additionalProperties, "ai-task")
 		delete(additionalProperties, "sandbox-configuration")
 		delete(additionalProperties, "tag-policy")
 		delete(additionalProperties, "team")
