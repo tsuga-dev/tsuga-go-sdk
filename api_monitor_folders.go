@@ -67,7 +67,7 @@ type MonitorFoldersAPI interface {
 	/*
 		QueryMonitorFolders Method for QueryMonitorFolders
 
-		Lists or searches monitor folders by owning team, name or ID substring, tags or parent folder, with the number of readable monitors in each folder and its readable subfolders. Returns every folder unless `parentFolderId` is set: a folder ID selects its children, null only top-level folders. Most recently updated first unless `sort` is set.
+		Lists or searches monitor folders by owning team, name or ID substring, tags or parent folder, with counts of readable monitors and direct subfolders. Returns every folder unless `parentFolderId` is set: a folder ID selects its children, null only top-level folders. Most recently updated first unless `sort` is set.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@return MonitorFoldersAPIQueryMonitorFoldersRequest
@@ -511,7 +511,7 @@ func (r MonitorFoldersAPIQueryMonitorFoldersRequest) Execute() (*QueryMonitorFol
 /*
 QueryMonitorFolders Method for QueryMonitorFolders
 
-Lists or searches monitor folders by owning team, name or ID substring, tags or parent folder, with the number of readable monitors in each folder and its readable subfolders. Returns every folder unless `parentFolderId` is set: a folder ID selects its children, null only top-level folders. Most recently updated first unless `sort` is set.
+Lists or searches monitor folders by owning team, name or ID substring, tags or parent folder, with counts of readable monitors and direct subfolders. Returns every folder unless `parentFolderId` is set: a folder ID selects its children, null only top-level folders. Most recently updated first unless `sort` is set.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return MonitorFoldersAPIQueryMonitorFoldersRequest

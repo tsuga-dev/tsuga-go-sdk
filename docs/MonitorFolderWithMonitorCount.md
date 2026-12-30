@@ -10,12 +10,13 @@ Name | Type | Description | Notes
 **ParentFolderId** | Pointer to **string** | ID of the top-level parent folder when this folder is nested. Set by the caller on create or update. Returned only for child folders; omitted for top-level folders. | [optional] 
 **Tags** | Pointer to [**[]Tag**](Tag.md) | Key/value tags applied to the resource. Use them to organize resources and to satisfy tag policies. | [optional] 
 **MonitorCount** | **float32** | Number of monitors in this folder and its readable subfolders that the caller can read. Returned only by folder list responses; callers without monitor read access see 0. | 
+**FolderCount** | **float32** | Number of folders nested directly under this folder that the caller can read. | 
 
 ## Methods
 
 ### NewMonitorFolderWithMonitorCount
 
-`func NewMonitorFolderWithMonitorCount(id string, name string, owner string, monitorCount float32, ) *MonitorFolderWithMonitorCount`
+`func NewMonitorFolderWithMonitorCount(id string, name string, owner string, monitorCount float32, folderCount float32, ) *MonitorFolderWithMonitorCount`
 
 NewMonitorFolderWithMonitorCount instantiates a new MonitorFolderWithMonitorCount object
 This constructor will assign default values to properties that have it defined,
@@ -158,6 +159,26 @@ and a boolean to check if the value has been set.
 `func (o *MonitorFolderWithMonitorCount) SetMonitorCount(v float32)`
 
 SetMonitorCount sets MonitorCount field to given value.
+
+
+### GetFolderCount
+
+`func (o *MonitorFolderWithMonitorCount) GetFolderCount() float32`
+
+GetFolderCount returns the FolderCount field if non-nil, zero value otherwise.
+
+### GetFolderCountOk
+
+`func (o *MonitorFolderWithMonitorCount) GetFolderCountOk() (*float32, bool)`
+
+GetFolderCountOk returns a tuple with the FolderCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFolderCount
+
+`func (o *MonitorFolderWithMonitorCount) SetFolderCount(v float32)`
+
+SetFolderCount sets FolderCount field to given value.
 
 
 

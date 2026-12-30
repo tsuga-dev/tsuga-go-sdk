@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Priority** | **int32** | Priority of the test&#39;s alerts, from 1 through 5, where 1 is highest priority. | 
 **MinNumberOfFailingLocations** | **float32** | The test alerts once at least this many of its locations are failing. | 
 **NumberOfConsecutiveFailures** | **float32** | Number of consecutive failed runs after which a location counts as failing. | 
-**Message** | Pointer to **string** | Text added to the alert notifications as written: monitor template variables do not apply to it. | [optional] 
+**Message** | Pointer to **string** | Text added to the alert notifications. It can use the template variables of the monitor messages, such as &#x60;{{ alert_title }}&#x60;. | [optional] 
 
 ## Methods
 

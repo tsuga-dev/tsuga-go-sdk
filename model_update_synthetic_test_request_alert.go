@@ -25,7 +25,7 @@ type UpdateSyntheticTestRequestAlert struct {
 	MinNumberOfFailingLocations int32 `json:"minNumberOfFailingLocations"`
 	// Number of consecutive failed runs after which a location counts as failing.
 	NumberOfConsecutiveFailures int32 `json:"numberOfConsecutiveFailures"`
-	// Text added to the alert notifications as written: monitor template variables do not apply to it.
+	// Text added to the alert notifications. It can use the template variables of the monitor messages, such as `{{ alert_title }}`.
 	Message              *string `json:"message,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

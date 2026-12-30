@@ -23,6 +23,7 @@ type QueryInventoryResourcesRequestFilters struct {
 	CloudRegions        *QueryInventoryResourcesRequestFiltersCloudRegions        `json:"cloudRegions,omitempty"`
 	NativeResourceTypes *QueryInventoryResourcesRequestFiltersNativeResourceTypes `json:"nativeResourceTypes,omitempty"`
 	ResourceTypes       *QueryInventoryResourcesRequestFiltersResourceTypes       `json:"resourceTypes,omitempty"`
+	Statuses            *QueryInventoryResourcesRequestFiltersStatuses            `json:"statuses,omitempty"`
 	Tags                *QueryInventoryResourcesRequestFiltersTags                `json:"tags,omitempty"`
 	// Restrict results by infrastructure-as-code coverage. When true, only resources covered by the configured IaC identifiers are returned; when false, only uncovered resources are returned.
 	IsIacManaged         *bool                                             `json:"isIacManaged,omitempty"`
@@ -209,6 +210,38 @@ func (o *QueryInventoryResourcesRequestFilters) SetResourceTypes(v QueryInventor
 	o.ResourceTypes = &v
 }
 
+// GetStatuses returns the Statuses field value if set, zero value otherwise.
+func (o *QueryInventoryResourcesRequestFilters) GetStatuses() QueryInventoryResourcesRequestFiltersStatuses {
+	if o == nil || IsNil(o.Statuses) {
+		var ret QueryInventoryResourcesRequestFiltersStatuses
+		return ret
+	}
+	return *o.Statuses
+}
+
+// GetStatusesOk returns a tuple with the Statuses field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *QueryInventoryResourcesRequestFilters) GetStatusesOk() (*QueryInventoryResourcesRequestFiltersStatuses, bool) {
+	if o == nil || IsNil(o.Statuses) {
+		return nil, false
+	}
+	return o.Statuses, true
+}
+
+// HasStatuses returns a boolean if a field has been set.
+func (o *QueryInventoryResourcesRequestFilters) HasStatuses() bool {
+	if o != nil && !IsNil(o.Statuses) {
+		return true
+	}
+
+	return false
+}
+
+// SetStatuses gets a reference to the given QueryInventoryResourcesRequestFiltersStatuses and assigns it to the Statuses field.
+func (o *QueryInventoryResourcesRequestFilters) SetStatuses(v QueryInventoryResourcesRequestFiltersStatuses) {
+	o.Statuses = &v
+}
+
 // GetTags returns the Tags field value if set, zero value otherwise.
 func (o *QueryInventoryResourcesRequestFilters) GetTags() QueryInventoryResourcesRequestFiltersTags {
 	if o == nil || IsNil(o.Tags) {
@@ -330,6 +363,9 @@ func (o QueryInventoryResourcesRequestFilters) ToMap() (map[string]interface{}, 
 	if !IsNil(o.ResourceTypes) {
 		toSerialize["resourceTypes"] = o.ResourceTypes
 	}
+	if !IsNil(o.Statuses) {
+		toSerialize["statuses"] = o.Statuses
+	}
 	if !IsNil(o.Tags) {
 		toSerialize["tags"] = o.Tags
 	}
@@ -366,6 +402,7 @@ func (o *QueryInventoryResourcesRequestFilters) UnmarshalJSON(data []byte) (err 
 		delete(additionalProperties, "cloudRegions")
 		delete(additionalProperties, "nativeResourceTypes")
 		delete(additionalProperties, "resourceTypes")
+		delete(additionalProperties, "statuses")
 		delete(additionalProperties, "tags")
 		delete(additionalProperties, "isIacManaged")
 		delete(additionalProperties, "searchQuery")

@@ -17,7 +17,7 @@ import (
 // checks if the MonitorFolderWithMonitorCount type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &MonitorFolderWithMonitorCount{}
 
-// MonitorFolderWithMonitorCount Folder used to organize monitors into a two-level hierarchy, including the number of readable monitors in it and its readable subfolders.
+// MonitorFolderWithMonitorCount Monitor folder with separate counts for readable monitors and readable direct subfolders. The monitor count includes monitors in readable subfolders.
 type MonitorFolderWithMonitorCount struct {
 	// Tsuga-generated monitor folder ID assigned when the folder is created. Use it as monitor `folderId` or child-folder `parentFolderId`.
 	Id string `json:"id"`
@@ -30,7 +30,9 @@ type MonitorFolderWithMonitorCount struct {
 	// Key/value tags applied to the resource. Use them to organize resources and to satisfy tag policies.
 	Tags []Tag `json:"tags,omitempty"`
 	// Number of monitors in this folder and its readable subfolders that the caller can read. Returned only by folder list responses; callers without monitor read access see 0.
-	MonitorCount         float32 `json:"monitorCount"`
+	MonitorCount float32 `json:"monitorCount"`
+	// Number of folders nested directly under this folder that the caller can read.
+	FolderCount          float32 `json:"folderCount"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -40,12 +42,13 @@ type _MonitorFolderWithMonitorCount MonitorFolderWithMonitorCount
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMonitorFolderWithMonitorCount(id string, name string, owner string, monitorCount float32) *MonitorFolderWithMonitorCount {
+func NewMonitorFolderWithMonitorCount(id string, name string, owner string, monitorCount float32, folderCount float32) *MonitorFolderWithMonitorCount {
 	this := MonitorFolderWithMonitorCount{}
 	this.Id = id
 	this.Name = name
 	this.Owner = owner
 	this.MonitorCount = monitorCount
+	this.FolderCount = folderCount
 	return &this
 }
 
@@ -217,6 +220,30 @@ func (o *MonitorFolderWithMonitorCount) SetMonitorCount(v float32) {
 	o.MonitorCount = v
 }
 
+// GetFolderCount returns the FolderCount field value
+func (o *MonitorFolderWithMonitorCount) GetFolderCount() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.FolderCount
+}
+
+// GetFolderCountOk returns a tuple with the FolderCount field value
+// and a boolean to check if the value has been set.
+func (o *MonitorFolderWithMonitorCount) GetFolderCountOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.FolderCount, true
+}
+
+// SetFolderCount sets field value
+func (o *MonitorFolderWithMonitorCount) SetFolderCount(v float32) {
+	o.FolderCount = v
+}
+
 func (o MonitorFolderWithMonitorCount) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -237,6 +264,7 @@ func (o MonitorFolderWithMonitorCount) ToMap() (map[string]interface{}, error) {
 		toSerialize["tags"] = o.Tags
 	}
 	toSerialize["monitorCount"] = o.MonitorCount
+	toSerialize["folderCount"] = o.FolderCount
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -254,6 +282,7 @@ func (o *MonitorFolderWithMonitorCount) UnmarshalJSON(data []byte) (err error) {
 		"name",
 		"owner",
 		"monitorCount",
+		"folderCount",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -289,6 +318,7 @@ func (o *MonitorFolderWithMonitorCount) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "parentFolderId")
 		delete(additionalProperties, "tags")
 		delete(additionalProperties, "monitorCount")
+		delete(additionalProperties, "folderCount")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **CloudRegions** | Pointer to [**QueryInventoryResourcesRequestFiltersCloudRegions**](QueryInventoryResourcesRequestFiltersCloudRegions.md) |  | [optional] 
 **NativeResourceTypes** | Pointer to [**QueryInventoryResourcesRequestFiltersNativeResourceTypes**](QueryInventoryResourcesRequestFiltersNativeResourceTypes.md) |  | [optional] 
 **ResourceTypes** | Pointer to [**QueryInventoryResourcesRequestFiltersResourceTypes**](QueryInventoryResourcesRequestFiltersResourceTypes.md) |  | [optional] 
+**Statuses** | Pointer to [**QueryInventoryResourcesRequestFiltersStatuses**](QueryInventoryResourcesRequestFiltersStatuses.md) |  | [optional] 
 **Tags** | Pointer to [**QueryInventoryResourcesRequestFiltersTags**](QueryInventoryResourcesRequestFiltersTags.md) |  | [optional] 
 **IsIacManaged** | Pointer to **bool** | Restrict results by infrastructure-as-code coverage. When true, only resources covered by the configured IaC identifiers are returned; when false, only uncovered resources are returned. | [optional] 
 **SearchQuery** | Pointer to [**QueryInventoryResourcesRequestFiltersSearchQuery**](QueryInventoryResourcesRequestFiltersSearchQuery.md) |  | [optional] 
@@ -156,6 +157,31 @@ SetResourceTypes sets ResourceTypes field to given value.
 `func (o *QueryInventoryResourcesRequestFilters) HasResourceTypes() bool`
 
 HasResourceTypes returns a boolean if a field has been set.
+
+### GetStatuses
+
+`func (o *QueryInventoryResourcesRequestFilters) GetStatuses() QueryInventoryResourcesRequestFiltersStatuses`
+
+GetStatuses returns the Statuses field if non-nil, zero value otherwise.
+
+### GetStatusesOk
+
+`func (o *QueryInventoryResourcesRequestFilters) GetStatusesOk() (*QueryInventoryResourcesRequestFiltersStatuses, bool)`
+
+GetStatusesOk returns a tuple with the Statuses field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStatuses
+
+`func (o *QueryInventoryResourcesRequestFilters) SetStatuses(v QueryInventoryResourcesRequestFiltersStatuses)`
+
+SetStatuses sets Statuses field to given value.
+
+### HasStatuses
+
+`func (o *QueryInventoryResourcesRequestFilters) HasStatuses() bool`
+
+HasStatuses returns a boolean if a field has been set.
 
 ### GetTags
 
