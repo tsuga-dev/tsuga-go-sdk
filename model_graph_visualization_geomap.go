@@ -35,6 +35,8 @@ type GraphVisualizationGeomap struct {
 	GroupBy []AggregationGroupBy `json:"groupBy,omitempty"`
 	// Color palette of the sequential color scale
 	Palette *string `json:"palette,omitempty"`
+	// What the widget shows beside the map: `table` shows the color legend and a table ranking the places by value, `legend-only` shows the color legend only, and `no-legend` shows neither.
+	LegendMode *string `json:"legendMode,omitempty"`
 	// `country` colors each country, from `geo.country.iso_code`. `coordinates` places each location, from `geo.location.lat` and `geo.location.lon`. Defaults to `country`.
 	Location *string `json:"location,omitempty"`
 	// Draws the countries on a flat map or on a globe. Defaults to `flat`.
@@ -61,6 +63,7 @@ func (o *GraphVisualizationGeomap) validateStringEnumValues(data []byte) error {
 		Type        json.RawMessage `json:"type"`
 		Source      json.RawMessage `json:"source"`
 		Palette     json.RawMessage `json:"palette,omitempty"`
+		LegendMode  json.RawMessage `json:"legendMode,omitempty"`
 		Location    json.RawMessage `json:"location,omitempty"`
 		Projection  json.RawMessage `json:"projection,omitempty"`
 		InitialView json.RawMessage `json:"initialView,omitempty"`
@@ -103,6 +106,18 @@ func (o *GraphVisualizationGeomap) validateStringEnumValues(data []byte) error {
 		}
 		if value != "red" && value != "pink" && value != "violet" && value != "blue" && value != "cyan" && value != "green" && value != "yellow" && value != "orange" {
 			return fmt.Errorf("invalid value %q for property %s", value, "palette")
+		}
+	}
+	if raw := fields.LegendMode; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "legendMode")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "table" && value != "legend-only" && value != "no-legend" {
+			return fmt.Errorf("invalid value %q for property %s", value, "legendMode")
 		}
 	}
 	if raw := fields.Location; raw != nil {
@@ -408,6 +423,38 @@ func (o *GraphVisualizationGeomap) SetPalette(v string) {
 	o.Palette = &v
 }
 
+// GetLegendMode returns the LegendMode field value if set, zero value otherwise.
+func (o *GraphVisualizationGeomap) GetLegendMode() string {
+	if o == nil || IsNil(o.LegendMode) {
+		var ret string
+		return ret
+	}
+	return *o.LegendMode
+}
+
+// GetLegendModeOk returns a tuple with the LegendMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GraphVisualizationGeomap) GetLegendModeOk() (*string, bool) {
+	if o == nil || IsNil(o.LegendMode) {
+		return nil, false
+	}
+	return o.LegendMode, true
+}
+
+// HasLegendMode returns a boolean if a field has been set.
+func (o *GraphVisualizationGeomap) HasLegendMode() bool {
+	if o != nil && !IsNil(o.LegendMode) {
+		return true
+	}
+
+	return false
+}
+
+// SetLegendMode gets a reference to the given string and assigns it to the LegendMode field.
+func (o *GraphVisualizationGeomap) SetLegendMode(v string) {
+	o.LegendMode = &v
+}
+
 // GetLocation returns the Location field value if set, zero value otherwise.
 func (o *GraphVisualizationGeomap) GetLocation() string {
 	if o == nil || IsNil(o.Location) {
@@ -692,6 +739,9 @@ func (o GraphVisualizationGeomap) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Palette) {
 		toSerialize["palette"] = o.Palette
 	}
+	if !IsNil(o.LegendMode) {
+		toSerialize["legendMode"] = o.LegendMode
+	}
 	if !IsNil(o.Location) {
 		toSerialize["location"] = o.Location
 	}
@@ -783,6 +833,7 @@ func (o *GraphVisualizationGeomap) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "visibleSeries")
 		delete(additionalProperties, "groupBy")
 		delete(additionalProperties, "palette")
+		delete(additionalProperties, "legendMode")
 		delete(additionalProperties, "location")
 		delete(additionalProperties, "projection")
 		delete(additionalProperties, "initialView")

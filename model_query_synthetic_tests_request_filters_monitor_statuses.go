@@ -17,7 +17,7 @@ import (
 // checks if the QuerySyntheticTestsRequestFiltersMonitorStatuses type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &QuerySyntheticTestsRequestFiltersMonitorStatuses{}
 
-// QuerySyntheticTestsRequestFiltersMonitorStatuses Restrict results by the latest alert state of the test. A test not evaluated yet counts as `no-data`.
+// QuerySyntheticTestsRequestFiltersMonitorStatuses Restrict results by the latest alert state of the test. A snoozed test matches no status, not even `no-data`. Any other test not evaluated yet counts as `no-data`.
 type QuerySyntheticTestsRequestFiltersMonitorStatuses struct {
 	// Values compared by this filter. When `exclude` is omitted or false, rows matching any value are kept; when `exclude` is true, matching rows are removed.
 	Values []string `json:"values"`

@@ -4,12 +4,79 @@ All URIs are relative to *https://api.tsuga.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**BulkDeleteMonitorFolders**](MonitorFoldersAPI.md#BulkDeleteMonitorFolders) | **Delete** /v1/monitor-folders/bulk | 
 [**CreateMonitorFolder**](MonitorFoldersAPI.md#CreateMonitorFolder) | **Post** /v1/monitor-folders | 
 [**DeleteMonitorFolder**](MonitorFoldersAPI.md#DeleteMonitorFolder) | **Delete** /v1/monitor-folders/{id} | 
 [**GetMonitorFolder**](MonitorFoldersAPI.md#GetMonitorFolder) | **Get** /v1/monitor-folders/{id} | 
 [**QueryMonitorFolders**](MonitorFoldersAPI.md#QueryMonitorFolders) | **Post** /v1/monitor-folders/query | 
 [**UpdateMonitorFolder**](MonitorFoldersAPI.md#UpdateMonitorFolder) | **Put** /v1/monitor-folders/{id} | 
 
+
+
+## BulkDeleteMonitorFolders
+
+> BulkDeleteMonitorFoldersResponse BulkDeleteMonitorFolders(ctx).BulkDeleteMonitorFoldersRequest(bulkDeleteMonitorFoldersRequest).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/tsuga-dev/tsuga-go-sdk"
+)
+
+func main() {
+	bulkDeleteMonitorFoldersRequest := *openapiclient.NewBulkDeleteMonitorFoldersRequest(openapiclient.bulkDeleteMonitorFolders_request_selection{BulkDeleteDashboardFoldersRequestSelectionOneOf1: openapiclient.NewBulkDeleteDashboardFoldersRequestSelectionOneOf1("Type_example", "Name_example")}) // BulkDeleteMonitorFoldersRequest | Selection of folders to delete when empty.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.MonitorFoldersAPI.BulkDeleteMonitorFolders(context.Background()).BulkDeleteMonitorFoldersRequest(bulkDeleteMonitorFoldersRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `MonitorFoldersAPI.BulkDeleteMonitorFolders``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BulkDeleteMonitorFolders`: BulkDeleteMonitorFoldersResponse
+	fmt.Fprintf(os.Stdout, "Response from `MonitorFoldersAPI.BulkDeleteMonitorFolders`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBulkDeleteMonitorFoldersRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **bulkDeleteMonitorFoldersRequest** | [**BulkDeleteMonitorFoldersRequest**](BulkDeleteMonitorFoldersRequest.md) | Selection of folders to delete when empty. | 
+
+### Return type
+
+[**BulkDeleteMonitorFoldersResponse**](BulkDeleteMonitorFoldersResponse.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
 
 
 ## CreateMonitorFolder

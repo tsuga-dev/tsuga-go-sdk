@@ -21,6 +21,20 @@ import (
 type MonitorFoldersAPI interface {
 
 	/*
+		BulkDeleteMonitorFolders Method for BulkDeleteMonitorFolders
+
+		Deletes empty monitor folders in bulk by ID or exact name. Selected child folders are checked first so a selected parent can also be deleted if it becomes empty. Folders that still contain monitors or child folders are skipped. If too many folders match by name, select smaller batches by ID. See [Monitor folders](/documentation/alert/monitors/index#monitor-folders).
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@return MonitorFoldersAPIBulkDeleteMonitorFoldersRequest
+	*/
+	BulkDeleteMonitorFolders(ctx context.Context) MonitorFoldersAPIBulkDeleteMonitorFoldersRequest
+
+	// BulkDeleteMonitorFoldersExecute executes the request
+	//  @return BulkDeleteMonitorFoldersResponse
+	BulkDeleteMonitorFoldersExecute(r MonitorFoldersAPIBulkDeleteMonitorFoldersRequest) (*BulkDeleteMonitorFoldersResponse, *http.Response, error)
+
+	/*
 		CreateMonitorFolder Method for CreateMonitorFolder
 
 		Creates a monitor folder owned by the specified team. To create a child folder, set `parentFolderId` to a readable top-level folder.
@@ -96,6 +110,139 @@ type MonitorFoldersAPI interface {
 
 // MonitorFoldersAPIService MonitorFoldersAPI service
 type MonitorFoldersAPIService service
+
+type MonitorFoldersAPIBulkDeleteMonitorFoldersRequest struct {
+	ctx                             context.Context
+	ApiService                      MonitorFoldersAPI
+	bulkDeleteMonitorFoldersRequest *BulkDeleteMonitorFoldersRequest
+}
+
+// Selection of folders to delete when empty.
+func (r MonitorFoldersAPIBulkDeleteMonitorFoldersRequest) BulkDeleteMonitorFoldersRequest(bulkDeleteMonitorFoldersRequest BulkDeleteMonitorFoldersRequest) MonitorFoldersAPIBulkDeleteMonitorFoldersRequest {
+	r.bulkDeleteMonitorFoldersRequest = &bulkDeleteMonitorFoldersRequest
+	return r
+}
+
+func (r MonitorFoldersAPIBulkDeleteMonitorFoldersRequest) Execute() (*BulkDeleteMonitorFoldersResponse, *http.Response, error) {
+	return r.ApiService.BulkDeleteMonitorFoldersExecute(r)
+}
+
+/*
+BulkDeleteMonitorFolders Method for BulkDeleteMonitorFolders
+
+Deletes empty monitor folders in bulk by ID or exact name. Selected child folders are checked first so a selected parent can also be deleted if it becomes empty. Folders that still contain monitors or child folders are skipped. If too many folders match by name, select smaller batches by ID. See [Monitor folders](/documentation/alert/monitors/index#monitor-folders).
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return MonitorFoldersAPIBulkDeleteMonitorFoldersRequest
+*/
+func (a *MonitorFoldersAPIService) BulkDeleteMonitorFolders(ctx context.Context) MonitorFoldersAPIBulkDeleteMonitorFoldersRequest {
+	return MonitorFoldersAPIBulkDeleteMonitorFoldersRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return BulkDeleteMonitorFoldersResponse
+func (a *MonitorFoldersAPIService) BulkDeleteMonitorFoldersExecute(r MonitorFoldersAPIBulkDeleteMonitorFoldersRequest) (*BulkDeleteMonitorFoldersResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *BulkDeleteMonitorFoldersResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MonitorFoldersAPIService.BulkDeleteMonitorFolders")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/monitor-folders/bulk"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.bulkDeleteMonitorFoldersRequest == nil {
+		return localVarReturnValue, nil, reportError("bulkDeleteMonitorFoldersRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.bulkDeleteMonitorFoldersRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
+			var v ClientErrorEnvelope
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode >= 500 {
+			var v ServerErrorEnvelope
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type MonitorFoldersAPICreateMonitorFolderRequest struct {
 	ctx                        context.Context

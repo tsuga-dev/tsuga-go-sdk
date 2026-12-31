@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **VisibleSeries** | Pointer to **[]bool** | Flags indicating whether each query or formula series is visible | [optional] 
 **GroupBy** | Pointer to [**[]AggregationGroupBy**](AggregationGroupBy.md) | Nested grouping levels applied to the results, outermost first (e.g. group by service, then by level within each service). Each level splits results further, so the response contains one result per unique combination of group values. | [optional] 
 **Palette** | Pointer to **string** | Color palette of the sequential color scale | [optional] 
+**LegendMode** | Pointer to **string** | What the widget shows beside the map: &#x60;table&#x60; shows the color legend and a table ranking the places by value, &#x60;legend-only&#x60; shows the color legend only, and &#x60;no-legend&#x60; shows neither. | [optional] 
 **Location** | Pointer to **string** | &#x60;country&#x60; colors each country, from &#x60;geo.country.iso_code&#x60;. &#x60;coordinates&#x60; places each location, from &#x60;geo.location.lat&#x60; and &#x60;geo.location.lon&#x60;. Defaults to &#x60;country&#x60;. | [optional] 
 **Projection** | Pointer to **string** | Draws the countries on a flat map or on a globe. Defaults to &#x60;flat&#x60;. | [optional] 
 **InitialView** | Pointer to **string** | Area the map opens on: the whole world, the area of the data, or a continent. Defaults to &#x60;world&#x60;. | [optional] 
@@ -224,6 +225,31 @@ SetPalette sets Palette field to given value.
 `func (o *GraphVisualizationGeomap) HasPalette() bool`
 
 HasPalette returns a boolean if a field has been set.
+
+### GetLegendMode
+
+`func (o *GraphVisualizationGeomap) GetLegendMode() string`
+
+GetLegendMode returns the LegendMode field if non-nil, zero value otherwise.
+
+### GetLegendModeOk
+
+`func (o *GraphVisualizationGeomap) GetLegendModeOk() (*string, bool)`
+
+GetLegendModeOk returns a tuple with the LegendMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLegendMode
+
+`func (o *GraphVisualizationGeomap) SetLegendMode(v string)`
+
+SetLegendMode sets LegendMode field to given value.
+
+### HasLegendMode
+
+`func (o *GraphVisualizationGeomap) HasLegendMode() bool`
+
+HasLegendMode returns a boolean if a field has been set.
 
 ### GetLocation
 

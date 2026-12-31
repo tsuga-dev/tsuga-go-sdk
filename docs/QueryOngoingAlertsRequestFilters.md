@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **ClusterIds** | Pointer to [**QueryOngoingAlertsRequestFiltersClusterIds**](QueryOngoingAlertsRequestFiltersClusterIds.md) |  | [optional] 
 **TriggeredBy** | Pointer to [**QueryOngoingAlertsRequestFiltersTriggeredBy**](QueryOngoingAlertsRequestFiltersTriggeredBy.md) |  | [optional] 
 **Types** | Pointer to [**QueryOngoingAlertsRequestFiltersTypes**](QueryOngoingAlertsRequestFiltersTypes.md) |  | [optional] 
+**Tags** | Pointer to [**QueryOngoingAlertsRequestFiltersTags**](QueryOngoingAlertsRequestFiltersTags.md) |  | [optional] 
 
 ## Methods
 
@@ -179,6 +180,31 @@ SetTypes sets Types field to given value.
 `func (o *QueryOngoingAlertsRequestFilters) HasTypes() bool`
 
 HasTypes returns a boolean if a field has been set.
+
+### GetTags
+
+`func (o *QueryOngoingAlertsRequestFilters) GetTags() QueryOngoingAlertsRequestFiltersTags`
+
+GetTags returns the Tags field if non-nil, zero value otherwise.
+
+### GetTagsOk
+
+`func (o *QueryOngoingAlertsRequestFilters) GetTagsOk() (*QueryOngoingAlertsRequestFiltersTags, bool)`
+
+GetTagsOk returns a tuple with the Tags field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTags
+
+`func (o *QueryOngoingAlertsRequestFilters) SetTags(v QueryOngoingAlertsRequestFiltersTags)`
+
+SetTags sets Tags field to given value.
+
+### HasTags
+
+`func (o *QueryOngoingAlertsRequestFilters) HasTags() bool`
+
+HasTags returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

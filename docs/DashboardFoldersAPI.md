@@ -4,12 +4,79 @@ All URIs are relative to *https://api.tsuga.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**BulkDeleteDashboardFolders**](DashboardFoldersAPI.md#BulkDeleteDashboardFolders) | **Delete** /v1/dashboard-folders/bulk | 
 [**CreateDashboardFolder**](DashboardFoldersAPI.md#CreateDashboardFolder) | **Post** /v1/dashboard-folders | 
 [**DeleteDashboardFolder**](DashboardFoldersAPI.md#DeleteDashboardFolder) | **Delete** /v1/dashboard-folders/{id} | 
 [**GetDashboardFolder**](DashboardFoldersAPI.md#GetDashboardFolder) | **Get** /v1/dashboard-folders/{id} | 
 [**QueryDashboardFolders**](DashboardFoldersAPI.md#QueryDashboardFolders) | **Post** /v1/dashboard-folders/query | 
 [**UpdateDashboardFolder**](DashboardFoldersAPI.md#UpdateDashboardFolder) | **Put** /v1/dashboard-folders/{id} | 
 
+
+
+## BulkDeleteDashboardFolders
+
+> BulkDeleteDashboardFoldersResponse BulkDeleteDashboardFolders(ctx).BulkDeleteDashboardFoldersRequest(bulkDeleteDashboardFoldersRequest).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/tsuga-dev/tsuga-go-sdk"
+)
+
+func main() {
+	bulkDeleteDashboardFoldersRequest := *openapiclient.NewBulkDeleteDashboardFoldersRequest(openapiclient.bulkDeleteDashboardFolders_request_selection{BulkDeleteDashboardFoldersRequestSelectionOneOf: openapiclient.NewBulkDeleteDashboardFoldersRequestSelectionOneOf("Type_example", []*string{nil})}) // BulkDeleteDashboardFoldersRequest | Selection of folders to delete when empty.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DashboardFoldersAPI.BulkDeleteDashboardFolders(context.Background()).BulkDeleteDashboardFoldersRequest(bulkDeleteDashboardFoldersRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardFoldersAPI.BulkDeleteDashboardFolders``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BulkDeleteDashboardFolders`: BulkDeleteDashboardFoldersResponse
+	fmt.Fprintf(os.Stdout, "Response from `DashboardFoldersAPI.BulkDeleteDashboardFolders`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBulkDeleteDashboardFoldersRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **bulkDeleteDashboardFoldersRequest** | [**BulkDeleteDashboardFoldersRequest**](BulkDeleteDashboardFoldersRequest.md) | Selection of folders to delete when empty. | 
+
+### Return type
+
+[**BulkDeleteDashboardFoldersResponse**](BulkDeleteDashboardFoldersResponse.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
 
 
 ## CreateDashboardFolder
